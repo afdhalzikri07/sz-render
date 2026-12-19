@@ -56,9 +56,9 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.globalCompositeOperation = 'destination-out';
       let s = 77; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
-    const name = mesh(new THREE.PlaneGeometry(.88, .275),
+    const name = mesh(new THREE.PlaneGeometry(.80, .25),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, .74, .37, .42, -.10, .12, .02); g.add(name); named.push('nama LEPA cat tangan haluan');
+    put(name, .58, .295, .44, -.08, .10, .02); g.add(name); named.push('nama LEPA cat tangan haluan');
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -325,10 +325,11 @@ export function buildPerahu(ctx, { sea } = {}) {
   // Subgroup counter-bob: air tidak ikut roll perahu. Lokal z 1,1-3,4 = strip
   // bawah frame kamera perahu; tall object hanya di sisi, band caption bersih.
   const fgAir = new THREE.Group(); g.add(fgAir);
-  const crests = [], streakMats = [], corks = [];
+  const crests = [], streakMats = [], corks = [], fgMats = [];
   { let sd = 4211; const rnd = () => (sd = (sd * 1103515245 + 12345) % 2147483648) / 2147483648;
     const crestM = new THREE.MeshBasicMaterial({ color: '#eefaf4', transparent: true, opacity: .90, depthWrite: false });
     const crestM2 = new THREE.MeshBasicMaterial({ color: '#a8ddd2', transparent: true, opacity: .75, depthWrite: false });
+    fgMats.push({ m: crestM, o: .90, sore: [1, .98, .92] }, { m: crestM2, o: .75, sore: [.92, .97, .90] });
     for (let row = 0; row < 7; row++) { const z = 1.15 + row * .42, n = 7 + row;
       for (let i = 0; i < n; i++) { const x = -2.9 + (i + rnd() * .8) * (5.8 / n), r = .16 + rnd() * .30 + row * .035;
         const arc = mesh(new THREE.TorusGeometry(r, .018 + rnd() * .014, 5, 22, 1.6 + rnd() * 1.3), (i + row) % 2 ? crestM : crestM2, false);
@@ -350,6 +351,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     // petak karang/rumput laut gelap di bawah permukaan + batu foreground sudut
     const patchM = new THREE.MeshBasicMaterial({ color: '#0e3540', transparent: true, opacity: .70, depthWrite: false });
     const patchM2 = new THREE.MeshBasicMaterial({ color: '#17503e', transparent: true, opacity: .62, depthWrite: false });
+    fgMats.push({ m: patchM, o: .70, soreO: .92 }, { m: patchM2, o: .62, soreO: .88 });
     for (let i = 0; i < 16; i++) { const p = mesh(new THREE.CircleGeometry(.34 + rnd() * .4, 18), i % 2 ? patchM : patchM2, false);
       p.rotation.x = -Math.PI / 2; p.scale.set(1.5 + rnd(), .55 + rnd() * .5, 1);
       p.position.set(-2.9 + rnd() * 5.8, .018, 1.3 + rnd() * 2.1); p.renderOrder = 2; fgAir.add(p); }
@@ -385,7 +387,7 @@ export function buildPerahu(ctx, { sea } = {}) {
         c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 - h, h); c.stroke(); } }, { repeat: true });
     netTex2.repeat.set(3, 2);
     const netM2 = new THREE.MeshBasicMaterial({ map: netTex2, transparent: true, opacity: .82, alphaTest: .2, depthWrite: false, side: THREE.DoubleSide });
-    for (const [x, z, rz] of [[-2.15, 3.05, .45], [2.35, 3.25, -.4]]) {
+    for (const [x, z, rz] of [[-2.15, 3.05, .45], [2.35, 3.25, -.4], [-.55, 3.55, .18], [1.05, 3.7, -.22]]) {
       const np = mesh(new THREE.PlaneGeometry(1.7, 1.0), netM2, false);
       np.rotation.set(-Math.PI / 2, 0, rz); np.position.set(x, .03, z); np.renderOrder = 4; fgAir.add(np); }
     // gelembung foreground dekat titik selam
@@ -443,7 +445,9 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const c of crests) { c.o.position.x = c.x + Math.sin(t * .55 + c.ph) * (c.fish ? .14 : .045);
       if (c.fish) c.o.rotation.z = c.rz + Math.sin(t * 2.2 + c.ph) * .10; }
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;
-    for (const m of streakMats) { m.color.setRGB(.85 + .15 * soreK, .95 - .35 * soreK, .93 - .70 * soreK); m.opacity = .30 + .10 * soreK; }
+    for (const f of fgMats) { if (f.soreO) f.m.opacity = f.o + (f.soreO - f.o) * soreK;
+      if (f.sore) f.m.color.setRGB(f.sore[0], f.sore[1], f.sore[2]); }
+    for (const m of streakMats) { m.color.setRGB(.85 + .15 * soreK, .95 - .35 * soreK, .93 - .70 * soreK); m.opacity = .30 - .08 * soreK; }
   }
   return { group: g, named, anchors,
     deckPoint(local, t) { g.updateMatrixWorld(true); return (local.isVector3 ? local.clone() : V(...local)).applyMatrix4(g.matrixWorld); },

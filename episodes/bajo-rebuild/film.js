@@ -49,7 +49,7 @@ export async function build(ctx) {
     col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.00045, '#ffd2a0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
-    post: { ...seaDay.post, sat: 1.54, contrast: .67, expo: 1.40, vig: .20, bloom: .26, rays: .18,
+    post: { ...seaDay.post, sat: 1.54, contrast: .67, expo: 1.48, vig: .20, bloom: .26, rays: .18,
       fogMax: .28, split: .70, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .65, sharp: .45 } };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
