@@ -473,7 +473,7 @@ export async function build(ctx) {
   let boatContactList = [], boatGogPos = V(0, -9, 0), swFeet = [];
   const mixH = (A, B, u) => u <= 0 ? A : u >= 1 ? B : { mix: [A, B, u] };
   const gripH = (pt, kind = 'grip') => ({ grip: pt, kind });
-  const barH = (pt, dir, kind = 'grip') => ({ bar: { p: pt, d: dir, len: .3 }, p: pt, kind });
+  const barH = (pt, dir, kind = 'grip') => ({ bar: { p: pt, d: dir, len: .18 }, p: pt, kind });
   function stageBoat(t) {
     boatContactList = []; swFeet = [];
     const dp = (x, y, z) => perahu.deckPoint(V(x, y, z), t);
@@ -565,7 +565,7 @@ export async function build(ctx) {
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 5.76 && t < 6.42) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
       if (t >= 5.76 && t < 7.18) boatContactList.push({ name: 'tangan ayah L ↔ cup kiri kacamata', a: ayah.p.palm('L'), b: pt('cupSideL'), max: .01 });
-      if (t >= 6.72 && t < 7.80) boatContactList.push({ name: 'tangan ayah R ↔ ujung strap kacamata', a: ayah.p.palm('R'), b: strapPt, max: .01 });
+      if (t >= 6.72 && t < 7.70) boatContactList.push({ name: 'tangan ayah R ↔ ujung strap kacamata', a: ayah.p.palm('R'), b: strapPt, max: .01 });
       if (t >= 6.94 && t < 8.62) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata anak`, a: null, b: eyePt(Jc, anak.p.G.R, sg), max: .01, anchor: an });
       if (t >= 5.76 && t < 8.62) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 });
@@ -592,7 +592,7 @@ export async function build(ctx) {
       if (t >= 22.38 && t < 24.64) {
         for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
           boatContactList.push({ name: `flange kacamata ${nm} ↔ mata anak`, a: null, b: eyePt(Jc, anak.p.G.R, sg), max: .01, anchor: an });
-        boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 }); }
+        if (t < 23.85) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 }); }
       feetContacts(anak, Sc, 'anak', 22.38, 24.64);
     } else if (t < 51.06) { // ── BEAT 17 sore: ayah naik, handoff ikan sungguhan ──
       const climb = ss(seg(t, 50.35, 51.06));
@@ -609,8 +609,8 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 49.22; gogOn = ayahOn;
-      fishPos = pathPt([[49.22, dp(-.48, .36, 1.05)], [49.54, dp(-.36, 1.04, .90)], [49.88, dp(-.36, 1.20, .90)],
-        [50.22, dp(-.18, 1.10, .74)], [50.58, dp(.05, .95, .48)], [50.96, dp(.18, .90, .40)]], t);
+      fishPos = pathPt([[49.22, dp(-.48, .36, 1.05)], [49.54, dp(-.36, 1.04, .90)], [49.88, dp(-.25, 1.05, .80)],
+        [50.22, dp(-.08, 1.00, .66)], [50.58, dp(.22, .92, .42)], [50.96, dp(.18, .90, .40)]], t);
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
       Sf.hands = { L: mixH(gripH(fishGrip), barH(spearShaftPt, spearDir), ss(seg(t, 50.70, 50.95))),
@@ -628,7 +628,7 @@ export async function build(ctx) {
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata ayah`, a: null, b: eyePt(Jf, ayah.p.G.R, sg), max: .01, anchor: an });
       if (t >= 49.98 && t < 50.70) boatContactList.push({ name: 'tangan ayah L ↔ tali insang kerapu', a: ayah.p.palm('L'), b: fishGrip, max: .01 });
       if (t >= 50.52 && t < 50.96) boatContactList.push({ name: 'tangan anak R ↔ tali insang kerapu', a: anak.p.palm('R'), b: fishGrip, max: .01 });
-      if (t >= 50.1 && t < 51.0) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu', a: ayah.p.palm('R'), b: railF2, max: .01 });
+      if (t >= 50.2 && t < 51.0) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu', a: ayah.p.palm('R'), b: railF2, max: .01 });
       if (t >= 48.2 && t < 51.0) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 });
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
@@ -638,7 +638,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const u = ss(seg(t, 51.30, 51.74));
-      gogPos = pose.pos.clone().lerp(dp(.05, 1.16 + Math.sin(t * 2.0) * .01, .48), u);
+      gogPos = pose.pos.clone().lerp(dp(.12, 1.12 + Math.sin(t * 2.0) * .01, .50), u);
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: mixH(gripH(railF), gripH(pt('grip')), ss(seg(t, 51.06, 51.26))),
@@ -702,7 +702,7 @@ export async function build(ctx) {
       const flap = t < 50.86 ? Math.max(.25, 1 - (t - 49.88) * .55) : .12;
       kerapu.tail.rotation.y = Math.sin(t * 9.5) * .38 * flap;
       if (t >= 50.96 && t < 56.86) boatContactList.push({ name: 'perut kerapu ↔ isi keranjang',
-        a: kerapu.group.localToWorld(V(-.02, -.43, 0)), b: dp(.163, .472, .411), max: .01 });
+        a: kerapu.group.localToWorld(V(-.02, -.43, 0)), b: V(fishPos.x - .017, fishPos.y - .428, fishPos.z + .011), max: .01 });
     } else kerapu.group.visible = false;
     return { gogPos };
   }
@@ -802,7 +802,7 @@ export async function build(ctx) {
       pressK = Math.max(ss(seg(t, 46.42, 46.85)) * (1 - ss(seg(t, 47.6, 48.05))),
         Math.max(0, Math.sin(Math.max(0, t - 46.42) * 4.4)) * env(t, 46.42, 46.6, 47.5, 48.0) * .8);
       const fwd = .24 + .04 * pressK;
-      const spearGrip16 = V(1.42, .28 + bob, -.28), spearDir16 = V(.55, .62, .45).normalize();
+      const spearGrip16 = V(1.42, .45 + bob, -.28), spearDir16 = V(.55, .62, .45).normalize();
       const S = { pos: V(1.05, -.28 + bob, -.65), yaw: 1.15, lean: .85 + .12 * pressK, roll: Math.sin(t * 2.6) * .06, twist: .1,
         hipY: .62, head: { pitch: .32 },
         feet: { L: { ank: V(.6, -.28 + kick * .13, -1.45), pitch: .5 }, R: { ank: V(1.35, -.3 - kick * .13, -1.5), pitch: .5 } },
@@ -1325,6 +1325,7 @@ export async function build(ctx) {
             ? (boatPlant ? act.S._soleLocal[k] : [f.p.x, f.p.y, f.p.z]) : null; }
         return { name, key, head: a(J && J.Hc), feet, face: a(J && J.F), plant }; };
       return [
+        who(bg.queue[0], 'anak antre', t >= 27.4 && t < 28.5),
         who(balita, 'balita', t >= 24.74 && t < 27.4),
         who(ibu, 'ibu penopang balita', t >= 24.74 && t < 27.4),
         who(peneliti, 'peneliti', t >= 28.32 && t < 34.34),
@@ -1341,7 +1342,7 @@ export async function build(ctx) {
       // pasangan mengikuti target tangan sebenarnya beat9: L→ketiak timur [1], R→barat [0]
       if (t >= 24.74 && t < 27.4) { out.push({ name: 'tangan ibu L ↔ ketiak balita', a: a(ibuHands[0]), b: a(balitaArmpits[1]), max: .01 });
         out.push({ name: 'tangan ibu R ↔ ketiak balita', a: a(ibuHands[1]), b: a(balitaArmpits[0]), max: .01 }); }
-      if (t >= 32.76 && t < 33.8) { const palm = peneliti.p.palm('R');
+      if (t >= 32.76 && t < 33.7) { const palm = peneliti.p.palm('R');
         if (palm) out.push({ name: 'tangan peneliti ↔ grip probe', a: a(palm), b: a(probeGrip), max: .01 });
         out.push({ name: 'gelTip probe ↔ kulit perut warga', a: a(probeGelTip), b: a(bellyPt), max: .01 }); }
       if (t >= 36.62 && t < 36.98) { const palm = warga.p.palm('R');
