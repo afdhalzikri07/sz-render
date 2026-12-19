@@ -469,13 +469,14 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const bb of bubbles) { const u = ((t * .30 + bb.ph) % 1 + 1) % 1;
       bb.b.position.set(.05 + bb.dx * u, -.34 + u * .36, 1.18 + bb.dz * u);
       bb.b.visible = rippleK > .05 && u < .96; }
-    for (const f of foams) f.f.material.opacity = .38 + Math.sin(t * 1.35 + f.ph) * .10;
+    for (const f of foams) f.f.material.opacity = (.38 + Math.sin(t * 1.35 + f.ph) * .10) * (1 - .3 * soreK);
     fgAir.position.y = -bob * .82; fgAir.rotation.x = -g.rotation.x; fgAir.rotation.z = -g.rotation.z;
     for (const c of crests) { c.o.position.x = c.x + Math.sin(t * .55 + c.ph) * (c.fish ? .14 : .045);
       if (c.fish) c.o.rotation.z = c.rz + Math.sin(t * 2.2 + c.ph) * .10; }
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;
     splash.visible = false; // cipratan blob lama mati: diganti kit/step_water.js (rise berfase)
     for (const f of fgMats) { if (f.splash) f.m.opacity = f.o * rippleK;
+      if (f.pagi) f.m.opacity = f.o * (1 - .35 * soreK);
       if (f.soreO) f.m.opacity = f.o + (f.soreO - f.o) * soreK;
       if (f.sore) f.m.color.setRGB(f.pagi[0] + (f.sore[0] - f.pagi[0]) * soreK, f.pagi[1] + (f.sore[1] - f.pagi[1]) * soreK, f.pagi[2] + (f.sore[2] - f.pagi[2]) * soreK); }
     for (const sm of smears) sm.material.opacity = .14 + .10 * soreK;
