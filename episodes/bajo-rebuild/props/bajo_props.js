@@ -18,35 +18,37 @@ export function kacamata(ctx, { red = true } = {}) {
   const g = new THREE.Group(); g.name = 'kacamata_kayu';
   const wood = M.timber('#7d4f2a', { tile: .16, worn: .55 }), woodDark = M.timber('#5e3a1e', { tile: .14, worn: .4 });
   const resin = M.matte('#8a7a62', .95), rubber = M.matte('#33261e', .9);
-  const lensMat = new THREE.MeshPhysicalMaterial({ color: '#9fc4b4', roughness: .08, metalness: 0, transparent: true, opacity: .38, envMapIntensity: 1.6, side: THREE.DoubleSide });
+  const lensMat = new THREE.MeshPhysicalMaterial({ color: '#9fc4b4', roughness: .08, metalness: 0, transparent: true, opacity: .22, envMapIntensity: 1.6, side: THREE.DoubleSide });
   const dropMat = new THREE.MeshPhysicalMaterial({ color: '#cfe8ee', roughness: .05, transparent: true, opacity: .75, envMapIntensity: 2 });
   const cup = (sg, R) => { const c = new THREE.Group();
     // profil lathe: bibir depan tebal membulat → dinding menirus → flange belakang
-    const prof = [[.62, -.052], [.86, -.05], [.97, -.032], [1.0, -.005], [.99, .022], [.9, .042], [.78, .052], [.7, .055]].map(([r, y]) => [r * R, y]);
+    const prof = [[.62, -.026], [.86, -.024], [.97, -.014], [1.0, .002], [.99, .02], [.9, .034], [.78, .04], [.7, .042]].map(([r, y]) => [r * R, y]);
     const body = mesh(G.lathe(prof, 36), wood); body.rotation.x = Math.PI / 2; c.add(body);
-    const inner = mesh(G.lathe([[.66, -.04], [.8, -.02], [.84, .01], [.76, .045]].map(([r, y]) => [r * R, y]), 32), woodDark);
+    const inner = mesh(G.lathe([[.66, -.018], [.8, -.006], [.84, .008], [.76, .034]].map(([r, y]) => [r * R, y]), 32), woodDark);
     inner.rotation.x = Math.PI / 2; inner.material = woodDark; c.add(inner);
-    const lens = mesh(new THREE.CircleGeometry(R * .78, 36), lensMat, false); lens.position.z = .038; c.add(lens);
-    const seal = mesh(new THREE.TorusGeometry(R * .8, R * .09, 10, 36), resin); seal.position.z = .04; c.add(seal);       // cincin segel resin kasar
-    for (let i = 0; i < 5; i++) { const lash = mesh(new THREE.TorusGeometry(R * .9, .0035, 6, 32), M.rope()); lash.position.z = -.028 + i * .009; c.add(lash); } // lashing senar leher cup
+    const lens = mesh(new THREE.CircleGeometry(R * .78, 36), lensMat, false); lens.position.z = .028; c.add(lens);
+    const streak = mesh(G.rbox(R * .9, R * .13, .002, .001), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .34 }), false);
+    streak.position.set(-R * .12, R * .28, .032); streak.rotation.z = -.62; c.add(streak);
+    const seal = mesh(new THREE.TorusGeometry(R * .8, R * .11, 10, 36), resin); seal.position.z = .032; c.add(seal);       // cincin segel resin kasar
+    for (let i = 0; i < 5; i++) { const lash = mesh(new THREE.TorusGeometry(R * .9, .0035, 6, 32), M.rope()); lash.position.z = -.016 + i * .008; c.add(lash); } // lashing senar leher cup
     for (let i = 0; i < 4; i++) { const a = -0.9 + i * .55, d = mesh(new THREE.SphereGeometry(.006 + (i % 2) * .003, 10, 8), dropMat, false);
-      d.position.set(Math.sin(a) * R * .92, -Math.cos(a) * R * .95, .045); d.scale.y = 1.35; c.add(d); }                    // tetes air bibir bawah
-    c.position.x = sg * .108; if (sg > 0) { const notch = mesh(G.rbox(.012, .01, .02, .003), woodDark); notch.position.set(.02, R * .98, .01); c.add(notch); }
+      d.position.set(Math.sin(a) * R * .92, -Math.cos(a) * R * .95, .04); d.scale.y = 1.35; c.add(d); }                    // tetes air bibir bawah
+    c.position.x = sg * .115; if (sg > 0) { const notch = mesh(G.rbox(.012, .01, .02, .003), woodDark); notch.position.set(.02, R * .98, .01); c.add(notch); }
     return c; };
   const cupL = cup(-1, .092), cupR = cup(1, .089); g.add(cupL, cupR);
   // jembatan: 2 lilit senar gelap sag tipis + benang merah 3 putaran sisi kiri
-  for (const dy of [-.008, .008]) { const pts = [[-.03, dy, .01], [0, dy - .006, .016], [.03, dy, .01]];
+  for (const dy of [-.008, .008]) { const pts = [[-.034, dy, .018], [0, dy - .006, .03], [.034, dy, .018]];
     g.add(mesh(G.tube(pts, .0032, 6), M.matte('#2e2a26', .7))); }
-  for (let i = 0; i < (red ? 3 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.011, .0038, 6, 18), M.matte('#b03a2a', .8));
-    wrap.position.set(-.026 + i * .008, -.002, .013); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
+  for (let i = 0; i < (red ? 3 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.016, .006, 7, 20), M.matte('#c23b2a', .8));
+    wrap.position.set(-.03 + i * .011, -.002, .045); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
-  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .21, .01 + Math.sin(a) * .015, -.02 - Math.sin(a) * .24]); }
-  const strap = mesh(G.tube(strapPts, .011, 8), rubber); strap.scale.y = .55; g.add(strap);
-  const knot = mesh(new THREE.SphereGeometry(.017, 12, 10), rubber); knot.position.set(.215, .005, -.03); knot.scale.set(1.2, .8, .9); g.add(knot);
+  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .215, .01 + Math.sin(a) * .015, -.015 - Math.sin(a) * .24]); }
+  const strap = mesh(G.tube(strapPts, .021, 8), M.matte('#4a3428', .9)); strap.scale.y = .45; g.add(strap);
+  const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.22, .005, -.03); knot.scale.set(1.2, .8, .9); g.add(knot);
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
   // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)
   const tails = [];
-  for (let i = 0; i < 2; i++) { const tm = mesh(new THREE.CylinderGeometry(.0075, .006, 1, 6), rubber); g.add(tm); tails.push(tm); }
+  for (let i = 0; i < 2; i++) { const tm = mesh(new THREE.CylinderGeometry(.012, .009, 1, 7), M.matte('#4a3428', .9)); g.add(tm); tails.push(tm); }
   const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
   function setStrap(pullLocal, knotLocal) {
     if (knotLocal) knot.position.copy(knotLocal);
@@ -61,10 +63,10 @@ export function kacamata(ctx, { red = true } = {}) {
     });
   }
   setStrap(null, null);
-  return { group: g, setStrap, anchors: { grip: V(0, 0, .015), cupL: V(-.108, 0, .04), cupR: V(.108, 0, .04),
-    sealL: V(-.108, 0, .04), sealR: V(.108, 0, .04), flangeL: V(-.108, 0, -.052), flangeR: V(.108, 0, -.052),
-    cupSideL: V(-.21, 0, -.01), cupSideR: V(.207, 0, -.01), strapKnot: V(.215, .005, -.03),
-    strapEndL: V(-.21, .01, -.02), strapEndR: V(.225, -.12, -.03) } };
+  return { group: g, setStrap, anchors: { grip: V(0, 0, .015), cupL: V(-.115, 0, .032), cupR: V(.115, 0, .032),
+    sealL: V(-.115, 0, .032), sealR: V(.115, 0, .032), flangeL: V(-.115, 0, -.026), flangeR: V(.115, 0, -.026),
+    cupSideL: V(-.205, 0, -.01), cupSideR: V(.205, 0, -.01), strapKnot: V(.22, .005, -.03),
+    strapEndL: V(-.215, .01, -.015), strapEndR: V(.225, -.12, -.03) } };
 }
 
 // ── SCANNER ultrasound tenteng: badan 0,44×0,34×0,12, layar canvas kipas
@@ -82,7 +84,7 @@ export function scanner(ctx) {
       const v = 70 + rnd() * 120; c.fillStyle = `rgb(${v * .85},${v},${v * 1.05})`; c.fillRect(x, y, 3, 3); }
     c.strokeStyle = 'rgba(170,220,235,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, cy);
     c.arc(cx, cy, 315, Math.PI * .28, Math.PI * .72); c.closePath(); c.stroke();
-    c.save(); c.translate(cx-40,205); c.rotate(-.35); c.beginPath(); c.moveTo(-38,0);
+    c.save(); c.translate(cx-40,205); c.rotate(-.35); c.scale(1.6,1.6); c.beginPath(); c.moveTo(-38,0);
     c.quadraticCurveTo(-36,-24,0,-23); c.quadraticCurveTo(38,-22,38,1); c.quadraticCurveTo(36,17,9,15);
     c.quadraticCurveTo(0,4,-11,15); c.quadraticCurveTo(-35,17,-38,0); c.closePath();
     c.fillStyle='#6e4248'; c.fill(); c.lineWidth=3; c.strokeStyle='#c8d4d8'; c.stroke(); c.restore(); // limpa kacang di layar
@@ -97,7 +99,7 @@ export function scanner(ctx) {
   for (const [sx, sy] of [[-.185, .36], [.145, .36], [-.185, .09], [.145, .09]]) {          // sekrup bezel
     const screw = mesh(new THREE.CylinderGeometry(.008, .008, .006, 10), M.steel(.35), false);
     screw.rotation.x = Math.PI / 2; screw.position.set(sx, sy, .077); g.add(screw); }
-  for (let i = 0; i < 4; i++) { const knob = mesh(new THREE.CylinderGeometry(.026, .028, .022, 18), darkM);
+  for (let i = 0; i < 4; i++) { const knob = mesh(new THREE.CylinderGeometry(.026, .028, .022, 18), M.matte('#8b949c', .55));
     knob.rotation.x = Math.PI / 2; knob.position.set(-.15 + i * .085, .052, .07); g.add(knob);
     const mark = mesh(G.rbox(.004, .015, .004, .001), M.matte('#e8e0cc', .6), false);
     mark.position.set(-.15 + i * .085 + Math.sin(i * 1.7) * .012, .052 + Math.cos(i * 1.7) * .012, .083); mark.rotation.z = i * 1.7; g.add(mark); }
@@ -238,55 +240,55 @@ export function ikanJemur(ctx, col = '#c8b490', accent = false) {
 }
 // chip rasio terpisah berjangkar (prop_hud §2.3): DARAT 1,0x / BAJO 1,5x,
 // siluet limpa kacang, pop di kata "lima" 35,68 (diatur film.js).
-export function chipRasio(ctx, label, angka, col, big) {
-  const tex = canvasTex(640, 360, (c, w, h) => { c.clearRect(0, 0, w, h);
-    c.beginPath(); c.roundRect(8, 8, w - 16, h - 16, 52); c.fillStyle = 'rgba(13,32,44,.94)'; c.fill();
-    c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke();
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 58px Montserrat, sans-serif'; c.fillText(label, w / 2, 80);
-    const wid = big ? 225 : 150, cx = w / 2, cy = 190, s = wid / 144;
-    c.save(); c.translate(cx, cy); c.rotate(-.35); c.scale(s, s);
-    c.beginPath(); c.moveTo(-72, 0); c.quadraticCurveTo(-70, -52, 0, -50); c.quadraticCurveTo(74, -48, 72, 2);
-    c.quadraticCurveTo(70, 34, 18, 30); c.quadraticCurveTo(0, 8, -22, 30); c.quadraticCurveTo(-68, 34, -72, 0);
-    c.closePath(); c.fillStyle = col; c.fill(); c.lineWidth = 5 / s; c.strokeStyle = '#fff'; c.stroke(); c.restore();
-    c.fillStyle = '#fff'; c.font = '800 88px Montserrat, sans-serif'; c.fillText(angka, w / 2, 332); });
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }));
-  sp.scale.set(.54, .305, 1); sp.renderOrder = 30; return sp;
+// loop2 HUD in-world (hud.md §3-4): pelat ukur plane di ruang dunia, satu
+// baris, sudut siku, slate kusam; bukan sprite pil, tanpa ikon limpa/bar ruas.
+function hudPlate(tex) {
+  const sp = new THREE.Mesh(new THREE.PlaneGeometry(1, .34),
+    new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthTest: true,
+      depthWrite: false, roughness: .92, side: THREE.DoubleSide, opacity: 0 }));
+  sp.renderOrder = 12; sp.frustumCulled = false; return sp;
 }
-// chip O2 + bar tangki beat 15-16; bar digambar ulang via redraw(k)
+export function chipRasio(ctx, label, angka, col, big) {
+  const tex = canvasTex(640, 218, (c, w, h) => { c.clearRect(0, 0, w, h);
+    c.beginPath(); c.roundRect(6, 22, w - 12, h - 44, 12);
+    c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();
+    c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
+    c.fillStyle = col; c.fillRect(6, 22, 14, h - 44);           // aksen kusam tipis
+    c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '700 76px Montserrat, sans-serif';
+    c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
+  const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
+}
+// tag O2 beat 15-16: teks O₂ + garis level tipis (bukan health bar beruas)
 export function chipO2(ctx) {
-  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 360;
+  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 218;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  let lastK = -1; const draw = k => { if (Math.abs(k - lastK) < .01) return; lastK = k; const c = cv.getContext('2d'); c.clearRect(0, 0, 640, 360);
-    c.beginPath(); c.roundRect(8, 8, 624, 344, 52); c.fillStyle = 'rgba(13,32,44,.94)'; c.fill();
-    c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke();
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 96px Montserrat, sans-serif'; c.fillText('O', 292, 140);
-    c.font = '800 58px Montserrat, sans-serif'; c.fillText('2', 362, 158);
-    c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.roundRect(130, 196, 380, 64, 32); c.fill();
-    if (k > .02) { c.fillStyle = '#e2543e'; c.beginPath(); c.roundRect(130, 196, 380 * Math.min(1, k), 64, 32); c.fill(); }
-    c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 3;
-    for (const u of [.25, .5, .75]) { c.beginPath(); c.moveTo(130 + 380 * u, 196); c.lineTo(130 + 380 * u, 260); c.stroke(); }
+  let lastK = -1; const draw = k => { if (Math.abs(k - lastK) < .01) return; lastK = k; const c = cv.getContext('2d');
+    c.clearRect(0, 0, 640, 218);
+    c.beginPath(); c.roundRect(6, 22, 628, 174, 12);
+    c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();
+    c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
+    c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '700 84px Montserrat, sans-serif'; c.fillText('O₂', 320, 92);
+    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(120, 158, 400, 7);
+    c.fillStyle = '#a8544a'; c.fillRect(120, 158, 400 * Math.min(1, Math.max(0, k)), 7);
     tex.needsUpdate = true; };
   draw(0);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }));
-  sp.scale.set(.54, .305, 1); sp.renderOrder = 30; sp.userData.redraw = draw; return sp;
+  const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); sp.userData.redraw = draw; return sp;
 }
-// garis pemimpin chip -> limpa
+// tick ukur pendek pelat -> tepi organ; tanpa bola/ring reticle (hud.md §3.3)
 export function leaderLine(ctx) {
-  const tubeM = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 1, 8),
-    new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0 }));
-  tubeM.renderOrder = 29; tubeM.frustumCulled = false;
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(.028, 12, 9),
-    new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0 }));
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(.034, .007, 6, 18),
-    new THREE.MeshBasicMaterial({ color: '#24313a', transparent: true, opacity: 0 }));
-  dot.renderOrder = ring.renderOrder = 29; ctx.scene.add(tubeM, dot, ring);
+  const tubeM = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6),
+    new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
+  tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
-  return { set(a, b, op) { const d = b.clone().sub(a), len = Math.max(.001, d.length());
-      tubeM.position.copy(a).lerp(b, .5); tubeM.scale.set(1, len, 1);
+  return { set(a, b, op) { const d = b.clone().sub(a), full = Math.max(.001, d.length());
+      const len = Math.min(full, .34);                            // tick pendek saja
+      tubeM.position.copy(a).addScaledVector(d.clone().normalize(), len / 2);
+      tubeM.scale.set(1, len, 1);
       tubeM.quaternion.setFromUnitVectors(up, d.normalize());
-      tubeM.material.opacity = op * .9; dot.material.opacity = ring.material.opacity = op;
-      dot.position.copy(b); ring.position.copy(b);
-      tubeM.visible = dot.visible = ring.visible = op > .01; } };
+      tubeM.material.opacity = op * .8;
+      tubeM.visible = op > .01; } };
 }
 
 // ── TOMBAK selam beruas: batang bambu 6 ruas + node ring, grip rotan,
@@ -297,26 +299,42 @@ export function tombak(ctx) {
   const g = new THREE.Group(); g.name = 'tombak_beruas';
   const bamboo = M.timber('#a8894e', { tile: .3, worn: .45 }), bambooD = M.timber('#7d6234', { tile: .3, worn: .5 });
   const segLen = .26;
-  for (let i = 0; i < 6; i++) { const y0 = -.82 + i * segLen;
+  for (let i = 0; i < 6; i++) { const y0 = -.70 + i * segLen;
     const segm = mesh(new THREE.CylinderGeometry(.0155 - i * .0006, .0165 - i * .0006, segLen, 10), i % 2 ? bambooD : bamboo);
     segm.position.y = y0 + segLen / 2; g.add(segm);
-    const node = mesh(new THREE.TorusGeometry(.0175 - i * .0006, .004, 6, 14), bambooD);
+    const node = mesh(new THREE.TorusGeometry(.0175 - i * .0006, .007, 7, 14), bambooD);
     node.rotation.x = Math.PI / 2; node.position.y = y0 + segLen; g.add(node); }
-  for (let i = 0; i < 7; i++) { const wrap = mesh(new THREE.TorusGeometry(.019, .0045, 6, 14), M.rope());
-    wrap.rotation.x = Math.PI / 2; wrap.position.y = -.09 + i * .03; g.add(wrap); }       // grip rotan
-  const blade = mesh(G.lathe([[.001, 0], [.02, .05], [.026, .14], [.016, .24], [.001, .32]], 14), M.steel(.28));
+  for (let i = 0; i < 7; i++) { const wrap = mesh(new THREE.TorusGeometry(.024, .0055, 7, 14), M.matte('#4a3826', .92));
+    wrap.rotation.x = Math.PI / 2; wrap.position.y = -.09 + i * .03; g.add(wrap); }       // grip rotan gelap tebal
+  const steelM = new THREE.MeshStandardMaterial({ color: '#8a8378', metalness: .65, roughness: .45, envMapIntensity: .7 });
+  const blade = mesh(G.lathe([[.001, 0], [.026, .05], [.034, .14], [.02, .24], [.001, .32]], 14), steelM);
   blade.scale.z = .32; blade.position.y = .74; g.add(blade);                                // mata baja pipih
-  for (const sg of [-1, 1]) { const barb = mesh(new THREE.ConeGeometry(.011, .07, 8), M.steel(.32));
-    barb.position.set(sg * .026, .82, 0); barb.rotation.z = sg * 2.25; barb.scale.z = .4; g.add(barb); }
+  for (const sg of [-1, 1]) { const barb = mesh(new THREE.ConeGeometry(.013, .10, 8), steelM);
+    barb.position.set(sg * .034, .82, 0); barb.rotation.z = sg * 2.25; barb.scale.z = .4; g.add(barb); }
   for (let i = 0; i < 5; i++) { const lash = mesh(new THREE.TorusGeometry(.018, .0038, 6, 14), M.matte('#4a3826', .9));
     lash.rotation.x = Math.PI / 2; lash.position.y = .68 + i * .022; g.add(lash); }          // lashing mata
   const rubberM = M.matte('#8a4a34', .75);
-  g.add(mesh(G.tube([[0, -.80, 0], [.09, -.55, .03], [.10, -.18, .02], [.03, .02, 0]], .009, 8), rubberM)); // karet pelontar
-  g.add(mesh(G.tube([[0, -.80, 0], [-.08, -.58, -.02], [-.09, -.22, -.01], [-.03, .0, 0]], .009, 8), rubberM));
+  // karet pelontar dinamis pangkal -> pergelangan sungguhan (setBand dari film)
+  const bandSegs = [];
+  for (let i = 0; i < 4; i++) { const bm = mesh(new THREE.CylinderGeometry(.009, .009, 1, 7), rubberM); g.add(bm); bandSegs.push(bm); }
   const wrist = mesh(new THREE.TorusGeometry(.055, .006, 6, 18), M.rope());
-  wrist.position.set(.085, -.055, .04); wrist.rotation.set(.7, .4, 0); g.add(wrist);          // tali pengaman dekat grip
-  g.add(mesh(G.tube([[.02, -.02, 0], [.06, -.04, .03], [.085, -.05, .04]], .005, 6), M.rope()));
-  return { group: g, anchors: { grip: V(0, 0, 0), tip: V(0, 1.06, 0), bandBase: V(0, -.80, 0), bandWrist: V(.085, -.055, .04) } };
+  wrist.position.set(.085, -.055, .04); wrist.rotation.set(.7, .4, 0); g.add(wrist);
+  const _ba = new THREE.Vector3(), _bb = new THREE.Vector3(), _bd = new THREE.Vector3(), _bup = new THREE.Vector3(0, 1, 0);
+  const bandWristAnchor = V(.085, -.055, .04);
+  function setBand(wristLocal, stretchK = 0) {
+    const w = wristLocal || bandWristAnchor;
+    bandWristAnchor.copy(w); wrist.position.copy(w);
+    const sag = .09 * (1 - Math.min(1, stretchK));
+    const mids = [V(.09, -.42 - sag, .03), V(-.08, -.45 - sag, -.02)];
+    const ends = [w.clone().add(V(.02, .01, 0)), w.clone().add(V(-.02, -.01, 0))];
+    bandSegs.forEach((bm, i) => { const a = i % 2 === 0 ? V(0, -.70, 0) : mids[i >> 1];
+      const b = i % 2 === 0 ? mids[i >> 1] : ends[i >> 1];
+      _ba.copy(a); _bb.copy(b); _bd.subVectors(_bb, _ba); const len = Math.max(.01, _bd.length());
+      bm.position.copy(_ba).addScaledVector(_bd, .5); bm.scale.set(1, len, 1);
+      bm.quaternion.setFromUnitVectors(_bup, _bd.normalize()); });
+  }
+  setBand(null, 0);
+  return { group: g, setBand, anchors: { grip: V(0, 0, 0), tip: V(0, 1.06, 0), bandBase: V(0, -.70, 0), bandWrist: bandWristAnchor } };
 }
 
 // ── KERAPU SUNU hero: badan menirus merah-oranye bintik biru seed tetap,
@@ -344,7 +362,7 @@ export function kerapuSunu(ctx) {
       c.beginPath(); c.moveTo(w, h / 2); c.lineTo(0, i * h / 25); c.stroke(); }
     let sd2 = 97; const rr = () => (sd2 = (sd2 * 1103515245 + 12345) % 2147483648) / 2147483648;
     for (let i = 0; i < 70; i++) { c.fillStyle = 'rgba(80,140,225,.85)'; c.beginPath(); c.arc(rr() * w, rr() * h, 2 + rr() * 3, 0, 7); c.fill(); } }, { repeat: true });
-  const finM = new THREE.MeshPhysicalMaterial({ map: finTex, roughness: .42, transparent: true, opacity: .88, side: THREE.DoubleSide, envMapIntensity: 1.1 });
+  const finM = new THREE.MeshPhysicalMaterial({ map: finTex, roughness: .42, transparent: true, opacity: .7, side: THREE.DoubleSide, envMapIntensity: 1.1 });
   const bodyGeo = new THREE.SphereGeometry(.24, 36, 24), bp = bodyGeo.attributes.position;
   for (let i = 0; i < bp.count; i++) { let x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i);
     const u = x / .24, taper = u < 0 ? 1 + u * .42 : 1 - Math.max(0, u - .55) * .55;         // menirus ke ekor + moncong
@@ -352,11 +370,11 @@ export function kerapuSunu(ctx) {
   bodyGeo.computeVertexNormals();
   const body = mesh(bodyGeo, bodyM); body.position.set(-.02, -.30, 0); g.add(body);
   const tail = new THREE.Group(); tail.position.set(-.34, -.29, 0); g.add(tail);
-  for (const sg of [-1, 1]) { const lobe = mesh(G.rbox(.165, .088, .014, .035), finM);
-    lobe.position.set(-.085, sg * .052, 0); lobe.rotation.z = sg * .40; tail.add(lobe); }     // ekor bercabang
+  for (const sg of [-1, 1]) { const lobe = mesh(new THREE.SphereGeometry(.09, 16, 11), finM);
+    lobe.scale.set(1.05, .58, .09); lobe.position.set(-.085, sg * .052, 0); lobe.rotation.z = sg * .40; tail.add(lobe); }     // ekor kipas membulat
   for (let i = 0; i < 8; i++) { const x = .16 - i * .052, hh = .045 + Math.sin(i / 7 * Math.PI) * .035;
     const spine = mesh(new THREE.ConeGeometry(.008, hh + .03, 6), M.matte('#8a3a24', .6));
-    spine.position.set(x, -.30 + .125 + hh / 2 - Math.abs(i - 3.5) * .006, 0); spine.rotation.z = -.35; g.add(spine); }
+    spine.position.set(x, -.30 + .145 + hh / 2 - Math.abs(i - 3.5) * .006, 0); spine.rotation.z = -.35; g.add(spine); }
   const dorsal = mesh(G.rbox(.38, .06, .012, .025), finM); dorsal.position.set(-.02, -.155, 0); dorsal.rotation.z = .06; g.add(dorsal);
   for (const sg of [-1, 1]) { const pec = mesh(new THREE.SphereGeometry(.085, 14, 10), finM);
     pec.scale.set(1.25, .62, .14); pec.position.set(.10, -.34, sg * .075); pec.rotation.set(sg * .5, sg * -.4, -.5); g.add(pec);

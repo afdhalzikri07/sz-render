@@ -191,10 +191,10 @@ function drawFace(c, E, def) {
       c.beginPath(); c.ellipse(x + E.lookX * .075, (yi + yo) / 2 + E.lookY * .02, .112 * es, .235 * op * es, 0, 0, TAU); c.fillStyle = OUT; c.fill(); c.restore();
       c.beginPath(); c.moveTo(xi, yi); c.lineTo(xo, yo); c.lineWidth = LW; c.stroke(); }
     if (E.browA > .03) { c.save(); c.globalAlpha *= clamp(E.browA); const yb = ey + .37 + E.browY + E.browAsym * sg * .07, yi = yb - E.browTilt * .1, yo = yb + E.browTilt * .06;
-      c.beginPath(); c.moveTo(x - sg * .17, yi); c.quadraticCurveTo(x, (yi + yo) / 2 + .03, x + sg * .2, yo); c.lineWidth = .078; c.strokeStyle = def.brow || OUT; c.stroke(); c.restore(); c.strokeStyle = OUT; }
+      const bl = def.browLen || 1; c.beginPath(); c.moveTo(x - sg * .17 * bl, yi); c.quadraticCurveTo(x, (yi + yo) / 2 + .03, x + sg * .2 * bl, yo); c.lineWidth = .078 * (def.browW || 1); c.strokeStyle = def.brow || OUT; c.stroke(); c.restore(); c.strokeStyle = OUT; }
   }
   const drop = (x, y, k) => { c.save(); c.globalAlpha *= clamp(k); c.translate(x, y); c.rotate(-.45); c.beginPath(); c.moveTo(0, .11); c.quadraticCurveTo(.075, -.02, 0, -.075); c.quadraticCurveTo(-.075, -.02, 0, .11); c.fillStyle = '#bfe3f7'; c.fill(); c.lineWidth = .028; c.stroke(); c.restore(); };
-  if (E.sweat > .05) { drop(.66, .46, E.sweat); if (E.sweat > .75) drop(.78, .2, E.sweat * .8); }
+  if (E.sweat > .05) { const ss2 = def.sweatSide || 1, sy = def.sweatY ?? .46; drop(ss2 * .66, sy, E.sweat); if (E.sweat > .75) drop(ss2 * .78, sy - .26, E.sweat * .8); }
   const mx = E.mouthX * .09, my = def.mouthY ?? -.52, w = E.mw, s = E.smile, o = clamp(E.mopen), sm = E.mouthX;
   if (o < .08) { const yl = my + s * .05 - sm * .05, yr = my + s * .05 + sm * .07; c.beginPath(); c.moveTo(mx - w, yl); c.quadraticCurveTo(mx, my - s * .14, mx + w, yr); c.lineWidth = LW; c.stroke();
     if (Math.abs(sm) > .5) { const e = sm > 0 ? 1 : -1, xe = mx + e * w, ye = sm > 0 ? yr : yl; c.beginPath(); c.moveTo(xe - e * .01, ye + .05); c.lineTo(xe + e * .03, ye - .03); c.lineWidth = LW * .8; c.stroke(); } }
@@ -206,6 +206,9 @@ function drawFace(c, E, def) {
       if (E.teeth > .5) { c.fillStyle = '#fbfaf5'; c.fillRect(mx - w, my - .055 - (s > .4 ? 0 : o * .02), 2 * w, .1 + (s > .4 ? 0 : .02)); } }
     c.restore(); P(); c.lineWidth = LW * .9; c.stroke(); }
   if (E.puff > .5) for (const sg of [-1, 1]) { c.beginPath(); c.arc(sg * .5, my + .06, .11, sg > 0 ? -1.1 : Math.PI - 1.1 + .0, sg > 0 ? 1.1 : Math.PI + 1.1); c.lineWidth = LW * .7; c.stroke(); }
+  if (def.cheek) { const ch = def.cheek; for (const sg of [-1, 1]) { c.beginPath();
+      c.ellipse(sg * ch.x, ch.y + E.smile * .03, ch.rx, ch.ry, 0, 0, TAU);
+      c.fillStyle = `rgba(232,130,110,${ch.a})`; c.fill(); } }
   def.face?.(c, E, o);
 }
 

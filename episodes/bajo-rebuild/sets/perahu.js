@@ -214,9 +214,9 @@ export function buildPerahu(ctx, { sea } = {}) {
 
   // ── PASAK MAST + kacamata cadangan (tanpa benang merah: hero satu-satunya) ──
   { const peg = cyl(.018, .022, .30, woodDark); put(peg, -.95, 1.58, .02, Math.PI / 2.4); g.add(peg);
-    const spare = kacamata(ctx, { red: false }); spare.group.scale.setScalar(.92);
-    put(spare.group, -.95, 1.50, .13, .35, .15, .1); g.add(spare.group); }
-  named.push('pasak mast + kacamata cadangan');
+    const coilSpare = mesh(new THREE.TorusGeometry(.11, .035, 8, 20), ropeM || M.rope());
+    put(coilSpare, -.95, 1.50, .13, Math.PI / 2.3, .15, .1); g.add(coilSpare); }
+  named.push('pasak mast + gulungan tali (tanpa kacamata cadangan)');
   // tombak bersandar mast, mata + karet terbaca
   const spear = tombak(ctx); put(spear.group, -1.24, .98, -.20, -.10, .2, .40); g.add(spear.group);
   named.push('tombak beruas bersandar mast');
@@ -482,7 +482,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const sm of smears) sm.material.opacity = .14 + .10 * soreK;
     for (const m of streakMats) { m.color.setRGB(.91 + .09 * soreK, .95 - .27 * soreK, .91 - .55 * soreK); m.opacity = .12 + .02 * soreK; }
   }
-  return { group: g, named, anchors,
+  return { group: g, fgAir, named, anchors,
     railPoint(x, sg = 1) { const u = x / 5.2 + .5; return V(x, sheerAt(u) + .015, sg * beamAt(u)); },
     deckPoint(local, t) { g.updateMatrixWorld(true); return (local.isVector3 ? local.clone() : V(...local)).applyMatrix4(g.matrixWorld); },
     setVisible(v) { g.visible = v; if (!v) lentera.set({ show: false }); },

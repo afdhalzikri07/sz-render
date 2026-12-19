@@ -86,10 +86,12 @@ export function stepWater(ctx, { sea = null } = {}) {
   const ringMat = alphaMat({ map: ring, color: '#eaf6f0' }, 'sz_sw_ring');
   const crownMat = alphaMat({ map: lace, color: '#f4fbf4', side: THREE.DoubleSide }, 'sz_sw_crown');
   const footMat = alphaMat({ map: footTex, color: '#17383e' }, 'sz_sw_foot');
-  const drops = mkInst(new THREE.SphereGeometry(1, 7, 5), dropMat, 900, 6);
+  const drops = mkInst(new THREE.SphereGeometry(1, 7, 5), dropMat, 1100, 6);
+  const bubbleMat = alphaMat({ color: '#dff2f2' }, 'sz_sw_bubble');
+  const bubbles = mkInst(new THREE.SphereGeometry(1, 8, 6), bubbleMat, 240, 6);
   const crowns = mkInst(new THREE.CylinderGeometry(1, .72, 1, 20, 1, true), crownMat, 14, 6);
   const ripples = mkInst(new THREE.PlaneGeometry(2, 2), ringMat, 42, 4);
-  const foams = mkInst(new THREE.PlaneGeometry(2, 2), laceMat, 56, 5);
+  const foams = mkInst(new THREE.PlaneGeometry(2, 2), laceMat, 72, 5);
   const prints = mkInst(new THREE.PlaneGeometry(.11, .24), footMat, 48, 3);
   const o = new THREE.Object3D();
   const off = (inst, i) => { o.position.set(0, -99, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1e-5); o.updateMatrix(); inst.m.setMatrixAt(i, o.matrix); inst.a.array[i] = 0; };
@@ -121,6 +123,10 @@ export function stepWater(ctx, { sea = null } = {}) {
     deck: { drops: 20, crown: .07, rip: .5, foam: .22, up: .5, rad: .4 },
     kick: { drops: 58, crown: .13, rip: .95, foam: .4, up: 1.05, rad: .7 },
     rise: { drops: 110, crown: .34, rip: 1.7, foam: .8, up: 1.5, rad: 1.05 },
+    enter: { drops: 18, crown: .06, rip: 1.0, foam: .34, up: .45, rad: .3 },
+    exit: { drops: 70, crown: .17, rip: 1.35, foam: .55, up: .55, rad: .45 },
+    breath: { drops: 0, crown: 0, rip: .3, foam: .2, up: .3, rad: .2 },
+    thrust: { drops: 14, crown: 0, rip: .55, foam: .4, up: .8, rad: .35 },
   };
 
   function set(t, events = [], feet = [], opt = {}) {
@@ -133,13 +139,15 @@ export function stepWater(ctx, { sea = null } = {}) {
     streakM.color.setRGB(lerp(.81, .98, soreK), lerp(.91, .76, soreK), lerp(.87, .42, soreK));
 
     const active = events.filter(e => { const age = t - e.t0; return age > -.3 && age < 6.5; })
-      .sort((a, b) => Math.abs(t - a.t0) - Math.abs(t - b.t0)).slice(0, 12);
-    let di = 0, ci = 0, ri = 0, fi = 0, pi = 0;
+      .sort((a, b) => Math.abs(t - a.t0) - Math.abs(t - b.t0)).slice(0, 16);
+    let di = 0, ci = 0, ri = 0, fi = 0, bi = 0;
     for (const e of active) {
       const age = t - e.t0, K = KIND[e.kind] || KIND.wade, k = e.k ?? 1, seed = e.seed || 1;
       const vk = clamp(.45 + .55 * (e.v ?? .7), .5, 1.6);
       const [px, py, pz] = e.pos, yaw = e.yaw || 0;
-      const surf = e.kind === 'deck' ? py : (sea ? sea.heightAt(px, pz, t) : py);
+      const surf0 = e.kind === 'deck' ? py : (e.surfY ?? (sea ? sea.heightAt(px, pz, e.t0) : py));
+      const surfNow = e.kind === 'deck' ? py : (sea ? sea.heightAt(px, pz, t) : py);
+      const surf = surf0; const surfBlend = surf0 + (surfNow - surf0) * .5;
       // fase 0: pendekatan — meniskus/bayangan sebelum kontak
       if (age < 0 && age > -.3) {
         if (fi < foams.n) put(foams, fi++, px, surf + .012, pz, -Math.PI / 2, 0, yaw, .16 * k, .13 * k, 1, .30 * sst(-.3, 0, age));
@@ -149,10 +157,10 @@ export function stepWater(ctx, { sea = null } = {}) {
       if (age < .38 && ci < crowns.n) {
         const u = age / .38, r = (.10 + .30 * u) * K.crown / .16 * k * vk;
         const hgt = K.crown * k * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (e.kind === 'rise' ? 1 : .8);
-        put(crowns, ci++, px, surf + hgt / 2, pz, 0, seed * 1.7, 0, r, Math.max(.01, hgt), r * .82, .5 * (1 - u * .75) * clamp(k, .4, 1));
+        put(crowns, ci++, px, surf + hgt / 2, pz, 0, seed * 1.7, 0, r, Math.max(.01, hgt), r * .82, .5 * Math.sin(Math.PI * Math.pow(u, .7)) * clamp(k, .4, 1));
       }
       // fase 1+3: tetes balistik (naik dari mahkota, lalu sheet sol jatuh)
-      const nDrop = Math.min(K.drops, drops.n - di);
+      const nDrop = age < .75 ? Math.min(K.drops, drops.n - di) : 0;
       for (let q = 0; q < nDrop; q++) {
         const sd = seed * 131 + q * 7.3;
         const sheet = q >= K.drops * .72;                       // sepertiga akhir = tetesan sol
@@ -162,11 +170,11 @@ export function stepWater(ctx, { sea = null } = {}) {
         const dirx = Math.cos(ang) * (1 - back) - Math.cos(yaw) * back * hh(sd, 3);
         const dirz = Math.sin(ang) * (1 - back) - Math.sin(yaw) * back * hh(sd, 3);
         const vr = (sheet ? .12 + hh(sd, 4) * .3 : (.35 + hh(sd, 4) * .75) * K.rad) * vk * k;
-        const vy = sheet ? .25 + hh(sd, 5) * .5 : (.7 + hh(sd, 5) * .9) * K.up * vk * k;
-        const g = 6.5, y = surf + .02 + vy * a - .5 * g * a * a;
+        const vy = (sheet ? .1 + hh(sd, 5) * .3 : (.7 + hh(sd, 5) * .9) * K.up * vk * k) * 1.25;
+        const g = 9.8, y = (sheet ? py : surf + .02) + vy * a - .5 * g * a * a;
         if (y < surf - .01) { off(drops, di++); continue; }
         const r = .007 + .016 * hh(sd, 6) * hh(sd, 6);
-        const stretch = 1.6 + hh(sd, 7) * .6;
+        const stretch = 1 + hh(sd, 7) * .35;
         put(drops, di++, px + dirx * vr * a, y, pz + dirz * vr * a,
           Math.atan2(dirz, dirx), 0, Math.atan2(vy - g * a, Math.max(.15, vr)),
           r * stretch, r, r, .45 + .2 * hh(sd, 8));
@@ -176,7 +184,7 @@ export function stepWater(ctx, { sea = null } = {}) {
         if (ri >= ripples.n) break;
         const a = age - q * .22; if (a < 0 || a > 1.5) { off(ripples, ri++); continue; }
         const u = a / 1.5, r = (.08 + (K.rip * k - .08) * (1 - Math.pow(1 - u, 1.6))) * vk;
-        put(ripples, ri++, px, surf + .014 + q * .002, pz, -Math.PI / 2, 0, -yaw + seed,
+        put(ripples, ri++, px, surfBlend + .014 + q * .002, pz, -Math.PI / 2, 0, -yaw + (hh(seed, q) - .5) * .3,
           r * 1.35, r, 1, .42 * (1 - u) * clamp(k, .35, 1));
       }
       // fase 5: busa sisa lace, hanyut pelan searah gerak
@@ -186,21 +194,43 @@ export function stepWater(ctx, { sea = null } = {}) {
         const u = a / 2.2, sd = seed * 57 + q * 13.1;
         const dx = Math.cos(yaw) * a * .06 + (hh(sd, 1) - .5) * .22, dz = Math.sin(yaw) * a * .06 + (hh(sd, 2) - .5) * .18;
         const sc = K.foam * k * (.45 + .8 * u) * (1 + q * .22);
-        put(foams, fi++, px + dx, surf + .016 + q * .0015, pz + dz, -Math.PI / 2, 0, yaw + hh(sd, 3) * 3,
+        put(foams, fi++, px + dx, surfBlend + .016 + q * .0015, pz + dz, -Math.PI / 2, 0, -yaw + (hh(sd, 3) - .5) * .3 + (e.kind === 'thrust' ? (q % 2 ? .49 : -.49) : 0),
           sc * 1.3, sc, 1, .5 * Math.sin(Math.PI * Math.min(1, u * 1.12)) * clamp(k, .35, 1));
       }
-      // fase 6: jejak basah di dek
-      if (e.kind === 'deck' && pi < prints.n) {
-        if (age >= 0 && age < 6) put(prints, pi++, px, py + .004, pz, -Math.PI / 2, 0, -yaw + Math.PI / 2, 1, 1, 1, .42 * Math.exp(-age / 2.6));
-        else off(prints, pi++);
+      // gelembung: napas mulut/hidung, terbawa masuk, sepanjang batang thrust
+      const nBub = e.kind === 'breath' ? Math.round(34 * k) : e.kind === 'enter' ? 26 : e.kind === 'thrust' ? 20 : 0;
+      for (let q = 0; q < nBub && bi < bubbles.n; q++) {
+        const sd = seed * 211 + q * 9.7;
+        const born = e.kind === 'breath' ? q * .012 : hh(sd, 1) * .08;
+        const a = age - born; if (a < 0 || a > 1.6) { off(bubbles, bi++); continue; }
+        const dir = e.dir || [Math.cos(yaw), .25, Math.sin(yaw)];
+        const spread = e.kind === 'breath' ? .035 : .2 * k;
+        const sx = px + (hh(sd, 2) - .5) * spread + (e.kind === 'thrust' ? dir[0] * hh(sd, 3) * .8 : 0);
+        const sz = pz + (hh(sd, 4) - .5) * spread + (e.kind === 'thrust' ? dir[2] * hh(sd, 3) * .8 : 0);
+        const sy = (e.kind === 'breath' ? py : surf0 - .08 - hh(sd, 5) * .28) + (e.kind === 'thrust' ? dir[1] * hh(sd, 3) * .8 : 0);
+        const rise = .3 + hh(sd, 6) * .25;
+        const y = sy + dir[1] * .22 * a + rise * a * a * .55 + rise * a * .45;
+        if (y > surfNow - .01) { // pecah jadi busa lace kecil di permukaan
+          if (fi < foams.n) put(foams, fi++, sx, surfNow + .015, sz, -Math.PI / 2, 0, -yaw, .05, .04, 1, .4);
+          off(bubbles, bi++); continue; }
+        const r = (.003 + hh(sd, 7) * .009) * (1 + a * .3) * (e.kind === 'breath' ? 1 : 1.5);
+        put(bubbles, bi++, sx + dir[0] * .2 * a + Math.sin(t * 7 + sd) * .008, y,
+          sz + dir[2] * .2 * a + Math.cos(t * 6.3 + sd) * .008, 0, 0, 0, r, r * 1.12, r, .5);
       }
     }
+    // jejak dek pool sendiri (tidak ikut potongan peristiwa aktif)
+    for (let i = 0; i < prints.n; i++) off(prints, i);
+    for (const e of events) { if (e.kind !== 'deck') continue;
+      const age = t - e.t0; if (age < 0 || age >= 6) continue;
+      const idx = Math.abs(Math.round(e.seed || 0)) % prints.n;
+      put(prints, idx, e.pos[0], e.pos[1] + .004, e.pos[2], -Math.PI / 2, 0, -(e.yaw || 0) + Math.PI / 2,
+        1, 1, 1, .42 * Math.exp(-age / 2.6)); }
     for (; di < drops.n; di++) off(drops, di);
     for (; ci < crowns.n; ci++) off(crowns, ci);
     for (; ri < ripples.n; ri++) off(ripples, ri);
     for (; fi < foams.n; fi++) off(foams, fi);
-    for (; pi < prints.n; pi++) off(prints, pi);
-    for (const inst of [drops, crowns, ripples, foams, prints]) {
+    for (; bi < bubbles.n; bi++) off(bubbles, bi);
+    for (const inst of [drops, crowns, ripples, foams, prints, bubbles]) {
       inst.m.instanceMatrix.needsUpdate = true; inst.a.needsUpdate = true;
     }
 
@@ -210,11 +240,15 @@ export function stepWater(ctx, { sea = null } = {}) {
       const pool = footPool[i], f = feet[i];
       if (!f || !(f.wet > .02)) { pool.collar.visible = pool.blob.visible = pool.streak.visible = false; pool.beads.forEach(b => b.visible = false); continue; }
       const ank = f.ank, surf = f.surfY ?? (sea ? sea.heightAt(ank.x, ank.z, t) : 0);
-      const pulse = .9 + .18 * Math.sin(t * 5.1 + i * 2.4);
-      pool.collar.visible = pool.blob.visible = pool.streak.visible = true;
+      const velK = clamp(.55 + Math.hypot(f.vel?.[0] || 0, f.vel?.[1] || 0) * .8, .55, 1.5);
+      const depthK = clamp(1 - Math.abs(ank.y - surf) * 2.2, .25, 1);
+      const pulse = (.9 + .18 * Math.sin(t * 5.1 + i * 2.4)) * velK;
+      const above = ank.y > surf + .06;
+      pool.collar.visible = pool.blob.visible = pool.streak.visible = !above;
       pool.collar.position.set(ank.x, surf + .018, ank.z);
+      pool.collar.rotation.z = -(f.yaw || 0);
       pool.collar.scale.set(.34 * pulse, .27 * pulse, 1);
-      pool.collar.material.opacity = .42 * f.wet;
+      pool.collar.material.opacity = .42 * f.wet * depthK;
       pool.blob.position.set(ank.x, surf + .008, ank.z);
       pool.blob.scale.set(.20, .15, 1); pool.blob.material.opacity = .20 * f.wet;
       const dx = cam.x - ank.x, dz = cam.z - ank.z, dl = Math.hypot(dx, dz) || 1;
@@ -225,7 +259,7 @@ export function stepWater(ctx, { sea = null } = {}) {
       pool.streak.material.color.copy(streakM.color);
       pool.beads.forEach((b, q) => {
         const u = .12 + q * .1, slide = (t * .14 + q * .37 + i * .2) % 1;
-        b.visible = f.wet > .25;
+        b.visible = f.wet > .25 && ank.y > surf - .02;
         b.position.set(
           ank.x + (f.kn.x - ank.x) * u * (1 - slide * .5) + Math.sin(q * 2.7 + i) * .028,
           ank.y + (f.kn.y - ank.y) * u - slide * .05,
