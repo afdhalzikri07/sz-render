@@ -486,8 +486,8 @@ export async function build(ctx) {
       S.hipOff = [0, -rollK * .03];                                  // pindah berat sisi brace
       const fd = V(Math.cos(yaw), 0, Math.sin(yaw));
       const soleL = dp(local[0] - .09, .1225, .13), soleR = dp(local[0] + .10, .1225, .13);
-      S.feet = { L: { p: soleL, ank: R6.footAnkle(act.p.G, soleL, fd, .25), pitch: .25 },
-                 R: { p: soleR, ank: R6.footAnkle(act.p.G, soleR, fd, .25), pitch: .25 } };
+      S.feet = { L: { p: soleL, ank: R6.footAnkle(act.p.G, soleL, fd, .23), pitch: .23 },
+                 R: { p: soleR, ank: R6.footAnkle(act.p.G, soleR, fd, .23), pitch: .23 } };
       S._sole = { L: soleL, R: soleR }; S._fd = fd; S._soleLocal = { L: [local[0] - .09, .1225, .13], R: [local[0] + .10, .1225, .13] };
       return S; };
     const seatPose = (J, R) => ({ pos: J.Hc.clone().addScaledVector(J.Fh, R + .032).addScaledVector(J.Uh, -R * .012),
@@ -1325,7 +1325,7 @@ export async function build(ctx) {
             ? (boatPlant ? act.S._soleLocal[k] : [f.p.x, f.p.y, f.p.z]) : null; }
         return { name, key, head: a(J && J.Hc), feet, face: a(J && J.F), plant }; };
       return [
-        who(bg.queue[0], 'anak antre', t >= 27.4 && t < 28.5),
+        who(queue[0], 'anak antre', t >= 27.4 && t < 28.5),
         who(balita, 'balita', t >= 24.74 && t < 27.4),
         who(ibu, 'ibu penopang balita', t >= 24.74 && t < 27.4),
         who(peneliti, 'peneliti', t >= 28.32 && t < 34.34),
