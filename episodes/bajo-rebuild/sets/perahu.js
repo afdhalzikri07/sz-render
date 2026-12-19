@@ -56,9 +56,9 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.globalCompositeOperation = 'destination-out';
       let s = 77; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
-    const name = mesh(new THREE.PlaneGeometry(1.02, .32),
+    const name = mesh(new THREE.PlaneGeometry(.88, .275),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, 1.02, .38, .405, -.10, .14, .02); g.add(name); named.push('nama LEPA cat tangan haluan');
+    put(name, .74, .37, .42, -.10, .12, .02); g.add(name); named.push('nama LEPA cat tangan haluan');
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -141,7 +141,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   named.push('palka anyaman pandan');
 
   // ── JERIKEN AIR biru pudar tutup merah ──
-  { const jer = new THREE.Group(); jer.position.set(-.90, .12, .38); jer.rotation.y = .30; g.add(jer);
+  { const jer = new THREE.Group(); jer.position.set(-.70, .12, .40); jer.rotation.y = .30; g.add(jer);
     jer.add(put(bx(.34, .44, .20, M.paint('#5a84a8', { rough: .55, worn: undefined }), .035), 0, .22, 0));
     jer.add(tube([[-.11, .44, 0], [-.11, .53, 0], [.11, .53, 0], [.11, .44, 0]], .018, M.paint('#4a7498', { rough: .55 })));
     const cap = cyl(.045, .05, .06, M.matte('#b03a2a', .6), 14); put(cap, .12, .47, .04); jer.add(cap);
@@ -365,7 +365,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     fishShape.quadraticCurveTo(.08, .11, -.16, .05); fishShape.lineTo(-.30, .14); fishShape.lineTo(-.24, 0);
     fishShape.lineTo(-.30, -.14); fishShape.lineTo(-.16, -.05); fishShape.quadraticCurveTo(.08, -.11, .30, 0);
     const fishGeo = new THREE.ShapeGeometry(fishShape);
-    const fishM = new THREE.MeshBasicMaterial({ color: '#174e5c', transparent: true, opacity: .58, depthWrite: false, side: THREE.DoubleSide });
+    const fishM = new THREE.MeshBasicMaterial({ color: '#174e5c', transparent: true, opacity: .78, depthWrite: false, side: THREE.DoubleSide });
     for (let i = 0; i < 9; i++) { const f = mesh(fishGeo, fishM, false);
       f.rotation.set(-Math.PI / 2, 0, rnd() * 6.28); const sc = .8 + rnd() * .9; f.scale.set(sc, sc, 1);
       f.position.set(-2.5 + rnd() * 5.0, .022, 1.45 + rnd() * 1.9); f.renderOrder = 3; fgAir.add(f);
@@ -392,7 +392,14 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (let i = 0; i < 18; i++) { const b = mesh(new THREE.SphereGeometry(.014 + rnd() * .02, 8, 6),
         new THREE.MeshPhysicalMaterial({ color: '#e2f4f2', roughness: .05, transparent: true, opacity: .8, envMapIntensity: 1.8 }), false);
       b.position.set(-.7 + rnd() * 1.6, .03 + rnd() * .05, 1.25 + rnd() * .9); fgAir.add(b);
-      corks.push({ o: b, ph: rnd() * 6.28 }); } }
+      corks.push({ o: b, ph: rnd() * 6.28 }); }
+    for (let i = 0; i < 9; i++) { const arc = mesh(new THREE.TorusGeometry(.34 + rnd() * .3, .026 + rnd() * .014, 5, 24, 1.8 + rnd()), i % 2 ? crestM : crestM2, false);
+      arc.rotation.set(Math.PI / 2, 0, rnd() * 6.28); arc.scale.set(1.4, .6, 1);
+      arc.position.set(-2.6 + i * .65 + (rnd() - .5) * .3, .032, 3.75 + (rnd() - .5) * .35); arc.renderOrder = 4; fgAir.add(arc);
+      crests.push({ o: arc, ph: rnd() * 6.28, x: arc.position.x }); }
+    for (let i = 0; i < 8; i++) { const p = mesh(new THREE.CircleGeometry(.42 + rnd() * .35, 18), i % 2 ? patchM : patchM2, false);
+      p.rotation.x = -Math.PI / 2; p.scale.set(1.6, .6, 1);
+      p.position.set(-2.7 + i * .75 + (rnd() - .5) * .3, .02, 3.55 + (rnd() - .5) * .4); p.renderOrder = 2; fgAir.add(p); } }
   named.push('air foreground padat: busa/refleksi/ikan/bui gabus/karang/jala/gelembung');
 
   const anchors = { seatAyah: V(-.15, .12, 0), seatAnak: V(.55, .12, .02), keranjang: V(.18, .13, .40),
@@ -436,7 +443,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const c of crests) { c.o.position.x = c.x + Math.sin(t * .55 + c.ph) * (c.fish ? .14 : .045);
       if (c.fish) c.o.rotation.z = c.rz + Math.sin(t * 2.2 + c.ph) * .10; }
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;
-    for (const m of streakMats) { m.color.setRGB(.85 + .15 * soreK, .95 - .35 * soreK, .93 - .70 * soreK); m.opacity = .30 + .26 * soreK; }
+    for (const m of streakMats) { m.color.setRGB(.85 + .15 * soreK, .95 - .35 * soreK, .93 - .70 * soreK); m.opacity = .30 + .10 * soreK; }
   }
   return { group: g, named, anchors,
     deckPoint(local, t) { g.updateMatrixWorld(true); return (local.isVector3 ? local.clone() : V(...local)).applyMatrix4(g.matrixWorld); },

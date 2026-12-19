@@ -52,7 +52,7 @@ export const SEA_STATES = {
 };
 SEA_STATES.under = { ...SEA_STATES.storm, Hs: 1.1, lp: 28, bw: .8, cap: .35, spray: 0 };   // waterline view: smaller waves near the camera, so the surface line reads
 // dusk (perahu sore Bajo): geometri tenang 'day', warna sore — bukan dawn badai Hs .9
-SEA_STATES.dusk = { ...SEA_STATES.day, Hs: .13, body: C(.014, .165, .195), sss: C(.36, .20, .08), rough: .045,
+SEA_STATES.dusk = { ...SEA_STATES.day, Hs: .13, body: C(.010, .135, .175), sss: C(.38, .20, .08), rough: .045,
   refl: .92, foam: C(.98, .92, .85), env: .98, shallow: .78, sheen: 1.15, sparkle: 1.25, crestK: .38 }; // G2: sore terang emas, bukan senja gelap
 const NUMK = Object.keys(SEA_STATES.day);
 const gammaMean = c => { let s = 0; const n = 720; for (let i = 0; i < n; i++) s += Math.pow(.5 + .5 * Math.sin(TAU * (i + .5) / n), c); return s / n; };   // mean value of p^c

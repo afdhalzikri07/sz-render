@@ -49,7 +49,7 @@ export async function build(ctx) {
     col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.00045, '#ffd2a0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
-    post: { ...seaDay.post, sat: 1.42, contrast: .67, expo: 1.31, vig: .20, bloom: .26, rays: .18,
+    post: { ...seaDay.post, sat: 1.54, contrast: .67, expo: 1.40, vig: .20, bloom: .26, rays: .18,
       fogMax: .28, split: .70, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .65, sharp: .45 } };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
@@ -538,7 +538,7 @@ export async function build(ctx) {
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 49.22; gogOn = ayahOn;
       fishPos = pathPt([[49.22, dp(-.48, .34, 1.05)], [49.54, dp(-.36, 1.02, .90)], [49.88, dp(-.36, 1.18, .90)],
-        [50.22, dp(-.26, 1.24, .84)], [50.55, dp(.10, .94, .56)], [50.86, dp(.16, .782, .40)]], t);
+        [50.22, dp(-.26, 1.24, .84)], [50.55, dp(.10, .96, .58)], [50.86, dp(.18, .80, .432)]], t);
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, .16, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); fishGrip.y -= .20;
       Sf.hands = { L: mixH(gripH(fishGrip), gripH(railF), ss(seg(t, 50.86, 51.06))),
@@ -569,7 +569,7 @@ export async function build(ctx) {
       if (t >= 51.06 && t < 51.20) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata ayah`, a: null, b: eyePt(Jf, ayah.p.G.R, sg), max: .01, anchor: an });
       if (t >= 51.40 && t < 53.24) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
-      fishPos = dp(.16, .782, .40);
+      fishPos = dp(.18, .80, .432); // G2: +12mm z, perut menempel isi keranjang (a-b asal -11..-14mm z)
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, .16));
     } else { // ── BEAT 19 payoff: serah ke dada anak, mirror frame 0 ──
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
@@ -595,7 +595,7 @@ export async function build(ctx) {
       if (t >= 54.70 && t < 56.86) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
       if (t >= 53.44 && t < 56.86) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
       if (t >= 56.10 && t < 56.36) boatContactList.push({ name: 'telapak ayah ↔ dada anak', a: ayah.p.palm('R'), b: touchPt, max: .01 });
-      fishPos = dp(.16, .782, .40);
+      fishPos = dp(.18, .80, .432); // G2: +12mm z, perut menempel isi keranjang (a-b asal -11..-14mm z)
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, .16));
     }
     // tempatkan prop hero dari jalur (bukan dari palm)
@@ -610,7 +610,7 @@ export async function build(ctx) {
       const flap = t < 50.86 ? Math.max(.25, 1 - (t - 49.88) * .55) : .12;
       kerapu.tail.rotation.y = Math.sin(t * 9.5) * .38 * flap;
       if (t >= 50.96 && t < 56.50) boatContactList.push({ name: 'perut kerapu ↔ isi keranjang',
-        a: kerapu.group.localToWorld(V(-.02, -.43, 0)), b: dp(.18, .380, .38), max: .01 });
+        a: kerapu.group.localToWorld(V(-.02, -.43, 0)), b: dp(.20, .376, .36), max: .01 });
     } else kerapu.group.visible = false;
     return { gogPos };
   }
@@ -1031,7 +1031,7 @@ export async function build(ctx) {
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
       P.sat += .10 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10);
-      P.contrast -= .17 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut (dugaan, bukan hook)
+      P.contrast -= .44 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut (dugaan, bukan hook)
       sea.set({ state: uSky > 0 ? ['day', 'dusk', uSky] : 'day', t: ts });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat);
