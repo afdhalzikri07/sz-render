@@ -325,7 +325,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   // Subgroup counter-bob: air tidak ikut roll perahu. Lokal z 1,1-3,4 = strip
   // bawah frame kamera perahu; tall object hanya di sisi, band caption bersih.
   const fgAir = new THREE.Group(); g.add(fgAir);
-  const crests = [], streakMats = [], corks = [], fgMats = [];
+  const crests = [], streakMats = [], corks = [], fgMats = [], splash = new THREE.Group();
   { let sd = 4211; const rnd = () => (sd = (sd * 1103515245 + 12345) % 2147483648) / 2147483648;
     const crestM = new THREE.MeshBasicMaterial({ color: '#eefaf4', transparent: true, opacity: .90, depthWrite: false });
     const crestM2 = new THREE.MeshBasicMaterial({ color: '#a8ddd2', transparent: true, opacity: .75, depthWrite: false });
@@ -402,6 +402,17 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (let i = 0; i < 8; i++) { const p = mesh(new THREE.CircleGeometry(.42 + rnd() * .35, 18), i % 2 ? patchM : patchM2, false);
       p.rotation.x = -Math.PI / 2; p.scale.set(1.6, .6, 1);
       p.position.set(-2.7 + i * .75 + (rnd() - .5) * .3, .02, 3.55 + (rnd() - .5) * .4); p.renderOrder = 2; fgAir.add(p); } }
+  { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
+    splash.position.set(-.42, 0, 1.22); fgAir.add(splash);
+    const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
+    fgMats.push({ m: dropM, o: .92, splash: true });
+    let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let i = 0; i < 26; i++) { const a = rr() * 6.28, r = .12 + rr() * .5;
+      const d = mesh(new THREE.SphereGeometry(.018 + rr() * .03, 8, 6), dropM, false);
+      d.position.set(Math.cos(a) * r, .04 + rr() * .34 * (1 - r), Math.sin(a) * r * .7); d.renderOrder = 5; splash.add(d); }
+    for (let i = 0; i < 6; i++) { const arc = mesh(new THREE.TorusGeometry(.22 + i * .11, .02, 5, 24, 2.4), dropM, false);
+      arc.rotation.set(Math.PI / 2, 0, i * 1.05); arc.scale.set(1.35, .62, 1);
+      arc.position.y = .035; arc.renderOrder = 5; splash.add(arc); } }
   named.push('air foreground padat: busa/refleksi/ikan/bui gabus/karang/jala/gelembung');
 
   const anchors = { seatAyah: V(-.15, .12, 0), seatAnak: V(.55, .12, .02), keranjang: V(.18, .13, .40),
@@ -445,7 +456,9 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const c of crests) { c.o.position.x = c.x + Math.sin(t * .55 + c.ph) * (c.fish ? .14 : .045);
       if (c.fish) c.o.rotation.z = c.rz + Math.sin(t * 2.2 + c.ph) * .10; }
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;
-    for (const f of fgMats) { if (f.soreO) f.m.opacity = f.o + (f.soreO - f.o) * soreK;
+    splash.visible = rippleK > .03; splash.scale.setScalar(.75 + .45 * rippleK);
+    for (const f of fgMats) { if (f.splash) f.m.opacity = f.o * rippleK;
+      if (f.soreO) f.m.opacity = f.o + (f.soreO - f.o) * soreK;
       if (f.sore) f.m.color.setRGB(f.sore[0], f.sore[1], f.sore[2]); }
     for (const m of streakMats) { m.color.setRGB(.85 + .15 * soreK, .95 - .35 * soreK, .93 - .70 * soreK); m.opacity = .30 - .08 * soreK; }
   }
