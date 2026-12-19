@@ -392,15 +392,21 @@ export async function build(ctx) {
     }
     // ── BALITA + IBU di air (beat 9 kiri jetty; beat 16 kiri ayah) ──
     { const in16 = t >= 45.06 && t < 48.1;
-      const bx = in16 ? -.55 : -4.55, bz = in16 ? -.75 : -.85, ix = in16 ? -1.15 : -5.05, iz = in16 ? -1.25 : -1.42;
+      // beat9 ibu di timur laut balita (fix kontak G4): posisi lama (-5.05,-1.42)
+      // membuat bahu R→ketiak timur 0,84–0,87 m > lengan 0,61 m (FAIL 205,1 mm).
+      const bx = in16 ? -.55 : -4.55, bz = in16 ? -.75 : -.85, ix = in16 ? -1.15 : -4.32, iz = in16 ? -1.25 : -1.38;
       const kick = Math.sin(t * 9), bob = sea.heightAt(bx, bz, t) * .6;
       const S = { pos: V(bx, -.52 + bob, bz), yaw: 1.45, lean: .34, hipY: .52, head: { pitch: .18 },
         feet: { L: { ank: V(bx - .22, -.08 + kick * .09, bz - .33), pitch: .6 }, R: { ank: V(bx + .2, -.1 - kick * .09, bz - .35), pitch: .6 } },
         hands: { L: { a: [.75, .55, -.35 + kick * .12], kind: 'open' }, R: { a: [.75, .55, -.35 - kick * .12], kind: 'open' } } };
       balita.draw(S, t, [bx, .8, 2]);
       balitaArmpits = [V(bx - .18, .3 + bob, bz - .08), V(bx + .18, .3 + bob, bz - .08)];
-      let SI = R6.stand(ibu.p.G, V(ix, -.62, iz), in16 ? 1.30 : 1.20, t, { seed: 9, crouch: .9 });
-      SI = { ...SI, lean: .34, hands: { L: { grip: balitaArmpits[0], kind: 'open' }, R: { grip: balitaArmpits[1], kind: 'open' } } };
+      let SI = R6.stand(ibu.p.G, V(ix, -.62, iz), in16 ? 1.30 : 1.98, t, { seed: 9, crouch: .9 });
+      // balitaArmpits[0]=barat (sisi R balita, hadap +Z), [1]=timur (sisi L balita).
+      // Beat9 tangan ibu tidak menyilang: L→timur, R→barat (bahu→target 0,35–0,52 m).
+      SI = { ...SI, lean: .34, hands: in16
+        ? { L: { grip: balitaArmpits[0], kind: 'open' }, R: { grip: balitaArmpits[1], kind: 'open' } }
+        : { L: { grip: balitaArmpits[1], kind: 'open' }, R: { grip: balitaArmpits[0], kind: 'open' } } };
       ibu.draw(SI, t, [bx, .35, bz]);
       ibuHands = [ibu.p.palm('L') || V(0, -9, 0), ibu.p.palm('R') || V(0, -9, 0)]; }
     // ── ANAK: posisi per beat (fix4/crowd.md), wajah tidak membelakangi ──
@@ -793,8 +799,9 @@ export async function build(ctx) {
         who(anak, 'anak', false), // placeholder: bukan subjek kunci
       ]; },
     contacts(t) { this.update(t, t); const out = [], a = p => [p.x, p.y, p.z];
-      if (t >= 24.74 && t < 27.4) { out.push({ name: 'tangan ibu L ↔ ketiak balita', a: a(ibuHands[0]), b: a(balitaArmpits[0]), max: .01 });
-        out.push({ name: 'tangan ibu R ↔ ketiak balita', a: a(ibuHands[1]), b: a(balitaArmpits[1]), max: .01 }); }
+      // pasangan mengikuti target tangan sebenarnya beat9: L→ketiak timur [1], R→barat [0]
+      if (t >= 24.74 && t < 27.4) { out.push({ name: 'tangan ibu L ↔ ketiak balita', a: a(ibuHands[0]), b: a(balitaArmpits[1]), max: .01 });
+        out.push({ name: 'tangan ibu R ↔ ketiak balita', a: a(ibuHands[1]), b: a(balitaArmpits[0]), max: .01 }); }
       if (t >= 32.76 && t < 34.0) { const palm = peneliti.p.palm('R');
         if (palm) out.push({ name: 'tangan peneliti ↔ grip probe', a: a(palm), b: a(probeGrip), max: .01 });
         out.push({ name: 'gelTip probe ↔ kulit perut warga', a: a(probeGelTip), b: a(bellyPt), max: .01 }); }
