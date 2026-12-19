@@ -33,6 +33,8 @@ const env = (t, a, b, c, d) => ss(seg(t, a, b)) * (1 - ss(seg(t, c, d)));
 const lerp = (a, b, u) => a + (b - a) * u;
 const pingpong = (t, period, phase = 0) => { const u = ((t / period + phase) % 1 + 1) % 1; return u < .5 ? u * 2 : 2 - u * 2; };
 // profil jarak trapesium: akselerasi/deselerasi di ujung, tengah linear (gait.md: dilarang ss() seluruh jarak)
+const fixRun = (S, y) => { for (const k of ['L', 'R']) { const f = S.feet[k];
+  if (f && !f.p && f.ank) f.p = new THREE.Vector3(f.ank.x, y, f.ank.z); } return S; };
 const trapU = u => { u = Math.min(1, Math.max(0, u)); const a = .18;
   return u < a ? u * u / (2 * a) / (1 - a) : u > 1 - a ? 1 - (1 - u) * (1 - u) / (2 * a) / (1 - a) : (u - a / 2) / (1 - a); };
 
@@ -846,11 +848,11 @@ export async function build(ctx) {
         if (t > 26.4) S = A.react(S, 'cheer', t, 26.48 + 2 / 30, { k: .55 }); }
       else if (t < 29.7) { const path = q => { const u = Math.min(1, q / 2.35);
           return V(lerp(-4.15, -1.85, u), DECKS, lerp(-3.05, -2.80, u) + Math.sin(u * Math.PI) * .18); };
-        const jogS = A.run(anak.p.G, path, trapU(seg(t, 27.55, 29.15)) * 2.35, { stride: .95, amp: .85, lean: .24 });
+        const jogS = fixRun(A.run(anak.p.G, path, trapU(seg(t, 27.55, 29.15)) * 2.35, { stride: .95, amp: .85, lean: .24 }), DECKS);
         if (t < 27.55) S = A.stepInto(anak.p.G, R6.stand(anak.p.G, V(-4.15, DECKS, -3.05), 1.90, t, { seed: 5 }),
           jogS.pos, jogS.yaw, ss(seg(t, 27.4, 27.55)), { to: jogS });
         else if (t < 29.15) S = jogS;
-        else S = A.stepInto(anak.p.G, A.run(anak.p.G, path, 2.35, { stride: .95, amp: .85, lean: .24 }),
+        else S = A.stepInto(anak.p.G, fixRun(A.run(anak.p.G, path, 2.35, { stride: .95, amp: .85, lean: .24 }), DECKS),
           V(-1.85, DECKS, -2.80), .55, ss(seg(t, 29.15, 29.7)),
           { to: R6.stand(anak.p.G, V(-1.85, DECKS, -2.80), .55, t, { seed: 5, crouch: .88 }) });
         pos = S.pos; }
@@ -917,10 +919,10 @@ export async function build(ctx) {
     { let S;
       if (t < 27.4) { S = R6.stand(peneliti.p.G, V(3.6, DECKS, -2.95), 2.6, t, { seed: 11 }); }
       else if (t < 28.45) { // jog masuk (blocking terkunci: jarak/waktu menuntut jog, bukan sprint-walk)
-        const jogS = A.run(peneliti.p.G, q => V(3.6 - q * .72, DECKS, -2.95 - q * .1), trapU(seg(t, 27.45, 28.45)) * 3.4, { stride: 1.35, amp: .8, lean: .22 });
+        const jogS = fixRun(A.run(peneliti.p.G, q => V(3.6 - q * .72, DECKS, -2.95 - q * .1), trapU(seg(t, 27.45, 28.45)) * 3.4, { stride: 1.35, amp: .8, lean: .22 }), DECKS);
         S = t < 27.55 ? A.stepInto(peneliti.p.G, R6.stand(peneliti.p.G, V(3.6, DECKS, -2.95), 2.6, t, { seed: 11 }),
           jogS.pos, jogS.yaw, ss(seg(t, 27.4, 27.55)), { to: jogS }) : jogS; }
-      else if (t < 29.1) { const stop = A.run(peneliti.p.G, q => V(3.6 - q * .72, DECKS, -2.95 - q * .1), 3.4, { stride: 1.35, amp: .8, lean: .22 });
+      else if (t < 29.1) { const stop = fixRun(A.run(peneliti.p.G, q => V(3.6 - q * .72, DECKS, -2.95 - q * .1), 3.4, { stride: 1.35, amp: .8, lean: .22 }), DECKS);
         S = A.stepInto(peneliti.p.G, stop, V(1.15, DECKS, -3.25), 2.45, ss(seg(t, 28.45, 29.1)),
           { to: R6.stand(peneliti.p.G, V(1.15, DECKS, -3.25), 2.45, t, { seed: 11 }) }); }
       else if (t < 30.66) { S = R6.stand(peneliti.p.G, V(1.15, DECKS, -3.25), 2.45, t, { seed: 11 });
