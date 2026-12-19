@@ -161,14 +161,18 @@ export const mixE = (A, B, u) => { const o = {}; for (const k in E0) o[k] = lerp
 const BROW = ['browA', 'browY', 'browTilt', 'browAsym'], MOUTH = ['mw', 'smile', 'mopen', 'teeth', 'tongue', 'mouthX', 'puff'], EYE = ['open', 'wide', 'lidTilt', 'squint', 'pinch', 'lookX', 'lookY', 'cross', 'sweat'];
 export const blink = (t, seed = 1, every = 2.1) => { const n = Math.floor(t / every), t0 = (n + .2 + .6 * hash(n * 7.3 + seed)) * every; return bump(t, t0, t0 + .11); };
 // exprTrack([[t, 'name' | {…}, duration = .2], …]) → t → { E, sq }. An expression change takes 2–8 frames: brows first, then mouth; the eye shape switches during a blink; the head pops.
-export function exprTrack(keys, seed = 1) {
+export function exprTrack(keys, seed = 1, o = {}) {
   const K = keys.map(k => ({ t: k[0], E: expr(k[1]), d: k[2] ?? .2 }));
+  const every = o.every ?? 2.1, suppress = o.suppress || [], blinkAt = o.blinkAt || [], blinkDur = o.blinkDur ?? .13;
   return t => { let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
     const B = K[i].E, A = i ? K[i - 1].E : B, u = i ? clamp((t - K[i].t) / K[i].d) : 1, E = { ...B }; let sq = 1;
     if (u < 1) { const hard = Math.abs(A.wide - B.wide) > .4 || Math.abs(A.squint - B.squint) > .5 || Math.abs(A.pinch - B.pinch) > .5, ub = sst(0, .5, u), um = sst(.3, 1, u), ue = hard ? (u < .45 ? 0 : 1) : sst(.15, .8, u);
       for (const k of BROW) E[k] = lerp(A[k], B[k], ub); for (const k of MOUTH) E[k] = lerp(A[k], B[k], um); for (const k of EYE) E[k] = lerp(A[k], B[k], ue);
       if (hard) E.blink = bump(u, .2, .7); sq = 1 - .07 * bump(u, .05, .5) + .04 * bump(u, .5, .95); }
-    if (E.squint < .8 && E.pinch < .5) E.blink = Math.max(E.blink || 0, blink(t, seed)); return { E, sq }; };
+    if (E.squint < .8 && E.pinch < .5) { let bl = blink(t, seed, every);
+      for (const [a, b] of suppress) if (t >= a && t <= b) bl = 0;
+      for (const tb of blinkAt) bl = Math.max(bl, bump(t, tb, tb + blinkDur));
+      E.blink = Math.max(E.blink || 0, bl); } return { E, sq }; };
 }
 // speech: a new mouth shape every 2 frames (typically 4–13 changes per second); on = 0–1
 export const talkE = (t, on = 1, seed = 0) => { const n = Math.floor(t * 15), h = hash(n * 3.7 + seed), sh = [[.55, .16, 0], [.9, .22, 1], [.25, .08, 0], [.7, .26, 1], [.4, .12, 0], [1, .2, 1]][Math.floor(h * 6)]; return on > .5 ? { mopen: sh[0], mw: sh[1], teeth: sh[2] } : {}; };
@@ -389,21 +393,36 @@ export function swingArm(G, J, k, th, eb, o = {}) {
 }
 // walk along the path path(s) → [x, y, z] (ground point; s = distance travelled in m). The foot stays planted during stance (heel → flat → toe); the arms swing with bent elbows.
 export function walk(G, path, s, o = {}) {
-  const st = o.stride || .8, STANCE = .62, u = s / st, at = q => A3(path(q)), tan = q => { const d = at(q + .05).sub(at(q - .05)); d.y = 0; return d.normalize(); };
-  const F = tan(s), yaw = Math.atan2(F.z, F.x), feet = {}, amp = o.amp ?? 1;
-  for (const [k, off, sg] of [['L', 0, 1], ['R', .5, -1]]) { const ph = u + off, n = Math.floor(ph), fr = ph - n, sp = q => (q - off + STANCE / 2) * st + .03, lat = q => { const Fq = tan(q), Lq = v3().crossVectors(Y, Fq); return at(q).addScaledVector(Lq, sg * (G.hipW + .025)); };
-    if (fr < STANCE) { const Fq = tan(sp(n)); feet[k] = { p: lat(sp(n)), yaw: Math.atan2(Fq.z, Fq.x) - sg * .12, pitch: lerp(-.25, 0, sst(0, .1, fr)) + sst(STANCE - .2, STANCE, fr) * .5 }; }
-    else { const w = (fr - STANCE) / (1 - STANCE), we = w * w * (3 - 2 * w), a = lat(sp(n)), b = lat(sp(n + 1)), p = a.lerp(b, we), Fq = tan(lerp(sp(n), sp(n + 1), we)); feet[k] = { p, yaw: Math.atan2(Fq.z, Fq.x) - sg * .12, lift: Math.sin(Math.PI * w) * .12 * amp, pitch: lerp(.5, -.25, w) }; } }
-  const S = { pos: at(s), yaw, crouch: o.crouch ?? .975, bob: -.028 * Math.cos(TAU * 2 * u) * amp - .012, lean: o.lean ?? .09, roll: .035 * Math.sin(TAU * u) * amp, twist: .16 * Math.cos(TAU * u) * amp, feet };
-  const J = solve(G, S), c = Math.cos(TAU * u) * amp, arm = (k, q) => swingArm(G, J, k, .06 + .44 * q, .32 + .42 * Math.max(0, q) + .08 * (1 - Math.abs(q)), { kind: o.kind || 'fist' });
-  S.hands = { L: arm('L', -c), R: arm('R', c) }; if (o.carry) S.hands[o.carry] = o.carryHand || { a: [.3, .1, -.55], kind: 'fist' };
+  // Gait SZ (acting_air/gait.md): fase dari jarak, plant dunia mutlak di depan step/2
+  // saat heel-strike, crouch .915 + hipOff maju supaya hip->ankle tidak kena clamp IK,
+  // bob asimetris kecil, twist/roll wajar, lengan open tertinggal fase .04 siklus.
+  const st = o.stride || .8, STANCE = o.wade ? .68 : (o.stance ?? .62), u = s / st, at = q => A3(path(q)), tan = q => { const d = at(q + .05).sub(at(q - .05)); d.y = 0; return d.lengthSq() > 1e-9 ? d.normalize() : v3(1, 0, 0); };
+  const F = tan(s), yaw = Math.atan2(F.z, F.x), feet = {}, amp = o.amp ?? 1, sd = o.seed || 1;
+  const latW = G.hipW + (o.narrow ? .005 : .025), liftMax = (o.wade ? .10 : .06) * amp * (o.narrow ? .7 : 1);
+  const keyLerp = (keys, x) => { for (let i = 0; i < keys.length - 1; i++) if (x <= keys[i + 1][0]) { const [x0, y0] = keys[i], [x1, y1] = keys[i + 1]; return lerp(y0, y1, clamp((x - x0) / (x1 - x0 || 1))); } return keys[keys.length - 1][1]; };
+  for (const [k, off, sg] of [['L', 0, 1], ['R', .5, -1]]) { const asym = 1 + sg * .015 * Math.sin(sd * 2.3), ph = u + off, n = Math.floor(ph), fr = ph - n;
+    const sp = q => (q - off + .25) * st * asym, lat = q => { const Fq = tan(q), Lq = v3().crossVectors(Y, Fq); return at(q).addScaledVector(Lq, sg * latW); };
+    const pole = F.clone().addScaledVector(v3().crossVectors(Y, F), sg * .07).addScaledVector(Y, .02);
+    if (fr < STANCE) { const Fq = tan(sp(n)); feet[k] = { p: lat(sp(n)), yaw: Math.atan2(Fq.z, Fq.x) - sg * .07, pole,
+      pitch: keyLerp([[0, -.28], [.08, -.12], [.16, 0], [.38, 0], [.5, .18], [STANCE, .48]], fr) }; }
+    else { const w = (fr - STANCE) / (1 - STANCE), we = keyLerp([[0, 0], [.25, .18], [.55, .52], [.8, .82], [1, 1]], w);
+      const a = lat(sp(n)), b = lat(sp(n + 1)), p = a.lerp(b, we), Fq = tan(lerp(sp(n), sp(n + 1), we));
+      feet[k] = { p, yaw: Math.atan2(Fq.z, Fq.x) - sg * .07, pole, lift: Math.sin(Math.PI * Math.pow(w, .9)) * liftMax * (1 + sg * .08 * Math.cos(sd)),
+        pitch: keyLerp([[0, .48], [.3, .12], [.6, -.05], [.85, -.22], [1, -.28]], w) }; } }
+  const A = .016 * amp, bob = -A * Math.cos(TAU * 2 * (u - .03)) + .22 * A * Math.cos(TAU * 4 * (u - .03));
+  const S = { pos: at(s), yaw, crouch: o.crouch ?? .915, hipOff: [.05, .022 * amp * Math.sin(TAU * u)], bob,
+    lean: o.lean ?? (o.wade ? .14 : .10), roll: (o.narrow ? .063 : .045) * Math.sin(TAU * u) * amp, twist: .075 * Math.cos(TAU * u) * amp, feet,
+    head: { yaw: -.7 * .075 * Math.cos(TAU * u) * amp, pitch: .02 * Math.sin(TAU * 2 * u), tilt: .03 * Math.sin(TAU * u) } };
+  const J = solve(G, S), c = Math.cos(TAU * (u - .04)) * amp * (o.narrow ? .6 : 1) * (o.armAmp ?? 1);
+  const arm = (k, q) => swingArm(G, J, k, .06 + .36 * q, .38 + .34 * Math.max(0, q) + .1 * (1 - Math.abs(q)), { kind: o.kind || 'open', out: o.wade ? .3 : .12 });
+  S.hands = { L: arm('L', -c), R: arm('R', c) }; if (o.carry) S.hands[o.carry] = o.carryHand || { a: [.3, .1, -.55], kind: 'grip' };
   return S;
 }
 // calm standing: breathing, weight shift (the feet stay planted)
 export function stand(G, pos, yaw, t, o = {}) {
-  const P = A3(pos), F = v3(Math.cos(yaw), 0, Math.sin(yaw)), Lv = v3().crossVectors(Y, F), sd = o.seed || 1, w = Math.sin(t * .8 + sd) * .02, feet = {};
+  const P = A3(pos), F = v3(Math.cos(yaw), 0, Math.sin(yaw)), Lv = v3().crossVectors(Y, F), sd = o.seed || 1, fq = .62 + (sd % 5) * .11, w = Math.sin(t * fq + sd) * .02, feet = {};
   for (const [k, sg] of [['L', 1], ['R', -1]]) feet[k] = { p: P.clone().addScaledVector(Lv, sg * (G.hipW + .05)).addScaledVector(F, sg * (o.stagger ?? .03)) };
-  return { pos: P, yaw, crouch: o.crouch ?? .972, hipOff: [0, w], bob: Math.sin(t * 1.9 + sd) * .006, roll: -w * .9, lean: .02, feet, head: { tilt: Math.sin(t * .6 + sd * 2) * .03, yaw: 0, pitch: 0 } };
+  return { pos: P, yaw, crouch: o.crouch ?? .972, hipOff: [0, w], bob: Math.sin(t * (1.55 + (sd % 4) * .17) + sd) * .006, roll: -w * .9, lean: .02, feet, head: { tilt: Math.sin(t * (.45 + (sd % 3) * .13) + sd * 2) * .03, yaw: Math.sin(t * .31 + sd) * .04, pitch: Math.sin(t * .53 + sd * 3) * .015 } };
 }
 // kneel on one knee (k 0 = standing → 1 = kneeling); side = which knee goes down
 export function kneel(G, pos, yaw, k = 1, side = 'R') {

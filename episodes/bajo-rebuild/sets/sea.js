@@ -52,8 +52,8 @@ export const SEA_STATES = {
 };
 SEA_STATES.under = { ...SEA_STATES.storm, Hs: 1.1, lp: 28, bw: .8, cap: .35, spray: 0 };   // waterline view: smaller waves near the camera, so the surface line reads
 // dusk (perahu sore Bajo): geometri tenang 'day', warna sore — bukan dawn badai Hs .9
-SEA_STATES.dusk = { ...SEA_STATES.day, Hs: .13, body: C(.010, .135, .175), sss: C(.38, .20, .08), rough: .045,
-  refl: .92, foam: C(.98, .92, .85), env: .98, shallow: .78, sheen: 1.15, sparkle: 1.25, crestK: .38 }; // G2: sore terang emas, bukan senja gelap
+SEA_STATES.dusk = { ...SEA_STATES.day, Hs: .13, body: C(.006, .070, .110), sss: C(.30, .16, .06), rough: .09,
+  refl: .75, foam: C(.98, .92, .85), env: .62, shallow: .35, sheen: .70, sparkle: .80, crestK: .38 }; // acting/air: sore anti-mint (air_perahu ronde 1-3)
 const NUMK = Object.keys(SEA_STATES.day);
 const gammaMean = c => { let s = 0; const n = 720; for (let i = 0; i < n; i++) s += Math.pow(.5 + .5 * Math.sin(TAU * (i + .5) / n), c); return s / n; };   // mean value of p^c
 
@@ -119,21 +119,28 @@ void main(){ float a = max(vAge, 0.), life = exp(-a / uFade), old = exp(-a / (uF
     gl_FragColor = vec4(core * life * .9 * uGain * smoothstep(.15, .45, sw + .2), core * old * .6 * uGain, core * life * uGain, core * life * .8 * uGain);
   } }`;
 // foam at the hull: a rectangle in ship coordinates (u = toward the bow, v = toward starboard); the shader computes the shape
-const FS_HULL = `precision highp float; varying vec2 vL; uniform float uLen, uBeam, uSpd;
+const FS_HULL = `precision highp float; varying vec2 vL; uniform float uLen, uBeam, uSpd, uAnchor, uGain, uPulse;
 float h1(float x){ return fract(sin(x * 91.7) * 43758.5); }
 float n1(float x){ float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(h1(i), h1(i + 1.), f); }
 void main(){ float u = vL.x, v = abs(vL.y), hl = uLen * .5, b = uBeam * .5, k = clamp(uSpd / 10., 0., 1.4);
+  float sc = clamp(uLen / 251., .02, 1.);                                   // skala perahu kecil vs kapal
   float tb = clamp((u - (hl - uLen * .28)) / (uLen * .28), 0., 1.), ts = clamp((-hl + uLen * .1 - u) / (uLen * .1), 0., 1.);
-  float hw = b * (1. - tb * tb) * (1. - ts * ts * .6);                                // half width of the hull at the waterline
+  float hw = b * (1. - tb * tb) * (1. - ts * ts * .6);
   float inHull = step(v, hw) * step(-hl, u) * step(u, hl);
-  float d = v - hw, wob = n1(u * .15) * .5 + n1(u * .53 + 7.) * .3;
-  float band = smoothstep(2.5 + 3.5 * k + wob * 2.5, 0., d) * step(0., d) * (.4 + .8 * smoothstep(-hl, hl, u)) * k;   // foam along the side, most at the bow
-  float bx = hl - u, ta = .36, arm = 0.;                                               // arms of the bow wave
-  if (bx > 0. && bx < uLen * .45) { float dl = abs(v - (b * .2 + bx * ta)); arm = smoothstep(1.5 + bx * .05 + wob * 2., 0., dl) * exp(-bx / (uLen * .14)) * k * .6; }
-  float bow = smoothstep(uLen * .14, 0., bx) * smoothstep(b * 2.2, b * .3, v) * step(0., bx + 2.) * k * 1.6;          // white wave ahead of the bow
-  float st = 0.; if (u < -hl + 6.) { float sx = -hl + 6. - u; st = smoothstep(b * (1.1 + sx * .03), b * .2, v) * exp(-sx / (uLen * .35)) * (.6 + .4 * n1(sx * .2 + v)) * k; }   // churn behind the stern
+  float d = v - hw, wob = n1(u * .15 / sc) * .5 + n1(u * .53 / sc + 7.) * .3;
+  float bandW = max(.07, (2.5 + 3.5 * k + wob * 2.5) * sc);
+  float band = smoothstep(bandW, 0., d) * step(0., d) * (.4 + .8 * smoothstep(-hl, hl, u)) * k;
+  // busa kontak tertambat (perahu diam pun ada): pita lace 6-14 cm di garis air
+  float lace = n1(u * 8. / max(sc, .05)) * n1(u * 23. / max(sc, .05) + 4.);
+  float anchorBand = uAnchor * smoothstep(.14, .02, d) * step(-.02, d) * smoothstep(-hl, -hl + uLen * .12, u) * smoothstep(hl, hl - uLen * .1, u)
+    * (.35 + .65 * lace) * (.75 + .45 * uPulse);
+  float bx = hl - u, ta = .36, arm = 0.;
+  if (bx > 0. && bx < uLen * .45) { float dl = abs(v - (b * .2 + bx * ta)); arm = smoothstep(max(.05, (1.5 + bx * .05 + wob * 2.) * sc), 0., dl) * exp(-bx / (uLen * .14)) * k * .6; }
+  float bow = smoothstep(uLen * .14, 0., bx) * smoothstep(b * 2.2, b * .3, v) * step(0., bx + 2. * sc) * k * 1.6;
+  float st = 0.; float st0 = max(.3, 6. * sc); if (u < -hl + st0) { float sx = -hl + st0 - u; st = smoothstep(b * (1.1 + sx * .03 / sc), b * .2, v) * exp(-sx / (uLen * .35)) * (.6 + .4 * n1(sx * .2 / sc + v / sc)) * k; }
   float f = max(max(band, arm), max(bow, st)) * (1. - inHull);
-  gl_FragColor = vec4(min(f, 1.), f * .6, 0., max(st, band) * .8); }`;
+  float fa = max(f, anchorBand * .55 * (1. - inHull * .35)) * uGain;
+  gl_FragColor = vec4(min(fa, 1.), fa * .6, 0., max(st, max(band, anchorBand)) * .8 * uGain); }`;
 
 export async function build(ctx, { state = 'day', segA = 640, segR = 860, seed = 4211, origin = [0, 0], shallow = null } = {}) {
   const { THREE: T, Q } = ctx, R = M.rng(seed), org = [...origin], SHL = shallow ? { fall: 55, shore: null, col: [.05, .45, .42], ...shallow } : null;
@@ -268,13 +275,13 @@ export async function build(ctx, { state = 'day', segA = 640, segR = 860, seed =
       const w = (tr.width + tr.spread * p[i][2]) * .5;
       for (let e = 0; e < 2; e++) { const sg = e ? 1 : -1, k = i * 2 + e; P3[k * 3] = p[i][0] - tz * w * sg; P3[k * 3 + 1] = 0; P3[k * 3 + 2] = p[i][1] + tx * w * sg; AV[k] = sg; AA[k] = p[i][2]; AS[k] = s; } }
     for (const a of ['position', 'aV', 'aAge', 'aS']) g.attributes[a].needsUpdate = true; g.setDrawRange(0, Math.max(0, (p.length - 1) * 6)); return p; }
-  function hull({ id = 'ship', pos, yaw = 0, len = 251, beam = 36, speed = 10, off = false } = {}) {
+  function hull({ id = 'ship', pos, yaw = 0, len = 251, beam = 36, speed = 10, off = false, anchor = 0, gain = 1, pulse = 0 } = {}) {
     if (off) { const h = hulls.get(id); if (h) { fScene.remove(h.mesh); hulls.delete(id); } return; }
     let h = hulls.get(id);
-    if (!h) { const m = maxBlend(new T.ShaderMaterial({ uniforms: { uLen: { value: len }, uBeam: { value: beam }, uSpd: { value: speed } },
+    if (!h) { const m = maxBlend(new T.ShaderMaterial({ uniforms: { uLen: { value: len }, uBeam: { value: beam }, uSpd: { value: speed }, uAnchor: { value: anchor }, uGain: { value: gain }, uPulse: { value: pulse } },
         vertexShader: 'varying vec2 vL; void main(){ vL = position.xz * vec2(1., 1.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: FS_HULL }));
       h = { mesh: new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), m) }; h.mesh.frustumCulled = false; fScene.add(h.mesh); hulls.set(id, h); }
-    const u = h.mesh.material.uniforms; u.uLen.value = len; u.uBeam.value = beam; u.uSpd.value = speed;
+    const u = h.mesh.material.uniforms; u.uLen.value = len; u.uBeam.value = beam; u.uSpd.value = speed; u.uAnchor.value = anchor; u.uGain.value = gain; u.uPulse.value = pulse;
     // rectangle from 2.1 lengths behind the middle to 0.7 ahead, width 2.2 lengths (arms of the bow wave)
     const x0 = -len * 2.1, x1 = len * .7, zw = len * 1.1; h.mesh.geometry.dispose(); h.mesh.geometry = new T.PlaneGeometry(x1 - x0, zw * 2).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, 0, 0);
     h.mesh.position.set(pos[0] ?? pos.x, 0, pos[2] ?? pos.z ?? pos[1]); h.mesh.rotation.set(0, yaw, 0); h.mesh.updateMatrixWorld(); return h; }

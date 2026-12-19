@@ -43,9 +43,27 @@ export function kacamata(ctx, { red = true } = {}) {
   const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .21, .01 + Math.sin(a) * .015, -.02 - Math.sin(a) * .24]); }
   const strap = mesh(G.tube(strapPts, .011, 8), rubber); strap.scale.y = .55; g.add(strap);
   const knot = mesh(new THREE.SphereGeometry(.017, 12, 10), rubber); knot.position.set(.215, .005, -.03); knot.scale.set(1.2, .8, .9); g.add(knot);
-  for (const [dx, len] of [[0, .13], [.02, .1]]) g.add(mesh(G.tube([[.215 + dx, 0, -.03], [.23 + dx, -len * .55, -.015], [.225 + dx, -len, -.03]], .0075, 6), rubber));
-  return { group: g, anchors: { grip: V(0, 0, .015), cupL: V(-.108, 0, .04), cupR: V(.108, 0, .04),
+  // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
+  // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)
+  const tails = [];
+  for (let i = 0; i < 2; i++) { const tm = mesh(new THREE.CylinderGeometry(.0075, .006, 1, 6), rubber); g.add(tm); tails.push(tm); }
+  const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+  function setStrap(pullLocal, knotLocal) {
+    if (knotLocal) knot.position.copy(knotLocal);
+    const pull = pullLocal || V(.225, -.12, -.03);
+    tails.forEach((tm, i) => {
+      _a.copy(knot.position).add(V(i * .018, -i * .006, i * .008));
+      _b.copy(pull).add(V(i * .02, i * .025, i * .01));
+      _d.subVectors(_b, _a); const len = Math.max(.01, _d.length());
+      tm.position.copy(_a).addScaledVector(_d, .5);
+      tm.scale.set(1, len, 1);
+      tm.quaternion.setFromUnitVectors(_up, _d.normalize());
+    });
+  }
+  setStrap(null, null);
+  return { group: g, setStrap, anchors: { grip: V(0, 0, .015), cupL: V(-.108, 0, .04), cupR: V(.108, 0, .04),
     sealL: V(-.108, 0, .04), sealR: V(.108, 0, .04), flangeL: V(-.108, 0, -.052), flangeR: V(.108, 0, -.052),
+    cupSideL: V(-.21, 0, -.01), cupSideR: V(.207, 0, -.01), strapKnot: V(.215, .005, -.03),
     strapEndL: V(-.21, .01, -.02), strapEndR: V(.225, -.12, -.03) } };
 }
 
@@ -296,9 +314,9 @@ export function tombak(ctx) {
   g.add(mesh(G.tube([[0, -.80, 0], [.09, -.55, .03], [.10, -.18, .02], [.03, .02, 0]], .009, 8), rubberM)); // karet pelontar
   g.add(mesh(G.tube([[0, -.80, 0], [-.08, -.58, -.02], [-.09, -.22, -.01], [-.03, .0, 0]], .009, 8), rubberM));
   const wrist = mesh(new THREE.TorusGeometry(.055, .006, 6, 18), M.rope());
-  wrist.position.set(.09, -.30, .05); wrist.rotation.set(.7, .4, 0); g.add(wrist);            // tali pengaman
-  g.add(mesh(G.tube([[.02, -.06, 0], [.07, -.18, .04], [.09, -.26, .05]], .005, 6), M.rope()));
-  return { group: g, anchors: { grip: V(0, 0, 0), tip: V(0, 1.06, 0), bandBase: V(0, -.80, 0), bandWrist: V(.09, -.30, .05) } };
+  wrist.position.set(.085, -.055, .04); wrist.rotation.set(.7, .4, 0); g.add(wrist);          // tali pengaman dekat grip
+  g.add(mesh(G.tube([[.02, -.02, 0], [.06, -.04, .03], [.085, -.05, .04]], .005, 6), M.rope()));
+  return { group: g, anchors: { grip: V(0, 0, 0), tip: V(0, 1.06, 0), bandBase: V(0, -.80, 0), bandWrist: V(.085, -.055, .04) } };
 }
 
 // ── KERAPU SUNU hero: badan menirus merah-oranye bintik biru seed tetap,
