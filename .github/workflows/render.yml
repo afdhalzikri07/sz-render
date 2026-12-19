@@ -6,14 +6,32 @@ on:
         description: stills / animatic / final
         required: true
         default: stills
+      episode:
+        description: episode slug under episodes/
+        required: true
+        default: bajo-rebuild
+      outdir:
+        description: qc output dir for stills
+        required: true
+        default: qc/bajo-rebuild/kampung-g4
       times:
         description: comma still times
         required: false
-        default: "0,0.5,1,2.83,7.19,10.17,13.04,15.55,18.07,20.85,23.51,26.07,29.03,32.5,35.72,38.38,40.93,43.69,46.58,49.58,52.2,55.15"
+        default: "26.20,28.80,33.00,36.90,38.40,41.90,44.40,46.70"
+      framecheck:
+        description: also run framecheck s=.5 in a parallel job
+        type: boolean
+        required: false
+        default: true
+      camcheck:
+        description: also run camcheck in render job (CPU, ~25 min)
+        type: boolean
+        required: false
+        default: false
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,27 +48,79 @@ jobs:
       - name: Render
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          EPISODE: ${{ inputs.episode }}
+          OUTDIR: ${{ inputs.outdir }}
+          TIMES: ${{ inputs.times }}
+          MODE: ${{ inputs.mode }}
+          CAMCHECK: ${{ inputs.camcheck }}
         run: |
           set -o pipefail
-          mkdir -p qc/bajo/r5-gh
-          if [ "${{ inputs.mode }}" = "stills" ]; then
-            time node tools/render.mjs episodes/bajo/index.html --q "s=1" --stills "${{ inputs.times }}" --dir qc/bajo/r5-gh 2>&1 | tee render.log
-            ls -la qc/bajo/r5-gh | tee -a render.log
-            time node tools/render.mjs episodes/bajo/index.html --q "s=.5" --camcheck 2>&1 | tee camcheck.log || echo "CAMCHECK_EXIT=$?" | tee -a camcheck.log
-          elif [ "${{ inputs.mode }}" = "animatic" ]; then
-            mkdir -p episodes/bajo/out
-            time node tools/render.mjs episodes/bajo/index.html --q "s=1" --out episodes/bajo/out/animatic_full.mp4 2>&1 | tee render.log
+          case "$EPISODE" in *[!a-z0-9-]*|"") echo "bad episode slug"; exit 2;; esac
+          case "$OUTDIR" in qc/*) ;; *) echo "outdir must be under qc/"; exit 2;; esac
+          case "$TIMES" in *[!0-9.,]*) echo "bad times"; exit 2;; esac
+          test -f "episodes/$EPISODE/index.html" || { echo "missing episodes/$EPISODE/index.html"; exit 2; }
+          mkdir -p "$OUTDIR" "episodes/$EPISODE/out"
+          if [ "$MODE" = "stills" ]; then
+            time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=1" --stills "$TIMES" --dir "$OUTDIR" 2>&1 | tee render.log
+            ls -la "$OUTDIR" | tee -a render.log
+            if [ "$CAMCHECK" = "true" ]; then
+              time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5" --camcheck 2>&1 | tee camcheck.log || echo "CAMCHECK_EXIT=$?" | tee -a camcheck.log
+            fi
+          elif [ "$MODE" = "animatic" ]; then
+            time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=1" --out "episodes/$EPISODE/out/animatic_full.mp4" 2>&1 | tee render.log
           else
-            mkdir -p episodes/bajo/out
-            time node tools/render.mjs episodes/bajo/index.html --q "s=2&mb=6&mbmax=32&sh=.7" --out episodes/bajo/out/final.mp4 2>&1 | tee render.log
+            time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=2&mb=6&mbmax=32&sh=.7" --out "episodes/$EPISODE/out/final.mp4" 2>&1 | tee render.log
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bajo-render-${{ inputs.mode }}
+          name: ${{ inputs.episode }}-stills
           path: |
-            qc/bajo/r5-gh
-            episodes/bajo/out
+            ${{ inputs.outdir }}
+            episodes/${{ inputs.episode }}/out
             render.log
             camcheck.log
           if-no-files-found: warn
+  framecheck:
+    if: ${{ inputs.mode == 'stills' && inputs.framecheck }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install deps + Chrome
+        run: |
+          npm install
+          sudo apt-get update -qq
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb
+          google-chrome --version
+          nproc; free -h | head -2
+      - name: Framecheck s=.5
+        id: fc
+        timeout-minutes: 35
+        continue-on-error: true
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          case "$EPISODE" in *[!a-z0-9-]*|"") echo "bad episode slug"; exit 2;; esac
+          test -f "episodes/$EPISODE/index.html" || { echo "missing episodes/$EPISODE/index.html"; exit 2; }
+          set +e
+          time node tools/framecheck.mjs "episodes/$EPISODE/index.html" --q "s=.5" 2>&1 | tee framecheck.txt
+          code=${PIPESTATUS[0]}
+          echo "FRAMECHECK_EXIT=$code" | tee -a framecheck.txt
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.episode }}-framecheck
+          path: framecheck.txt
+          if-no-files-found: warn
+      - name: Framecheck verdict
+        if: ${{ steps.fc.outcome == 'failure' }}
+        run: |
+          echo "framecheck FAIL or timeout; see framecheck.txt artifact"
+          exit 1
