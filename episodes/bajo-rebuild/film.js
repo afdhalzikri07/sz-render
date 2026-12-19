@@ -1032,7 +1032,7 @@ export async function build(ctx) {
       const P = ctx.post.P;
       P.sat += .10 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10);
       P.contrast -= .44 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut (dugaan, bukan hook)
-      P.expo += .12 * env(t, 48.10, 48.60, 50.55, 51.06); // sore awal lebih terang, ayah naik
+      P.expo += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .07 * env(t, 48.10, 48.60, 50.55, 51.06); // sore awal terang+jenuh, ayah naik
       sea.set({ state: uSky > 0 ? ['day', 'dusk', uSky] : 'day', t: ts });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat);

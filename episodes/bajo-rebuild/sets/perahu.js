@@ -456,7 +456,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const c of crests) { c.o.position.x = c.x + Math.sin(t * .55 + c.ph) * (c.fish ? .14 : .045);
       if (c.fish) c.o.rotation.z = c.rz + Math.sin(t * 2.2 + c.ph) * .10; }
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;
-    splash.visible = rippleK > .03; splash.scale.setScalar(.75 + .45 * rippleK);
+    splash.visible = rippleK > .03 && soreK > .5; // cipratan hanya ayah naik sore, bukan beat8 splash.scale.setScalar(.75 + .45 * rippleK);
     for (const f of fgMats) { if (f.splash) f.m.opacity = f.o * rippleK;
       if (f.soreO) f.m.opacity = f.o + (f.soreO - f.o) * soreK;
       if (f.sore) f.m.color.setRGB(f.sore[0], f.sore[1], f.sore[2]); }
