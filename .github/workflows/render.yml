@@ -28,6 +28,10 @@ on:
         type: boolean
         required: false
         default: false
+      segments:
+        description: 'strip segments JSON [{"name":"kal2-ikat","t0":6.5,"t1":8.5}] (empty = no strip)'
+        required: false
+        default: ""
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -124,3 +128,48 @@ jobs:
         run: |
           echo "framecheck FAIL or timeout; see framecheck.txt artifact"
           exit 1
+
+  strip:
+    if: ${{ inputs.mode == 'stills' && inputs.segments != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: ${{ fromJSON(inputs.segments) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install deps + Chrome
+        run: |
+          npm install
+          sudo apt-get update -qq
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb
+          google-chrome --version
+      - name: Strip 6fps s=.5
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          EPISODE: ${{ inputs.episode }}
+          SEG_NAME: ${{ matrix.seg.name }}
+          SEG_T0: ${{ matrix.seg.t0 }}
+          SEG_T1: ${{ matrix.seg.t1 }}
+        run: |
+          set -o pipefail
+          case "$EPISODE" in *[!a-z0-9-]*|"") echo "bad episode slug"; exit 2;; esac
+          case "$SEG_NAME" in *[!a-z0-9-]*|"") echo "bad segment name"; exit 2;; esac
+          case "$SEG_T0$SEG_T1" in *[!0-9.]*) echo "bad t0/t1"; exit 2;; esac
+          test -f "episodes/$EPISODE/index.html" || { echo "missing index.html"; exit 2; }
+          mkdir -p "episodes/$EPISODE/out"
+          time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5&nocap=1" --out "episodes/$EPISODE/out/strip_${SEG_NAME}.mp4" --t0 "$SEG_T0" --t1 "$SEG_T1" --fps 6 2>&1 | tee "strip_${SEG_NAME}.log"
+          ls -la "episodes/$EPISODE/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.episode }}-strip-${{ matrix.seg.name }}
+          path: |
+            episodes/${{ inputs.episode }}/out/strip_${{ matrix.seg.name }}.mp4
+            strip_${{ matrix.seg.name }}.log
+          if-no-files-found: warn
