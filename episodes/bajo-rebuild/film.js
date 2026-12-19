@@ -43,19 +43,6 @@ const trapU = u => { u = Math.min(1, Math.max(0, u)); const a = .18;
 
 export async function build(ctx) {
   ctx.setRange(.1, 4000);
-  // caption regroup loop1: tabel pengecualian per episode di film.js (core di
-  // luar scope builder). WORDS digabung hanya untuk grouping caption yang
-  // dibangun sesudah build(); dipulihkan utuh 162 kata pada update pertama.
-  const _wordsOrig = L.WORDS.map(w => ({ ...w }));
-  let _captionWordsMerged = true;
-  const restoreCaptionWords = () => { if (!_captionWordsMerged) return; _captionWordsMerged = false;
-    L.WORDS.splice(0, L.WORDS.length, ..._wordsOrig); };
-  { const W = L.WORDS, find = (txt, t0) => W.findIndex(w => w.w.replace(/[.,!?]$/, '') === txt && Math.abs(w.t0 - t0) < .2);
-    let i = find('untuk', 50.22); if (i >= 0 && W[i + 1]) { W[i] = { ...W[i], w: 'untuk keluarganya', t1: W[i + 1].t1 }; W.splice(i + 1, 1); }
-    i = find('ikan', 49.88); if (i >= 0) W[i] = { ...W[i], line: W[i].line + 'b' };
-    i = find('kayu', 52.14); if (i >= 0 && W[i + 1]) { W[i] = { ...W[i], w: 'kayu itu', t1: W[i + 1].t1 }; W.splice(i + 1, 1); }
-    for (const [txt, t0] of [['darat', 38.32], ['tidak', 40.34]]) { const j = find(txt, t0);
-      if (j >= 0) W[j] = { ...W[j], t1: W[j].t1 + .012 }; } }
   const W = await SEA.world(ctx, 'sea_day', { center: [0, -6], half: 17, sunDist: 90,
     shallow: { box: [-12, -17, 12, 3], fall: 22, shore: null, col: [.020, .16, .18] } });
   // state kampung terang pastel (fix3/cahaya.md §2): bukan override di atas sea_day mentah
@@ -75,16 +62,16 @@ export async function build(ctx) {
       fogMax: .28, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .65, sharp: .45 } };
   const boatAm = L.STATES.bajo_boat_am;
   L.STATES.bajo_air = { ...boatAm, I: 8.4, env: .40,
-    post: { ...boatAm.post, sat: .92, contrast: .72, expo: 1.00, vig: .18, bloom: .16, rays: .08,
+    post: { ...boatAm.post, sat: 1.20, contrast: .74, expo: .96, vig: .18, bloom: .16, rays: .08,
       fogMax: .20, split: .45, shTint: [.90, .99, 1.06], hiTint: [1.04, 1.0, .94],
       aoRad: .5, aoStr: .60, sharp: .40, uwDen: .006, uwY: 0, uwCol: [.04, .26, .30], caust: .5 } };
   const seaUnder = L.STATES.sea_under || seaDay;
   L.STATES.bajo_under = { ...seaUnder, I: 4.2, env: .70, col: [.70, .94, 1.0],
-    sky: ['#1c8d98', '#1c8d98', '#1c8d98'], clouds: 0,
+    sky: ['#0f7d8c', '#128a96', '#0d6e80'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.62, .82, .92] },
-    post: { ...(seaUnder.post || seaDay.post), sat: .88, contrast: .68, expo: 1.05, vig: .22,
-      bloom: .24, rays: .12, fogMax: .42, split: .50, shTint: [.88, .97, 1.10], hiTint: [.96, 1.02, .94],
-      aoRad: .5, aoStr: .55, sharp: .35, uwDen: .018, uwY: 0, uwCol: [.05, .30, .33], caust: .9 } };
+    post: { ...(seaUnder.post || seaDay.post), sat: 1.34, contrast: .72, expo: .94, vig: .22,
+      bloom: .20, rays: .10, fogMax: .30, split: .50, shTint: [.86, .98, 1.08], hiTint: [.98, 1.02, .92],
+      aoRad: .5, aoStr: .55, sharp: .38, uwDen: .010, uwY: 0, uwCol: [.02, .27, .33], caust: .9 } };
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
@@ -141,7 +128,7 @@ export async function build(ctx) {
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .66); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
-  const scan = scanner(ctx); scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.y = .12; ctx.scene.add(scan.group);
+  const scan = scanner(ctx); scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.y = .12; scan.group.scale.setScalar(1.28); ctx.scene.add(scan.group);
   { const gelTube = new THREE.Group(); // tabung gel terbuka di peti samping scanner
     const tubeBody = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, .17, 14),
       new THREE.MeshStandardMaterial({ color: '#e8e4da', roughness: .5 }));
@@ -296,10 +283,10 @@ export async function build(ctx) {
     const organ = (sx, sy, sz, x, y, z, colA, colB, alpha, rz = 0, order = 24) => {
       const m = new THREE.Mesh(spleenGeo, organMat(colA, colB, alpha));
       m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.z = rz; m.renderOrder = order; m.frustumCulled = false; group.add(m); return m; };
-    organ(.27, .26, .10, .088, .145, .055, '#a8c8d4', '#4a7688', .96, -1.25);   // paru kiri terang
-    organ(.27, .26, .10, -.088, .145, .055, '#a8c8d4', '#4a7688', .96, 1.25);   // paru kanan
-    organ(.135, .17, .09, .028, .105, .085, '#d07a6e', '#8a3d42', .97, 2.6, 26); // jantung
-    organ(.20, .15, .08, -.078, -.06, .05, '#b57a5c', '#6e4034', .92, -.18);      // hati
+    organ(.25, .24, .09, .088, .155, .045, '#7fa8b8', '#3d6274', .55, -1.25);   // paru kiri redup
+    organ(.25, .24, .09, -.088, .155, .045, '#7fa8b8', '#3d6274', .55, 1.25);   // paru kanan
+    organ(.12, .15, .08, .028, .115, .07, '#b86a62', '#74363c', .60, 2.6, 26); // jantung redup
+    organ(.18, .13, .07, -.085, -.07, .04, '#96684e', '#5c362c', .50, -.18);      // hati redup
     for (let i = 0; i < 4; i++) { const v = new THREE.Mesh(new THREE.CapsuleGeometry(.018, .05, 3, 8), organMat('#d8e2e6', '#9ab0b8', .50));
       v.position.set(0, .21 - i * .11, -.01); v.renderOrder = 24; group.add(v); }   // tulang belakang
     const tubeLocal = (pts, r, colA, colB, alpha, order = 26, taper = 0) => {
@@ -323,8 +310,8 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.34,.06,.11), vec3(.62,.13,.18), g);
-          col = mix(col, vec3(.78,.20,.24), smoothstep(.12,.3,vLocal.y) * .55);
+          vec3 col = mix(vec3(.48,.07,.13), vec3(.82,.16,.22), g);
+          col = mix(col, vec3(.95,.28,.30), smoothstep(.12,.3,vLocal.y) * .65);
           col *= 1. - .45 * vHilum;
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           col *= 1. + .045 * pulp;
@@ -342,7 +329,7 @@ export async function build(ctx) {
     tubeLocal(veinPts.map(([x, y, z]) => [x - .016, y - .022, z - .008]), .007, '#e8a06a', '#c47a4a', .90, 27);
     const flowCurve = new THREE.CatmullRomCurve3(veinPts.map(p => V(...p)));
     const dots = []; const dotMat = new THREE.MeshBasicMaterial({ color: '#ff6a4d', transparent: true, opacity: .95 });
-    for (let i = 0; i < 18; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(.011, 8, 6), dotMat.clone());
+    for (let i = 0; i < 18; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(.017, 10, 8), dotMat.clone());
       d.renderOrder = 26; d.frustumCulled = false; d.visible = false; group.add(d); dots.push(d); }
     const gateMat = new THREE.MeshBasicMaterial({ color: '#54d8ff', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
     const gates = [0, 1].map(() => { const gm = new THREE.Mesh(new THREE.PlaneGeometry(.5, .72), gateMat);
@@ -413,10 +400,10 @@ export async function build(ctx) {
                 [9.52, .15, .82, 7.60, .15, -.55, 2.85, 52],
                 [10.44, .30, .34, 7.90, 0, -.35, 2.90, 52],
                 [11.22, .12, -.28, 7.90, -.10, -.75, 2.90, 52],
-                [11.70, -.25, -.78, 6.55, -.30, -1.20, 2.90, 52],
-                [12.80, 1.55, -.85, 6.42, -.25, -1.42, 2.90, 50],
-                [13.64, 1.70, -1.05, 6.52, -.10, -1.35, 2.95, 50],
-                [14.38, 1.15, -.72, 7.60, -.35, -1.50, 2.85, 52],
+                [11.70, -.45, -.55, 8.60, -.25, -1.45, 2.90, 52],
+                [12.80, .85, -.62, 9.70, -.20, -1.55, 2.90, 52],
+                [13.64, 1.05, -.78, 10.10, -.12, -1.52, 2.95, 52],
+                [14.38, .55, -.60, 10.45, -.30, -1.50, 2.85, 52],
                 [15.54, -2.10, -.38, 10.90, -.25, -1.42, 2.85, 52],
                 [16.40, -2.55, -.48, 11.50, -.10, -1.40, 2.85, 52],
                 [16.86, -1.70, -.82, 9.50, -.05, -1.20, 2.95, 52],
@@ -440,21 +427,21 @@ export async function build(ctx) {
                 [29.54, -.50, 2.48, 3.15, .40, 1.98, -3.75, 55],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])],
     [30.66, segCam([[30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56],
-                [32.30, -.25, 2.42, 2.55, .30, 2.00, -3.80, 56],
-                [33.46, -.55, 2.30, 1.25, .10, 1.95, -3.70, 54],
-                [34.34, -1.00, 2.26, .55, -.20, 2.04, -3.60, 53]])],
-    [34.34, segCam([[34.34, -.45, 2.58, .55, -.05, 2.12, -3.55, 56],
-                [35.68, -.05, 2.56, .38, 0, 2.12, -3.55, 56],
-                [37.22, .38, 2.52, .28, .05, 2.11, -3.55, 56]])],
+                [32.30, -.05, 2.40, 2.20, .48, 1.98, -3.82, 56],
+                [33.46, .22, 2.30, .95, .58, 1.94, -3.82, 54],
+                [34.34, -.10, 2.28, .35, .30, 2.00, -3.70, 53]])],
+    [34.34, segCam([[34.34, -.35, 2.50, .75, -.02, 2.08, -3.55, 56],
+                [35.68, -.02, 2.46, .55, .02, 2.06, -3.55, 56],
+                [37.22, .30, 2.44, .45, .05, 2.05, -3.55, 56]])],
     [37.22, segCam([[37.22, -5.85, 2.02, -.80, -8.65, 1.55, -4.55, 50],
                 [38.40, -6.10, 2.00, -1.02, -8.65, 1.53, -4.55, 50],
                 [39.54, -6.35, 1.98, -1.25, -8.65, 1.51, -4.55, 50]])],
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.95, 2.75, 4.90, 3.20, 2.02, -4.25, 52],
                 [42.32, 5.45, 3.05, 7.80, 2.60, 1.95, -4.55, 53]])],
-    [42.32, segCam([[42.32, .95, 2.55, .75, -.45, 2.12, -3.55, 52],
-                [43.74, .82, 2.52, .55, -.55, 2.14, -3.55, 51],
-                [45.06, .72, 2.50, .42, -.60, 2.15, -3.55, 51]])],
+    [42.32, segCam([[42.32, .72, 2.48, .55, -.48, 2.10, -3.55, 52],
+                [43.74, .55, 2.44, .28, -.52, 2.10, -3.55, 51],
+                [45.06, .48, 2.42, .16, -.55, 2.10, -3.55, 51]])],
     [45.06, segCam([[45.06, 3.65, 1.75, 2.85, .80, .68, -.80, 51],
                 [46.42, 3.45, 1.68, 2.55, .85, .66, -.78, 50],
                 [47.20, 3.15, 1.60, 2.25, .95, .72, -.72, 50],
@@ -471,7 +458,8 @@ export async function build(ctx) {
     [53.34, segCam([[53.34, -.28, 1.48, 4.90, .24, 1.08, 1.80, 52],
                 [54.56, -.45, 1.45, 5.15, .22, 1.12, 1.79, 51],
                 [55.98, -.72, 1.56, 5.55, .18, 1.06, 1.78, 50],
-                [57.17, -.66, 1.54, 5.50, .20, 1.05, 1.78, 50]])],
+                [57.17, -.66, 1.54, 5.50, .20, 1.05, 1.78, 50],
+                [58.31, -.60, 1.53, 5.46, .22, 1.05, 1.78, 50]])],
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; return c(t); };
   const fpt = name => () => focusPts[name].toArray();
@@ -499,13 +487,66 @@ export async function build(ctx) {
   const wm = document.createElement('canvas'); wm.width = ctx.W; wm.height = ctx.H;
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H);
-    if (t < 3) return; const a = Math.min(1, (t - 3) / .33) * .55, corner = Math.floor((t - 3) / 6) % 3;
+    if (t < 3 || t >= 56.96) return; const a = Math.min(1, (t - 3) / .33) * .55 * (1 - seg(t, 56.80, 56.96)), corner = Math.floor((t - 3) / 6) % 3;
     const cornerUse = (t >= 42.32 && t < 48.1) ? 2 : corner;
     const [x, y] = [[150, 300], [ctx.W - 150, 300], [150, ctx.H * .55]][cornerUse];
     g.save(); g.globalAlpha = a; g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 3;
     g.beginPath(); g.arc(x - 118, y - 9, 17, 0, Math.PI * 2); g.stroke();
     g.beginPath(); g.arc(x - 118, y - 9, 6, 0, Math.PI * 2); g.fill();
     g.font = '700 27px sans-serif'; g.textAlign = 'left'; g.fillText('K R O N I K  1  M E N I T', x - 88, y); g.restore(); };
+
+  // ── ENDCARD 58,31 (loop2_endcard.md §2.5): canvas z6, murni fungsi t,
+  // per elemen: shade 56,96, ring kiri 56,96, ring kanan+teks 57,14,
+  // droplet 57,32 jatuh, ripple 57,32-57,66, hold hidup sampai 58,31.
+  const ec = document.createElement('canvas'); ec.width = ctx.W; ec.height = ctx.H;
+  ec.style.zIndex = 6; ec.style.pointerEvents = 'none'; document.body.appendChild(ec);
+  const ecShade = document.createElement('canvas'); ecShade.width = ctx.W; ecShade.height = ctx.H;
+  { const g = ecShade.getContext('2d'); g.filter = 'blur(28px)'; g.fillStyle = 'rgba(16,26,34,.42)';
+    g.beginPath(); g.roundRect(70, 470, ctx.W - 140, 710, 56); g.fill(); }
+  try { const f = new FontFace('EndFont', 'url(core/Montserrat.ttf)', { weight: '700' });
+    f.load().then(ff => document.fonts.add(ff)).catch(() => {}); } catch (e) { /* fallback sans */ }
+  const drawEndcard = t => { const g = ec.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H);
+    if (t < 56.96) return;
+    const W2 = ctx.W, cx = W2 / 2, pop = t0 => { const u = seg(t, t0, t0 + .20);
+      return u <= 0 ? 0 : u < .5 ? .92 + .24 * ss(u * 2) : 1.04 - .04 * ss((u - .5) * 2); };
+    g.save(); g.globalAlpha = ss(seg(t, 56.96, 57.14)); g.drawImage(ecShade, 0, 0); g.restore();
+    const ring = (rx, t0) => { const s = pop(t0); if (s <= 0) return;
+      g.save(); g.translate(rx, 700); g.scale(s, s);
+      g.lineCap = 'round';
+      g.strokeStyle = '#6E4220'; g.lineWidth = 44; g.beginPath(); g.arc(0, 0, 118, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = '#A86A36'; g.lineWidth = 34; g.beginPath(); g.arc(0, 0, 118, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = '#F0B854'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 118, Math.PI * 200 / 180, Math.PI * 290 / 180); g.stroke();
+      g.restore(); };
+    ring(cx - 128, 56.96); ring(cx + 128, 57.14);
+    if (t >= 57.14) { const s = pop(57.14); g.save(); g.translate(cx, 672); g.scale(s, s);
+      g.strokeStyle = '#6E4220'; g.lineWidth = 30; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke();
+      g.strokeStyle = '#A86A36'; g.lineWidth = 22;
+      g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke(); g.restore(); }
+    // droplet jatuh 57,32-57,50 ease-in, menetap y850
+    if (t >= 57.32) { const u = seg(t, 57.32, 57.50), dy = 672 + (850 - 672) * u * u;
+      g.save(); g.fillStyle = '#268C96'; g.beginPath();
+      g.moveTo(cx, dy - 46); g.quadraticCurveTo(cx + 30, dy + 6, cx + 22, dy + 24);
+      g.quadraticCurveTo(cx, dy + 42, cx - 22, dy + 24); g.quadraticCurveTo(cx - 30, dy + 6, cx, dy - 46);
+      g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(cx - 9, dy + 12, 6, 0, Math.PI * 2); g.fill(); g.restore();
+      const ru = seg(t, 57.32, 57.66);
+      if (ru < 1) { g.save(); g.strokeStyle = '#7fd4de'; g.lineWidth = 5;
+        for (const rx of [86, 140]) { g.globalAlpha = (1 - ru) * .8; g.beginPath();
+          g.ellipse(cx, 892, rx * (.4 + .6 * ru), 26 * (.4 + .6 * ru), 0, 0, Math.PI * 2); g.stroke(); }
+        g.restore(); } }
+    // teks masuk 57,14-57,32 slide-naik 24px
+    const tk = ss(seg(t, 57.14, 57.32));
+    if (tk > 0) { g.save(); g.globalAlpha = tk; g.translate(0, (1 - tk) * 24);
+      g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
+      g.font = '700 88px EndFont, sans-serif';
+      const tw = g.measureText('KRONIK 1 MENIT').width, fs = tw > 880 ? 880 / tw : 1;
+      g.save(); g.translate(cx, 955); g.scale(fs, fs);
+      g.strokeStyle = 'rgba(10,18,24,.85)'; g.lineWidth = 3; g.strokeText('KRONIK 1 MENIT', 0, 0);
+      g.fillStyle = '#FFF3DC'; g.fillText('KRONIK 1 MENIT', 0, 0); g.restore();
+      g.fillStyle = '#F0B854'; g.fillRect(cx - 190, 1082, 380, 6);
+      g.font = '700 52px EndFont, sans-serif';
+      g.strokeStyle = 'rgba(10,18,24,.85)'; g.lineWidth = 2; g.strokeText('Ikuti kisah berikutnya', cx, 1108);
+      g.fillStyle = '#FFE0A8'; g.fillText('Ikuti kisah berikutnya', cx, 1108); g.restore(); } };
 
   let probeGrip = V(0, -9, 0), probeHead = V(0, -9, 0), bellyPt = V(0, -9, 0);
   let ibuHands = [V(0, -9, 0), V(0, -9, 0)], balitaArmpits = [V(0, -9, 0), V(0, -9, 0)];
@@ -725,11 +766,11 @@ export async function build(ctx) {
         L: mixH(gripH(railC), gripH(pt('cupSideL'), 'open'), ss(seg(t, 55.04, 55.38))) };
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 54.70) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
-      if (t >= 54.52 && t < 56.86) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
-      if (t >= 55.40 && t < 56.86) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 });
+      if (t >= 54.52 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
+      if (t >= 55.40 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 });
       if (t >= 53.44 && t < 56.86) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
       if (t >= 56.10 && t < 56.90) boatContactList.push({ name: 'telapak ayah ↔ dada anak', a: ayah.p.palm('R'), b: touchPt, max: .01 });
-      feetContacts(ayah, Sf, 'ayah', 53.44, 56.86); feetContacts(anak, Sc, 'anak', 53.44, 56.86);
+      feetContacts(ayah, Sf, 'ayah', 53.44, 58.20); feetContacts(anak, Sc, 'anak', 53.44, 58.20);
       fishPos = dp(.170, .807, .413);
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, 0));
     }
@@ -749,7 +790,7 @@ export async function build(ctx) {
       kerapu.group.updateMatrixWorld(true);
       const flap = t < 50.86 ? Math.max(.25, 1 - (t - 49.88) * .55) : .12;
       kerapu.tail.rotation.y = Math.sin(t * 9.5) * .38 * flap;
-      if (t >= 50.96 && t < 56.86) boatContactList.push({ name: 'perut kerapu ↔ isi keranjang',
+      if (t >= 50.96 && t < 58.20) boatContactList.push({ name: 'perut kerapu ↔ isi keranjang',
         a: kerapu.group.localToWorld(V(-.02, -.43, 0)), b: dp(.15, .472, .40), max: .01 });
     } else kerapu.group.visible = false;
     return { gogPos };
@@ -774,12 +815,12 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.52, V(.42, -.82, 2.72)],
       [10.44, V(.40, -1.05, 2.78)], [11.22, V(.42, -1.68, 2.98)], [11.7, V(.48, -1.88, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.35, 2.95)],
-      [18.60, V(.50, -.60, 2.80)], [19.42, V(.42, -1.00, 2.75)], [22.28, V(.42, -1.00, 2.75)]], t);
+      [18.60, V(.50, -.60, 2.80)], [19.42, V(.58, -.78, 2.85)], [22.28, V(.62, -.82, 2.90)]], t);
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 2.05], [22.28, 1.95]], t);
     const fLean = t < 14.38 ? 1.10 : 1.05;
     const cLean = yawPath([[8.72, .25], [10.44, .45], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
-      [17.90, .55], [18.60, .30], [22.28, .20]], t);
+      [17.90, .55], [18.60, .38], [19.42, .92], [22.28, .98]], t);
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
@@ -825,8 +866,8 @@ export async function build(ctx) {
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
     const anakRail = t < 9.60 || (t >= 18.45 && t < 18.83);
-    const Sc = swim(cPos, cYaw, cLean, .50, t >= 16.86 && t < 19.42 ? 4.2 : 3.4,
-      t >= 16.86 && t < 19.42 ? .20 : .15, 1.1, t >= 16.86 && t < 19.42 ? -.25 : .15);
+    const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.2 : t >= 19.42 ? 3.8 : 3.4,
+      t >= 16.86 ? .22 : .15, 1.1, t >= 16.86 && t < 19.42 ? -.25 : t >= 19.42 ? -.35 : .15);
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
     if (t < 11.7) handCR = { chest: [.26, .05, -.18], kind: 'open' };
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
@@ -1293,22 +1334,22 @@ export async function build(ctx) {
     // dua chip rasio HANYA beat 12, pop di kata "lima" 35,68, diam, urutan ikut tubuh
     const chipK = t >= 34.34 && t < 37.22 ? ss(seg(t, 35.68, 35.92)) * (1 - ss(seg(t, 37.02, 37.22))) : 0;
     chipDarat.material.opacity = chipK; chipDarat.visible = chipK > .01;
-    chipDarat.scale.set(.50, .50, 1);
-    chipDarat.position.set(xrTetangga.spleenPos.x - .30, xrTetangga.spleenPos.y + .42, xrTetangga.spleenPos.z + .18);
+    chipDarat.scale.set(.78, .78, 1);
+    chipDarat.position.set(xrTetangga.spleenPos.x - .52, xrTetangga.spleenPos.y + .16, xrTetangga.spleenPos.z + .22);
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
-    chipBajo.scale.set(.50, .50, 1);
-    chipBajo.position.set(xrWarga.spleenPos.x + .30, xrWarga.spleenPos.y + .42, xrWarga.spleenPos.z + .18);
-    leadDarat.set(chipDarat.position.clone().add(V(.12, -.08, 0)), xrTetangga.spleenPos, chipK);
-    leadBajo.set(chipBajo.position.clone().add(V(-.12, -.08, 0)), xrWarga.spleenPos, chipK);
+    chipBajo.scale.set(.88, .88, 1);
+    chipBajo.position.set(xrWarga.spleenPos.x + .56, xrWarga.spleenPos.y + .16, xrWarga.spleenPos.z + .22);
+    leadDarat.set(chipDarat.position.clone().add(V(.30, -.04, 0)), xrTetangga.spleenPos, chipK);
+    leadBajo.set(chipBajo.position.clone().add(V(-.34, -.04, 0)), xrWarga.spleenPos, chipK);
     // chip O2 beat 15-16, bar naik sinkron aliran/memeras
     const o2K = (t >= 42.32 && t < 48.1) ? ss(seg(t, 43.24, 43.6)) * (1 - ss(seg(t, 47.85, 48.1))) : 0;
     chipO2sp.material.opacity = o2K; chipO2sp.visible = o2K > .01;
-    if (t < 45.06) { chipO2sp.scale.set(.42, .42, 1);
-      chipO2sp.position.set(xrWarga.spleenPos.x + .40, xrWarga.spleenPos.y + .30, xrWarga.spleenPos.z + .18);
+    if (t < 45.06) { chipO2sp.scale.set(.62, .62, 1);
+      chipO2sp.position.set(xrWarga.spleenPos.x + .52, xrWarga.spleenPos.y + .14, xrWarga.spleenPos.z + .22);
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
-    else { chipO2sp.scale.set(.42, .42, 1);
-      chipO2sp.position.set(xrAyah.spleenPos.x + .42, xrAyah.spleenPos.y + .34, xrAyah.spleenPos.z + .15);
+    else { chipO2sp.scale.set(.62, .62, 1);
+      chipO2sp.position.set(xrAyah.spleenPos.x + .54, xrAyah.spleenPos.y + .16, xrAyah.spleenPos.z + .18);
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrAyah.spleenPos, o2K); }
   }
@@ -1330,7 +1371,6 @@ export async function build(ctx) {
     noDof: [],
     _lastKey: null,
     update(ts, tc) {
-      restoreCaptionWords();
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
       const t = tc, C = camAt(ts);
@@ -1450,7 +1490,7 @@ export async function build(ctx) {
         t >= 52.14 && t < 52.62 ? Math.sin(Math.PI * seg(t, 52.14, 52.62)) * .12 : 0,
         t >= 24.60 && t < 24.88 ? Math.sin(Math.PI * seg(t, 24.60, 24.88)) * .8 : 0);
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
-      drawWatermark(t);
+      drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
     },
     subjects(t) { this.update(t, t);

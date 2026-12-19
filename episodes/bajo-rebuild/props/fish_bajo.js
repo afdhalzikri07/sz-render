@@ -59,26 +59,26 @@ export function buildFish(ctx) {
 
   // fusilier: kawanan background melintas + 3 foreground kecil beat 4
   for (let i = 0; i < 20; i++) {
-    const f = fish({ len: .3, hgt: .085, col: '#8fa8b8', colB: '#d9dee2', tailCol: '#c9a83e', stripe: '#5d7f9e' });
+    const f = fish({ len: .3, hgt: .085, col: '#5f96c4', colB: '#e8eef2', tailCol: '#f0b41e', stripe: '#2e5e9e' });
     const ox = (rnd() - .5) * 2.6, oy = (rnd() - .5) * .75, oz = (rnd() - .5) * .9, sp = .16 + rnd() * .05;
     add(f, t => { const u = ((t * sp + i * .037) % 1.3) - .15;
       return [-8.5 + u * 17 + ox, -1.12 + oy + Math.sin(t * 1.3 + i) * .07, .45 + oz]; });
   }
   for (let i = 0; i < 3; i++) {
-    const f = fish({ len: .26, hgt: .075, col: '#8fa8b8', colB: '#d9dee2', tailCol: '#c9a83e', stripe: '#5d7f9e' });
+    const f = fish({ len: .26, hgt: .075, col: '#5f96c4', colB: '#e8eef2', tailCol: '#f0b41e', stripe: '#2e5e9e' });
     add(f, t => { const u = seg(t, 11.9 + i * .35, 14.6 + i * .35);
       return [3.6 - u * 7.6, -1.05 - i * .24 + Math.sin(t * 2 + i * 2) * .05, 4.55 - i * .18]; });
   }
   // chromis di atas staghorn kiri
   for (let i = 0; i < 11; i++) {
-    const f = fish({ len: .13, hgt: .055, col: '#4d8b96', colB: '#9fc4bc', tailCol: '#6da8a0' });
+    const f = fish({ len: .13, hgt: .055, col: '#1e9e8c', colB: '#b8e8d8', tailCol: '#2ec4a8' });
     const a0 = rnd() * 6.28, r = .35 + rnd() * .55, y0 = -1.78 + rnd() * .5;
     add(f, t => { const a = a0 + t * .55;
       return [-2.55 + Math.cos(a) * r, y0 + Math.sin(t * 1.8 + i * 1.7) * .08, 1.2 + Math.sin(a) * r * .55]; }, 10);
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .15, hgt: .07, col: '#c96a32', tailCol: '#c96a32', bands: [.3, -.02, -.34] });
+    const f = fish({ len: .15, hgt: .07, col: '#f07018', tailCol: '#f07018', bands: [.3, -.02, -.34] });
     add(f, t => [2.42 + Math.sin(t * 1.1 + i * 3.1) * .3, -2.68 + Math.sin(t * 2.3 + i) * .09,
       1.5 + Math.cos(t * .9 + i * 3.1) * .2], 9);
   }
@@ -89,14 +89,14 @@ export function buildFish(ctx) {
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 5);
   }
   // kakatua besar menggerus karang background kiri + sedimen
-  const parrot = fish({ len: .62, hgt: .21, col: '#5d8578', colB: '#8aa894', tailCol: '#4d7268', stripe: '#7d9a8c' });
+  const parrot = fish({ len: .62, hgt: .21, col: '#2e9e7c', colB: '#7ad4b0', tailCol: '#1e8c6c', stripe: '#f0a03c' });
   add(parrot, t => [-3.55 + Math.sin(t * .22) * .85, -2.52 + Math.sin(t * .9) * .06, .1], 4.5);
   const sediment = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 9),
     new THREE.MeshBasicMaterial({ color: '#d8d2ba', transparent: true, opacity: .3, depthWrite: false }));
   sediment.renderOrder = 4; g.add(sediment);
   // kambing menyapu pasir sungut dagu
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .3, hgt: .095, col: '#b09a72', colB: '#e2d8c2', tailCol: '#a08a62', stripe: '#6e5c3e' });
+    const f = fish({ len: .3, hgt: .095, col: '#c49a4e', colB: '#f2e4c2', tailCol: '#a87c34', stripe: '#6e4c1e' });
     for (const sg of [-1, 1]) { const barbel = new THREE.Mesh(new THREE.CylinderGeometry(.006, .003, .14, 5), WHITE);
       barbel.position.set(.14, -.07, sg * .025); barbel.rotation.z = .7; f.add(barbel); }
     add(f, t => { const u = .5 + .5 * Math.sin(t * .3 + i * 2.6);

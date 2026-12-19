@@ -87,10 +87,10 @@ export function scanner(ctx) {
     c.save(); c.translate(cx-40,205); c.rotate(-.35); c.scale(1.6,1.6); c.beginPath(); c.moveTo(-38,0);
     c.quadraticCurveTo(-36,-24,0,-23); c.quadraticCurveTo(38,-22,38,1); c.quadraticCurveTo(36,17,9,15);
     c.quadraticCurveTo(0,4,-11,15); c.quadraticCurveTo(-35,17,-38,0); c.closePath();
-    c.fillStyle='#6e4248'; c.fill(); c.lineWidth=3; c.strokeStyle='#c8d4d8'; c.stroke(); c.restore(); // limpa kacang di layar
+    c.fillStyle='#a83a44'; c.fill(); c.lineWidth=3; c.strokeStyle='#c8d4d8'; c.stroke(); c.restore(); // limpa kacang di layar
     c.strokeStyle = 'rgba(159,216,200,.75)'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + 120, cy + 275); c.stroke(); // sweep line, tanpa teks
     c.fillStyle = 'rgba(200,220,230,.75)'; for (let i = 0; i < 6; i++) c.fillRect(w - 34, 60 + i * 52, 16, 3); });
-  const scr = mesh(new THREE.PlaneGeometry(.38, .28), new THREE.MeshStandardMaterial({ map: screenTex, emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: .0, roughness: .35 }), false);
+  const scr = mesh(new THREE.PlaneGeometry(.38, .28), new THREE.MeshStandardMaterial({ map: screenTex, emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: .55, roughness: .35 }), false);
   scr.position.set(-.02, .24, .068); g.add(scr);
   // bezel BINGKAI berlubang (4 batang), layar terlihat penuh recessed di belakangnya
   for (const [bw, bh, bx, by] of [[.44, .028, -.02, .24 + .155], [.44, .028, -.02, .24 - .155],
@@ -251,11 +251,11 @@ function hudPlate(tex) {
 export function chipRasio(ctx, label, angka, col, big) {
   const tex = canvasTex(640, 218, (c, w, h) => { c.clearRect(0, 0, w, h);
     c.beginPath(); c.roundRect(6, 22, w - 12, h - 44, 12);
-    c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();
-    c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
-    c.fillStyle = col; c.fillRect(6, 22, 14, h - 44);           // aksen kusam tipis
-    c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 76px Montserrat, sans-serif';
+    c.fillStyle = 'rgba(22,30,36,.94)'; c.fill();
+    c.lineWidth = 6; c.strokeStyle = col; c.stroke();
+    c.fillStyle = col; c.fillRect(6, 22, 22, h - 44);
+    c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '800 92px Montserrat, sans-serif';
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
 }
@@ -269,7 +269,7 @@ export function chipO2(ctx) {
     c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();
     c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
     c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 84px Montserrat, sans-serif'; c.fillText('O₂', 320, 92);
+    c.font = '800 104px Montserrat, sans-serif'; c.fillText('O₂', 320, 92);
     c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(120, 158, 400, 7);
     c.fillStyle = '#a8544a'; c.fillRect(120, 158, 400 * Math.min(1, Math.max(0, k)), 7);
     tex.needsUpdate = true; };
