@@ -502,7 +502,7 @@ export async function build(ctx) {
       return keys[keys.length - 1][1].clone(); };
     let Sf, Sc, lookF, lookC, gogPos, gogQuat, fishPos = null, fishQuat = null;
     let ayahOn = true, gogOn = true;
-    const railF = dp(...perahu.railPoint(-.42, 1).toArray()), railC = dp(...perahu.railPoint(.58, 1).toArray());
+    const railF = dp(...perahu.railPoint(-.42, 1).toArray()), railC = dp(...perahu.railPoint(.50, 1).toArray());
     const railF2 = dp(...perahu.railPoint(-.05, 1).toArray()), railC2 = dp(...perahu.railPoint(.30, 1).toArray());
     const seatEdgeF = dp(-.02, .4225, .20);
     // tombak sandar diagonal lambung (jalur murni t; tangan grip shaft beat 1)
