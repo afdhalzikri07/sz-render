@@ -17,6 +17,18 @@ const headBand = (col, colD, knotSide = 1) => Hd => { if (Hd.back > .65) return;
   const kx = knotSide * .98; c.beginPath(); c.moveTo(kx, .42); c.lineTo(kx + knotSide * .34, .18); c.lineTo(kx + knotSide * .10, .62); c.closePath();
   c.fillStyle = col; c.fill(); c.lineWidth = Hd.wOut * .7; c.stroke(); }); };
 const hairSides = (col, y0 = -.25, y1 = .42, k = .17) => Hd => { Hd.side(-1, y0, y1, k, col); Hd.side(1, y0, y1, k, col); };
+// G2: sisi rambut runcing bergerigi + helai, bukan patch persegi (clip rect Hd.side)
+const hairSidesSoft = (col, colL, y0 = -.25, y1 = .42, k = .17) => Hd => { for (const sg of [-1, 1]) Hd.frame(c => {
+  const ke = Math.max(.03, Math.min(1.2, k - sg * Hd.fx * .55));
+  c.beginPath(); c.moveTo(-1.3, y1); c.lineTo(1.3, y1);
+  for (let i = 0; i <= 12; i++) { const x = 1.3 - i * (2.6 / 12);
+    c.lineTo(x, y0 + (i % 2 ? .21 : 0) + Math.abs(x) * .12); }   // ujung runcing zigzag, naik ke sisi
+  c.closePath(); c.clip();
+  c.beginPath(); c.rect(-2, -2, 4, 4); c.arc(-sg * ke, 0, 1, 0, TAU, true); c.fillStyle = col; c.fill('evenodd');
+  c.strokeStyle = colL; c.lineWidth = .035; c.globalAlpha = .75;
+  for (let i = 0; i < 4; i++) { const x = sg * (.78 + i * .07 - ke * .35);
+    c.beginPath(); c.moveTo(x, y1 - .04); c.quadraticCurveTo(x + sg * .05, (y0 + y1) / 2, x - sg * .02, y0 + .10 + i * .035); c.stroke(); }
+  c.globalAlpha = 1; }); };
 const hairCap = (col, colL) => Hd => { if (Hd.back > .6) return; Hd.frame(c => {
   c.beginPath(); c.moveTo(-.98, .34); c.quadraticCurveTo(-.7, 1.12, 0, 1.08); c.quadraticCurveTo(.75, 1.12, .98, .34); c.quadraticCurveTo(.45, .66, 0, .62); c.quadraticCurveTo(-.5, .66, -.98, .34); c.closePath();
   c.fillStyle = col; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke();
@@ -24,7 +36,7 @@ const hairCap = (col, colL) => Hd => { if (Hd.back > .6) return; Hd.frame(c => {
 
 // ── AYAH: kaos teal pudar + ikat kepala merah bata (basis worker_big) ──
 export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', base: '#2e5f5a', hairCol: '#241a14', brow: '#241a14', hat: undefined, wp: undefined, bodyW: 1.32, top: .86, flare: 1.02,
-  hair: hairSides('#241a14', -.2, .4, .16), hairTop: headBand('#a04a38', '#7c3527', 1),
+  hair: hairSidesSoft('#241a14', '#54402c', -.24, .4, .115), hairTop: headBand('#a04a38', '#7c3527', 1),
   face(c) { c.fillStyle = 'rgba(60,54,70,.4)'; for (let i = 0; i < 13; i++) { const a = Math.PI * (1.15 + i / 12 * .7); c.beginPath(); c.arc(Math.cos(a) * .58, Math.sin(a) * .58 - .1, .02, 0, TAU); c.fill(); } },
   costume(B) { B.band(0, .30, '#6b5636'); B.vline(0, 0, .28, .01, 'rgba(0,0,0,.35)');            // celana pendek khaki
     B.band(.28, 1, '#2e5f5a'); B.panel(-.62, .62, .55, .92, '#7fa8a0', 8);                    // panel dada basah lebih terang
@@ -36,7 +48,7 @@ export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', base: '#2e5f5a', hair
 
 // ── ANAK: kaos garis mustard, tanpa ransel (basis kid) ──
 export const ANAK = { ...CV.kid, name: 'anak_bajo', base: '#e8dcc0', hairCol: '#241a14', brow: '#241a14',
-  hair: hairSides('#241a14', -.25, .42, .15), hairTop: Hd => { hairCap('#241a14', '#4a3626')(Hd); if (Hd.back > .6) return; Hd.frame(c => { c.beginPath(); c.moveTo(-.1, 1.0); c.quadraticCurveTo(.02, 1.38, .34, 1.3); c.quadraticCurveTo(.14, 1.14, .16, .98); c.closePath(); c.fillStyle = '#241a14'; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.stroke(); }); },
+  hair: hairSidesSoft('#241a14', '#54402c', -.28, .42, .105), hairTop: Hd => { hairCap('#241a14', '#4a3626')(Hd); if (Hd.back > .6) return; Hd.frame(c => { c.beginPath(); c.moveTo(-.1, 1.0); c.quadraticCurveTo(.02, 1.38, .34, 1.3); c.quadraticCurveTo(.14, 1.14, .16, .98); c.closePath(); c.fillStyle = '#241a14'; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.stroke(); }); },
   face(c) { cheeks(c, .3); for (const [x, y] of [[-.42, -.28], [-.3, -.36], [.34, -.3], [.46, -.26]]) { c.beginPath(); c.arc(x, y, .018, 0, TAU); c.fillStyle = 'rgba(120,80,50,.55)'; c.fill(); } },
   costume(B) { B.band(0, .24, '#33506e'); B.vline(0, 0, .22, .008, '#22364e'); B.hline(.23, .008, '#22364e');
     B.band(.23, 1, '#e8dcc0'); for (let v = .3; v < .92; v += .13) B.band(v, v + .065, '#c9a13b');
@@ -45,7 +57,7 @@ export const ANAK = { ...CV.kid, name: 'anak_bajo', base: '#e8dcc0', hairCol: '#
   EX: { calm: { open: .85, browA: 1, smile: .6, mw: .18 }, surprise: { wide: 1, browA: 1, browY: .16, smile: 0, mopen: .55, mw: .1 } } };
 
 // ── BALITA: kid diskala turun, kaos krem + celana merah bata ──
-export const BALITA = { ...ANAK, name: 'balita_bajo', base: '#f0e6d2',
+export const BALITA = { ...ANAK, name: 'balita_bajo', base: '#f0e6d2', hair: hairSides('#241a14', -.25, .42, .15),
   G: { ...CV.kid.G, R: .27, TL: .34, BW: .16, th: .19, sh: .19, ua: .2, fa: .19, shW: .11, hipW: .06 },
   hairTop: Hd => { hairCap('#241a14', '#4a3626')(Hd); if (Hd.back > .6) return; Hd.frame(c => { c.beginPath(); c.moveTo(-.08, 1.02); c.quadraticCurveTo(.05, 1.42, .3, 1.34); c.quadraticCurveTo(.12, 1.16, .14, 1.0); c.closePath(); c.fillStyle = '#241a14'; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.stroke(); }); },
   costume(B) { B.band(0, .26, '#a04a38'); B.band(.25, 1, '#f0e6d2'); B.band(.52, .6, '#c9a13b'); B.hline(.88, .01, 'rgba(120,100,80,.4)'); },
@@ -108,9 +120,9 @@ export const wargaVarian = i => { const [blus, sarung] = WARGA_COLS[i % WARGA_CO
       B.poly([[-.1, 1], [.1, 1], [0, .8]], '#e8dcc0', null); } }; };
 const NELAYAN_COLS = ['#7a6a4a', '#4a6a7a', '#8a5a3a', '#5e6e52'];
 export const nelayanVarian = i => { const col = NELAYAN_COLS[i % NELAYAN_COLS.length];
-  return { ...AYAH, name: 'nelayan_latar_' + i, base: col, bodyW: 1.2 + (i % 3) * .08,
+  return { ...AYAH, name: 'nelayan_latar_' + i, base: col, bodyW: 1.2 + (i % 3) * .08, hair: hairSides('#241a14', -.2, .4, .16),
     hairTop: headBand(['#5e7a8a', '#c9b896', '#7a4a5e', '#4a6a52'][i % 4], '#3e3a30', i % 2 ? -1 : 1),
     costume(B) { B.band(0, .3, '#5e4c36'); B.band(.28, 1, col); ribs(B, .34, .95, .07, 'rgba(255,255,255,.07)'); B.band(.28, .34, '#453622'); pocket(B, .48, .6, .1, .08, col, '#3a3020'); } }; };
-export const anakVarian = i => ({ ...ANAK, name: 'anak_latar_' + i, base: ['#a8c0b8', '#e0b8a0', '#b8c4e0'][i % 3],
+export const anakVarian = i => ({ ...ANAK, name: 'anak_latar_' + i, hair: hairSides('#241a14', -.25, .42, .15), base: ['#a8c0b8', '#e0b8a0', '#b8c4e0'][i % 3],
   costume(B) { B.band(0, .24, ['#6e4a3a', '#3a5e6e', '#5e4a6e'][i % 3]); B.band(.23, 1, ['#a8c0b8', '#e0b8a0', '#b8c4e0'][i % 3]);
     for (let v = .32; v < .9; v += .15) B.band(v, v + .07, ['#b4654a', '#c9a13b', '#4a7a72'][i % 3]); } });
