@@ -730,14 +730,14 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.30, 51.62, 52.30, 52.80);
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .20, { pitch: .04 - liftEnv * .14 });
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .18, { pitch: .04 - liftEnv * .14 });
       Sf.bob = (Sf.bob || 0) + liftEnv * .065 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .02;
       Sc = seat(anak, [.55, .12, .06], 2.30, .08, {}, 'anak');
       lookF = t < 52.62 ? V(.55, 1.1, 4.8) : V(.9, 1.15, 5.2); lookC = V(-.5, 1.12, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.04, 1.10 + Math.sin(t * 2.0) * .012, .52), Math.min(1, u));
+      gogPos = pose.pos.clone().lerp(dp(.04, 1.08 + Math.sin(t * 2.0) * .012, .46), Math.min(1, u));
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .04; // arc angkat ke atas-depan wajah
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
