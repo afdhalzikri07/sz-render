@@ -1036,10 +1036,10 @@ export async function build(ctx) {
       const bob = sea.heightAt(1.05, -.65, t) * .5, kick = Math.sin(t * 5.2);
       pressK = Math.max(.38 * env(t, 45.45, 45.78, 46.42, 46.62), ss(seg(t, 46.42, 46.85)) * (1 - ss(seg(t, 47.6, 48.05))), // loop12 peras mulai terlihat di still Kal16
         Math.max(0, Math.sin(Math.max(0, t - 46.42) * 4.4)) * env(t, 46.42, 46.6, 47.5, 48.0) * .8);
-      const fwd = .24 + .018 * pressK; // loop12 tangan menekan perut sinkron squeeze
+      const fwd = .24 + .04 * pressK; // loop12 tangan menekan perut sinkron squeeze
       const spearGrip16 = V(1.42, .35 + bob, -.28), spearDir16 = V(.55, .62, .45).normalize();
       spearGrip16Pt.copy(spearGrip16); focusPts.ayah.set(1.05, .55 + bob, -.65); focusPts.red.set(1.02, .72 + bob, -.58);
-      const S = { pos: V(1.05, -.28 + bob, -.65), yaw: 1.15, lean: .85 + .13 * pressK, roll: Math.sin(t * 2.6) * .06, twist: .1,
+      const S = { pos: V(1.05, -.28 + bob, -.65), yaw: 1.15, lean: .85 + .12 * pressK, roll: Math.sin(t * 2.6) * .06, twist: .1,
         hipY: .62, head: { pitch: .32 },
         feet: { L: { ank: V(.6, -.28 + kick * .13, -1.45), pitch: .5 }, R: { ank: V(1.35, -.3 - kick * .13, -1.5), pitch: .5 } },
         hands: { L: { chest: [fwd, .14, -.32], kind: 'open', palmB: [-1, 0, 0] }, R: barH(spearGrip16, spearDir16) } };
