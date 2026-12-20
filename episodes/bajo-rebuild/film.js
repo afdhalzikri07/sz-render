@@ -636,7 +636,7 @@ export async function build(ctx) {
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.22, .12, 0], 1.38, .38 + pullEnv * .12, { pitch: .12 + pullEnv * .10 });
       Sf.bob = (Sf.bob || 0) - pullEnv * .03 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .08, { pitch: .10, tilt: pullEnv * .12 }, 'anak');
+      Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .08, { pitch: .05 + pullEnv * .05, tilt: pullEnv * .12 }, 'anak');
       lookF = V(.62, 1.02, 3.4); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -827,7 +827,7 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.60, V(.42, -.84, 2.74)],
       [10.44, V(.40, -1.42, 2.90)], [11.22, V(.42, -1.82, 2.98)], [11.7, V(.48, -1.90, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.30, 2.95)],
-      [18.60, V(.50, -.62, 2.80)], [19.42, V(.55, -1.08, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
+      [18.60, V(.50, -.62, 2.80)], [18.85, V(.52, -.64, 2.82)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
