@@ -1335,7 +1335,7 @@ export async function build(ctx) {
     const chipK = t >= 34.34 && t < 37.22 ? ss(seg(t, 35.68, 35.92)) * (1 - ss(seg(t, 37.02, 37.22))) : 0;
     chipDarat.material.opacity = chipK; chipDarat.visible = chipK > .01;
     chipDarat.scale.set(.46, .46, 1);
-    chipDarat.position.set(xrTetangga.spleenPos.x - .36, xrTetangga.spleenPos.y - .28, xrTetangga.spleenPos.z + .10);
+    chipDarat.position.set(xrTetangga.spleenPos.x - .20, xrTetangga.spleenPos.y - .28, xrTetangga.spleenPos.z + .10);
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.52, .52, 1);
     chipBajo.position.set(xrWarga.spleenPos.x - .40, xrWarga.spleenPos.y - .28, xrWarga.spleenPos.z + .10);
