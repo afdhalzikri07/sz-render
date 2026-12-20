@@ -880,7 +880,7 @@ export async function build(ctx) {
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
-    const anakRail = t < 9.20 || (t >= 18.62 && t < 18.83);
+    const anakRail = t < 9.20 || (t >= 18.62 && t < 18.70);
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.2 : t >= 19.42 ? 3.8 : 3.4,
       t >= 16.86 ? .40 : .26, 1.1, t >= 16.86 && t < 19.42 ? -.48 : t >= 19.42 ? -.35 : .15);
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
