@@ -91,7 +91,7 @@ export function buildReef(ctx) {
     g.add(tipInst); }
 
   // ── meja Acropora hyacinthus x3 ──
-  for (const [x, z, r, ry] of [[-3.35, .35, 1.12, .4], [3.45, .15, 1.22, 1.2], [-.4, -1.55, .92, 2.1]]) {
+  for (const [x, z, r, ry] of [[-3.35, .35, 1.32, .4], [3.45, .15, 1.42, 1.2], [-.4, -1.55, 1.08, 2.1]]) { // loop8 table terbaca
     const stem = mesh(new THREE.CylinderGeometry(.13, .2, .62, 10), matte('#6e5a3e'), x, -2.9, z);
     const topGeo = new THREE.CylinderGeometry(r, r * .78, .09, 23);
     { const pp = topGeo.attributes.position;
@@ -119,7 +119,7 @@ export function buildReef(ctx) {
   brainTex.repeat.set(1.6, 1.1);
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.32, .72, 1.02); brainHero.position.y = -2.18; // kubah loop7, puncak ≈ -1,82 kontak tangan tetap
+  brainHero.scale.set(1.38, .82, 1.06); brainHero.position.y = -2.22; // loop8 kubah brain tinggi
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
@@ -145,10 +145,10 @@ export function buildReef(ctx) {
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
     const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
     disc2.position.y = .20; anemone.add(disc2);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.015, .028, .34, 6), matte('#9a7a8e', .8), 140);
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.016, .030, .46, 6), matte('#a87a96', .8), 170); // loop8 anemone panjang
     const o = new THREE.Object3D();
-    for (let i = 0; i < 140; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .3;
-      o.position.set(Math.cos(a) * r, .3, Math.sin(a) * r);
+    for (let i = 0; i < 170; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
+      o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);
       o.rotation.set(Math.sin(a) * r * 1.4, 0, -Math.cos(a) * r * 1.4);
       o.scale.setScalar(.75 + rnd() * .6); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); }
     anemone.add(tent); }
@@ -262,8 +262,8 @@ export function buildReef(ctx) {
   { // siluet kepala karang horizon 1 InstancedMesh (bukan 40 cone terpisah)
     const heads = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), matte('#ffffff', .97), 44);
     const o = new THREE.Object3D(), hc = new THREE.Color();
-    for (let i = 0; i < 44; i++) { const hgt = .5 + rnd() * .85;
-      o.position.set(-11.5 + i * .53 + (rnd() - .5) * .38, -1.55 + hgt / 2 + (rnd() - .5) * .2, -5.2 - rnd() * 1.8);
+    for (let i = 0; i < 44; i++) { const hgt = (.85 + rnd() * 1.15) * (1 - Math.abs(i - 21.5) / 34); // loop8 piramida horizon
+      o.position.set(-11.5 + i * .53 + (rnd() - .5) * .38, -1.78 + hgt / 2 + (rnd() - .5) * .16, -5.2 - rnd() * 1.8);
       o.scale.set(.55 + rnd() * .85, hgt, .4 + rnd() * .4);
       o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);
       o.updateMatrix(); heads.setMatrixAt(i, o.matrix);
@@ -329,6 +329,9 @@ export function buildReef(ctx) {
     snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#e8f2ec', size: .022, transparent: true, opacity: .55, depthWrite: false }));
     snow.renderOrder = 4; g.add(snow); }
 
+  // loop8 boulder foreground tepi bawah Kal6 (siluet dekat kamera, bukan lane)
+  for (const [x, z, r] of [[-2.3, 4.75, .52], [.1, 5.05, .46], [2.35, 4.7, .55]]) {
+    const b8 = mesh(new THREE.SphereGeometry(r, 20, 14), brainMat, x, -3.08, z); b8.scale.set(1.35, .62, 1); }
   const brainTop = V(-1.28, -1.82, 2.72);
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;

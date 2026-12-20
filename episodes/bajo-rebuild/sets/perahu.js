@@ -58,10 +58,10 @@ export function buildPerahu(ctx, { sea } = {}) {
     named.push('lumut garis air + stripe krem aus');
     // nama LEPA cat tangan putih di haluan sisi kamera + motif gelombang
     const nameTex = canvasTex(512, 160, (c, w, h) => { c.clearRect(0, 0, w, h);
-      c.font = '900 104px sans-serif'; c.textAlign = 'center';
+      c.font = '900 128px sans-serif'; c.textAlign = 'center';
       c.save(); c.translate(w / 2, 112); c.rotate(-.025);
-      c.lineWidth = 16; c.strokeStyle = 'rgba(18,52,54,.92)'; c.lineJoin = 'round'; c.strokeText('L E P A', 0, 0);
-      c.fillStyle = 'rgba(255,250,238,.98)'; c.fillText('L E P A', 0, 0); c.restore();
+      c.lineWidth = 16; c.strokeStyle = 'rgba(18,52,54,.92)'; c.lineJoin = 'round'; c.strokeText('LEPA', 0, 0);
+      c.fillStyle = 'rgba(255,250,238,.98)'; c.fillText('LEPA', 0, 0); c.restore();
       c.strokeStyle = 'rgba(250,246,235,.85)'; c.lineWidth = 7; c.beginPath();
       for (let x = 70; x <= w - 70; x += 8) c.lineTo(x, 140 + Math.sin(x / 34) * 7); c.stroke();
       c.globalCompositeOperation = 'destination-out';
@@ -69,7 +69,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, .10, .32, .455, -.08, .06, .02); name.scale.setScalar(1.45); g.add(name); named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
+    put(name, -1.18, .37, .435, -.06, .05, .02); name.scale.setScalar(1.3); g.add(name); // loop8 LEPA penuh bebas keranjang named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -437,7 +437,16 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (let i = 0; i < 18; i++) { const a6 = mesh(new THREE.PlaneGeometry(1.5 + r5() * 1.2, .7 + r5() * .5), laceM, false);
       a6.rotation.set(-Math.PI / 2, 0, r5() * 6.28);
       a6.position.set(-3.5 + i * .42 + (r5() - .5) * .3, .038, 2.7 + (i % 3) * .5 + (r5() - .5) * .3);
-      a6.renderOrder = 4; fgAir.add(a6); crests.push({ o: a6, ph: r5() * 6.28, x: a6.position.x }); } }
+      a6.renderOrder = 4; fgAir.add(a6); crests.push({ o: a6, ph: r5() * 6.28, x: a6.position.x }); }
+    // loop8 baris terdekat kamera sore/pagi: busa+petak gelap z 4,2-5,1 isi tepi bawah
+    for (let i = 0; i < 16; i++) { const a8 = mesh(new THREE.PlaneGeometry(1.6 + r5() * 1.3, .8 + r5() * .6), i % 3 ? laceM : darkM5, false);
+      a8.rotation.set(-Math.PI / 2, 0, r5() * 6.28);
+      a8.position.set(-3.6 + i * .48 + (r5() - .5) * .3, .040, 4.25 + (i % 3) * .42 + (r5() - .5) * .25);
+      a8.renderOrder = 4; fgAir.add(a8); crests.push({ o: a8, ph: r5() * 6.28, x: a8.position.x }); }
+    for (let i = 0; i < 10; i++) { const p8 = mesh(new THREE.CircleGeometry(.55 + r5() * .5, 18), i % 2 ? darkM5 : weedM5, false);
+      p8.rotation.x = -Math.PI / 2; p8.scale.set(1.8, .66, 1);
+      p8.position.set(-3.4 + i * .75 + (r5() - .5) * .3, .024, 4.4 + (i % 2) * .55);
+      p8.renderOrder = 2; fgAir.add(p8); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
     splash.position.set(-.42, 0, 2.57); fgAir.add(splash); // kompensasi geser fgAir
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
@@ -501,7 +510,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;
     splash.visible = false; // cipratan blob lama mati: diganti kit/step_water.js (rise berfase)
     for (const f of fgMats) { if (f.splash) f.m.opacity = f.o * rippleK;
-      if (f.pagi) f.m.opacity = f.o * (1 - .35 * soreK);
+      if (f.pagi) f.m.opacity = f.o * (1 - .10 * soreK); // loop8 busa sore tetap isi lower-third
       if (f.soreO) f.m.opacity = f.o + (f.soreO - f.o) * soreK;
       if (f.sore) f.m.color.setRGB(f.pagi[0] + (f.sore[0] - f.pagi[0]) * soreK, f.pagi[1] + (f.sore[1] - f.pagi[1]) * soreK, f.pagi[2] + (f.sore[2] - f.pagi[2]) * soreK); }
     for (const sm of smears) sm.material.opacity = .14 + .10 * soreK;

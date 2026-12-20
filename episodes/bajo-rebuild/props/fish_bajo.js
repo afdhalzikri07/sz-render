@@ -94,10 +94,10 @@ export function buildFish(ctx) {
       1.5 + Math.cos(t * .9 + i * 3.1) * .2], 9);
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
-  for (let i = 0; i < 5; i++) {
-    const f = fish({ len: .25, hgt: .115, col: '#d8d4c8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#2a2733' }); // kardinal terbaca foreground
-    const bx = 2.05 + (i % 3) * .30, by = -2.28 - Math.floor(i / 3) * .22, bz = 2.95 + (i % 2) * .18; // kardinal foreground
-    add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 5);
+  for (let i = 0; i < 7; i++) {
+    const f = fish({ len: .30, hgt: .135, col: '#e2ded2', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' }); // loop8 kardinal besar
+    const bx = 1.78 + (i % 3) * .34, by = -2.18 - Math.floor(i / 3) * .24, bz = 3.05 + (i % 2) * .2; // kardinal foreground
+    add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
   // kakatua besar menggerus karang background kiri + sedimen
   const parrot = fish({ len: .62, hgt: .21, col: '#2e9e7c', colB: '#7ad4b0', tailCol: '#1e8c6c', stripe: '#f0a03c' });

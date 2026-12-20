@@ -833,9 +833,14 @@ export function buildVillage(ctx) {
         for (let ri = 0; ri < 8; ri++) { const a = ri / 8 * Math.PI * 2;
           g.add(tube([[tx, .95, tz], [tx + Math.cos(a) * .42, .42, tz + Math.sin(a) * .42],
             [tx + Math.cos(a) * .72, -.25, tz + Math.sin(a) * .72]], .028, M.timber('#6e5638', { tile: .5 }))); }
-        for (let bi = 0; bi < 5; bi++) { const blob = mesh(new THREE.IcosahedronGeometry(.62 + R() * .4, 1),
-            M.matte(['#3e5c44', '#46684c', '#52755a', '#39543e', '#4c7052'][bi % 5], .95), false);
-          blob.scale.y = .72; put(blob, tx + (R() - .5) * 1.1, 2.15 + R() * .55, tz + (R() - .5) * .8); g.add(blob); }
+        for (let bi = 0; bi < 7; bi++) { const bg8 = new THREE.IcosahedronGeometry(.5 + R() * .38, 2);
+            const bp = bg8.attributes.position; // loop8 tajuk berfaset tak beraturan, bukan blob
+            for (let vi = 0; vi < bp.count; vi++) { const n = 1 + Math.sin(bp.getX(vi) * 21 + bi * 7) * .13 + Math.cos(bp.getY(vi) * 17 + vi) * .09;
+              bp.setXYZ(vi, bp.getX(vi) * n, bp.getY(vi) * n, bp.getZ(vi) * n); }
+            bg8.computeVertexNormals();
+            const blob = mesh(bg8, M.matte(['#3e5c44', '#46684c', '#52755a', '#39543e', '#4c7052', '#5d8060', '#42634a'][bi % 7], .95), false);
+            blob.scale.set(1.15, .78, 1); blob.rotation.y = R() * 3;
+            put(blob, tx + (R() - .5) * 1.25, 2.1 + R() * .65, tz + (R() - .5) * .85); g.add(blob); }
         foamRing(tx, tz, 1.5, .45); }
       const RR2 = rng(sgn > 0 ? 41 : 43);
       for (let i = 0; i < 46; i++) { const px = cx + (RR2() - .5) * 3.4, pz = cz + .9 + (RR2() - .5) * 2.4;
