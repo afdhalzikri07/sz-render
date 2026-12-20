@@ -255,7 +255,7 @@ export function chipRasio(ctx, label, angka, col, big) {
     c.lineWidth = 6; c.strokeStyle = col; c.stroke();
     c.fillStyle = col; c.fillRect(6, 22, 22, h - 44);
     c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 104px CapFont, sans-serif';
+    c.font = '700 92px CapFont, sans-serif';
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
 }
@@ -278,7 +278,7 @@ export function chipO2(ctx) {
 }
 // tick ukur pendek pelat -> tepi organ; tanpa bola/ring reticle (hud.md §3.3)
 export function leaderLine(ctx) {
-  const tubeM = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 1, 6),
+  const tubeM = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6),
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
@@ -297,20 +297,20 @@ export function leaderLine(ctx) {
 // total ±1,78 m (1,15× tinggi ayah). Anchor grip/tip/bandBase/bandWrist.
 export function tombak(ctx) {
   const g = new THREE.Group(); g.name = 'tombak_beruas';
-  const bamboo = M.timber('#a8894e', { tile: .3, worn: .45 }), bambooD = M.timber('#7d6234', { tile: .3, worn: .5 });
+  const bamboo = M.timber('#c8a85e', { tile: .3, worn: .45 }), bambooD = M.timber('#8a6c38', { tile: .3, worn: .5 });
   const segLen = .26;
   for (let i = 0; i < 6; i++) { const y0 = -.70 + i * segLen;
-    const segm = mesh(new THREE.CylinderGeometry(.0155 - i * .0006, .0165 - i * .0006, segLen, 10), i % 2 ? bambooD : bamboo);
+    const segm = mesh(new THREE.CylinderGeometry(.0205 - i * .0006, .0215 - i * .0006, segLen, 10), i % 2 ? bambooD : bamboo);
     segm.position.y = y0 + segLen / 2; g.add(segm);
     const node = mesh(new THREE.TorusGeometry(.0175 - i * .0006, .007, 7, 14), bambooD);
     node.rotation.x = Math.PI / 2; node.position.y = y0 + segLen; g.add(node); }
   for (let i = 0; i < 7; i++) { const wrap = mesh(new THREE.TorusGeometry(.024, .0055, 7, 14), M.matte('#4a3826', .92));
     wrap.rotation.x = Math.PI / 2; wrap.position.y = -.09 + i * .03; g.add(wrap); }       // grip rotan gelap tebal
   const steelM = new THREE.MeshStandardMaterial({ color: '#8a8378', metalness: .65, roughness: .45, envMapIntensity: .7 });
-  const blade = mesh(G.lathe([[.001, 0], [.026, .05], [.034, .14], [.02, .24], [.001, .32]], 14), steelM);
-  blade.scale.z = .32; blade.position.y = .74; g.add(blade);                                // mata baja pipih
+  const blade = mesh(G.lathe([[.001, 0], [.040, .06], [.052, .18], [.030, .32], [.001, .44]], 14), steelM);
+  blade.scale.z = .32; blade.position.y = .72; g.add(blade);                                // mata baja pipih
   for (const sg of [-1, 1]) { const barb = mesh(new THREE.ConeGeometry(.013, .10, 8), steelM);
-    barb.position.set(sg * .034, .82, 0); barb.rotation.z = sg * 2.25; barb.scale.z = .4; g.add(barb); }
+    barb.position.set(sg * .050, .86, 0); barb.rotation.z = sg * 2.25; barb.scale.z = .4; g.add(barb); }
   for (let i = 0; i < 5; i++) { const lash = mesh(new THREE.TorusGeometry(.018, .0038, 6, 14), M.matte('#4a3826', .9));
     lash.rotation.x = Math.PI / 2; lash.position.y = .68 + i * .022; g.add(lash); }          // lashing mata
   const rubberM = M.matte('#8a4a34', .75);

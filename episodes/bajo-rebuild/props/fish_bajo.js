@@ -95,7 +95,7 @@ export function buildFish(ctx) {
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) {
-    const f = fish({ len: .19, hgt: .09, col: '#d8d4c8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#2a2733' });
+    const f = fish({ len: .25, hgt: .115, col: '#d8d4c8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#2a2733' }); // kardinal terbaca foreground
     const bx = 2.05 + (i % 3) * .30, by = -2.28 - Math.floor(i / 3) * .22, bz = 2.95 + (i % 2) * .18; // kardinal foreground
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 5);
   }
@@ -123,7 +123,7 @@ export function buildFish(ctx) {
       if (Math.abs(dx) + Math.abs(dz) > 1e-5) s.obj.rotation.y = -Math.atan2(dz, dx);
       s.obj.rotation.z = clamp(dy * 6, -.35, .35);
       const wig = Math.sin(t * s.wig + s.ph);
-      s.obj.userData.tailP.rotation.y = wig * .32;
+      s.obj.userData.tailP.rotation.y = wig * .42;
       s.obj.rotation.y += Math.sin(t * s.wig + s.ph - .7) * .07;
       for (let i = 0; i < 2; i++) s.obj.userData.pecs[i].rotation.x =
         (i ? 1 : -1) * (.9 + Math.sin(t * s.wig * .8 + s.ph) * .45);

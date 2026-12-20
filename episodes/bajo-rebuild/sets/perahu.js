@@ -69,7 +69,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, .22, .30, .445, -.08, .06, .02); // LEPA utuh, tidak kepotong basket/tepi g.add(name); named.push('nama LEPA cat tangan haluan');
+    put(name, .10, .32, .455, -.08, .06, .02); name.scale.setScalar(1.45); g.add(name); named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -439,7 +439,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       a6.position.set(-3.5 + i * .42 + (r5() - .5) * .3, .038, 2.7 + (i % 3) * .5 + (r5() - .5) * .3);
       a6.renderOrder = 4; fgAir.add(a6); crests.push({ o: a6, ph: r5() * 6.28, x: a6.position.x }); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
-    splash.position.set(-.42, 0, 1.22); fgAir.add(splash);
+    splash.position.set(-.42, 0, 2.57); fgAir.add(splash); // kompensasi geser fgAir
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
     fgMats.push({ m: dropM, o: .92, splash: true });
     let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -455,7 +455,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   for (const [x, col, w] of [[-.15, '#24505c', .5], [.55, '#b98a3a', .38], [-1.38, '#e8a83a', .3]]) {
     const sm = mesh(new THREE.PlaneGeometry(w, 1.5),
       new THREE.MeshBasicMaterial({ map: laceTex, color: col, transparent: true, opacity: .16, depthWrite: false }), false);
-    sm.rotation.set(-Math.PI / 2, 0, .12); sm.position.set(x, .02, 1.05); sm.renderOrder = 3; fgAir.add(sm); smears.push(sm); }
+    sm.rotation.set(-Math.PI / 2, 0, .12); sm.position.set(x, .02, 2.40); sm.renderOrder = 3; fgAir.add(sm); smears.push(sm); }
   named.push('smear refleksi ayah/anak/lentera');
 
   const anchors = { seatAyah: V(-.15, .12, 0), seatAnak: V(.55, .12, .02), keranjang: V(.18, .13, .40),
@@ -495,7 +495,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       bb.b.position.set(.05 + bb.dx * u, -.34 + u * .36, 1.18 + bb.dz * u);
       bb.b.visible = rippleK > .05 && u < .96; }
     for (const f of foams) f.f.material.opacity = (.38 + Math.sin(t * 1.35 + f.ph) * .10) * (1 - .3 * soreK);
-    fgAir.position.y = -bob * .82; fgAir.rotation.x = -g.rotation.x; fgAir.rotation.z = -g.rotation.z;
+    fgAir.position.y = -bob * .82; fgAir.position.z = -1.35; fgAir.rotation.x = -g.rotation.x; fgAir.rotation.z = -g.rotation.z; // loop7 strip foreground masuk frame
     for (const c of crests) { c.o.position.x = c.x + Math.sin(t * .55 + c.ph) * (c.fish ? .14 : .045);
       if (c.fish) c.o.rotation.z = c.rz + Math.sin(t * 2.2 + c.ph) * .10; }
     for (const c of corks) c.o.position.y = .05 + Math.sin(t * 1.5 + c.ph) * .022;

@@ -91,7 +91,7 @@ export function buildReef(ctx) {
     g.add(tipInst); }
 
   // ── meja Acropora hyacinthus x3 ──
-  for (const [x, z, r, ry] of [[-3.35, .35, .95, .4], [3.45, .15, 1.05, 1.2], [-.4, -1.55, .8, 2.1]]) {
+  for (const [x, z, r, ry] of [[-3.35, .35, 1.12, .4], [3.45, .15, 1.22, 1.2], [-.4, -1.55, .92, 2.1]]) {
     const stem = mesh(new THREE.CylinderGeometry(.13, .2, .62, 10), matte('#6e5a3e'), x, -2.9, z);
     const topGeo = new THREE.CylinderGeometry(r, r * .78, .09, 23);
     { const pp = topGeo.attributes.position;
@@ -119,7 +119,7 @@ export function buildReef(ctx) {
   brainTex.repeat.set(1.6, 1.1);
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.45, .60, 1.08); brainHero.position.y = -2.12; // kubah lebar pipih, puncak ≈ -1,82 kontak tangan
+  brainHero.scale.set(1.32, .72, 1.02); brainHero.position.y = -2.18; // kubah loop7, puncak ≈ -1,82 kontak tangan tetap
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
@@ -145,7 +145,7 @@ export function buildReef(ctx) {
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
     const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
     disc2.position.y = .20; anemone.add(disc2);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .026, .26, 6), matte('#8a6f96', .8), 140);
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.015, .028, .34, 6), matte('#9a7a8e', .8), 140);
     const o = new THREE.Object3D();
     for (let i = 0; i < 140; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .3;
       o.position.set(Math.cos(a) * r, .3, Math.sin(a) * r);

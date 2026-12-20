@@ -55,10 +55,10 @@ export function buildVillage(ctx) {
   // papan ikon fungsi (tanpa teks): siluet cat di papan kecil tergantung eave
   function signBoard(kind, bg, fg) {
     // loop3: ukuran/style papan beda per fungsi (tabel loop3_kampung §4)
-    const SZ = { glasses: [.46,.35], fish: [.42,.33], cup: [.54,.40], boat: [.44,.32], pot: [.41,.34],
-      net: [.47,.33], dome: [.40,.36], shirt: [.50,.37], coconut: [.52,.38] }[kind] || [.46,.35];
-    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#3a3f3a','#f7ecd8'], pot: ['#f0e8d4','#8a5a3a'],
-      net: ['#c8a878','#5e6e4a'], dome: ['#f0e8d4','#7a9a84'], coconut: ['#3a3f3a','#f7ecd8'] }[kind];
+    const SZ = { glasses: [.52,.40], fish: [.42,.33], cup: [.40,.30], boat: [.44,.32], pot: [.41,.34],
+      net: [.47,.33], dome: [.40,.36], shirt: [.50,.37], coconut: [.42,.31] }[kind] || [.46,.35];
+    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#7a6a52','#e2d4b8'], pot: ['#f0e8d4','#8a5a3a'],
+      net: ['#c8a878','#5e6e4a'], dome: ['#f0e8d4','#7a9a84'], coconut: ['#6a5c48','#e2d4b8'] }[kind]; // loop7 kopi bukan tanda paling kontras
     if (STYLE) { bg = STYLE[0]; fg = STYLE[1]; }
     const tex = canvasTex(256, 192, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h);
       // serat kayu + pudar cat tangan (bukan vektor generik)
@@ -433,7 +433,10 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(1.7, .3, .04, M.matte('#b4654a', .7)); put(strip, -.1, H3.floor + 1.78, H3.d / 2 + .06); H3.g.add(strip);
+    const strip = bx(2.3, .42, .04, M.matte('#274b52', .7)); put(strip, -.1, H3.floor + 1.82, H3.d / 2 + .06); H3.g.add(strip);
+    { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 76px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 98); });
+      const wf = mesh(new THREE.PlaneGeometry(2.24, .40), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false);
+      put(wf, -.1, H3.floor + 1.82, H3.d / 2 + .085); H3.g.add(wf); }
     const strip2 = bx(1.7, .09, .045, M.matte('#e8dcc0', .7)); put(strip2, -.1, H3.floor + 1.78, H3.d / 2 + .065); H3.g.add(strip2);
     for (let i = 0; i < 4; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
