@@ -427,9 +427,9 @@ export async function build(ctx) {
                 [29.54, -.50, 2.48, 3.15, .40, 1.98, -3.75, 55],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])],
     [30.66, segCam([[30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56],
-                [32.30, -.05, 2.40, 2.20, .48, 1.98, -3.82, 56],
-                [33.46, .22, 2.30, .95, .58, 1.94, -3.82, 54],
-                [34.34, -.10, 2.28, .35, .30, 2.00, -3.70, 53]])],
+                [32.30, -.30, 2.42, 2.65, .22, 1.98, -3.82, 56],
+                [33.46, -.28, 2.34, 1.55, .18, 1.96, -3.80, 54],
+                [34.34, -.42, 2.30, .85, .02, 2.02, -3.68, 53]])],
     [34.34, segCam([[34.34, -.35, 2.50, .75, -.02, 2.08, -3.55, 56],
                 [35.68, -.02, 2.46, .55, .02, 2.06, -3.55, 56],
                 [37.22, .30, 2.44, .45, .05, 2.05, -3.55, 56]])],
@@ -489,7 +489,7 @@ export async function build(ctx) {
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H);
     if (t < 3 || t >= 56.96) return; const a = Math.min(1, (t - 3) / .33) * .55 * (1 - seg(t, 56.80, 56.96)), corner = Math.floor((t - 3) / 6) % 3;
     const cornerUse = (t >= 42.32 && t < 48.1) ? 2 : corner;
-    const [x, y] = [[150, 300], [ctx.W - 150, 300], [150, ctx.H * .55]][cornerUse];
+    const [x, y] = [[150, 300], [ctx.W - 430, 300], [150, ctx.H * .55]][cornerUse];
     g.save(); g.globalAlpha = a; g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 3;
     g.beginPath(); g.arc(x - 118, y - 9, 17, 0, Math.PI * 2); g.stroke();
     g.beginPath(); g.arc(x - 118, y - 9, 6, 0, Math.PI * 2); g.fill();
@@ -815,9 +815,9 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.52, V(.42, -.82, 2.72)],
       [10.44, V(.40, -1.05, 2.78)], [11.22, V(.42, -1.68, 2.98)], [11.7, V(.48, -1.88, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.35, 2.95)],
-      [18.60, V(.50, -.60, 2.80)], [19.42, V(.58, -.78, 2.85)], [22.28, V(.62, -.82, 2.90)]], t);
+      [18.60, V(.50, -.60, 2.80)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.06, 2.90)]], t);
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
-    const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 2.05], [22.28, 1.95]], t);
+    const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = t < 14.38 ? 1.10 : 1.05;
     const cLean = yawPath([[8.72, .25], [10.44, .45], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
       [17.90, .55], [18.60, .38], [19.42, .92], [22.28, .98]], t);
@@ -937,13 +937,13 @@ export async function build(ctx) {
     const hudK = ss(seg(t, 8.9, 9.3)) * (1 - ss(seg(t, 21.9, 22.28)));
     const ropePt = V(-.58, Math.max(-2.35, Math.min(-.75, Jf.Hc.y + .18)), 1.27);
     hudDepth.set(t < 14.38 ? '2 m' : '3 m', null,
-      ropePt.x - .34, ropePt.y, ropePt.z + .12, hudK, ropePt);
+      ropePt.x - .30, ropePt.y - .18, ropePt.z + .10, hudK, ropePt);
     if (t >= 11.7 && t < 14.38) hudInfo.set('', null, 0, -9, 0, 0);   // negasi alat = benda, bukan chip
     else if (t >= 14.38 && t < 16.86)
-      hudInfo.set('45 dtk', null, spearGrip.x + .42, spearGrip.y + .34, spearGrip.z, hudK, spearGrip);
+      hudInfo.set('45 dtk', null, spearGrip.x + .34, spearGrip.y - .30, spearGrip.z, hudK, spearGrip);
     else if (t >= 16.86 && t < 19.42) hudInfo.set('', null, 0, -9, 0, 0); // anak naik = aksi
     else if (t >= 19.42)
-      hudInfo.set('90 dtk', null, spearGrip.x + .42, spearGrip.y + .38, spearGrip.z, hudK, spearGrip);
+      hudInfo.set('90 dtk', null, spearGrip.x + .36, spearGrip.y - .34, spearGrip.z, hudK, spearGrip);
     else hudInfo.set('', null, 0, -9, 0, 0);
     return { gogPos: poseC.pos };
   }
@@ -1334,22 +1334,22 @@ export async function build(ctx) {
     // dua chip rasio HANYA beat 12, pop di kata "lima" 35,68, diam, urutan ikut tubuh
     const chipK = t >= 34.34 && t < 37.22 ? ss(seg(t, 35.68, 35.92)) * (1 - ss(seg(t, 37.02, 37.22))) : 0;
     chipDarat.material.opacity = chipK; chipDarat.visible = chipK > .01;
-    chipDarat.scale.set(.78, .78, 1);
-    chipDarat.position.set(xrTetangga.spleenPos.x - .52, xrTetangga.spleenPos.y + .16, xrTetangga.spleenPos.z + .22);
+    chipDarat.scale.set(.46, .46, 1);
+    chipDarat.position.set(xrTetangga.spleenPos.x - .36, xrTetangga.spleenPos.y - .28, xrTetangga.spleenPos.z + .10);
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
-    chipBajo.scale.set(.88, .88, 1);
-    chipBajo.position.set(xrWarga.spleenPos.x + .56, xrWarga.spleenPos.y + .16, xrWarga.spleenPos.z + .22);
-    leadDarat.set(chipDarat.position.clone().add(V(.30, -.04, 0)), xrTetangga.spleenPos, chipK);
-    leadBajo.set(chipBajo.position.clone().add(V(-.34, -.04, 0)), xrWarga.spleenPos, chipK);
+    chipBajo.scale.set(.52, .52, 1);
+    chipBajo.position.set(xrWarga.spleenPos.x - .40, xrWarga.spleenPos.y - .28, xrWarga.spleenPos.z + .10);
+    leadDarat.set(chipDarat.position.clone().add(V(.16, .10, 0)), xrTetangga.spleenPos.clone().add(V(-.06, -.14, 0)), chipK);
+    leadBajo.set(chipBajo.position.clone().add(V(.18, .10, 0)), xrWarga.spleenPos.clone().add(V(-.04, -.16, 0)), chipK);
     // chip O2 beat 15-16, bar naik sinkron aliran/memeras
     const o2K = (t >= 42.32 && t < 48.1) ? ss(seg(t, 43.24, 43.6)) * (1 - ss(seg(t, 47.85, 48.1))) : 0;
     chipO2sp.material.opacity = o2K; chipO2sp.visible = o2K > .01;
-    if (t < 45.06) { chipO2sp.scale.set(.62, .62, 1);
-      chipO2sp.position.set(xrWarga.spleenPos.x + .52, xrWarga.spleenPos.y + .14, xrWarga.spleenPos.z + .22);
+    if (t < 45.06) { chipO2sp.scale.set(.38, .38, 1);
+      chipO2sp.position.set(xrWarga.spleenPos.x + .34, xrWarga.spleenPos.y - .24, xrWarga.spleenPos.z + .10);
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
-    else { chipO2sp.scale.set(.62, .62, 1);
-      chipO2sp.position.set(xrAyah.spleenPos.x + .54, xrAyah.spleenPos.y + .16, xrAyah.spleenPos.z + .18);
+    else { chipO2sp.scale.set(.38, .38, 1);
+      chipO2sp.position.set(xrAyah.spleenPos.x + .36, xrAyah.spleenPos.y - .26, xrAyah.spleenPos.z + .10);
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrAyah.spleenPos, o2K); }
   }

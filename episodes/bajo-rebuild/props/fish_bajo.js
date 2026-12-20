@@ -22,7 +22,7 @@ const EYE = mat('#16141c', .3), WHITE = mat('#f2eee2', .7);
 
 // satu ikan kecil: badan pipih +X kepala, ekor berporos, sirip punggung+dada, mata
 function fish(spec) {
-  const { len, hgt, col, colB, tailCol, stripe, bands, longFin } = spec;
+  const { len, hgt, col, colB, tailCol, stripe, bands, longFin, bandCol } = spec;
   const g = new THREE.Group();
   const body = new THREE.Mesh(GEO.body, mat(col));
   body.scale.set(len, hgt, hgt * .42); body.castShadow = false; g.add(body);
@@ -30,12 +30,14 @@ function fish(spec) {
     belly.scale.set(len * .92, hgt * .72, hgt * .4); belly.position.y = -hgt * .3; g.add(belly); }
   if (stripe) { const st = new THREE.Mesh(GEO.body, mat(stripe));
     st.scale.set(len * .96, hgt * .3, hgt * .44); st.position.y = hgt * .18; g.add(st); }
-  if (bands) for (const bx of bands) { const b = new THREE.Mesh(new THREE.TorusGeometry(hgt * .52, hgt * .13, 8, 18), WHITE);
+  if (bands) for (const bx of bands) { const b = new THREE.Mesh(new THREE.TorusGeometry(hgt * .52, hgt * .13, 8, 18), bandCol ? mat(bandCol) : WHITE);
     b.position.x = bx * len; b.scale.set(1, 1, .45); b.rotation.y = Math.PI / 2; g.add(b); }
   const tailP = new THREE.Group(); tailP.position.x = -len * .48; g.add(tailP);
-  const tail = new THREE.Mesh(GEO.tail, mat(tailCol || col));
-  tail.scale.set(len * .42, hgt * 1.25, .035); tail.rotation.z = Math.PI / 2;
-  tail.position.x = -len * .2; tailP.add(tail);
+  for (const ts of [-1, 1]) { const tail = new THREE.Mesh(GEO.tail, mat(tailCol || col));
+    tail.scale.set(len * .40, hgt * .78, .030); tail.rotation.z = Math.PI / 2 + ts * .49;
+    tail.position.set(-len * .20, ts * hgt * .30, 0); tailP.add(tail); }
+  const ped = new THREE.Mesh(GEO.body, mat(col)); ped.scale.set(len * .22, hgt * .42, hgt * .30);
+  ped.position.x = -len * .46; g.add(ped);
   const dorsal = new THREE.Mesh(GEO.fin, mat(tailCol || col));
   dorsal.scale.set(len * (longFin ? .75 : .5), hgt * (longFin ? 1.5 : .62), .03);
   dorsal.position.set(-len * .05, hgt * (longFin ? .85 : .52), 0);
@@ -78,13 +80,13 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .15, hgt: .07, col: '#f07018', tailCol: '#f07018', bands: [.3, -.02, -.34] });
+    const f = fish({ len: .20, hgt: .085, col: '#d97436', tailCol: '#f07018', bands: [.3, -.02, -.34] });
     add(f, t => [2.42 + Math.sin(t * 1.1 + i * 3.1) * .3, -2.68 + Math.sin(t * 2.3 + i) * .09,
       1.5 + Math.cos(t * .9 + i * 3.1) * .2], 9);
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) {
-    const f = fish({ len: .17, hgt: .085, col: '#c8c4b8', tailCol: '#b8b4a8', bands: [.22, -.16], longFin: true });
+    const f = fish({ len: .19, hgt: .09, col: '#d8d4c8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#2a2733' });
     const bx = 2.78 + (i % 3) * .3, by = -2.42 - Math.floor(i / 3) * .22, bz = 2.1 + (i % 2) * .28;
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 5);
   }

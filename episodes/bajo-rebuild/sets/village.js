@@ -54,7 +54,20 @@ export function buildVillage(ctx) {
   // ── RUMAH PANGGUNG ──
   // papan ikon fungsi (tanpa teks): siluet cat di papan kecil tergantung eave
   function signBoard(kind, bg, fg) {
+    // loop3: ukuran/style papan beda per fungsi (tabel loop3_kampung §4)
+    const SZ = { glasses: [.46,.35], fish: [.42,.33], cup: [.54,.40], boat: [.44,.32], pot: [.41,.34],
+      net: [.47,.33], dome: [.40,.36], shirt: [.50,.37], coconut: [.52,.38] }[kind] || [.46,.35];
+    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#3a3f3a','#f7ecd8'], pot: ['#f0e8d4','#8a5a3a'],
+      net: ['#c8a878','#5e6e4a'], dome: ['#f0e8d4','#7a9a84'], coconut: ['#3a3f3a','#f7ecd8'] }[kind];
+    if (STYLE) { bg = STYLE[0]; fg = STYLE[1]; }
     const tex = canvasTex(256, 192, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h);
+      // serat kayu + pudar cat tangan (bukan vektor generik)
+      for (let i = 0; i < 26; i++) { c.strokeStyle = `rgba(80,54,28,${.05 + (i % 5) * .018})`; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(0, (i * 37) % h); c.lineTo(w, ((i * 37) % h) + ((i % 3) - 1) * 5); c.stroke(); }
+      for (let i = 0; i < 4; i++) { c.fillStyle = 'rgba(255,244,214,.14)';
+        c.beginPath(); c.ellipse((i * 71 + 40) % w, (i * 53 + 30) % h, 34, 15, i, 0, 7); c.fill(); }
+      if (kind === 'pot' || kind === 'coconut') { c.strokeStyle = 'rgba(40,26,16,.8)'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(w * .62, 0); c.lineTo(w * .58, h * .3); c.lineTo(w * .66, h * .52); c.stroke(); }
       c.strokeStyle = 'rgba(60,40,20,.55)'; c.lineWidth = 10; c.strokeRect(5, 5, w - 10, h - 10);
       c.fillStyle = fg; c.strokeStyle = fg; c.lineWidth = 13; c.lineCap = 'round';
       const cx = w / 2, cy = h / 2;
@@ -85,9 +98,10 @@ export function buildVillage(ctx) {
       else { c.beginPath(); c.arc(cx, cy + 6, 56, Math.PI * .08, Math.PI * 1.05); c.fill();
         c.fillStyle = bg; for (const [dx, dy] of [[-26, -6], [0, 8], [26, -6]]) { c.beginPath(); c.arc(cx + dx, cy + dy, 9, 0, 7); c.fill(); } } });
     const g2 = new THREE.Group();
-    const board = mesh(G.rbox(.62, .47, .04, .015), new THREE.MeshStandardMaterial({ map: tex, roughness: .85 }));
-    board.position.y = -.36; g2.add(board);
-    for (const dx of [-.16, .16]) g2.add(tube([[dx, 0, 0], [dx * .92, -.12, 0]], .007, M.rope()));
+    const board = mesh(G.rbox(SZ[0], SZ[1], .04, .015), new THREE.MeshStandardMaterial({ map: tex, roughness: .85 }));
+    board.position.y = -.14 - SZ[1] / 2; g2.add(board);
+    for (const dx of [-SZ[0] * .32, SZ[0] * .32]) { g2.add(tube([[dx, 0, 0], [dx * .94, -.14, 0]], .009, M.rope()));
+      const knot = mesh(new THREE.SphereGeometry(.014, 8, 6), M.rope()); knot.position.set(dx * .94, -.14, 0); g2.add(knot); }
     return g2;
   }
   function thatchM(hex, seed) {

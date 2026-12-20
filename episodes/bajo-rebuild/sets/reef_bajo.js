@@ -39,7 +39,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(7, 5);
+  sandTex.repeat.set(5, 4);
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
@@ -80,7 +80,7 @@ export function buildReef(ctx) {
       o.position.copy(br.a); o.quaternion.setFromUnitVectors(up, d.normalize());
       o.scale.set(br.rad, len, br.rad); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); });
     inst.receiveShadow = true; g.add(inst);
-    const tipInst = new THREE.InstancedMesh(new THREE.SphereGeometry(.028, 8, 6), matte('#ecd9a0', .8), tips.length);
+    const tipInst = new THREE.InstancedMesh(new THREE.SphereGeometry(.016, 8, 6), matte('#ecd9a0', .8), tips.length);
     tips.forEach((p, i) => { o.position.copy(p); o.quaternion.identity(); o.scale.setScalar(.8 + (i % 5) * .16);
       o.updateMatrix(); tipInst.setMatrixAt(i, o.matrix); });
     g.add(tipInst); }
@@ -88,10 +88,10 @@ export function buildReef(ctx) {
   // ── meja Acropora hyacinthus x3 ──
   for (const [x, z, r, ry] of [[-3.35, .35, .95, .4], [3.45, .15, 1.05, 1.2], [-.4, -1.55, .8, 2.1]]) {
     const stem = mesh(new THREE.CylinderGeometry(.13, .2, .62, 10), matte('#6e5a3e'), x, -2.9, z);
-    const top = mesh(new THREE.CylinderGeometry(r, r * .82, .13, 22), matte('#71804a', .9), x, -2.56, z);
+    const top = mesh(new THREE.CylinderGeometry(r, r * .80, .09, 17), matte('#71804a', .9), x, -2.56, z);
     top.scale.z = .78; top.rotation.y = ry; stem.rotation.z = .06;
-    const rim = mesh(new THREE.TorusGeometry(r * .96, .035, 7, 26), matte('#dcc894', .85), x, -2.52, z);
-    rim.rotation.x = Math.PI / 2; rim.scale.y = .78; rim.rotation.z = ry; }
+    const rim = mesh(new THREE.CylinderGeometry(r * .99, r * .86, .05, 17), matte('#8a9a58', .9), x, -2.50, z);
+    rim.scale.z = .72; rim.rotation.y = ry + .4; }
 
   // ── boulder Porites + brain Platygyra (satu hero celah ayah beat 5) ──
   const brainTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#6f8f5c'; c.fillRect(0, 0, w, h);
@@ -101,10 +101,10 @@ export function buildReef(ctx) {
     c.strokeStyle = 'rgba(190,198,168,.5)'; c.lineWidth = 2;
     for (let i = 0; i < 26; i++) { c.beginPath(); const y0 = rnd() * h;
       for (let x = 0; x <= w; x += 14) c.lineTo(x, y0 + Math.sin(x * .07 + i * 2.2) * 13 + 5); c.stroke(); } }, { repeat: true });
-  brainTex.repeat.set(2.4, 1.6);
+  brainTex.repeat.set(1.6, 1.1);
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
-  const brainHero = mesh(new THREE.SphereGeometry(.62, 26, 18), brainMat, -1.32, -2.42, 2.72);
-  brainHero.scale.set(1, .98, .92);                       // puncak ≈ y -1,82 kontak tangan ayah
+  const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
+  brainHero.scale.set(1.15, 1.0, .95);                       // puncak ≈ y -1,82 kontak tangan ayah
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
@@ -124,9 +124,9 @@ export function buildReef(ctx) {
   const anemone = new THREE.Group(); anemone.position.set(2.42, -3.08, 1.42); g.add(anemone);
   { const disc = new THREE.Mesh(new THREE.CylinderGeometry(.34, .4, .2, 20), matte('#7c448c', .85));
     disc.position.y = .1; disc.receiveShadow = true; anemone.add(disc);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.016, .026, .24, 6), matte('#b47cc4', .8), 110);
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.016, .026, .24, 6), matte('#b47cc4', .8), 140);
     const o = new THREE.Object3D();
-    for (let i = 0; i < 110; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .3;
+    for (let i = 0; i < 140; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .3;
       o.position.set(Math.cos(a) * r, .3, Math.sin(a) * r);
       o.rotation.set(Math.sin(a) * r * 1.4, 0, -Math.cos(a) * r * 1.4);
       o.scale.setScalar(.75 + rnd() * .6); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); }
@@ -192,21 +192,21 @@ export function buildReef(ctx) {
 
   // ── loop2 pasir foreground wide: gundukan, petak lamun rendah, rubble besar,
   // cangkang/bintang, cabang karang mati di tepi bawah frame (bukan lane aktor) ──
-  for (const [x, z, r] of [[-2.2, 4.9, 1.15], [.4, 5.35, 1.35], [2.6, 4.85, 1.05], [-.9, 4.35, .8], [1.7, 4.3, .72]]) {
+  for (const [x, z, r] of [[-3.2, 4.9, 1.0], [3.2, 4.85, .95], [-1.6, 5.35, .8], [1.8, 5.3, .75]]) {
     const geo = new THREE.SphereGeometry(r, 26, 16), pp = geo.attributes.position;
     for (let i = 0; i < pp.count; i++) { const px = pp.getX(i), py = pp.getY(i), pz = pp.getZ(i);
       const n = 1 + Math.sin(px * 9.1 + z * 3) * .10 + Math.sin(py * 13.7 + px * 5.3) * .07 + Math.sin(pz * 11.3 + x) * .08;
       pp.setXYZ(i, px * n, py * n, pz * n); }
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
-    mound.scale.set(1.45, .22, .85); mound.rotation.y = x * .7; }
+    mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
   { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#c8ae7e', .95), 130);
     const o = new THREE.Object3D();
     for (let i = 0; i < 130; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3;
       o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       o.scale.set(.7 + rnd() * 2.1, .45 + rnd() * .8, .7 + rnd() * 1.5); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
     fgRub.receiveShadow = true; g.add(fgRub); }
-  grass(210, '#3c6e44', .95, .30, .62,
+  grass(210, '#3c6e44', .95, .20, .42,
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
@@ -216,7 +216,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
-  grass(160, '#35683e', 1.15, .38, .72,
+  grass(160, '#35683e', 1.15, .24, .46,
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
   for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
