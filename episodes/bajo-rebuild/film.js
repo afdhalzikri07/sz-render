@@ -122,9 +122,9 @@ export async function build(ctx) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.9, 10), new THREE.MeshStandardMaterial({ color: '#5e4226', roughness: .9 }));
     post.position.set(-4.85, DECK + .82, -3.55); post.castShadow = true; ctx.scene.add(post);
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
-    board.position.set(-4.85, DECK + 1.44, -3.55); board.rotation.y = .16; board.scale.set(1.26, 1.26, 1); board.castShadow = true; ctx.scene.add(board); // loop10 papan utuh
+    board.position.set(-4.85, DECK + 1.28, -3.55); board.rotation.y = .16; board.scale.set(1.18, 1.18, 1); board.castShadow = true; ctx.scene.add(board); // loop10 papan utuh
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
-    face.position.set(-4.85 - Math.sin(.16) * .04, DECK + 1.44, -3.55 + Math.cos(.16) * .04); face.rotation.y = .16; face.scale.set(1.26, 1.26, 1); ctx.scene.add(face); }
+    face.position.set(-4.85 - Math.sin(.16) * .04, DECK + 1.28, -3.55 + Math.cos(.16) * .04); face.rotation.y = .16; face.scale.set(1.18, 1.18, 1); ctx.scene.add(face); }
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
@@ -142,12 +142,10 @@ export async function build(ctx) {
     d.scale.set(1, .55, .4); d.visible = false; d.renderOrder = 28; ctx.scene.add(d); return d; });
   const tas = peti(ctx, .44); tas.position.set(1.18, DECK + .04, -3.55); tas.rotation.y = -.4; ctx.scene.add(tas);
   const fgCrates = new THREE.Group(); // loop8 foreground dermaga beat12 tepi kiri/kanan
-  { const c1 = peti(ctx, .78); c1.position.set(-1.38, DECK + .02, -1.72); c1.rotation.y = .35; fgCrates.add(c1);
-    const c2 = peti(ctx, .68); c2.position.set(1.42, DECK + .02, -1.82); c2.rotation.y = -.3; fgCrates.add(c2);
-    const c3 = peti(ctx, .54); c3.position.set(-1.24, DECK + .78, -1.80); c3.rotation.y = -.18; fgCrates.add(c3);
-    const c4 = peti(ctx, .58); c4.position.set(.18, DECK + .02, -1.62); c4.rotation.y = .14; fgCrates.add(c4);
-    const bk = keranjang(ctx, .44, 'sore'); bk.position.set(1.02, DECK + .02, -1.58); bk.rotation.y = .5; fgCrates.add(bk);
-    const bk2 = keranjang(ctx, .38, 'pagi'); bk2.position.set(-.62, DECK + .02, -1.55); bk2.rotation.y = -.4; fgCrates.add(bk2); // loop10 foreground bawah bertekstur+sat
+  { const c1 = peti(ctx, .60); c1.position.set(-1.52, DECK + .02, -1.38); c1.rotation.y = .35; fgCrates.add(c1);
+    const c2 = peti(ctx, .54); c2.position.set(1.55, DECK + .02, -1.45); c2.rotation.y = -.3; fgCrates.add(c2);
+    const bk = keranjang(ctx, .42, 'sore'); bk.position.set(1.08, DECK + .02, -1.32); bk.rotation.y = .5; fgCrates.add(bk);
+    const bk2 = keranjang(ctx, .38, 'pagi'); bk2.position.set(-1.02, DECK + .02, -1.30); bk2.rotation.y = -.4; fgCrates.add(bk2); // loop10fix foreground bawah, chip utuh di atasnya
     const coil = new THREE.Mesh(new THREE.TorusGeometry(.21, .07, 8, 22), new THREE.MeshStandardMaterial({ color: '#6a6248', roughness: .95 }));
     coil.rotation.x = Math.PI / 2; coil.scale.y = .55; coil.position.set(-1.15, DECK + .06, -2.05); fgCrates.add(coil);
     fgCrates.visible = false; ctx.scene.add(fgCrates); }
@@ -1165,7 +1163,7 @@ export async function build(ctx) {
       const pp = peneliti.S && peneliti.S.pos ? peneliti.S.pos : V(3.6, DECK, -2.95);
       const carryPos = V(pp.x - .38, DECK + .48, pp.z + .30);
       scan.group.position.copy(carryPos).lerp(V(.72, DECK + .554, -3.86), settle);
-      scan.group.rotation.set(0, lerp(2.2, .12, settle), (1 - settle) * .14);
+      scan.group.rotation.set(0, lerp(1.05, .12, settle), (1 - settle) * .14); // loop10fix layar scanner ke kamera Kal10
     } else { scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.set(0, .12, 0); }
     scan.group.updateMatrixWorld(true);
     // probe: tangan R beat11, tangan L rendah beat12, holster selain itu
@@ -1368,7 +1366,7 @@ export async function build(ctx) {
     const chipK13 = t >= 37.22 && t < 39.54 ? ss(seg(t, 37.45, 37.7)) * (1 - ss(seg(t, 39.25, 39.54))) : 0; // loop10 chip skala Kal13
     chipDarat.material.opacity = Math.max(chipK, chipK13); chipDarat.visible = Math.max(chipK, chipK13) > .01;
     chipDarat.scale.set(.60, .60, 1);
-    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + .62, xrTetangga.spleenPos.y - .34, xrTetangga.spleenPos.z + .55);
+    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + .48, xrTetangga.spleenPos.y - .18, xrTetangga.spleenPos.z + .85);
     else chipDarat.position.set(-.335, 1.66, -2.60); // loop8 utuh dalam frame, baseline sejajar, keluar peti
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.60, .60, 1);
@@ -1434,16 +1432,16 @@ export async function build(ctx) {
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
-      P.sat += .10 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
-        + .16 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .22 * env(t, 14.38, 14.8, 16.5, 16.86)
+      P.sat += .22 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
+        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .22 * env(t, 14.38, 14.8, 16.5, 16.86)
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06); // loop10 sat: Kal5 turun, Kal12/Kal14/Kal15 naik dari lantai/mepet
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .09 * env(t, 8.72, 9.2, 11.4, 11.7) + .27 * env(t, 16.86, 17.3, 19.1, 19.42); // loop10 Kal6 bright turun
-      P.contrast -= .19 * env(t, 8.72, 9.2, 11.4, 11.7) + .34 * env(t, 30.66, 31.1, 34.0, 34.34)
-        + .14 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
+      P.contrast -= .19 * env(t, 8.72, 9.2, 11.4, 11.7) + .43 * env(t, 30.66, 31.1, 34.0, 34.34)
+        + .19 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
       P.contrast += .30 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9); // loop10 Kal5 kontras jaga, Kal1 mepet naik
-      P.expo += .62 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .18 * env(t, 34.34, 34.7, 36.9, 37.22); // loop10 Kal12 terang+sat pulih, chip krem utuh
+      P.expo += .72 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .25 * env(t, 34.34, 34.7, 36.9, 37.22); // loop10 Kal12 terang+sat pulih, chip krem utuh
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.expo += .22 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik

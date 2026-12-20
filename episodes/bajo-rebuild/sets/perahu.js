@@ -450,13 +450,14 @@ export function buildPerahu(ctx, { sea } = {}) {
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
     splash.position.set(-.42, 0, 2.57); fgAir.add(splash); // kompensasi geser fgAir
     // loop10 jetty diagonal foreground bawah frame0/Kal17: papan bercelah+tiang+tali, bukan air polos
-    for (const sg of [-1, 1]) { const jet = new THREE.Group(); jet.position.set(sg * 2.55, .02, 4.85); jet.rotation.y = sg * -.52; fgAir.add(jet);
-      for (let i = 0; i < 6; i++) { const pl = bx(2.3, .055, .30, i % 2 ? woodMid : woodDark, .01);
-        pl.position.set(0, .10 + (i % 3) * .012, -1.05 + i * .42); pl.rotation.y = (i % 2 ? .03 : -.025); jet.add(pl); }
-      for (const px of [-1.0, .95]) { const post2 = put(cyl(.055, .07, .85, woodDark, 9), px, -.18, .85); jet.add(post2); }
+    { const jet = new THREE.Group(); jet.position.set(-1.72, -.02, 5.35); jet.rotation.y = .58; fgAir.add(jet); // loop10fix jetty kiri saja: bawah frame0/Kal17, Kal2 bersih
+      for (let i = 0; i < 7; i++) { const pl = bx(2.5, .055, .24, i % 2 ? woodMid : woodDark, .01);
+        pl.position.set(0, .06 + (i % 3) * .012, -1.15 + i * .38); pl.rotation.y = (i % 2 ? .03 : -.025); jet.add(pl); }
+      for (const px of [-1.05, 1.0]) { const post2 = put(cyl(.055, .07, .85, woodDark, 9), px, -.22, .9); jet.add(post2); }
       const coil2 = new THREE.Mesh(new THREE.TorusGeometry(.24, .075, 8, 22), ropeM);
-      coil2.rotation.x = Math.PI / 2; coil2.scale.y = .55; coil2.position.set(sg * -.55, .17, .55); jet.add(coil2);
-      const bk3 = keranjang(ctx, .40, sg < 0 ? 'pagi' : 'sore'); bk3.position.set(sg * .62, .13, .72); jet.add(bk3); }
+      coil2.rotation.x = Math.PI / 2; coil2.scale.y = .55; coil2.position.set(-.55, .13, .6); jet.add(coil2);
+      const bk3 = keranjang(ctx, .40, 'pagi'); bk3.position.set(.68, .09, .78); jet.add(bk3);
+      const bk4 = keranjang(ctx, .34, 'sore'); bk4.position.set(-1.0, .09, -.55); jet.add(bk4); }
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
     fgMats.push({ m: dropM, o: .92, splash: true });
     let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;
