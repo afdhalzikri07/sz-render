@@ -407,7 +407,7 @@ export async function build(ctx) {
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
     // tilt naik split-level, whip-tilt 19,42, detail bidik. Tanpa lompatan.
     [8.72, segCam([[8.72, -.60, 1.42, 4.90, .46, .92, 1.72, 52],
-                [8.95, -.28, 1.05, 5.95, .18, -.15, 2.75, 52],
+                [8.95, -.28, .85, 5.95, .18, -.60, 2.75, 52],
                 [9.52, -.10, .52, 6.50, .20, -.98, 2.85, 52],
                 [10.44, -.02, .02, 6.65, .18, -1.38, 2.90, 52],
                 [11.22, -.12, -.40, 6.85, .05, -1.55, 2.92, 52], // loop8 kamera ikut anak: nol frame kosong
@@ -641,13 +641,13 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.34, .12, .04], 1.38, .38 + pullEnv * .22, { pitch: .12 + pullEnv * .18 }); // loop6 kepala tidak bertumpuk
+      Sf = seat(ayah, [.22, .12, 0], 1.38, .38 + pullEnv * .22, { pitch: .12 + pullEnv * .18 }); // loop6 kepala tidak bertumpuk
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.64, .12, .12], 2.30, .10 + pullEnv * .12, { pitch: .05 + pullEnv * .10, tilt: pullEnv * .26 }, 'anak'); // loop8 anak bebas oklusi
+      Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .12, { pitch: .05 + pullEnv * .10, tilt: pullEnv * .26 }, 'anak'); // loop8 anak bebas oklusi
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
-      const hold = dp(.36, 1.04 + Math.sin(t * 2.1) * .012, .48);
+      const hold = dp(.30, 1.04 + Math.sin(t * 2.1) * .012, .44);
       const u = ss(seg(t, 6.52, 6.84));
       gogPos = hold.clone().lerp(poseC.pos, u);
       gogQuat = holdQuat.clone().slerp(poseC.quat, u);
@@ -713,8 +713,8 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 48.55; gogOn = ayahOn; // loop8 dua tangan rail terlihat sebelum badan naik
-      fishPos = pathPt([[48.55, dp(-.58, .34, 1.14)], [49.22, dp(-.48, .78, 1.08)], [49.54, dp(-.34, 1.08, .94)], [49.88, dp(-.22, 1.10, .84)],
-        [50.22, dp(-.16, .92, .55)], [50.58, dp(.10, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop8 ikan tinggi dekat kamera
+      fishPos = pathPt([[48.82, dp(-.58, .30, 1.08)], [49.22, dp(-.50, .66, 1.02)], [49.54, dp(-.36, 1.04, .90)], [49.88, dp(-.25, 1.05, .80)],
+        [50.22, dp(-.08, .96, .66)], [50.58, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop8 ikan tinggi dekat kamera
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
       Sf.hands = { L: mixH(mixH(gripH(railF), gripH(fishGrip), ss(seg(t, 50.08, 50.30))), barH(spearShaftPt, spearDir), ss(seg(t, 50.76, 51.00))), // loop8 dua tangan rail ditahan lebih lama
@@ -877,8 +877,8 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .025; spearGrip.y += recoil * .03;
-    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .04, 0)), fYaw, fLean - recoil * .40 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .03; spearGrip.y += recoil * .03;
+    const Sf = swim(fPos.clone().add(V(-recoil * .03, recoil * .03, 0)), fYaw, fLean - recoil * .30 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
