@@ -411,11 +411,11 @@ export async function build(ctx) {
                 [15.54, -1.85, -.45, 9.70, -.22, -1.48, 2.85, 52],
                 [16.40, -2.25, -.55, 10.20, -.08, -1.45, 2.85, 52],
                 [16.86, -1.45, -.85, 8.60, -.02, -1.25, 2.95, 52],
-                [17.90, .05, -.05, 7.60, .12, -.72, 2.90, 52],
-                [19.42, .35, .30, 6.90, .25, -.18, 2.85, 52],
-                [19.92, -1.75, -.92, 7.20, -.05, -1.45, 2.92, 50],
-                [20.98, -1.65, -1.02, 6.60, .02, -1.22, 2.95, 50],
-                [22.28, -1.50, -1.10, 6.75, .05, -1.22, 2.95, 50]])],
+                [17.90, .05, -.05, 7.60, .12, -.55, 2.90, 52],
+                [19.42, .35, .30, 6.90, .25, .02, 2.85, 52],
+                [19.92, -1.75, -.92, 7.20, .10, -1.45, 2.92, 50],
+                [20.98, -1.65, -1.02, 6.60, .18, -1.22, 2.95, 50],
+                [22.28, -1.50, -1.10, 6.75, .18, -1.22, 2.95, 50]])],
     [22.28, segCam([[22.28, .10, 1.32, 5.50, .66, .72, 1.70, 52],
                 [23.70, .26, 1.30, 5.30, .68, .76, 1.70, 52],
                 [24.74, .52, 1.34, 5.50, .55, 1.00, 1.72, 52]])],
@@ -427,7 +427,7 @@ export async function build(ctx) {
                 [27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52]])],
     [27.40, segCam([[27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52],
                 [27.90, -1.55, 2.05, 2.15, -1.20, 1.50, -2.80, 53],
-                [28.48, 1.95, 2.52, -.50, .52, 1.96, -3.86, 50],
+                [28.48, .05, 2.48, -.30, .68, 1.96, -3.86, 50],
                 [29.54, .75, 2.42, .55, .48, 1.96, -3.80, 52],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])],
     [30.66, segCam([[30.66, -.05, 2.46, 3.30, .30, 1.94, -3.80, 56],
@@ -444,8 +444,8 @@ export async function build(ctx) {
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
     [42.32, segCam([[42.32, -.24, 2.22, -.35, -.70, 2.06, -3.52, 50],
-                [43.74, -.32, 2.18, -.72, -.72, 2.04, -3.52, 49],
-                [45.06, -.36, 2.20, -.90, -.74, 2.04, -3.52, 49]])],
+                [43.74, -.32, 2.20, -.22, -.72, 2.04, -3.52, 49],
+                [45.06, -.36, 2.22, -.42, -.74, 2.04, -3.52, 49]])],
     [45.06, segCam([[45.06, 3.65, 1.75, 2.85, .80, .68, -.80, 51],
                 [46.42, 3.45, 1.68, 2.55, .85, .66, -.78, 50],
                 [47.20, 3.15, 1.60, 2.25, .95, .72, -.72, 50],
@@ -694,7 +694,7 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .095;
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24);
-      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.85, 50.35, 50.6, 50.9) * .21, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .32 - env(t, 50.22, 50.58, 50.9, 51.06) * .14,
+      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.85, 50.35, 50.6, 50.9) * .16, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .26 - env(t, 50.22, 50.58, 50.9, 51.06) * .14,
         hipY: lerp(.53, .40, Math.min(1, climb)), lean: lerp(.50, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .10, head: { pitch: .14, tilt: rollK * .035 },
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
@@ -737,7 +737,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.03, 1.16 + Math.sin(t * 2.0) * .012, .52), Math.min(1, u));
+      gogPos = pose.pos.clone().lerp(dp(.04, 1.10 + Math.sin(t * 2.0) * .012, .48), Math.min(1, u));
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .14; // arc angkat ke atas-depan wajah loop7
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -833,7 +833,7 @@ export async function build(ctx) {
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, .32], [9.60, .88], [10.44, 1.24], [11.22, 1.22], [14.38, 1.00], [16.86, .98],
-      [17.90, .94], [18.60, .88], [19.42, 1.00], [22.28, 1.02]], t); // anak diagonal ditahan tembus permukaan loop7
+      [17.90, .92], [18.60, .84], [19.42, 1.00], [22.28, 1.02]], t); // anak diagonal ditahan tembus permukaan loop7
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
@@ -863,14 +863,14 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.16 * env(t, 20.20, 20.62, 20.95, 21.15) + .14 * thrustK); }
+      .addScaledVector(spearDir, -.16 * env(t, 20.20, 20.62, 20.95, 21.15) + .10 * thrustK); }
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .05; spearGrip.y += recoil * .03;
-    const Sf = swim(fPos.clone().add(V(-recoil * .08, recoil * .03, 0)), fYaw, fLean - recoil * .34 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .03; spearGrip.y += recoil * .03;
+    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .03, 0)), fYaw, fLean - recoil * .34 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
@@ -883,7 +883,7 @@ export async function build(ctx) {
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
     const anakRail = t < 9.05 || (t >= 18.62 && t < 18.70);
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.2 : t >= 19.42 ? 3.8 : 3.4,
-      t >= 16.86 ? .46 : .26, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15);
+      t >= 16.86 ? .42 : .26, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15);
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .20), 'open'), ss(seg(t, 9.15, 9.55))); // stroke duck-dive terlihat
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
