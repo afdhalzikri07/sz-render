@@ -633,7 +633,7 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.21, .12, 0], 1.38, .40 + pullEnv * .22, { pitch: .12 + pullEnv * .18 }); // loop6 kepala tidak bertumpuk
+      Sf = seat(ayah, [.21, .12, 0], 1.38, .38 + pullEnv * .22, { pitch: .12 + pullEnv * .18 }); // loop6 kepala tidak bertumpuk
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
       Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .12, { pitch: .05 + pullEnv * .10, tilt: pullEnv * .26 }, 'anak');
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
@@ -827,8 +827,8 @@ export async function build(ctx) {
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
     const cPos = path([[8.72, V(.42, -.78, 2.72)], [9.60, V(.42, -.88, 2.78)],
       [10.44, V(.40, -1.50, 2.92)], [11.22, V(.42, -1.86, 2.98)], [11.7, V(.48, -1.90, 3.00)],
-      [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.38, 2.95)],
-      [18.60, V(.48, -.74, 2.82)], [18.85, V(.50, -.72, 2.84)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // duck-dive + tembus diagonal
+      [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
+      [18.60, V(.48, -.66, 2.82)], [18.85, V(.50, -.66, 2.84)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // duck-dive + tembus diagonal
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
@@ -863,7 +863,7 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.16 * env(t, 20.20, 20.62, 20.95, 21.15) + .17 * thrustK); }
+      .addScaledVector(spearDir, -.13 * env(t, 20.20, 20.62, 20.95, 21.15) + .12 * thrustK); }
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
@@ -880,7 +880,7 @@ export async function build(ctx) {
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
-    const anakRail = t < 9.32 || (t >= 18.45 && t < 18.83);
+    const anakRail = t < 9.32 || (t >= 18.62 && t < 18.83);
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.2 : t >= 19.42 ? 3.8 : 3.4,
       t >= 16.86 ? .40 : .26, 1.1, t >= 16.86 && t < 19.42 ? -.48 : t >= 19.42 ? -.35 : .15);
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
