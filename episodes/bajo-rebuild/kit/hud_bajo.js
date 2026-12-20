@@ -9,7 +9,7 @@ export function makeHudChip(ctx) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.44, .124), mat);
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.66, .186), mat); // loop5: tag kedalaman terbaca
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
   const tick = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6),
@@ -41,7 +41,7 @@ export function makeHudChip(ctx) {
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const len = Math.min(.14, Math.max(.02, _d.length())); // tick maks 0,14 m
+      const len = Math.min(.55, Math.max(.02, _d.length())); // tick ke tali jangkar
       tick.position.copy(_a).addScaledVector(_d.clone().normalize(), len / 2);
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());

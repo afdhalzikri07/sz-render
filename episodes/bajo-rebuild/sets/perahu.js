@@ -413,6 +413,22 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (let i = 0; i < 8; i++) { const p = mesh(new THREE.CircleGeometry(.42 + rnd() * .35, 18), i % 2 ? patchM : patchM2, false);
       p.rotation.x = -Math.PI / 2; p.scale.set(1.6, .6, 1);
       p.position.set(-2.7 + i * .75 + (rnd() - .5) * .3, .02, 3.55 + (rnd() - .5) * .4); p.renderOrder = 2; fgAir.add(p); } }
+  { // loop5: strip foreground terdekat (z 4,0-4,9) isi tepi bawah frame
+    let sd5 = 991; const r5 = () => (sd5 = (sd5 * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const laceM = new THREE.MeshBasicMaterial({ map: laceTex, color: '#f2faf2', transparent: true, opacity: .62, depthWrite: false });
+    const darkM5 = new THREE.MeshBasicMaterial({ color: '#0c2e38', transparent: true, opacity: .78, depthWrite: false });
+    const weedM5 = new THREE.MeshBasicMaterial({ color: '#14503e', transparent: true, opacity: .72, depthWrite: false });
+    fgMats.push({ m: laceM, o: .62, pagi: [.95, .98, .95], sore: [1, .92, .78] }, { m: darkM5, o: .78, soreO: .94 });
+    for (let i = 0; i < 26; i++) { const arc = mesh(new THREE.PlaneGeometry(1.2 + r5() * 1.1, .6 + r5() * .5), i % 3 ? laceM : darkM5, false);
+      arc.rotation.set(-Math.PI / 2, 0, r5() * 6.28);
+      arc.position.set(-3.4 + i * .28 + (r5() - .5) * .3, .034, 4.05 + (i % 3) * .42 + (r5() - .5) * .25);
+      arc.renderOrder = 4; fgAir.add(arc); crests.push({ o: arc, ph: r5() * 6.28, x: arc.position.x }); }
+    for (let i = 0; i < 14; i++) { const p5 = mesh(new THREE.CircleGeometry(.5 + r5() * .45, 18), i % 2 ? darkM5 : weedM5, false);
+      p5.rotation.x = -Math.PI / 2; p5.scale.set(1.7, .62, 1);
+      p5.position.set(-3.3 + i * .52 + (r5() - .5) * .3, .022, 4.25 + (i % 2) * .55); p5.renderOrder = 2; fgAir.add(p5); }
+    for (const [x, z] of [[-3.1, 4.35], [3.15, 4.3], [-2.2, 4.8], [2.3, 4.85]]) {
+      const rock = mesh(new THREE.SphereGeometry(.34, 12, 8), M.matte('#4e5a52', .95));
+      rock.scale.set(1.5, .42, 1); rock.position.set(x, .01, z); fgAir.add(rock); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
     splash.position.set(-.42, 0, 1.22); fgAir.add(splash);
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });

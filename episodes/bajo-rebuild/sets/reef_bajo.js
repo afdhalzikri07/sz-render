@@ -102,7 +102,7 @@ export function buildReef(ctx) {
     under.scale.z = .75; }
 
   // ── boulder Porites + brain Platygyra (satu hero celah ayah beat 5) ──
-  const brainTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#7a7a4e'; c.fillRect(0, 0, w, h);
+  const brainTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#5e6242'; c.fillRect(0, 0, w, h);
     // alur meander acak Platygyra (bukan grid semangka): random-walk ridge krem + lembah gelap
     for (let i = 0; i < 34; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28;
       for (const [lw, col, off] of [[7, 'rgba(52,58,34,.85)', 3], [4, 'rgba(216,204,160,.9)', 0]]) {
@@ -115,7 +115,7 @@ export function buildReef(ctx) {
   brainTex.repeat.set(1.6, 1.1);
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.15, .86, .95); brainHero.position.y = -2.25; // puncak tetap ≈ -1,82, badan pipih bukan bola
+  brainHero.scale.set(1.45, .60, 1.08); brainHero.position.y = -2.12; // kubah lebar pipih, puncak ≈ -1,82 kontak tangan
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
@@ -255,9 +255,9 @@ export function buildReef(ctx) {
       geo.computeVertexNormals();
       const b = mesh(geo, matte(col, .97), x, y + rnd() * .22, z + (rnd() - .5) * .8);
       b.scale.set(1.35, .24, .8); b.rotation.y = rnd() * 3; }
-  for (let i = 0; i < 26; i++) { const x = -11 + i * .88 + (rnd() - .5) * .5;   // siluet kepala karang gerigi
-    const cone = mesh(new THREE.ConeGeometry(.28 + rnd() * .4, .7 + rnd() * 1.1, 7), matte(i % 2 ? '#1a4e58' : '#245e66', .97),
-      x, -2.55 + rnd() * .5, -5.6 - rnd() * 1.6);
+  for (let i = 0; i < 40; i++) { const x = -11 + i * .56 + (rnd() - .5) * .4;   // siluet kepala karang gerigi rapat
+    const cone = mesh(new THREE.ConeGeometry(.34 + rnd() * .5, 1.1 + rnd() * 1.6, 7), matte(i % 2 ? '#1a4e58' : '#245e66', .97),
+      x, -2.25 + rnd() * .55, -5.4 - rnd() * 1.6);
     cone.rotation.set((rnd() - .5) * .5, rnd() * 3, (rnd() - .5) * .6); cone.scale.z = .6; }
   // loop2 dinding teal: BUKAN bidang datar. Dua lapis siluet punggungan
   // ber-alpha tak rata (atas di bawah permukaan, tidak memotong langit/perahu),
