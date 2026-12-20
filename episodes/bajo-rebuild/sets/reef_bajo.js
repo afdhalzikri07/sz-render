@@ -262,7 +262,7 @@ export function buildReef(ctx) {
   { // siluet kepala karang horizon 1 InstancedMesh (bukan 40 cone terpisah)
     const heads = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), matte('#ffffff', .97), 44);
     const o = new THREE.Object3D(), hc = new THREE.Color();
-    for (let i = 0; i < 44; i++) { const hgt = (.85 + rnd() * 1.15) * (1 - Math.abs(i - 21.5) / 34); // loop8 piramida horizon
+    for (let i = 0; i < 44; i++) { const hgt = (.55 + rnd() * .80) * (1 - Math.abs(i - 21.5) / 38); // loop9 kepala karang horizon rendah, bukan piramida gunung
       o.position.set(-11.5 + i * .53 + (rnd() - .5) * .38, -1.78 + hgt / 2 + (rnd() - .5) * .16, -5.2 - rnd() * 1.8);
       o.scale.set(.55 + rnd() * .85, hgt, .4 + rnd() * .4);
       o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);
@@ -332,6 +332,12 @@ export function buildReef(ctx) {
   // loop8 boulder foreground tepi bawah Kal6 (siluet dekat kamera, bukan lane)
   for (const [x, z, r] of [[-2.3, 4.75, .52], [.1, 5.05, .46], [2.35, 4.7, .55]]) {
     const b8 = mesh(new THREE.SphereGeometry(r, 20, 14), brainMat, x, -3.08, z); b8.scale.set(1.35, .62, 1); }
+  // loop9 foreground reef terbaca Kal5/6: table+brain+anemone siluet tepi bawah
+  for (const [x, z, r] of [[-2.9, 4.35, .85], [2.95, 4.4, .9]]) {
+    const tb = mesh(new THREE.CylinderGeometry(r, r * .72, .16, 22), matte('#8a7a5e', .95), x, -2.72, z); tb.scale.z = .72;
+    const st = mesh(new THREE.CylinderGeometry(.16, .26, .42, 12), matte('#6e5e48', .95), x, -2.98, z); }
+  { const an2 = mesh(new THREE.SphereGeometry(.42, 18, 12), matte('#a87a96', .85), -1.55, -2.95, 4.55); an2.scale.set(1.25, .55, 1);
+    const br2 = mesh(new THREE.SphereGeometry(.48, 20, 14), brainMat, 1.65, -2.98, 4.6); br2.scale.set(1.35, .6, 1); }
   const brainTop = V(-1.28, -1.82, 2.72);
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;

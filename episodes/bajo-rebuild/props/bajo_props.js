@@ -251,10 +251,10 @@ function hudPlate(tex) {
 export function chipRasio(ctx, label, angka, col, big) {
   const tex = canvasTex(640, 218, (c, w, h) => { c.clearRect(0, 0, w, h);
     c.beginPath(); c.roundRect(6, 22, w - 12, h - 44, 12);
-    c.fillStyle = 'rgba(22,30,36,.94)'; c.fill();
-    c.lineWidth = 6; c.strokeStyle = col; c.stroke();
-    c.fillStyle = col; c.fillRect(6, 22, 22, h - 44);
-    c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = 'rgba(255,244,214,.97)'; c.fill(); // loop9 pelat krem: bukan slate dek
+    c.lineWidth = 10; c.strokeStyle = col; c.stroke();
+    c.fillStyle = col; c.fillRect(6, 22, 26, h - 44);
+    c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '700 92px CapFont, sans-serif';
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
@@ -266,9 +266,9 @@ export function chipO2(ctx) {
   let lastK = -1; const draw = k => { if (Math.abs(k - lastK) < .01) return; lastK = k; const c = cv.getContext('2d');
     c.clearRect(0, 0, 640, 218);
     c.beginPath(); c.roundRect(6, 22, 628, 174, 12);
-    c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();
-    c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
-    c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = 'rgba(255,244,214,.95)'; c.fill(); // loop9 O2 krem terbaca
+    c.lineWidth = 8; c.strokeStyle = '#a8544a'; c.stroke();
+    c.fillStyle = '#7e1a28'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '700 118px CapFont, sans-serif'; c.fillText('O₂', 320, 92);
     c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(120, 158, 400, 7);
     c.fillStyle = '#a8544a'; c.fillRect(120, 158, 400 * Math.min(1, Math.max(0, k)), 7);

@@ -55,9 +55,9 @@ export function buildVillage(ctx) {
   // papan ikon fungsi (tanpa teks): siluet cat di papan kecil tergantung eave
   function signBoard(kind, bg, fg) {
     // loop3: ukuran/style papan beda per fungsi (tabel loop3_kampung §4)
-    const SZ = { glasses: [.52,.40], fish: [.42,.33], cup: [.40,.30], boat: [.44,.32], pot: [.41,.34],
+    const SZ = { glasses: [.58,.44], fish: [.48,.36], cup: [.64,.48], boat: [.50,.36], pot: [.46,.38], // loop9 sign coffee/foreground terbaca
       net: [.47,.33], dome: [.40,.36], shirt: [.50,.37], coconut: [.42,.31] }[kind] || [.46,.35];
-    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#7a6a52','#e2d4b8'], pot: ['#f0e8d4','#8a5a3a'],
+    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#3a2a1c','#ffe9b8'], pot: ['#f0e8d4','#8a5a3a'],
       net: ['#c8a878','#5e6e4a'], dome: ['#f0e8d4','#7a9a84'], coconut: ['#6a5c48','#e2d4b8'] }[kind]; // loop7 kopi bukan tanda paling kontras
     if (STYLE) { bg = STYLE[0]; fg = STYLE[1]; }
     const tex = canvasTex(256, 192, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h);

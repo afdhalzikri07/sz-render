@@ -69,7 +69,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, -1.18, .37, .435, -.06, .05, .02); name.scale.setScalar(1.3); g.add(name); // loop8 LEPA penuh bebas keranjang named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
+    put(name, -.78, .40, .465, -.06, .05, .02); name.scale.setScalar(1.5); g.add(name); // loop9 LEPA penuh tengah lambung terbaca frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -274,7 +274,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     buoys.push({ b, x, z, ph: x * 1.3 + z }); return b; };
   makeBuoy(3.6, -2.9, 1, true); makeBuoy(-4.1, -2.4, .9, true); makeBuoy(5.6, -5.2, 1.15, false);
   named.push('bui karang x3 berbendera');
-  const fgPost = new THREE.Group(); fgPost.position.set(2.18, 0, 1.95); fgPost.rotation.z = -.07; g.add(fgPost);
+  const fgPost = new THREE.Group(); fgPost.position.set(3.05, 0, 2.55); fgPost.rotation.z = -.07; g.add(fgPost); // loop9 pancang+camar ke tepi frame
   fgPost.add(put(cyl(.055, .07, 1.9, woodDark, 10), 0, .55, 0));
   for (let i = 0; i < 3; i++) { const wrap = mesh(new THREE.TorusGeometry(.068, .013, 6, 14), ropeM);
     put(wrap, 0, 1.18 + i * .09, 0, Math.PI / 2); fgPost.add(wrap); }
@@ -282,7 +282,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   const fgPost2 = new THREE.Group(); fgPost2.position.set(-2.35, 0, 2.15); fgPost2.rotation.z = .09; g.add(fgPost2);
   fgPost2.add(put(cyl(.05, .065, 1.7, woodMid, 10), 0, .45, 0));
   named.push('pancang foreground x2 + tali tambat');
-  const perched = new THREE.Group(); perched.position.set(0, 1.52, 0); fgPost.add(perched);
+  const perched = new THREE.Group(); perched.position.set(0, 1.52, 0); perched.scale.setScalar(.58); fgPost.add(perched); // loop9 camar kecil tidak menutupi Kal2
   { const white = M.matte('#f3f2ec', .85), grey = M.matte('#aab3bb', .85);
     const body = mesh(new THREE.SphereGeometry(.105, 14, 10), white); body.scale.set(1.9, .95, .95); perched.add(body);
     const wing = mesh(new THREE.SphereGeometry(.09, 12, 8), grey); wing.scale.set(1.8, .5, .9); wing.position.set(-.03, .045, 0); perched.add(wing);
