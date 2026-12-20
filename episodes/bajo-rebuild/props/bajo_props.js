@@ -255,7 +255,7 @@ export function chipRasio(ctx, label, angka, col, big) {
     c.lineWidth = 6; c.strokeStyle = col; c.stroke();
     c.fillStyle = col; c.fillRect(6, 22, 22, h - 44);
     c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '800 92px Montserrat, sans-serif';
+    c.font = '700 104px CapFont, sans-serif';
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
 }
@@ -269,7 +269,7 @@ export function chipO2(ctx) {
     c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();
     c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
     c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '800 104px Montserrat, sans-serif'; c.fillText('O₂', 320, 92);
+    c.font = '700 118px CapFont, sans-serif'; c.fillText('O₂', 320, 92);
     c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(120, 158, 400, 7);
     c.fillStyle = '#a8544a'; c.fillRect(120, 158, 400 * Math.min(1, Math.max(0, k)), 7);
     tex.needsUpdate = true; };
@@ -278,16 +278,16 @@ export function chipO2(ctx) {
 }
 // tick ukur pendek pelat -> tepi organ; tanpa bola/ring reticle (hud.md §3.3)
 export function leaderLine(ctx) {
-  const tubeM = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6),
+  const tubeM = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 1, 6),
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
   return { set(a, b, op) { const d = b.clone().sub(a), full = Math.max(.001, d.length());
-      const len = Math.min(full, .14);                            // tick tepi-ke-tepi maks 0,14 m (loop3_hud)
+      const len = full;                                            // tick tepi-ke-tepi utuh (loop6)
       tubeM.position.copy(a).addScaledVector(d.clone().normalize(), len / 2);
       tubeM.scale.set(1, len, 1);
       tubeM.quaternion.setFromUnitVectors(up, d.normalize());
-      tubeM.material.opacity = op * .8;
+      tubeM.material.opacity = op * .95;
       tubeM.visible = op > .01; } };
 }
 

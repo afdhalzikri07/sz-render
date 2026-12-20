@@ -12,7 +12,7 @@ export function makeHudChip(ctx) {
   const spr = new THREE.Mesh(new THREE.PlaneGeometry(.66, .186), mat); // loop5: tag kedalaman terbaca
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
-  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6),
+  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, 1, 6),
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tick.renderOrder = 12; tick.visible = false; tick.frustumCulled = false; ctx.scene.add(tick);
   const _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _a = new THREE.Vector3();
@@ -28,10 +28,13 @@ export function makeHudChip(ctx) {
       c.fillStyle = 'rgba(232,224,204,.16)';                     // aus garam di tepi
       for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % 492, 20 + (i * 37) % 100, 5, 2);
       c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '700 72px Montserrat, "Noto Sans", sans-serif';
+      c.font = '700 84px CapFont, "Noto Sans", sans-serif';
       c.fillText(text, 256, 74);
       tex.needsUpdate = true; }
     spr.position.set(x, y, z);
+    // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
+    if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
+      const k = Math.max(1, Math.min(2.8, dist / 3.4)); spr.scale.set(k, k, 1); }
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;
@@ -41,11 +44,11 @@ export function makeHudChip(ctx) {
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const len = Math.min(.55, Math.max(.02, _d.length())); // tick ke tali jangkar
-      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), len / 2);
+      const full = _d.length(), len = Math.max(.02, full - .30 * spr.scale.x); // tick tepi pelat -> jangkar
+      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), .30 * spr.scale.x + len / 2);
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());
-      tick.material.opacity = mat.opacity * .8; tick.visible = true;
+      tick.material.opacity = mat.opacity * .95; tick.visible = true;
     } else tick.visible = false;
   }
   return { set, sprite: spr };

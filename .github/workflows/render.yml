@@ -68,6 +68,10 @@ jobs:
           mkdir -p "$OUTDIR" "episodes/$EPISODE/out"
           if [ "$MODE" = "stills" ]; then
             time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=1" --stills "$TIMES" --dir "$OUTDIR" 2>&1 | tee render.log
+            if [ "$CAMCHECK" != "true" ]; then
+              mkdir -p "$OUTDIR/debug"
+              time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5&m=uji" --stills "3.5" --dir "$OUTDIR/debug" 2>&1 | tee -a render.log || echo "DEBUGWIDE_EXIT=$?" | tee -a render.log
+            fi
             ls -la "$OUTDIR" | tee -a render.log
             if [ "$CAMCHECK" = "true" ]; then
               time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5" --camcheck 2>&1 | tee camcheck.log || echo "CAMCHECK_EXIT=$?" | tee -a camcheck.log

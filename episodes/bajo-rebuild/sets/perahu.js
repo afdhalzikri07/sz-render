@@ -428,7 +428,16 @@ export function buildPerahu(ctx, { sea } = {}) {
       p5.position.set(-3.3 + i * .52 + (r5() - .5) * .3, .022, 3.15 + (i % 2) * .5); p5.renderOrder = 2; fgAir.add(p5); }
     for (const [x, z] of [[-3.1, 3.3], [3.15, 3.25], [-2.2, 3.7], [2.3, 3.75]]) {
       const rock = mesh(new THREE.SphereGeometry(.34, 12, 8), M.matte('#4e5a52', .95));
-      rock.scale.set(1.5, .42, 1); rock.position.set(x, .01, z); fgAir.add(rock); } }
+      rock.scale.set(1.5, .42, 1); rock.position.set(x, .01, z); fgAir.add(rock); }
+    // loop6: petak gelap+busa besar z 2,5-3,9 tutup bawah polos sore/frame0
+    for (let i = 0; i < 22; i++) { const p6 = mesh(new THREE.CircleGeometry(.55 + r5() * .55, 18), i % 2 ? darkM5 : weedM5, false);
+      p6.rotation.x = -Math.PI / 2; p6.scale.set(1.8, .66, 1);
+      p6.position.set(-3.6 + i * .35 + (r5() - .5) * .3, .026, 2.55 + (i % 4) * .42 + (r5() - .5) * .25);
+      p6.renderOrder = 2; fgAir.add(p6); }
+    for (let i = 0; i < 18; i++) { const a6 = mesh(new THREE.PlaneGeometry(1.5 + r5() * 1.2, .7 + r5() * .5), laceM, false);
+      a6.rotation.set(-Math.PI / 2, 0, r5() * 6.28);
+      a6.position.set(-3.5 + i * .42 + (r5() - .5) * .3, .038, 2.7 + (i % 3) * .5 + (r5() - .5) * .3);
+      a6.renderOrder = 4; fgAir.add(a6); crests.push({ o: a6, ph: r5() * 6.28, x: a6.position.x }); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
     splash.position.set(-.42, 0, 1.22); fgAir.add(splash);
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });

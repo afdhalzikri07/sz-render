@@ -57,10 +57,11 @@ export function buildReef(ctx) {
 
   // ── staghorn Acropora formosa: cabang rekursif instanced + ujung terang ──
   const branches = [], tips = [];
+  let curClump = 0;
   const grow = (base, dir, len, rad, depth) => {
     const end = base.clone().addScaledVector(dir, len);
-    branches.push({ a: base.clone(), b: end.clone(), rad });
-    if (depth <= 0) { tips.push(end); return; }
+    branches.push({ a: base.clone(), b: end.clone(), rad, clump: curClump });
+    if (depth <= 0) { tips.push({ p: end, clump: curClump }); return; }
     const n = depth === 3 ? 3 : 2;
     for (let i = 0; i < n; i++) { const d = dir.clone();
       d.x += (rnd() - .5) * .95; d.z += (rnd() - .5) * .95; d.y += rnd() * .35; d.normalize();
@@ -70,20 +71,22 @@ export function buildReef(ctx) {
     [-2.5, -3.2, 1.15, 1.25], [2.55, -3.2, 1.0, 1.15],           // L3 tepi jalur
     [-3.9, -3.2, -.4, 1.5], [4.1, -3.2, -.6, 1.4], [-1.9, -3.2, -.9, 1.0], [1.95, -3.2, -1.1, 1.05],
     [-5.6, -3.2, -2.2, 1.7], [5.8, -3.2, -2.4, 1.6], [0.2, -3.2, -2.0, 1.2]];
-  for (const [x, y, z, s] of stagClumps)
+  stagClumps.forEach(([x, y, z, s], ci) => { curClump = ci;
     for (let i = 0; i < 5; i++) grow(V(x + (rnd() - .5) * .55 * s, y, z + (rnd() - .5) * .45 * s),
-      V((rnd() - .5) * .5, 1, (rnd() - .5) * .5).normalize(), .42 * s, .045 * s, 3);
-  { const cyl = new THREE.CylinderGeometry(.72, 1, 1, 7); cyl.translate(0, .5, 0);
+      V((rnd() - .5) * .5, 1, (rnd() - .5) * .5).normalize(), .42 * s, .045 * s, 3); });
+  { const cyl = new THREE.CylinderGeometry(.55, 1, 1, 7); cyl.translate(0, .5, 0);
     const inst = new THREE.InstancedMesh(cyl, matte('#ffffff', .9), branches.length);
-    { const cols = ['#8a5468', '#a86a4e', '#6e7a4e', '#7a5a8c', '#b07a52'].map(hx => new THREE.Color(hx));
-      branches.forEach((br, i) => inst.setColorAt(i, cols[Math.floor(i / 37) % cols.length])); }
+    { const cols = ['#7d6650', '#8f7350', '#6f7050', '#7d5c4e', '#6e5a68', '#7d6650', '#8f7350', '#6f7050', '#7d5c4e', '#7d6650', '#8f7350'].map(hx => new THREE.Color(hx));
+      branches.forEach((br, i) => inst.setColorAt(i, cols[br.clump % cols.length])); } // satu famili per rumpun
     const o = new THREE.Object3D(), up = V(0, 1, 0), d = new THREE.Vector3();
     branches.forEach((br, i) => { d.subVectors(br.b, br.a); const len = d.length();
       o.position.copy(br.a); o.quaternion.setFromUnitVectors(up, d.normalize());
       o.scale.set(br.rad, len, br.rad); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); });
     inst.receiveShadow = true; g.add(inst);
-    const tipInst = new THREE.InstancedMesh(new THREE.SphereGeometry(.013, 8, 6), matte('#e8d8b0', .8), tips.length);
-    tips.forEach((p, i) => { o.position.copy(p); o.quaternion.identity(); o.scale.setScalar(.8 + (i % 5) * .16);
+    const tipInst = new THREE.InstancedMesh(new THREE.SphereGeometry(.016, 8, 6), matte('#ffffff', .8), tips.length);
+    { const cols = ['#7d6650', '#8f7350', '#6f7050', '#7d5c4e', '#6e5a68', '#7d6650', '#8f7350', '#6f7050', '#7d5c4e', '#7d6650', '#8f7350'].map(hx => new THREE.Color(hx));
+      tips.forEach((tp, i) => tipInst.setColorAt(i, cols[tp.clump % cols.length].clone().lerp(new THREE.Color('#e8e2cc'), .25))); }
+    tips.forEach((tp, i) => { o.position.copy(tp.p); o.quaternion.identity(); o.scale.setScalar(.7 + (i % 4) * .1);
       o.updateMatrix(); tipInst.setMatrixAt(i, o.matrix); });
     g.add(tipInst); }
 
@@ -93,22 +96,23 @@ export function buildReef(ctx) {
     const topGeo = new THREE.CylinderGeometry(r, r * .78, .09, 23);
     { const pp = topGeo.attributes.position;
       for (let vi = 0; vi < pp.count; vi++) { const vx = pp.getX(vi), vz = pp.getZ(vi);
-        const rr2 = Math.hypot(vx, vz); if (rr2 > r * .5) { const j = 1 + Math.sin(Math.atan2(vz, vx) * 5 + ry * 7) * .12;
+        const rr2 = Math.hypot(vx, vz); if (rr2 > r * .5) { const j = 1 + (Math.sin(Math.atan2(vz, vx) * 23.7 + ry * 41) * .5 + Math.sin(Math.atan2(vz, vx) * 7.3) * .5) * .12;
           pp.setX(vi, vx * j); pp.setZ(vi, vz * j); } }
       topGeo.computeVertexNormals(); }
-    const top = mesh(topGeo, matte('#71804a', .9), x, -2.56, z);
+    const top = mesh(topGeo, matte(x < 0 ? '#6c6a4e' : '#5f6c52', .92), x, -2.56, z);
     top.scale.z = .78; top.rotation.y = ry; top.rotation.z = .05; stem.rotation.z = .10;
-    const under = mesh(new THREE.CylinderGeometry(r * .7, r * .45, .07, 17), matte('#4e4a3e', .95), x, -2.64, z);
+    const under = mesh(new THREE.CylinderGeometry(r * .7, r * .45, .07, 17), matte('#454236', .95), x, -2.64, z);
     under.scale.z = .75; }
 
   // ── boulder Porites + brain Platygyra (satu hero celah ayah beat 5) ──
-  const brainTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#5e6242'; c.fillRect(0, 0, w, h);
-    // alur meander acak Platygyra (bukan grid semangka): random-walk ridge krem + lembah gelap
-    for (let i = 0; i < 34; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28;
-      for (const [lw, col, off] of [[7, 'rgba(52,58,34,.85)', 3], [4, 'rgba(216,204,160,.9)', 0]]) {
+  const brainTex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#77806a'; c.fillRect(0, 0, w, h);
+    // alur meander Platygyra: titik disimpan dulu, lembah+punggung satu path
+    for (let i = 0; i < 16; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28;
+      const pts = [[x, y]];
+      for (let st = 0; st < 30; st++) { a += (rnd() - .5) * .7; x += Math.cos(a) * 9; y += Math.sin(a) * 9; pts.push([x, y]); }
+      for (const [lw, col, off] of [[7, '#46523f', 2], [3, '#a9b08e', 0]]) {
         c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath();
-        let px = x, py = y + off, pa = a; c.moveTo(px, py);
-        for (let st = 0; st < 26; st++) { pa += (rnd() - .5) * 1.1; px += Math.cos(pa) * 11; py += Math.sin(pa) * 11; c.lineTo(px, py); }
+        pts.forEach(([px, py], j) => j ? c.lineTo(px + off, py + off) : c.moveTo(px + off, py + off));
         c.stroke(); } }
     for (let i = 0; i < 500; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,230,190,.25)' : 'rgba(60,64,40,.3)';
       c.fillRect(rnd() * w, rnd() * h, 2, 2); } }, { repeat: true });
@@ -139,9 +143,9 @@ export function buildReef(ctx) {
     rockGeo.computeVertexNormals();
     const disc = new THREE.Mesh(rockGeo, matte('#6e5a52', .95));
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
-    const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#7c448c', .85));
+    const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
     disc2.position.y = .20; anemone.add(disc2);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.016, .026, .24, 6), matte('#b47cc4', .8), 140);
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .026, .26, 6), matte('#8a6f96', .8), 140);
     const o = new THREE.Object3D();
     for (let i = 0; i < 140; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .3;
       o.position.set(Math.cos(a) * r, .3, Math.sin(a) * r);
@@ -202,7 +206,7 @@ export function buildReef(ctx) {
     g.add(spines); }
   for (const [x, z, ry] of [[-1.85, 3.55, .6], [2.05, 3.7, 2.2]]) {
     const star = new THREE.Group(); star.position.set(x, -3.14, z); star.rotation.y = ry; g.add(star);
-    const sm = matte('#2e62b8', .8);
+    const sm = matte('#4a6a9e', .85);
     const core = new THREE.Mesh(new THREE.SphereGeometry(.085, 13, 10), sm); core.scale.y = .45; star.add(core);
     for (let i = 0; i < 5; i++) { const arm = new THREE.Mesh(new THREE.CylinderGeometry(.028, .052, .3, 9), sm);
       const a = i / 5 * Math.PI * 2;
@@ -230,7 +234,7 @@ export function buildReef(ctx) {
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
-    const sm = matte('#4a6ec4', .85);
+    const sm = matte('#b07a4e', .85);
     const core = new THREE.Mesh(new THREE.SphereGeometry(.075, 12, 9), sm); core.scale.y = .42; star.add(core);
     for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2;
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
@@ -255,15 +259,22 @@ export function buildReef(ctx) {
       geo.computeVertexNormals();
       const b = mesh(geo, matte(col, .97), x, y + rnd() * .22, z + (rnd() - .5) * .8);
       b.scale.set(1.35, .24, .8); b.rotation.y = rnd() * 3; }
-  for (let i = 0; i < 40; i++) { const x = -11 + i * .56 + (rnd() - .5) * .4;   // siluet kepala karang gerigi rapat
-    const cone = mesh(new THREE.ConeGeometry(.34 + rnd() * .5, 1.1 + rnd() * 1.6, 7), matte(i % 2 ? '#1a4e58' : '#245e66', .97),
-      x, -2.25 + rnd() * .55, -5.4 - rnd() * 1.6);
-    cone.rotation.set((rnd() - .5) * .5, rnd() * 3, (rnd() - .5) * .6); cone.scale.z = .6; }
+  { // siluet kepala karang horizon 1 InstancedMesh (bukan 40 cone terpisah)
+    const heads = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), matte('#ffffff', .97), 44);
+    const o = new THREE.Object3D(), hc = new THREE.Color();
+    for (let i = 0; i < 44; i++) { const hgt = .5 + rnd() * .85;
+      o.position.set(-11.5 + i * .53 + (rnd() - .5) * .38, -1.55 + hgt / 2 + (rnd() - .5) * .2, -5.2 - rnd() * 1.8);
+      o.scale.set(.55 + rnd() * .85, hgt, .4 + rnd() * .4);
+      o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);
+      o.updateMatrix(); heads.setMatrixAt(i, o.matrix);
+      heads.setColorAt(i, hc.set(i % 2 ? '#1a4e56' : '#27626c').multiplyScalar(.85 + rnd() * .3)); }
+    heads.instanceMatrix.needsUpdate = true; if (heads.instanceColor) heads.instanceColor.needsUpdate = true;
+    g.add(heads); }
   // loop2 dinding teal: BUKAN bidang datar. Dua lapis siluet punggungan
   // ber-alpha tak rata (atas di bawah permukaan, tidak memotong langit/perahu),
   // gradasi kedalaman + kepala karang jauh; parallax antar lapis saat kamera arc.
   for (const [z, yTop, hgt, colTop, colBot, seedOff] of [
-      [-9.5, -0.85, 3.4, '#3d8b96', '#17505e', 0], [-7.2, -1.35, 2.9, '#2a7280', '#123f4c', 37]]) {
+      [-9.5, -0.50, 3.4, '#3d8b96', '#17505e', 0], [-7.2, -0.95, 2.9, '#2a7280', '#123f4c', 37]]) {
     const wallTex = canvasTex(1024, 320, (c, w, h) => {
       c.clearRect(0, 0, w, h);
       const topAt = x => h * .34 + Math.sin(x * .011 + seedOff) * h * .16

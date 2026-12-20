@@ -51,7 +51,7 @@ export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13
     effort: { open:.40, lidTilt:.55, squint:.30, browA:1, browTilt:.70, browY:-.05, smile:-.20, mopen:.42, teeth:2, mw:.21, sweat:.6 } } };
 
 // ── ANAK: kaos garis mustard, tanpa ransel (basis kid) ──
-export const ANAK = { ...CV.kid, name: 'anak_bajo', eyeX: .31, eyeY: -.06, eyeS: 1.14, mouthY: -.47, faceS: 1.04, browW: .8, browLen: .95, cheek: { x: .48, y: -.28, rx: .10, ry: .06, a: .16 }, sweatSide: 1, base: '#e8dcc0', hairCol: '#241a14', brow: '#241a14',
+export const ANAK = { ...CV.kid, name: 'anak_bajo', eyeX: .31, eyeY: -.06, eyeS: 1.14, mouthY: -.47, faceS: 1.04, browW: .8, browLen: .95, cheek: { x: .48, y: -.28, rx: .10, ry: .06, a: .30 }, sweatSide: 1, base: '#e8dcc0', hairCol: '#241a14', brow: '#241a14',
   hair: hairSidesSoft('#241a14', '#54402c', -.28, .42, .105), hairTop: Hd => { hairCap('#241a14', '#4a3626')(Hd); if (Hd.back > .6) return; Hd.frame(c => { c.beginPath(); c.moveTo(-.1, 1.0); c.quadraticCurveTo(.02, 1.38, .34, 1.3); c.quadraticCurveTo(.14, 1.14, .16, .98); c.closePath(); c.fillStyle = '#241a14'; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.stroke(); }); },
   face(c) { for (const [x, y] of [[-.42, -.30], [.40, -.28]]) { c.beginPath(); c.arc(x, y, .015, 0, TAU); c.fillStyle = 'rgba(120,80,50,.4)'; c.fill(); } },
   costume(B) { B.band(0, .24, '#33506e'); B.vline(0, 0, .22, .008, '#22364e'); B.hline(.23, .008, '#22364e');
@@ -68,7 +68,7 @@ export const ANAK = { ...CV.kid, name: 'anak_bajo', eyeX: .31, eyeY: -.06, eyeS:
     effort: { open:.55, browA:1, browTilt:-.3, browY:.06, smile:0, mopen:.34, mw:.075, puff:1, teeth:0, sweat:0 } } };
 
 // ── BALITA: kid diskala turun, kaos krem + celana merah bata ──
-export const BALITA = { ...ANAK, name: 'balita_bajo', eyeX: .33, eyeY: -.03, eyeS: 1.22, mouthY: -.42, faceS: 1.08, browW: .6, browLen: .8, cheek: { x: .50, y: -.30, rx: .13, ry: .10, a: .24 }, sweatSide: 1, browMin: 1, base: '#f0e6d2', hair: hairSides('#241a14', -.25, .42, .15),
+export const BALITA = { ...ANAK, name: 'balita_bajo', eyeX: .33, eyeY: -.03, eyeS: 1.22, mouthY: -.42, faceS: 1.08, browW: .6, browLen: .8, cheek: { x: .50, y: -.30, rx: .13, ry: .10, a: .38 }, sweatSide: 1, browMin: 1, base: '#f0e6d2', hair: hairSides('#241a14', -.25, .42, .15),
   G: { ...CV.kid.G, R: .27, TL: .34, BW: .16, th: .19, sh: .19, ua: .2, fa: .19, shW: .11, hipW: .06 },
   hairTop: Hd => { hairCap('#241a14', '#4a3626')(Hd); if (Hd.back > .6) return; Hd.frame(c => { c.beginPath(); c.moveTo(-.08, 1.02); c.quadraticCurveTo(.05, 1.42, .3, 1.34); c.quadraticCurveTo(.12, 1.16, .14, 1.0); c.closePath(); c.fillStyle = '#241a14'; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.stroke(); }); },
   face(c) { c.beginPath(); c.arc(-.44, -.34, .022, 0, TAU); c.fillStyle = 'rgba(90,55,35,.7)'; c.fill(); },
@@ -86,7 +86,7 @@ const braidBajo = (col, colL, tie) => Hd => { if (Hd.back > .7) return; const sg
     c.fillStyle = tie; c.beginPath(); c.ellipse(x, -1.82, .13, .09, 0, 0, TAU); c.fill(); }); };
 
 // ── PENELITI: rompi olive 4 kantong + topi lapangan (basis photographer/reporter) ──
-export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY: -.11, eyeS: .98, mouthY: -.53, faceS: .98, browW: .75, browLen: 1.10, cheek: { x: .52, y: -.34, rx: .11, ry: .06, a: .10 }, sweatSide: 1, sweatY: .40, base: '#6a7048', hairCol: '#1e1a16', brow: '#1e1a16',
+export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY: -.11, eyeS: .98, mouthY: -.53, faceS: .98, browW: .75, browLen: 1.10, cheek: { x: .52, y: -.34, rx: .11, ry: .06, a: .16 }, sweatSide: 1, sweatY: .40, base: '#6a7048', hairCol: '#1e1a16', brow: '#1e1a16',
   hat: { e0: .62, h: .24, r0: .94, r1: .82, dome: .35, brim: 1.18, k: .2, col: '#6a7048', colD: '#474c2e', colL: '#8a9068', tilt: -.03 },
   hair: Hd => { hairSides('#1e1a16', -.55, .45, .18)(Hd); braidBajo('#1e1a16', '#3a3026', '#6a7048')(Hd); },
   face(c, E) { c.beginPath(); c.moveTo(-.30, -.44); c.quadraticCurveTo(-.36, -.52, -.30, -.60); c.lineWidth = .026; c.strokeStyle = 'rgba(90,70,60,.38)'; c.stroke(); },
@@ -106,7 +106,7 @@ export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY:
     think: { open:.70, lookX:.9, lookY:.7, browA:1, browAsym:.9, smile:-.10, mw:.09, mouthX:-.7, sweat:0 } } };
 
 // ── WARGA BAJO: blus terracotta + sarung garis indigo + selendang krem (basis shopper) ──
-export const WARGA = { ...CV.shopper, name: 'warga_bajo', eyeX: .29, eyeY: -.09, eyeS: 1.02, mouthY: -.51, faceS: 1.01, browW: 1.0, browLen: 1.0, cheek: { x: .55, y: -.35, rx: .12, ry: .07, a: .20 }, sweatSide: -1, base: '#b4654a', hairCol: '#e8dcc0', brow: '#3a2a1e', bodyW: 1.12, top: .8, flare: 1.10,
+export const WARGA = { ...CV.shopper, name: 'warga_bajo', eyeX: .29, eyeY: -.09, eyeS: 1.02, mouthY: -.51, faceS: 1.01, browW: 1.0, browLen: 1.0, cheek: { x: .55, y: -.35, rx: .12, ry: .07, a: .34 }, sweatSide: -1, base: '#b4654a', hairCol: '#e8dcc0', brow: '#3a2a1e', bodyW: 1.12, top: .8, flare: 1.10,
   hair: hairSides('#e8dcc0', -.7, .4, .22), hairTop: headBand('#e8dcc0', '#c9b896', -1),
   face(c) { for (const sg of [-1, 1]) { c.beginPath(); c.arc(sg * .97, -.28, .045, 0, TAU); c.fillStyle = '#c9a13b'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke(); } },
   costume(B) { B.band(0, .42, '#33436a'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : '#5a6c96'); // sarung 12 garis membungkus
@@ -192,12 +192,21 @@ export const anakVarian = i => ({ ...ANAK, ...dnaVarian('anak', i), name: 'anak_
     for (let v = .32; v < .9; v += .15) B.band(v, v + .07, ['#b4654a', '#c9a13b', '#4a7a72'][i % 3]); } });
 
 // IBU (wajah.md §3): DNA sendiri, bukan varian crowd generik
-export const IBU = { ...wargaVarian(0), name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eyeS: 1.05,
-  mouthY: -.50, faceS: 1.00, browW: .90, browLen: 1.00, sweatSide: -1,
-  cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .18 },
-  face(c) { c.beginPath(); c.arc(.20, -.66, .02, 0, TAU); c.fillStyle = 'rgba(70,45,35,.8)'; c.fill();
-    c.beginPath(); c.arc(-.97, -.28, .04, 0, TAU); c.fillStyle = '#c9a13b'; c.fill();
-    c.lineWidth = .018; c.strokeStyle = OUT; c.stroke(); },
-  EX: { calm: { open:.68, browA:1, browAsym:-.25, smile:.50, mw:.16, mouthX:-.30, wide:0, sweat:0, teeth:0 },
-    smile: { open:.65, browA:1, smile:.75, mw:.19, mouthX:-.30, wide:0, sweat:0, teeth:0 },
-    grin: { open:.68, browA:1, smile:.90, mopen:.40, teeth:1, mw:.23, mouthX:-.25, squint:.25, tongue:0, sweat:0 } } };
+export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eyeS: 1.05,
+  mouthY: -.50, faceS: 1.00, browW: .90, browLen: 1.00, sweatSide: -1, base: '#4a7a72',
+  hairCol: '#241a14', brow: '#241a14', bodyW: 1.14, top: .8, flare: 1.10,
+  cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .32 },
+  hair: hairSides('#241a14', -.7, .4, .22), hairTop: headBand('#c9a13b', '#a8842e', -1),
+  face(c) { for (const sg of [-1, 1]) { c.beginPath(); c.arc(sg * .97, -.28, .045, 0, TAU);
+      c.fillStyle = '#e8dcc0'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke(); }
+    c.beginPath(); c.arc(-.44, -.36, .02, 0, TAU); c.fillStyle = 'rgba(90,55,35,.7)'; c.fill(); },
+  costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
+    B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
+    ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');
+    B.poly([[-.1, 1], [.1, 1], [0, .8]], '#e8dcc0', null); B.hline(.94, .01, '#33554e');
+    B.panel(Math.PI - .8, Math.PI + .8, .45, .95, '#3d665e', 6); },
+  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#4a7a72', flare: .2 },
+  boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
+  EX: { calm: { open:.72, browA:1, smile:.55, mw:.17, mouthX:.15, wide:0, sweat:0, teeth:0 },
+    smile: { open:.68, browA:1, smile:.80, mw:.20, squint:.4, wide:0, sweat:0, teeth:0 },
+    grin: { open:.70, browA:1, smile:.95, mopen:.45, teeth:1, mw:.25, squint:.3, tongue:0, sweat:0 } } };

@@ -15,10 +15,9 @@ export async function makeCaptions(W, H) {
   const title = () => {};   // placeholder for an optional intro title (none by default; draw it here if you need one)
   return { groups: G, draw(t) {
     g.clearRect(0, 0, W, H); title(t); let cur = null; for (const q of G) { if (t < q.showT0) break; if (t < q.end) cur = q; } if (!cur) return;
-    const k = Math.min(1, (t - cur.showT0) / .066), sc = 1 + (1 - k) * .025; // pop kecil: caption h Kal12 // pop halus, tinggi caption tidak lewat gerbang                     // the word "pops" in over 2 frames (0.066 s at 30 fps)
-    if (cur === G[G.length - 1]) g.globalAlpha = Math.max(0, Math.min(1, (cur.end - t) / .12)); // endcard: caption terakhir fade-out
-    g.save(); g.translate(W / 2, H * FONT_SPEC.y); g.font = FONT_SPEC.css; const fit = Math.min(1, FONT_SPEC.maxWidth / Math.max(1, g.measureText(cur.txt).width)); g.scale(sc * fit, sc * fit); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const k = Math.min(1, (t - cur.showT0) / .066), sc = 1 + (1 - k) * .012; // pop kecil caption h // pop kecil: caption h Kal12 // pop halus, tinggi caption tidak lewat gerbang                     // the word "pops" in over 2 frames (0.066 s at 30 fps)
+    g.save(); if (cur === G[G.length - 1]) g.globalAlpha = Math.max(0, Math.min(1, (cur.end - t) / .12)); // alpha di dalam save: tidak bocor render lompat g.translate(W / 2, H * FONT_SPEC.y); g.font = FONT_SPEC.css; const fit = Math.min(1, FONT_SPEC.maxWidth / Math.max(1, g.measureText(cur.txt).width)); g.scale(sc * fit, sc * fit); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 7; g.shadowOffsetY = 4; g.strokeStyle = '#0b0b0d'; g.lineWidth = 15; g.strokeText(cur.txt, 0, 0);
-    g.shadowColor = 'transparent'; g.fillStyle = '#fff'; g.fillText(cur.txt, 0, 0); g.restore();
+    g.shadowColor = 'transparent'; g.fillStyle = '#fff'; g.fillText(cur.txt, 0, 0); g.restore(); g.globalAlpha = 1;
   } };
 }

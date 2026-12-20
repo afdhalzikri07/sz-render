@@ -13,7 +13,14 @@ const rnd = () => (_sd = (_sd * 1103515245 + 12345) % 2147483648) / 2147483648;
 
 const GEO = {
   body: new THREE.SphereGeometry(.5, 18, 13),
-  tail: new THREE.ConeGeometry(.5, 1, 10),
+  tailFork: (() => { const s = new THREE.Shape();
+    s.moveTo(0, .16); s.lineTo(-.30, .72); s.lineTo(-.37, .74); s.lineTo(-.21, 0);
+    s.lineTo(-.37, -.74); s.lineTo(-.30, -.72); s.lineTo(0, -.16); s.closePath();
+    return new THREE.ShapeGeometry(s); })(),
+  tailFan: (() => { const s = new THREE.Shape();
+    s.moveTo(0, .18); s.quadraticCurveTo(-.34, .62, -.36, .30);
+    s.quadraticCurveTo(-.38, 0, -.36, -.30); s.quadraticCurveTo(-.34, -.62, 0, -.18); s.closePath();
+    return new THREE.ShapeGeometry(s); })(),
   fin: new THREE.ConeGeometry(.5, 1, 8),
   eye: new THREE.SphereGeometry(.055, 10, 8),
 };
@@ -32,19 +39,20 @@ function fish(spec) {
     st.scale.set(len * .96, hgt * .3, hgt * .44); st.position.y = hgt * .18; g.add(st); }
   if (bands) for (const bx of bands) { const b = new THREE.Mesh(new THREE.TorusGeometry(hgt * .52, hgt * .13, 8, 18), bandCol ? mat(bandCol) : WHITE);
     b.position.x = bx * len; b.scale.set(1, 1, .45); b.rotation.y = Math.PI / 2; g.add(b); }
-  const tailP = new THREE.Group(); tailP.position.x = -len * .48; g.add(tailP);
-  for (const ts of [-1, 1]) { const tail = new THREE.Mesh(GEO.tail, mat(tailCol || col));
-    tail.scale.set(len * .40, hgt * .78, .030); tail.rotation.z = Math.PI / 2 + ts * .49;
-    tail.position.set(-len * .20, ts * hgt * .30, 0); tailP.add(tail); }
+  const tailP = new THREE.Group(); tailP.position.x = -len * .38; g.add(tailP);
+  const tailM = new THREE.MeshStandardMaterial({ color: tailCol || col, roughness: .8, side: THREE.DoubleSide });
+  const tail = new THREE.Mesh(spec.fan ? GEO.tailFan : GEO.tailFork, tailM);
+  tail.scale.set(len, hgt, 1); tailP.add(tail); // fork/fan pipih pangkal overlap
   const ped = new THREE.Mesh(GEO.body, mat(col)); ped.scale.set(len * .22, hgt * .42, hgt * .30);
   ped.position.x = -len * .46; g.add(ped);
-  const dorsal = new THREE.Mesh(GEO.fin, mat(tailCol || col));
-  dorsal.scale.set(len * (longFin ? .75 : .5), hgt * (longFin ? 1.5 : .62), .03);
+  const finM = new THREE.MeshStandardMaterial({ color: new THREE.Color(col).multiplyScalar(.62), roughness: .8, side: THREE.DoubleSide });
+  const dorsal = new THREE.Mesh(GEO.tailFan, finM);
+  dorsal.scale.set(len * (longFin ? .8 : .45), hgt * (longFin ? 1.6 : .55), 1);
   dorsal.position.set(-len * .05, hgt * (longFin ? .85 : .52), 0);
   dorsal.rotation.z = longFin ? -.5 : -.25; g.add(dorsal);
   const pecs = [];
-  for (const sg of [-1, 1]) { const p = new THREE.Mesh(GEO.fin, mat(tailCol || col));
-    p.scale.set(len * (longFin ? .55 : .3), hgt * (longFin ? 1.25 : .5), .025);
+  for (const sg of [-1, 1]) { const p = new THREE.Mesh(GEO.tailFan, finM);
+    p.scale.set(len * (longFin ? .6 : .34), hgt * (longFin ? 1.3 : .42), 1);
     p.position.set(len * .14, -hgt * .18, sg * hgt * .24);
     p.rotation.set(sg * .9, 0, longFin ? 2.5 : 2.2); g.add(p); pecs.push(p); }
   for (const sg of [-1, 1]) { const e = new THREE.Mesh(GEO.eye, EYE);
@@ -73,7 +81,7 @@ export function buildFish(ctx) {
   }
   // chromis di atas staghorn kiri
   for (let i = 0; i < 11; i++) {
-    const f = fish({ len: .13, hgt: .055, col: '#1e9e8c', colB: '#b8e8d8', tailCol: '#2ec4a8' });
+    const f = fish({ len: .15, hgt: .068, col: '#4f9a94', colB: '#b8e8d8', tailCol: '#3e8a84' });
     const a0 = rnd() * 6.28, r = .35 + rnd() * .55, y0 = -1.78 + rnd() * .5;
     add(f, t => { const dart = Math.floor(t * .8 + i) + ss(((t * .8 + i) % 1) * 2.2); // dart-pause
       const a = a0 + dart * .55;
@@ -81,14 +89,14 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .20, hgt: .085, col: '#d97436', tailCol: '#f07018', bands: [.3, -.02, -.34] });
+    const f = fish({ len: .22, hgt: .092, col: '#d97436', tailCol: '#f07018', bands: [.3, -.02, -.34], fan: true });
     add(f, t => [2.42 + Math.sin(t * 1.1 + i * 3.1) * .3, -2.68 + Math.sin(t * 2.3 + i) * .09,
       1.5 + Math.cos(t * .9 + i * 3.1) * .2], 9);
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) {
     const f = fish({ len: .19, hgt: .09, col: '#d8d4c8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#2a2733' });
-    const bx = 2.62 + (i % 3) * .28, by = -2.38 - Math.floor(i / 3) * .20, bz = 2.05 + (i % 2) * .26;
+    const bx = 2.05 + (i % 3) * .30, by = -2.28 - Math.floor(i / 3) * .22, bz = 2.95 + (i % 2) * .18; // kardinal foreground
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 5);
   }
   // kakatua besar menggerus karang background kiri + sedimen
@@ -115,7 +123,7 @@ export function buildFish(ctx) {
       if (Math.abs(dx) + Math.abs(dz) > 1e-5) s.obj.rotation.y = -Math.atan2(dz, dx);
       s.obj.rotation.z = clamp(dy * 6, -.35, .35);
       const wig = Math.sin(t * s.wig + s.ph);
-      s.obj.userData.tailP.rotation.y = wig * .5;
+      s.obj.userData.tailP.rotation.y = wig * .32;
       s.obj.rotation.y += Math.sin(t * s.wig + s.ph - .7) * .07;
       for (let i = 0; i < 2; i++) s.obj.userData.pecs[i].rotation.x =
         (i ? 1 : -1) * (.9 + Math.sin(t * s.wig * .8 + s.ph) * .45);
