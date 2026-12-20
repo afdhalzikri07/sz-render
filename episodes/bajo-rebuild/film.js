@@ -572,10 +572,10 @@ export async function build(ctx) {
     const seat = (act, local, yaw, lean, head = {}, who = 'ayah') => {
       const rk = who === 'ayah' ? rollK : Math.sin(t * .88 - 12 / 30 * 2.2);
       const S = R6.sit(act.p.G, dp(local[0], local[1], local[2]), yaw, .30);
-      S.lean = lean - rk * (who === 'ayah' ? .075 : .055);           // counter-roll perahu beda fase (terbaca strip)
+      S.lean = lean - rk * (who === 'ayah' ? .055 : .040);           // counter-roll perahu beda fase (terbaca strip)
       S.roll = (S.roll || 0) - rk * .05;
       S.head = { ...head, tilt: (head.tilt || 0) + rk * .04 };
-      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .018; // napas/bob mikro
+      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .011; // napas/bob mikro
       S.hipOff = [0, -rk * .06];                                     // pindah berat sisi brace
       const fd = V(Math.cos(yaw), 0, Math.sin(yaw));
       const soleL = dp(local[0] - .09, .1225, .13), soleR = dp(local[0] + .10, .1225, .13);
@@ -634,7 +634,7 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.22, .12, 0], 1.38, .36 + pullEnv * .14, { pitch: .12 + pullEnv * .10, yaw: -.18 });
+      Sf = seat(ayah, [.22, .12, 0], 1.38, .38 + pullEnv * .12, { pitch: .12 + pullEnv * .10 });
       Sf.bob = (Sf.bob || 0) - pullEnv * .03 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
       Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .08, { pitch: .10, tilt: pullEnv * .12 }, 'anak');
       lookF = V(.62, 1.02, 3.4); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
@@ -824,7 +824,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.80, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.52, V(.42, -.84, 2.74)],
+    const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.60, V(.42, -.84, 2.74)],
       [10.44, V(.40, -1.42, 2.90)], [11.22, V(.42, -1.82, 2.98)], [11.7, V(.48, -1.90, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.30, 2.95)],
       [18.60, V(.50, -.62, 2.80)], [19.42, V(.55, -1.08, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
