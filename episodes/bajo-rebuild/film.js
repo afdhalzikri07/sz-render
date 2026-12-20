@@ -438,7 +438,7 @@ export async function build(ctx) {
                 [26.55, -1.85, 1.88, 2.65, -4.42, .52, -1.15, 52],
                 [27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52]])],
     [27.40, segCam([[27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52],
-                [27.90, -1.45, 2.02, 1.85, -.55, 1.72, -3.25, 52],
+                [27.90, -1.68, 2.06, 2.02, -1.02, 1.66, -3.12, 52],
                 [28.48, -.18, 2.18, .30, .80, 1.92, -3.60, 50],
                 [29.54, .02, 2.20, .70, .72, 1.94, -3.64, 52],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop10 Kal10 depan-samping: wajah peneliti + layar scanner
@@ -463,10 +463,10 @@ export async function build(ctx) {
                 [47.20, 2.86, 1.48, 2.08, .94, .72, -.72, 50],
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop9 makro peras Kal16 kepala<=18%
     [48.1, segCam([[48.10, -1.42, 1.52, 5.85, .10, .88, 1.72, 53],
-                [48.75, -1.20, 1.34, 5.45, .07, .78, 1.76, 52],
-                [49.22, -1.10, 1.28, 5.42, .05, .70, 1.80, 52], // loop10 sore dekat+target naik: bawah polos terpotong
-                [49.88, -.96, 1.27, 5.35, .06, .62, 1.82, 52],
-                [50.40, -.88, 1.27, 5.28, .12, .60, 1.80, 52],
+                [48.75, -1.24, 1.36, 5.82, .07, .78, 1.76, 52],
+                [49.22, -1.14, 1.30, 5.80, .05, .70, 1.80, 52], // loop10 sore dekat+target naik: bawah polos terpotong
+                [49.88, -1.00, 1.29, 5.72, .06, .62, 1.82, 52],
+                [50.40, -.92, 1.29, 5.62, .12, .60, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.80, 1.46, 5.38, .24, .68, 1.78, 52],
                 [52.14, -1.00, 1.38, 5.18, .12, .60, 1.82, 50],
@@ -479,7 +479,7 @@ export async function build(ctx) {
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     C[0] += Math.sin(t * .47) * .034; C[1] += Math.sin(t * .61 + 1.3) * .020; C[3] += Math.sin(t * .39 + .7) * .022; C[4] += Math.sin(t * .53 + 2.1) * .016;
-    const push = 1 - .038 * Math.sin(t * 1.57); // loop10 push-in napas anti locked-off
+    const push = 1 - .028 * Math.sin(t * 1.57); // loop10 push-in napas anti locked-off
     C[0] = C[3] + (C[0] - C[3]) * push; C[1] = C[4] + (C[1] - C[4]) * push; C[2] = C[5] + (C[2] - C[5]) * push; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -745,15 +745,15 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.30, 51.62, 52.30, 52.80);
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36, { pitch: .04 - liftEnv * .26 }); // loop10 torso ikut angkat Kal18
-      Sf.bob = (Sf.bob || 0) + liftEnv * .13 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03;
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .31, { pitch: .04 - liftEnv * .26 }); // loop10 torso ikut angkat Kal18
+      Sf.bob = (Sf.bob || 0) + liftEnv * .11 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03;
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); // loop8 hold hidup
       lookF = t < 52.62 ? V(.55, 1.1, 4.8) : V(.9, 1.15, 5.2); lookC = V(-.5, 1.12, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
       gogPos = pose.pos.clone().lerp(dp(.05, 1.10 + Math.sin(t * 2.0) * .012, .47), Math.min(1, u)); // loop8 angkat ke kamera
-      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .16; // loop10 arc angkat depan kamera
+      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .13; // loop10 arc angkat depan kamera
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: mixH(gripH(railF), gripH(pt('grip')), ss(seg(t, 51.06, 51.26))),
@@ -847,7 +847,7 @@ export async function build(ctx) {
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
-    const cLean = yawPath([[8.72, .32], [9.60, 1.06], [10.44, 1.28], [11.22, 1.24], [14.38, 1.00], [16.86, .98],
+    const cLean = yawPath([[8.72, .32], [9.60, .96], [10.44, 1.28], [11.22, 1.24], [14.38, 1.00], [16.86, .98],
       [17.90, 1.10], [18.60, 1.04], [19.42, 1.00], [22.28, 1.02]], t); // loop10 duck-dive diagonal + condong Kal6 ditahan tembus permukaan
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
@@ -884,8 +884,8 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .14; spearGrip.y += recoil * .10; // loop10 recoil Kal7 ditahan terlihat
-    const Sf = swim(fPos.clone().add(V(-recoil * .14, recoil * .10, 0)), fYaw, fLean - recoil * .40 + env(t, 20.2, 20.62, 20.95, 21.15) * .18, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .10; spearGrip.y += recoil * .08; // loop10 recoil Kal7 ditahan terlihat
+    const Sf = swim(fPos.clone().add(V(-recoil * .10, recoil * .08, 0)), fYaw, fLean - recoil * .34 + env(t, 20.2, 20.62, 20.95, 21.15) * .18, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
