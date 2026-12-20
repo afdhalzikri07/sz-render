@@ -120,11 +120,11 @@ export async function build(ctx) {
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 58px sans-serif'; c.fillText('KAMPUNG BAJO', w / 2, 84);
       c.font = '600 33px sans-serif'; c.fillStyle = '#f2d8a0'; c.fillText('JAYA BAKTI — SULAWESI TENGAH', w / 2, 150); }); // loop12 baris2 muat canvas
     const post = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.9, 10), new THREE.MeshStandardMaterial({ color: '#5e4226', roughness: .9 }));
-    post.position.set(-4.72, DECK + .60, -3.34); post.castShadow = true; ctx.scene.add(post); // loop12 papan KAMPUNG baris2 utuh
+    post.position.set(-4.22, DECK + .56, -3.12); // loop12fix3 papan masuk frame post.castShadow = true; ctx.scene.add(post); // loop12 papan KAMPUNG baris2 utuh
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
-    board.position.set(-4.72, DECK + .92, -3.34); board.rotation.y = .16; board.scale.set(.80, .80, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
+    board.position.set(-4.22, DECK + .88, -3.12); board.rotation.y = .42; board.scale.set(.74, .74, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
-    face.position.set(-4.72 - Math.sin(.16) * .04, DECK + .92, -3.34 + Math.cos(.16) * .04); face.rotation.y = .16; face.scale.set(.80, .80, 1); ctx.scene.add(face); }
+    face.position.set(-4.22 - Math.sin(.42) * .04, DECK + .88, -3.12 + Math.cos(.42) * .04); face.rotation.y = .42; face.scale.set(.74, .74, 1); ctx.scene.add(face); }
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
@@ -183,14 +183,14 @@ export async function build(ctx) {
       f.scale.y = .74; f.position.set(-W2 / 2 + (i + .5) * W2 / nFloat, H2 / 2 - .10, .07);
       f.castShadow = true; g.add(f); floats.push(f); }
     const cols = ['#d86a3a', '#c8d4d8', '#e8a04a', '#9ab8c0', '#d84a3a', '#e8c86a'];
-    for (let i = 0; i < nFish; i++) { const f = fishFlop12(cols[i % cols.length], .92 + (i % 3) * .14);
+    for (let i = 0; i < nFish; i++) { const f = fishFlop12(cols[i % cols.length], .52 + (i % 3) * .09); // loop12fix3 ikan foreground wajar
       f.position.set(-W2 / 2 + (i + .5) * W2 / nFish, -H2 * .16 + (i % 2) * .13, .10);
       f.rotation.y = (i % 2 ? -.25 : .3); g.add(f); fishes.push(f); }
     g.userData = { floats, fishes }; g.visible = false; ctx.scene.add(g); return g; };
-  const fgTwist = haul12(3.5, .66, 9, 6, .088);   // dermaga depan kamera Kal10-12
-  fgTwist.position.set(0, 1.24, -1.48);
-  const fgBoat = haul12(4.5, .58, 10, 6, .105);   // jala air depan lepa Kal17/frame0
-  fgBoat.position.set(-.1, .36, 3.98); fgBoat.rotation.y = -.06;
+  const fgTwist = haul12(3.5, .60, 11, 6, .052); // loop12fix3 gabus kecil   // dermaga depan kamera Kal10-12
+  fgTwist.position.set(0, 1.16, -1.74);
+  const fgBoat = haul12(4.5, .52, 12, 6, .062); // loop12fix3 gabus kecil   // jala air depan lepa Kal17/frame0
+  fgBoat.position.set(-.1, .28, 3.70); fgBoat.rotation.y = -.06;
   const animHaul12 = (g, t, ph) => { g.position.y += Math.sin(t * 1.9 + ph) * .012;
     g.rotation.z = Math.sin(t * 1.35 + ph) * .016;
     g.userData.floats.forEach((f, i) => { f.position.y += Math.sin(t * 2.6 + i * 1.7 + ph) * .0009; });
@@ -480,10 +480,10 @@ export async function build(ctx) {
                 [25.25, 1.3, 2.75, 9.2, -3.3, 1.35, -4.0, 54],
                 [25.75, -.2, 2.2, 6.2, -3.6, .9, -2.2, 54],
                 [26.10, -1.55, 1.95, 3.10, -4.35, .55, -1.20, 53],
-                [26.55, -1.85, 1.88, 2.65, -4.05, .62, -1.75, 52], // loop12 ayunan Kal10 mulai lebih awal: turn turun
-                [27.40, -2.05, 1.86, 2.25, -3.35, .85, -2.55, 52]])],
-    [27.40, segCam([[27.40, -2.05, 1.86, 2.25, -3.35, .85, -2.55, 52],
-                [27.85, -1.55, 2.02, 1.55, -1.25, 1.68, -3.15, 52],
+                [26.55, -1.85, 1.88, 2.65, -4.42, .52, -1.15, 52], // loop12fix3 balita tetap frame // loop12 ayunan Kal10 mulai lebih awal: turn turun
+                [27.40, -2.10, 1.84, 2.30, -3.95, .68, -1.85, 52]])],
+    [27.40, segCam([[27.40, -2.10, 1.84, 2.30, -3.95, .68, -1.85, 52],
+                [27.85, -1.55, 2.02, 1.55, -1.45, 1.62, -3.05, 52],
                 [28.32, -.32, 2.08, .10, .72, 1.90, -3.80, 50], // loop11fix2 kepala peneliti <=18%
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
@@ -509,8 +509,8 @@ export async function build(ctx) {
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.42, 1.52, 5.85, .10, .88, 1.72, 53],
                 [48.75, -1.24, 1.36, 5.82, .07, .78, 1.76, 52],
-                [49.22, -1.18, 1.27, 5.80, -.02, .90, 1.80, 52], // loop12 Kal17 look naik: lambung+jala isi bawah, anak x<=90
-                [49.88, -1.04, 1.26, 5.72, -.02, .83, 1.82, 52],
+                [49.22, -1.18, 1.30, 5.98, -.02, .86, 1.80, 52], // loop12fix3 kepala ayah <=18 // loop12 Kal17 look naik: lambung+jala isi bawah, anak x<=90
+                [49.88, -1.04, 1.29, 5.88, -.02, .80, 1.82, 52],
                 [50.40, -.92, 1.29, 5.62, .12, .60, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.80, 1.46, 5.38, .24, .68, 1.78, 52],
@@ -1061,7 +1061,7 @@ export async function build(ctx) {
     { const in16 = t >= 45.06 && t < 48.1;
       // beat9 ibu di timur laut balita (fix kontak G4): posisi lama (-5.05,-1.42)
       // membuat bahu R→ketiak timur 0,84–0,87 m > lengan 0,61 m (FAIL 205,1 mm).
-      const bx = in16 ? .02 : -4.42, bz = in16 ? -.70 : -.85, ix = in16 ? -.50 : -4.02, iz = in16 ? -1.10 : -1.08; // loop12 ibu+balita beat16 utuh lepas tepi kiri
+      const bx = in16 ? .20 : -4.42, bz = in16 ? -.70 : -.85, ix = in16 ? -.30 : -4.02, iz = in16 ? -1.10 : -1.08; // loop12fix3 ibu utuh // loop12 ibu+balita beat16 utuh lepas tepi kiri
       const kick = Math.sin(t * 9), bob = sea.heightAt(bx, bz, t) * .6;
       const S = { pos: V(bx, -.52 + bob, bz), yaw: 1.45, lean: .38, hipY: .52, head: { pitch: 0 },
         feet: { L: { ank: V(bx - .22, -.08 + kick * .09, bz - .33), pitch: .6 }, R: { ank: V(bx + .2, -.1 - kick * .09, bz - .35), pitch: .6 } },
@@ -1498,9 +1498,9 @@ export async function build(ctx) {
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
       fgTwist.visible = t >= 27.40 && t < 37.22; // loop12 foreground beraksi Kal10-12 tepi bawah
-      if (fgTwist.visible) { fgTwist.position.set(0, 1.24, -1.48); animHaul12(fgTwist, ts, 0); }
+      if (fgTwist.visible) { fgTwist.position.set(0, 1.16, -1.74); animHaul12(fgTwist, ts, 0); }
       fgBoat.visible = boat && !waterActive(t); // loop12 jala air beraksi frame0/Kal17 tepi bawah
-      if (fgBoat.visible) { fgBoat.position.set(-.1, .36, 3.98); animHaul12(fgBoat, ts, 2.1); }
+      if (fgBoat.visible) { fgBoat.position.set(-.1, .28, 3.70); animHaul12(fgBoat, ts, 2.1); }
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,
