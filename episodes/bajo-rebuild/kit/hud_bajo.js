@@ -12,7 +12,7 @@ export function makeHudChip(ctx) {
   const spr = new THREE.Mesh(new THREE.PlaneGeometry(.66, .186), mat); // loop5: tag kedalaman terbaca
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
-  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, 1, 6),
+  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 6) // loop9 tick terbaca,
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tick.renderOrder = 12; tick.visible = false; tick.frustumCulled = false; ctx.scene.add(tick);
   const _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _a = new THREE.Vector3();
@@ -23,11 +23,11 @@ export function makeHudChip(ctx) {
     if (text !== cur) { cur = text; const c = cv.getContext('2d');
       c.clearRect(0, 0, 512, 144);
       c.beginPath(); c.roundRect(6, 18, 500, 108, 10);           // pelat, radius kecil
-      c.fillStyle = 'rgba(35,42,46,.88)'; c.fill();              // slate kusam dunia
+      c.fillStyle = 'rgba(255,244,214,.96)'; c.fill(); // loop9 HUD krem terbaca, bukan slate dek
       c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
       c.fillStyle = 'rgba(232,224,204,.16)';                     // aus garam di tepi
       for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % 492, 20 + (i * 37) % 100, 5, 2);
-      c.fillStyle = '#e8e0cc'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; // loop9 HUD teks gelap
       c.font = '700 92px CapFont, "Noto Sans", sans-serif';
       c.fillText(text, 256, 74);
       tex.needsUpdate = true; }

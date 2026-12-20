@@ -119,7 +119,7 @@ export function buildReef(ctx) {
   brainTex.repeat.set(1.6, 1.1);
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.38, .82, 1.06); brainHero.position.y = -2.22; // loop8 kubah brain tinggi
+  brainHero.scale.set(1.38, .70, 1.06); brainHero.position.y = -2.28; // loop9 brain scaleY<=0.72 anti kubah
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
