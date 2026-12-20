@@ -95,8 +95,8 @@ export function buildFish(ctx) {
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 7; i++) {
-    const f = fish({ len: .24, hgt: .11, // loop9 kardinal len<=0.25 col: '#e2ded2', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' }); // loop8 kardinal besar
-    const bx = 1.18 + (i % 3) * .14, // loop9 kardinal bx 1.05-1.45 utuh t15.54 by = -2.05 - Math.floor(i / 3) * .26, bz = 3.25 + (i % 2) * .22; // loop9 kardinal >=3 foreground besar
+    const f = fish({ len: .24, hgt: .11, col: '#e2ded2', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' }); // loop8 kardinal besar
+    const bx = 1.18 + (i % 3) * .14, by = -2.05 - Math.floor(i / 3) * .26, bz = 3.25 + (i % 2) * .22; // loop9 kardinal >=3 foreground besar
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
   // kakatua besar menggerus karang background kiri + sedimen

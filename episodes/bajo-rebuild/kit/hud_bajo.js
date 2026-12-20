@@ -12,7 +12,7 @@ export function makeHudChip(ctx) {
   const spr = new THREE.Mesh(new THREE.PlaneGeometry(.66, .186), mat); // loop5: tag kedalaman terbaca
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
-  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 6) // loop9 tick terbaca,
+  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 6), // loop9 tick terbaca
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tick.renderOrder = 12; tick.visible = false; tick.frustumCulled = false; ctx.scene.add(tick);
   const _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _a = new THREE.Vector3();
