@@ -120,11 +120,11 @@ export async function build(ctx) {
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 58px sans-serif'; c.fillText('KAMPUNG BAJO', w / 2, 84);
       c.font = '600 33px sans-serif'; c.fillStyle = '#f2d8a0'; c.fillText('JAYA BAKTI — SULAWESI TENGAH', w / 2, 150); }); // loop12 baris2 muat canvas
     const post = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.9, 10), new THREE.MeshStandardMaterial({ color: '#5e4226', roughness: .9 }));
-    post.position.set(-4.22, DECK + .56, -3.12); post.castShadow = true; ctx.scene.add(post); // loop12 papan KAMPUNG baris2 utuh
+    post.position.set(-5.62, DECK + .52, -3.82); post.castShadow = true; ctx.scene.add(post); // loop12 papan KAMPUNG baris2 utuh
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
-    board.position.set(-4.22, DECK + .88, -3.12); board.rotation.y = .42; board.scale.set(.74, .74, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
+    board.position.set(-5.62, DECK + .84, -3.82); board.rotation.y = .30; board.scale.set(.70, .70, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
-    face.position.set(-4.22 - Math.sin(.42) * .04, DECK + .88, -3.12 + Math.cos(.42) * .04); face.rotation.y = .42; face.scale.set(.74, .74, 1); ctx.scene.add(face); }
+    face.position.set(-5.62 - Math.sin(.30) * .04, DECK + .84, -3.82 + Math.cos(.30) * .04); face.rotation.y = .30; face.scale.set(.70, .70, 1); ctx.scene.add(face); }
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
@@ -766,7 +766,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 48.55; gogOn = ayahOn; // loop8 dua tangan rail terlihat sebelum badan naik
-      fishPos = pathPt([[48.82, dp(-.58, .30, 1.08)], [49.22, dp(-.50, .66, 1.02)], [49.54, dp(-.36, 1.04, .90)], [49.88, dp(-.25, 1.05, .80)],
+      fishPos = pathPt([[48.82, dp(-.58, .30, 1.08)], [49.22, dp(-.38, .66, 1.02)], [49.54, dp(-.18, 1.04, .90)], [49.88, dp(-.25, 1.05, .80)],
         [50.22, dp(-.08, .96, .66)], [50.58, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop8 ikan tinggi dekat kamera
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
@@ -1486,7 +1486,7 @@ export async function build(ctx) {
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .09 * env(t, 8.72, 9.2, 11.4, 11.7) + .27 * env(t, 16.86, 17.3, 19.1, 19.42); // loop10 Kal6 bright turun
-      P.contrast -= .19 * env(t, 8.72, 9.2, 11.4, 11.7) + .54 * env(t, 30.66, 31.1, 34.0, 34.34)
+      P.contrast -= .19 * env(t, 8.72, 9.2, 11.4, 11.7) + .66 * env(t, 30.66, 31.1, 34.0, 34.34)
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
       P.contrast += .30 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9); // loop10 Kal5 kontras jaga, Kal1 mepet naik
       P.expo += 1.02 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop11 Kal12 bright pulih, chip krem utuh
