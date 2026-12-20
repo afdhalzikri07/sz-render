@@ -730,14 +730,14 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.30, 51.62, 52.30, 52.80);
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .26, { pitch: .04 - liftEnv * .14 });
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .20, { pitch: .04 - liftEnv * .14 });
       Sf.bob = (Sf.bob || 0) + liftEnv * .065 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .02;
       Sc = seat(anak, [.55, .12, .06], 2.30, .08, {}, 'anak');
       lookF = t < 52.62 ? V(.55, 1.1, 4.8) : V(.9, 1.15, 5.2); lookC = V(-.5, 1.12, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.04, 1.10 + Math.sin(t * 2.0) * .012, .60), Math.min(1, u));
+      gogPos = pose.pos.clone().lerp(dp(.04, 1.10 + Math.sin(t * 2.0) * .012, .52), Math.min(1, u));
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .04; // arc angkat ke atas-depan wajah
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -833,7 +833,7 @@ export async function build(ctx) {
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, .26], [10.44, .48], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
-      [17.90, .86], [18.60, .80], [19.42, .98], [22.28, 1.02]], t); // anak diagonal terus, tidak tabung tegak
+      [17.90, .84], [18.60, .72], [19.42, .98], [22.28, 1.02]], t); // anak diagonal terus, tidak tabung tegak
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
