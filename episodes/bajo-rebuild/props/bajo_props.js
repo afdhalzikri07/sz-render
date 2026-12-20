@@ -27,7 +27,7 @@ export function kacamata(ctx, { red = true } = {}) {
     const inner = mesh(G.lathe([[.66, -.018], [.8, -.006], [.84, .008], [.76, .034]].map(([r, y]) => [r * R, y]), 32), woodDark);
     inner.rotation.x = Math.PI / 2; inner.material = woodDark; c.add(inner);
     const lens = mesh(new THREE.CircleGeometry(R * .78, 36), lensMat, false); lens.position.z = .028; c.add(lens);
-    const streak = mesh(G.rbox(R * .9, R * .13, .002, .001), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .34 }), false);
+    const streak = mesh(G.rbox(R * .7, R * .09, .002, .001), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .16 }), false);
     streak.position.set(-R * .12, R * .28, .032); streak.rotation.z = -.62; c.add(streak);
     const seal = mesh(new THREE.TorusGeometry(R * .8, R * .11, 10, 36), resin); seal.position.z = .032; c.add(seal);       // cincin segel resin kasar
     for (let i = 0; i < 5; i++) { const lash = mesh(new THREE.TorusGeometry(R * .9, .0035, 6, 32), M.rope()); lash.position.z = -.016 + i * .008; c.add(lash); } // lashing senar leher cup
@@ -84,7 +84,7 @@ export function scanner(ctx) {
       const v = 70 + rnd() * 120; c.fillStyle = `rgb(${v * .85},${v},${v * 1.05})`; c.fillRect(x, y, 3, 3); }
     c.strokeStyle = 'rgba(170,220,235,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, cy);
     c.arc(cx, cy, 315, Math.PI * .28, Math.PI * .72); c.closePath(); c.stroke();
-    c.save(); c.translate(cx-40,205); c.rotate(-.35); c.scale(1.6,1.6); c.beginPath(); c.moveTo(-38,0);
+    c.save(); c.translate(cx-30,215); c.rotate(-.35); c.scale(2.3,2.3); c.beginPath(); c.moveTo(-38,0);
     c.quadraticCurveTo(-36,-24,0,-23); c.quadraticCurveTo(38,-22,38,1); c.quadraticCurveTo(36,17,9,15);
     c.quadraticCurveTo(0,4,-11,15); c.quadraticCurveTo(-35,17,-38,0); c.closePath();
     c.fillStyle='#a83a44'; c.fill(); c.lineWidth=3; c.strokeStyle='#c8d4d8'; c.stroke(); c.restore(); // limpa kacang di layar
@@ -120,12 +120,12 @@ export function probe(ctx) {
   grip.rotation.z = -Math.PI / 2; g.add(grip);
   const band = mesh(new THREE.TorusGeometry(.035, .009, 8, 20), M.matte('#1f5a5e', .55), false);
   band.rotation.y = Math.PI / 2; band.position.x = -.01; g.add(band); // band teal tengah grip
-  const head = mesh(G.rbox(.09, .062, .036, .014), darkM); head.position.set(.132, 0, 0); g.add(head);
+  const head = mesh(G.rbox(.11, .075, .045, .016), darkM); head.position.set(.135, 0, 0); g.add(head);
   const faceM = new THREE.MeshStandardMaterial({ color: '#8fd0dd', roughness: .25, emissive: '#3a7a8a', emissiveIntensity: .15 });
-  const face = mesh(G.rbox(.014, .055, .032, .005), faceM, false); face.position.set(.182, 0, 0); g.add(face);
+  const face = mesh(G.rbox(.016, .068, .040, .005), faceM, false); face.position.set(.186, 0, 0); g.add(face);
   const gel = mesh(new THREE.SphereGeometry(.032, 14, 10), new THREE.MeshPhysicalMaterial({ color: '#cfe8ee', roughness: .05, transparent: true, opacity: .75, envMapIntensity: 1.8 }), false);
-  gel.position.set(.196, 0, 0); gel.scale.set(.45, 1, .8); g.add(gel);
-  const gelRing = mesh(new THREE.TorusGeometry(.036, .010, 8, 20), gel.material, false);
+  gel.position.set(.198, 0, 0); gel.scale.set(.5, 1.25, 1.0); g.add(gel);
+  const gelRing = mesh(new THREE.TorusGeometry(.045, .013, 8, 20), gel.material, false);
   gelRing.rotation.y = Math.PI / 2; gelRing.position.set(.188, 0, 0); gelRing.scale.set(1, 1, .8); g.add(gelRing);
   for (let i = 0; i < 4; i++) { const rib = mesh(new THREE.TorusGeometry(.033, .0035, 6, 18), darkM, false);
     rib.rotation.y = Math.PI / 2; rib.position.x = -.055 + i * .032; g.add(rib); }
@@ -283,7 +283,7 @@ export function leaderLine(ctx) {
   tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
   return { set(a, b, op) { const d = b.clone().sub(a), full = Math.max(.001, d.length());
-      const len = Math.min(full, .34);                            // tick pendek saja
+      const len = Math.min(full, .14);                            // tick tepi-ke-tepi maks 0,14 m (loop3_hud)
       tubeM.position.copy(a).addScaledVector(d.clone().normalize(), len / 2);
       tubeM.scale.set(1, len, 1);
       tubeM.quaternion.setFromUnitVectors(up, d.normalize());

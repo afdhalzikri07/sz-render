@@ -61,7 +61,7 @@ export function buildFish(ctx) {
 
   // fusilier: kawanan background melintas + 3 foreground kecil beat 4
   for (let i = 0; i < 20; i++) {
-    const f = fish({ len: .3, hgt: .085, col: '#5f96c4', colB: '#e8eef2', tailCol: '#f0b41e', stripe: '#2e5e9e' });
+    const f = fish({ len: .3 * (.85 + rnd() * .3), hgt: .085, col: '#5f96c4', colB: '#e8eef2', tailCol: '#f0b41e', stripe: '#2e5e9e' });
     const ox = (rnd() - .5) * 2.6, oy = (rnd() - .5) * .75, oz = (rnd() - .5) * .9, sp = .16 + rnd() * .05;
     add(f, t => { const u = ((t * sp + i * .037) % 1.3) - .15;
       return [-8.5 + u * 17 + ox, -1.12 + oy + Math.sin(t * 1.3 + i) * .07, .45 + oz]; });
@@ -75,7 +75,8 @@ export function buildFish(ctx) {
   for (let i = 0; i < 11; i++) {
     const f = fish({ len: .13, hgt: .055, col: '#1e9e8c', colB: '#b8e8d8', tailCol: '#2ec4a8' });
     const a0 = rnd() * 6.28, r = .35 + rnd() * .55, y0 = -1.78 + rnd() * .5;
-    add(f, t => { const a = a0 + t * .55;
+    add(f, t => { const dart = Math.floor(t * .8 + i) + ss(((t * .8 + i) % 1) * 2.2); // dart-pause
+      const a = a0 + dart * .55;
       return [-2.55 + Math.cos(a) * r, y0 + Math.sin(t * 1.8 + i * 1.7) * .08, 1.2 + Math.sin(a) * r * .55]; }, 10);
   }
   // badut di anemon
@@ -87,12 +88,12 @@ export function buildFish(ctx) {
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) {
     const f = fish({ len: .19, hgt: .09, col: '#d8d4c8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#2a2733' });
-    const bx = 2.78 + (i % 3) * .3, by = -2.42 - Math.floor(i / 3) * .22, bz = 2.1 + (i % 2) * .28;
+    const bx = 2.62 + (i % 3) * .28, by = -2.38 - Math.floor(i / 3) * .20, bz = 2.05 + (i % 2) * .26;
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 5);
   }
   // kakatua besar menggerus karang background kiri + sedimen
   const parrot = fish({ len: .62, hgt: .21, col: '#2e9e7c', colB: '#7ad4b0', tailCol: '#1e8c6c', stripe: '#f0a03c' });
-  add(parrot, t => [-3.55 + Math.sin(t * .22) * .85, -2.52 + Math.sin(t * .9) * .06, .1], 4.5);
+  add(parrot, t => [-3.05 + Math.sin(t * .22) * .7, -2.48 + Math.sin(t * .9) * .06, .55], 4.5);
   const sediment = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 9),
     new THREE.MeshBasicMaterial({ color: '#d8d2ba', transparent: true, opacity: .3, depthWrite: false }));
   sediment.renderOrder = 4; g.add(sediment);
@@ -102,7 +103,7 @@ export function buildFish(ctx) {
     for (const sg of [-1, 1]) { const barbel = new THREE.Mesh(new THREE.CylinderGeometry(.006, .003, .14, 5), WHITE);
       barbel.position.set(.14, -.07, sg * .025); barbel.rotation.z = .7; f.add(barbel); }
     add(f, t => { const u = .5 + .5 * Math.sin(t * .3 + i * 2.6);
-      return [-2.1 + u * 1.5 + i * 3.4, -2.98 + Math.sin(t * 1.6 + i) * .03, 2.35 + i * .5]; }, 6);
+      return [-1.9 + u * 1.3 + i * 3.2, -2.96 + Math.sin(t * 1.6 + i) * .03, 2.55 + i * .45]; }, 6);
   }
 
   const _p = new THREE.Vector3(), _q = new THREE.Vector3();

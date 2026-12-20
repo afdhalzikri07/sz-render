@@ -100,11 +100,14 @@ export function buildVillage(ctx) {
     const g2 = new THREE.Group();
     const board = mesh(G.rbox(SZ[0], SZ[1], .04, .015), new THREE.MeshStandardMaterial({ map: tex, roughness: .85 }));
     board.position.y = -.14 - SZ[1] / 2; g2.add(board);
-    for (const dx of [-SZ[0] * .32, SZ[0] * .32]) { g2.add(tube([[dx, 0, 0], [dx * .94, -.14, 0]], .009, M.rope()));
-      const knot = mesh(new THREE.SphereGeometry(.014, 8, 6), M.rope()); knot.position.set(dx * .94, -.14, 0); g2.add(knot); }
+    const asym = { fish:.05, pot:.06, coconut:.07, net:.03, shirt:.04, cup:.03, boat:.04 }[kind] || .02;
+    for (const dx of [-SZ[0] * .32, SZ[0] * .32]) { const dy = -.14 - (dx > 0 ? asym : 0);
+      g2.add(tube([[dx, 0, 0], [dx * .94, dy, 0]], .009, M.rope()));
+      const knot = mesh(new THREE.SphereGeometry(.014, 8, 6), M.rope()); knot.position.set(dx * .94, dy, 0); g2.add(knot); }
     return g2;
   }
-  function thatchM(hex, seed) {
+  const ROOF_WEAR = { 101:'patchL', 202:'bleach', 303:'patch2', 505:'soot', 606:'moss', 707:'neat', 808:'patch2' };
+  function thatchM(hex, seed, wear) {
     const tex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h);
       const RR = rng(seed);
       for (let i = 0; i < 1400; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60;
@@ -114,6 +117,19 @@ export function buildVillage(ctx) {
         c.fillStyle = RR() > .5 ? 'rgba(96,64,30,.30)' : 'rgba(255,238,196,.26)';
         c.fillRect(px, RR() * h * .6, pw, 26 + RR() * 60); }
       for (let y = 0; y < h; y += 42) { c.fillStyle = 'rgba(70,48,22,.28)'; c.fillRect(0, y, w, 5); }
+      if (wear === 'patchL' || wear === 'patch2') { c.fillStyle = 'rgba(96,72,40,.42)';
+          c.beginPath(); c.ellipse(w * .28, h * .42, w * .17, h * .20, .2, 0, 7); c.fill();
+          c.fillStyle = 'rgba(255,242,210,.34)'; c.beginPath(); c.ellipse(w * .74, h * .30, w * .12, h * .14, -.2, 0, 7); c.fill();
+          if (wear === 'patch2') { c.fillStyle = 'rgba(255,242,210,.30)';
+            c.beginPath(); c.ellipse(w * .55, h * .68, w * .14, h * .12, .1, 0, 7); c.fill(); } }
+      else if (wear === 'bleach') for (let i = 0; i < 6; i++) { c.fillStyle = 'rgba(255,246,220,.24)';
+          c.fillRect(w * (.08 + i * .16) + (i % 2) * 9, 0, 22 + (i % 3) * 10, h); }
+      else if (wear === 'soot') { const sg2 = c.createLinearGradient(0, 0, 0, h * .5);
+          sg2.addColorStop(0, 'rgba(46,36,28,.55)'); sg2.addColorStop(1, 'rgba(46,36,28,0)');
+          c.fillStyle = sg2; c.fillRect(0, 0, w, h * .5); }
+      else if (wear === 'moss') { c.fillStyle = 'rgba(104,128,74,.45)';
+          c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 24) c.lineTo(x, h - 30 - Math.abs(Math.sin(x * .05)) * 26);
+          c.lineTo(w, h); c.closePath(); c.fill(); }
       const gr = c.createLinearGradient(0, h * .78, 0, h);
       gr.addColorStop(0, 'rgba(70,50,26,0)'); gr.addColorStop(1, 'rgba(70,50,26,.45)');
       c.fillStyle = gr; c.fillRect(0, h * .78, w, h * .22); }, { repeat: true });
@@ -138,7 +154,8 @@ export function buildVillage(ctx) {
     // cat menang (rumah.md §2): painted .86 worn .22, kayu dasar pucat, papan 0,20 m
     const wallM = M.wood({ col: '#d8c8a8', boards: 8, tile: 1.6, worn: .22, painted: .86, paintCol: wall, gap: .045,
       rot: plank === 'h' ? Math.PI / 2 : 0, seed: Math.round(x * 10) + 40 });
-    const roofM = roofKind === 'seng' ? sengM(roof, Math.round(z * 10) + 60) : thatchM(roof, Math.round(x * 13) + 61);
+    const roofM = roofKind === 'seng' ? sengM(roof, Math.round(z * 10) + 60) : thatchM(roof, Math.round(x * 13) + 61, ROOF_WEAR[seedV]);
+    const R3 = rng(seedV + 3000);
     const trimM = M.timber(trim, { tile: .5, worn: .25 }), accentM = M.matte(accent, .8), battenM = batten ? M.timber(batten, { tile: .5, worn: .25 }) : trimM;
     wallM.envMapIntensity = 1.05;
     const top = floor + wallH;
@@ -179,10 +196,13 @@ export function buildVillage(ctx) {
           const strip = bx(w + .58, .07, slope / NL + .16, roofM, .012); strip.castShadow = false;
           const zz = s * ((d / 2 + .44) - u * (d / 2 + .32)), yy = top + .02 + u * rise;
           put(strip, (R() - .5) * .03, yy, zz, s * pitch, 0, 0); h.add(strip); }
-        if (s > 0) for (let fx = -w / 2 - .2; fx < w / 2 + .25; fx += .09) {
-          const frH = seedV === 707 ? .20 : .14 + RV() * .16;   // surau rapi, lain tak rata
-          const fr = bx(.024, frH, .018, roofM); fr.castShadow = false;
-          put(fr, fx, top - .08 - (frH - .20) / 2, d / 2 + .47, .12, 0, (RV() - .5) * .14); h.add(fr); }
+        if (s > 0) { let gapRun = 0;
+          for (let fx = -w / 2 - .2; fx < w / 2 + .25; fx += .09) {
+            const frH = seedV === 707 ? .20 : .13 + RV() * .19; const rotJ = (RV() - .5) * .16;
+            const gapP = { 202:.14, 606:.16, 505:.10, 303:.08, 808:.07, 101:.06 }[seedV] || 0;
+            if (gapRun < 3 && R3() < gapP) { gapRun++; continue; } gapRun = 0;  // eave ompong
+            const fr = bx(.024, frH, .018, roofM); fr.castShadow = false;
+            put(fr, fx, top - .08 - (frH - .20) / 2, d / 2 + .47, .12, 0, rotJ); h.add(fr); } }
       } }
     if (roofKind === 'seng') { // tambalan + talang eave depan/samping + pipa turun
       const patch = bx(.7, .02, .9, M.matte('#9db0ae', .55)); patch.castShadow = false;
@@ -193,8 +213,11 @@ export function buildVillage(ctx) {
       h.add(gutter);
       h.add(put(cyl(.03, .03, top - floor + .3, M.matte('#7a8a8c', .5), 8), w / 2 + .42, (top + floor) / 2, d / 2 + .42));
       named.push('talang seng + pipa turun'); }
+    if (seedV === 101 || seedV === 808) { const patchP = bx(seedV === 101 ? .8 : .62, .03, seedV === 101 ? .5 : .42,
+        M.matte(seedV === 101 ? '#b08c58' : '#e8dcc0', .95)); patchP.castShadow = false;
+      put(patchP, seedV === 101 ? -.9 : .8, top + rise * .48, d / 4 + .20, pitch, 0, seedV === 101 ? .03 : -.04); h.add(patchP); }
     // fascia terang + garis bayangan eave (bayangan = garis, bukan selimut)
-    h.add(put(bx(w + .6, .11, .04, trimM), 0, top + .01, d / 2 + .46));
+    h.add(put(bx(w + .6, { 303:.13, 202:.09, 606:.09, 808:.12 }[seedV] || .11, .04, seedV === 303 || seedV === 505 ? darkWood : seedV === 202 || seedV === 808 ? accentM : trimM), 0, top + .01, d / 2 + .46));
     h.add(put(bx(w, .09, .015, M.matte(accentGelap, .9)), 0, top - .10, d / 2 + .012));
     const ridgeLen = ridgeZ ? d + .62 : w + .62;
     const ridgeBar = cyl(.06, .06, ridgeLen, darkWood);
@@ -233,7 +256,11 @@ export function buildVillage(ctx) {
       const pd = porchKind === 'narrow' ? .82 : 1.05;
       for (const dx of [px - pw / 2 + .18, px + pw / 2 - .18]) h.add(put(cyl(.05, .06, wallH + .55, trimM), dx, floor + (wallH + .55) / 2 - .12, tz + .42));
       let porchM = roofM;
-      if (porchKind === 'canopy') { const ctex = canvasTex(256, 128, (c, cw, ch) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#b4654a' : '#e8dcc0'; c.fillRect(i * 32, 0, 32, ch); } }, { repeat: true });
+      if (porchKind === 'canopy') { const ctex = canvasTex(256, 128, (c, cw, ch) => { let cx2 = 0;
+          [32,24,38,28,34,26,36,30,8].forEach((wd, i) => { c.fillStyle = i % 2 ? (i % 4 === 1 ? '#b4654a' : '#a85a42') : (i % 4 === 0 ? '#e8dcc0' : '#dfd0ae');
+            c.fillRect(cx2, 0, wd, ch); cx2 += wd; });
+          c.save(); c.translate(150, 62); c.rotate(.12); c.fillStyle = '#e8dcc0'; c.fillRect(-34, -26, 68, 52);
+          c.strokeStyle = 'rgba(90,60,30,.6)'; c.strokeRect(-34, -26, 68, 52); c.restore(); }, { repeat: true });
         ctex.repeat.set(2, 1); porchM = new THREE.MeshStandardMaterial({ map: ctex, roughness: .92, side: THREE.DoubleSide }); }
       if (porchKind === 'canopy' || roofKind === 'seng') {
         const slab = bx(pw, .04, pd + .18, porchM, .01); slab.castShadow = false;
@@ -242,8 +269,11 @@ export function buildVillage(ctx) {
         put(strip, px, top + .20 + li * .11, tz + .38 - li * .34, .16, 0, 0); h.add(strip); }
       const under = bx(pw, .02, pd, M.matte('#e8dcc0', .95)); under.castShadow = false;
       put(under, px, top + .16, tz + .04, .14, 0, 0); h.add(under);
-      if (porchKind === 'canopy') for (let fx = -pw / 2; fx < pw / 2; fx += .18) {
-        const tri = bx(.09, .13, .015, porchM); tri.castShadow = false; put(tri, px + fx, top + .12, tz + .58, .1, 0, .2); h.add(tri); }
+      if (porchKind === 'canopy') { let ti = 0;
+        for (let fx = -pw / 2; fx < pw / 2; fx += .17 + (ti % 3) * .025, ti++) {
+          if (ti === 4 || ti === 11) continue;   // segitiga hilang
+          const tri = bx(.09, .13, .015, porchM); tri.castShadow = false;
+          put(tri, px + fx, top + .12, tz + .58, .1, 0, .05 + (ti % 5) * .07); h.add(tri); } }
     }
     // pagar teras beda pola per rumah
     const railY = floor + .54, railZ = tz + .54;

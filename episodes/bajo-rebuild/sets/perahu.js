@@ -58,7 +58,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     named.push('lumut garis air + stripe krem aus');
     // nama LEPA cat tangan putih di haluan sisi kamera + motif gelombang
     const nameTex = canvasTex(512, 160, (c, w, h) => { c.clearRect(0, 0, w, h);
-      c.font = '900 118px sans-serif'; c.textAlign = 'center';
+      c.font = '900 104px sans-serif'; c.textAlign = 'center';
       c.save(); c.translate(w / 2, 112); c.rotate(-.025);
       c.lineWidth = 16; c.strokeStyle = 'rgba(18,52,54,.92)'; c.lineJoin = 'round'; c.strokeText('L E P A', 0, 0);
       c.fillStyle = 'rgba(255,250,238,.98)'; c.fillText('L E P A', 0, 0); c.restore();
@@ -67,9 +67,9 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.globalCompositeOperation = 'destination-out';
       let s = 77; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
-    const name = mesh(new THREE.PlaneGeometry(.80, .25),
+    const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, .58, .295, .44, -.08, .10, .02); g.add(name); named.push('nama LEPA cat tangan haluan');
+    put(name, .22, .30, .445, -.08, .06, .02); // LEPA utuh, tidak kepotong basket/tepi g.add(name); named.push('nama LEPA cat tangan haluan');
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -152,17 +152,17 @@ export function buildPerahu(ctx, { sea } = {}) {
   named.push('palka anyaman pandan');
 
   // ── JERIKEN AIR biru pudar tutup merah ──
-  { const jer = new THREE.Group(); jer.position.set(-.70, .12, .40); jer.rotation.y = .30; g.add(jer);
+  { const jer = new THREE.Group(); jer.position.set(-1.08, .12, .16); jer.rotation.y = .85; jer.scale.setScalar(.78); g.add(jer); // jeriken mundur+menyamping, AIR tidak menang
     jer.add(put(bx(.34, .44, .20, M.paint('#5a84a8', { rough: .55, worn: undefined }), .035), 0, .22, 0));
     jer.add(tube([[-.11, .44, 0], [-.11, .53, 0], [.11, .53, 0], [.11, .44, 0]], .018, M.paint('#4a7498', { rough: .55 })));
     const cap = cyl(.045, .05, .06, M.matte('#b03a2a', .6), 14); put(cap, .12, .47, .04); jer.add(cap);
     const labTex = canvasTex(256, 160, (c, w, h) => { c.clearRect(0, 0, w, h);
-      c.font = '900 104px sans-serif'; c.textAlign = 'center'; c.lineWidth = 15; c.strokeStyle = 'rgba(16,44,66,.92)'; c.lineJoin = 'round';
-      c.strokeText('AIR', w / 2, 112); c.fillStyle = 'rgba(255,250,238,.98)'; c.fillText('AIR', w / 2, 112);
+      c.font = '900 84px sans-serif'; c.textAlign = 'center'; c.lineWidth = 10; c.strokeStyle = 'rgba(16,44,66,.55)'; c.lineJoin = 'round';
+      c.strokeText('AIR', w / 2, 108); c.fillStyle = 'rgba(255,250,238,.62)'; c.fillText('AIR', w / 2, 108);
       c.globalCompositeOperation = 'destination-out'; let s = 31;
       const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
       for (let i = 0; i < 55; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 3.5, 0, 7); c.fill(); } });
-    const lab = mesh(new THREE.PlaneGeometry(.31, .195),
+    const lab = mesh(new THREE.PlaneGeometry(.26, .16),
       new THREE.MeshStandardMaterial({ map: labTex, transparent: true, roughness: .7, polygonOffset: true, polygonOffsetFactor: -2 }), false);
     put(lab, 0, .24, .103); jer.add(lab); }
   named.push('jeriken biru AIR tutup merah');
