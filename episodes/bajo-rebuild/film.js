@@ -828,12 +828,12 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.42, -.78, 2.72)], [9.60, V(.42, -.88, 2.78)],
       [10.44, V(.40, -1.50, 2.92)], [11.22, V(.42, -1.86, 2.98)], [11.7, V(.48, -1.90, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
-      [18.60, V(.48, -.66, 2.82)], [18.85, V(.50, -.66, 2.84)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // duck-dive + tembus diagonal
+      [18.60, V(.48, -.62, 2.82)], [18.85, V(.50, -.62, 2.84)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // duck-dive + tembus diagonal
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, .58], [9.60, .98], [10.44, 1.28], [11.22, 1.22], [14.38, 1.00], [16.86, .98],
-      [17.90, 1.04], [18.60, 1.00], [19.42, 1.00], [22.28, 1.02]], t); // anak diagonal terus, tidak tabung tegak
+      [17.90, 1.00], [18.60, .88], [19.42, 1.00], [22.28, 1.02]], t); // anak diagonal terus, tidak tabung tegak
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
