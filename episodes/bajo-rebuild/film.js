@@ -635,8 +635,8 @@ export async function build(ctx) {
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.22, .12, 0], 1.38, .38 + pullEnv * .12, { pitch: .12 + pullEnv * .10 });
-      Sf.bob = (Sf.bob || 0) - pullEnv * .03 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .08, { pitch: .05 + pullEnv * .05, tilt: pullEnv * .12 }, 'anak');
+      Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
+      Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .05, { pitch: .05 + pullEnv * .05, tilt: pullEnv * .12 }, 'anak');
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -647,7 +647,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .25, pullK), lerp(-.10, -.18, pullK), lerp(-.02, .04, pullK)); // tarikan strap ke depan-bawah, terbaca kamera
+      const pullLocal = V(lerp(.20, .235, pullK), lerp(-.10, -.165, pullK), lerp(-.02, .03, pullK)); // tarikan strap ke depan-bawah, terbaca kamera
       const knotLocal = V(lerp(.20, .24, pullK), lerp(.005, -.05, pullK), lerp(-.03, .02, pullK));
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -831,7 +831,7 @@ export async function build(ctx) {
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
-    const cLean = yawPath([[8.72, .28], [10.44, .52], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
+    const cLean = yawPath([[8.72, .26], [10.44, .48], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
       [17.90, .78], [18.60, .64], [19.42, .95], [22.28, 1.00]], t); // anak diagonal terus, tidak tabung tegak
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
