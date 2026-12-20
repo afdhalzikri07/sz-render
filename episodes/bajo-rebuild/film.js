@@ -647,7 +647,7 @@ export async function build(ctx) {
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
-      const hold = dp(.30, 1.04 + Math.sin(t * 2.1) * .012, .44);
+      const hold = dp(.36, 1.04 + Math.sin(t * 2.1) * .012, .48);
       const u = ss(seg(t, 6.52, 6.84));
       gogPos = hold.clone().lerp(poseC.pos, u);
       gogQuat = holdQuat.clone().slerp(poseC.quat, u);
@@ -714,7 +714,7 @@ export async function build(ctx) {
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 48.55; gogOn = ayahOn; // loop8 dua tangan rail terlihat sebelum badan naik
       fishPos = pathPt([[48.55, dp(-.58, .34, 1.14)], [49.22, dp(-.48, .78, 1.08)], [49.54, dp(-.34, 1.08, .94)], [49.88, dp(-.22, 1.10, .84)],
-        [50.22, dp(-.10, .97, .62)], [50.58, dp(.16, .87, .44)], [50.96, dp(.170, .807, .413)]], t); // loop8 ikan tinggi dekat kamera
+        [50.22, dp(-.16, .92, .55)], [50.58, dp(.10, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop8 ikan tinggi dekat kamera
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
       Sf.hands = { L: mixH(mixH(gripH(railF), gripH(fishGrip), ss(seg(t, 50.08, 50.30))), barH(spearShaftPt, spearDir), ss(seg(t, 50.76, 51.00))), // loop8 dua tangan rail ditahan lebih lama
@@ -830,7 +830,7 @@ export async function build(ctx) {
       for (let i = 1; i < keys.length; i++) if (tt <= keys[i][0])
         return lerp(keys[i - 1][1], keys[i][1], ss(seg(tt, keys[i - 1][0], keys[i][0])));
       return keys[keys.length - 1][1]; };
-    const fPos = path([[8.72, V(-.75, -1.80, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
+    const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
     const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.60, V(.42, -.94, 2.80)],
@@ -877,7 +877,7 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .04; spearGrip.y += recoil * .04;
+    spearGrip.x -= recoil * .025; spearGrip.y += recoil * .03;
     const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .04, 0)), fYaw, fLean - recoil * .40 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
