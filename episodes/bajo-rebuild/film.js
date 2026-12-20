@@ -120,7 +120,7 @@ export async function build(ctx) {
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 58px sans-serif'; c.fillText('KAMPUNG BAJO', w / 2, 84);
       c.font = '600 33px sans-serif'; c.fillStyle = '#f2d8a0'; c.fillText('JAYA BAKTI — SULAWESI TENGAH', w / 2, 150); }); // loop12 baris2 muat canvas
     const post = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.9, 10), new THREE.MeshStandardMaterial({ color: '#5e4226', roughness: .9 }));
-    post.position.set(-4.22, DECK + .56, -3.12); // loop12fix3 papan masuk frame post.castShadow = true; ctx.scene.add(post); // loop12 papan KAMPUNG baris2 utuh
+    post.position.set(-4.22, DECK + .56, -3.12); post.castShadow = true; ctx.scene.add(post); // loop12 papan KAMPUNG baris2 utuh
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
     board.position.set(-4.22, DECK + .88, -3.12); board.rotation.y = .42; board.scale.set(.74, .74, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
@@ -481,8 +481,8 @@ export async function build(ctx) {
                 [25.75, -.2, 2.2, 6.2, -3.6, .9, -2.2, 54],
                 [26.10, -1.55, 1.95, 3.10, -4.35, .55, -1.20, 53],
                 [26.55, -1.85, 1.88, 2.65, -4.42, .52, -1.15, 52], // loop12fix3 balita tetap frame // loop12 ayunan Kal10 mulai lebih awal: turn turun
-                [27.40, -2.10, 1.84, 2.30, -3.95, .68, -1.85, 52]])],
-    [27.40, segCam([[27.40, -2.10, 1.84, 2.30, -3.95, .68, -1.85, 52],
+                [27.40, -2.12, 1.83, 2.32, -4.28, .62, -1.52, 52]])],
+    [27.40, segCam([[27.40, -2.12, 1.83, 2.32, -4.28, .62, -1.52, 52],
                 [27.85, -1.55, 2.02, 1.55, -1.45, 1.62, -3.05, 52],
                 [28.32, -.32, 2.08, .10, .72, 1.90, -3.80, 50], // loop11fix2 kepala peneliti <=18%
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
