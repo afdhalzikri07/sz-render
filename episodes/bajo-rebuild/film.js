@@ -647,7 +647,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .27, pullK), lerp(-.10, -.20, pullK), lerp(-.02, .06, pullK)); // tarikan strap ke depan-bawah, terbaca kamera
+      const pullLocal = V(lerp(.20, .25, pullK), lerp(-.10, -.18, pullK), lerp(-.02, .04, pullK)); // tarikan strap ke depan-bawah, terbaca kamera
       const knotLocal = V(lerp(.20, .24, pullK), lerp(.005, -.05, pullK), lerp(-.03, .02, pullK));
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -737,8 +737,8 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.06, 1.13 + Math.sin(t * 2.0) * .012, .50), Math.min(1, u));
-      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .05; // arc angkat ke atas-depan wajah
+      gogPos = pose.pos.clone().lerp(dp(.04, 1.08 + Math.sin(t * 2.0) * .012, .46), Math.min(1, u));
+      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .04; // arc angkat ke atas-depan wajah
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: mixH(gripH(railF), gripH(pt('grip')), ss(seg(t, 51.06, 51.26))),
@@ -766,7 +766,7 @@ export async function build(ctx) {
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .22).addScaledVector(Jc.Tup, -.16);
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
-      gogPos = dp(.06, 1.13, .50).lerp(dp(.18, 1.10, .45), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u);
+      gogPos = dp(.04, 1.08, .46).lerp(dp(.18, 1.10, .45), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u);
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -827,7 +827,7 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.60, V(.42, -.84, 2.74)],
       [10.44, V(.40, -1.42, 2.90)], [11.22, V(.42, -1.82, 2.98)], [11.7, V(.48, -1.90, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.30, 2.95)],
-      [18.60, V(.50, -.62, 2.80)], [18.85, V(.52, -.64, 2.82)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
+      [18.60, V(.48, -.60, 2.80)], [18.85, V(.50, -.61, 2.82)], [19.42, V(.55, -1.02, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
