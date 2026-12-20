@@ -120,11 +120,11 @@ export async function build(ctx) {
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 58px sans-serif'; c.fillText('KAMPUNG BAJO', w / 2, 84);
       c.font = '600 40px sans-serif'; c.fillStyle = '#f2d8a0'; c.fillText('JAYA BAKTI — SULAWESI TENGAH', w / 2, 152); });
     const post = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.9, 10), new THREE.MeshStandardMaterial({ color: '#5e4226', roughness: .9 }));
-    post.position.set(-4.62, DECK + .68, -3.55); // loop11 papan KAMPUNG utuh post.castShadow = true; ctx.scene.add(post);
+    post.position.set(-5.15, DECK + .68, -3.55); // loop11fix2 papan KAMPUNG geser kiri utuh post.castShadow = true; ctx.scene.add(post);
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
-    board.position.set(-4.62, DECK + 1.00, -3.55); board.rotation.y = .16; board.scale.set(.98, .98, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
+    board.position.set(-5.15, DECK + 1.00, -3.55); board.rotation.y = .16; board.scale.set(.92, .92, 1); board.castShadow = true; ctx.scene.add(board); // loop11 papan KAMPUNG utuh dalam frame Kal9
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
-    face.position.set(-4.62 - Math.sin(.16) * .04, DECK + 1.00, -3.55 + Math.cos(.16) * .04); face.rotation.y = .16; face.scale.set(.98, .98, 1); ctx.scene.add(face); }
+    face.position.set(-5.15 - Math.sin(.16) * .04, DECK + 1.00, -3.55 + Math.cos(.16) * .04); face.rotation.y = .16; face.scale.set(.92, .92, 1); ctx.scene.add(face); }
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
@@ -146,7 +146,7 @@ export async function build(ctx) {
     const c2 = peti(ctx, .52); c2.position.set(1.68, DECK + .02, -2.02); c2.rotation.y = -.3; fgCrates.add(c2);
     const bk = keranjang(ctx, .42, 'sore'); bk.position.set(1.14, DECK + .02, -1.88); bk.rotation.y = .5; fgCrates.add(bk);
     const bk2 = keranjang(ctx, .38, 'pagi'); bk2.position.set(-1.10, DECK + .02, -1.86); bk2.rotation.y = -.4; fgCrates.add(bk2); // loop11 foreground Kal12 mundur: slab dek menyusut, chip utuh
-    for (let i = 0; i < 8; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(.085, 11, 8),
+    for (let i = 0; i < 8; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(.058, 11, 8),
         new THREE.MeshStandardMaterial({ color: i % 2 ? '#d86a3a' : '#f0e2c4', roughness: .8 }));
       gb.scale.y = .72; gb.position.set(-1.55 + i * .44, DECK + .07, -1.58 + (i % 2) * .16); gb.castShadow = true; fgCrates.add(gb); } // loop11 gabus terang tepi bawah Kal12
     const coil = new THREE.Mesh(new THREE.TorusGeometry(.21, .07, 8, 22), new THREE.MeshStandardMaterial({ color: '#6a6248', roughness: .95 }));
@@ -440,8 +440,8 @@ export async function build(ctx) {
                 [27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52]])],
     [27.40, segCam([[27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52],
                 [27.85, -1.55, 2.02, 1.55, -1.60, 1.55, -2.90, 52],
-                [28.32, -.28, 2.02, -.85, .72, 1.90, -3.80, 50],
-                [29.54, -.05, 2.04, -.45, .72, 1.92, -3.82, 51],
+                [28.32, -.32, 2.08, .10, .72, 1.90, -3.80, 50], // loop11fix2 kepala peneliti <=18%
+                [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
                 [32.30, -.38, 2.14, 1.70, .14, 1.98, -3.82, 54],
@@ -459,14 +459,14 @@ export async function build(ctx) {
     [42.32, segCam([[42.32, -.26, 2.18, .15, -.70, 2.08, -3.52, 50],
                 [43.74, -.34, 2.16, .25, -.72, 2.06, -3.52, 49],
                 [45.06, -.38, 2.18, .10, -.74, 2.06, -3.52, 49]])], // loop9 makro limpa Kal15 kepala<=18%
-    [45.06, segCam([[45.06, 2.72, 1.42, 1.55, .78, .62, -.78, 50],
-                [46.42, 2.66, 1.40, 1.38, .76, .58, -.76, 50],
-                [47.20, 2.56, 1.36, 1.24, .80, .60, -.72, 50],
+    [45.06, segCam([[45.06, 2.95, 1.50, 2.05, .82, .64, -.77, 50],
+                [46.42, 2.92, 1.48, 1.95, .80, .60, -.75, 50],
+                [47.20, 2.85, 1.45, 1.82, .84, .62, -.72, 50], // loop11fix2 kepala ayah <=18%, ibu masuk frame
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.42, 1.52, 5.85, .10, .88, 1.72, 53],
                 [48.75, -1.24, 1.36, 5.82, .07, .78, 1.76, 52],
-                [49.22, -1.14, 1.30, 5.80, .05, .70, 1.80, 52], // loop10 sore dekat+target naik: bawah polos terpotong
-                [49.88, -1.00, 1.29, 5.72, .06, .62, 1.82, 52],
+                [49.22, -1.22, 1.34, 5.80, -.12, .80, 1.80, 52], // loop11fix2 LEPA masuk + lower polos terpotong
+                [49.88, -1.08, 1.33, 5.72, -.10, .72, 1.82, 52],
                 [50.40, -.92, 1.29, 5.62, .12, .60, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.80, 1.46, 5.38, .24, .68, 1.78, 52],
@@ -560,13 +560,13 @@ export async function build(ctx) {
       g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
       g.font = '700 88px CapFont, sans-serif';
       const tw = g.measureText('KRONIK 1 MENIT').width, fs = tw > 880 ? 880 / tw : 1;
-      g.save(); g.translate(cx, 565); g.scale(fs, fs); // loop11 teks lepas dahi
+      g.save(); g.translate(cx, 520); g.scale(fs, fs); // loop11fix2 teks lepas dahi
       g.strokeStyle = 'rgba(10,18,24,.85)'; g.lineWidth = 3; g.strokeText('KRONIK 1 MENIT', 0, 0);
       g.fillStyle = '#FFF3DC'; g.fillText('KRONIK 1 MENIT', 0, 0); g.restore();
-      g.fillStyle = '#F0B854'; g.fillRect(cx - 190, 688, 380, 6);
+      g.fillStyle = '#F0B854'; g.fillRect(cx - 190, 640, 380, 6);
       g.font = '700 52px CapFont, sans-serif';
-      g.strokeStyle = 'rgba(10,18,24,.85)'; g.lineWidth = 2; g.strokeText('Ikuti kisah berikutnya', cx, 712);
-      g.fillStyle = '#FFE0A8'; g.fillText('Ikuti kisah berikutnya', cx, 712); g.restore(); } };
+      g.strokeStyle = 'rgba(10,18,24,.85)'; g.lineWidth = 2; g.strokeText('Ikuti kisah berikutnya', cx, 665);
+      g.fillStyle = '#FFE0A8'; g.fillText('Ikuti kisah berikutnya', cx, 665); g.restore(); } };
 
   let probeGrip = V(0, -9, 0), probeHead = V(0, -9, 0), bellyPt = V(0, -9, 0);
   let ibuHands = [V(0, -9, 0), V(0, -9, 0)], balitaArmpits = [V(0, -9, 0), V(0, -9, 0)];
@@ -1369,8 +1369,8 @@ export async function build(ctx) {
     const chipK = t >= 34.34 && t < 37.22 ? ss(seg(t, 35.68, 35.92)) * (1 - ss(seg(t, 37.02, 37.22))) : 0;
     const chipK13 = t >= 37.22 && t < 39.54 ? ss(seg(t, 37.45, 37.7)) * (1 - ss(seg(t, 39.25, 39.54))) : 0; // loop10 chip skala Kal13
     chipDarat.material.opacity = Math.max(chipK, chipK13); chipDarat.visible = Math.max(chipK, chipK13) > .01;
-    chipDarat.scale.set(chipK13 > .01 ? .58 : .44, chipK13 > .01 ? .58 : .44, 1); // loop11 chip rasio kecil+naik, chip Kal13 terbaca
-    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x - .62, xrTetangga.spleenPos.y + .30, xrTetangga.spleenPos.z + .95);
+    chipDarat.scale.set(chipK13 > .01 ? .62 : .44, chipK13 > .01 ? .62 : .44, 1); // loop11 chip rasio kecil+naik, chip Kal13 terbaca
+    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + .78, xrTetangga.spleenPos.y + .48, xrTetangga.spleenPos.z + .95); // loop11fix2 chip Kal13 sisi bebas foliage
     else chipDarat.position.set(-.30, 1.82, -2.60); // loop11 utuh dalam frame, baseline sejajar, di atas peti
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.44, .44, 1);

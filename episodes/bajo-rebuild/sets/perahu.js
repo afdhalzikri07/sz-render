@@ -455,10 +455,10 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (let i = 0; i < 9; i++) { const ck2 = mesh(new THREE.SphereGeometry(.085, 10, 8), M.matte(i % 2 ? '#c8543a' : '#e8dcc0', .8));
       ck2.scale.y = .72; ck2.position.set(-2.8 + i * .7, .055, 3.55 + (i % 2) * .38); fgAir.add(ck2); }
     // loop11 foreground bawah Kal17: tali jala diagonal + gabus besar dekat kamera, tekstur tepi bawah
-    fgAir.add(tube([[-3.4, .05, 4.55], [-1.7, .04, 5.05], [0, .05, 4.65], [1.7, .04, 5.10], [3.4, .05, 4.60]], .026, ropeM));
-    fgAir.add(tube([[-3.4, .04, 5.35], [-1.5, .045, 4.90], [.3, .04, 5.45], [1.9, .045, 4.95], [3.4, .04, 5.40]], .020, ropeM));
-    for (let i = 0; i < 10; i++) { const ck3 = mesh(new THREE.SphereGeometry(.115, 11, 8), M.matte(i % 2 ? '#d86a3a' : '#f0e2c4', .78));
-      ck3.scale.y = .70; ck3.position.set(-3.05 + i * .68, .06, 4.78 + (i % 2) * .42); fgAir.add(ck3); }
+    fgAir.add(tube([[-3.4, .05, 5.55], [-1.7, .04, 6.05], [0, .05, 5.65], [1.7, .04, 6.10], [3.4, .05, 5.60]], .026, ropeM)); // loop11fix2 foreground Kal17 masuk frame
+    fgAir.add(tube([[-3.4, .04, 6.35], [-1.5, .045, 5.90], [.3, .04, 6.45], [1.9, .045, 5.95], [3.4, .04, 6.40]], .020, ropeM));
+    for (let i = 0; i < 10; i++) { const ck3 = mesh(new THREE.SphereGeometry(.13, 11, 8), M.matte(i % 2 ? '#d86a3a' : '#f0e2c4', .78));
+      ck3.scale.y = .70; ck3.position.set(-3.05 + i * .68, .06, 5.78 + (i % 2) * .42); fgAir.add(ck3); }
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
     fgMats.push({ m: dropM, o: .92, splash: true });
     let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;
