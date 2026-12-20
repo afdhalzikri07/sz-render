@@ -702,8 +702,8 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .095;
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24);
-      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.85, 50.35, 50.6, 50.9) * .16, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .24 - env(t, 50.22, 50.58, 50.9, 51.06) * .14,
-        hipY: lerp(.53, .40, Math.min(1, climb)), lean: lerp(.56, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .10, head: { pitch: .14, tilt: rollK * .035 },
+      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.85, 50.35, 50.6, 50.9) * .11, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .20 - env(t, 50.22, 50.58, 50.9, 51.06) * .14,
+        hipY: lerp(.53, .40, Math.min(1, climb)), lean: lerp(.50, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .10, head: { pitch: .14, tilt: rollK * .035 },
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
         _sole: { L: soleL, R: soleR } };
