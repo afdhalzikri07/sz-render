@@ -408,8 +408,8 @@ export async function build(ctx) {
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
     // tilt naik split-level, whip-tilt 19,42, detail bidik. Tanpa lompatan.
     [8.72, segCam([[8.72, .95, 1.46, 5.10, .46, .90, 1.74, 52],
-                [8.95, .45, 1.26, 6.35, .28, 1.00, 2.45, 52],
-                [9.25, .18, .78, 6.45, .22, -.20, 2.72, 52],
+                [8.95, .45, 1.05, 6.35, .28, .05, 2.45, 52],
+                [9.25, .18, .60, 6.45, .22, -.75, 2.72, 52],
                 [9.52, .02, .42, 6.50, .18, -.95, 2.85, 52],
                 [10.44, -.04, .02, 6.55, .14, -1.35, 2.90, 52],
                 [11.22, -.12, -.34, 6.70, .04, -1.52, 2.92, 52], // loop9 kamera ikut anak dekat: nol sel kosong
