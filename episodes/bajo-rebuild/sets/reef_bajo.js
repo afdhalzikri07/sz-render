@@ -338,6 +338,9 @@ export function buildReef(ctx) {
     const st = mesh(new THREE.CylinderGeometry(.16, .26, .42, 12), matte('#6e5e48', .95), x, -2.98, z); }
   { const an2 = mesh(new THREE.SphereGeometry(.42, 18, 12), matte('#a87a96', .85), -1.55, -2.95, 4.55); an2.scale.set(1.25, .55, 1);
     const br2 = mesh(new THREE.SphereGeometry(.48, 20, 14), brainMat, 1.65, -2.98, 4.6); br2.scale.set(1.35, .6, 1); }
+  // loop12 siluet karang foreground tepi bawah Kal6 (bukan lane kardinal)
+  for (const [x, z, r] of [[-1.95, 5.15, .62], [2.05, 5.25, .68]]) {
+    const fg12 = mesh(new THREE.SphereGeometry(r, 20, 14), brainMat, x, -2.62, z); fg12.scale.set(1.3, .72, 1); }
   const brainTop = V(-1.28, -1.82, 2.72);
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;
