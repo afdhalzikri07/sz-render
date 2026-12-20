@@ -264,7 +264,7 @@ export function buildReef(ctx) {
     const o = new THREE.Object3D(), hc = new THREE.Color();
     for (let i = 0; i < 44; i++) { const hgt = (.55 + rnd() * .80) * (1 - Math.abs(i - 21.5) / 38); // loop9 kepala karang horizon rendah, bukan piramida gunung
       o.position.set(-11.5 + i * .53 + (rnd() - .5) * .38, -1.78 + hgt / 2 + (rnd() - .5) * .16, -5.2 - rnd() * 1.8);
-      o.scale.set(.65 + rnd() * .95, hgt * .52, .45 + rnd() * .45); // loop10 horizon rendah membulat
+      o.scale.set(.80 + rnd() * 1.10, hgt * .38, .45 + rnd() * .45); // loop11 horizon pipih membulat, bukan piramida
       o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);
       o.updateMatrix(); heads.setMatrixAt(i, o.matrix);
       heads.setColorAt(i, hc.set(i % 2 ? '#1a4e56' : '#27626c').multiplyScalar(.85 + rnd() * .3)); }

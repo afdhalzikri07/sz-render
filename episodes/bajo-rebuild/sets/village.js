@@ -55,9 +55,9 @@ export function buildVillage(ctx) {
   // papan ikon fungsi (tanpa teks): siluet cat di papan kecil tergantung eave
   function signBoard(kind, bg, fg) {
     // loop3: ukuran/style papan beda per fungsi (tabel loop3_kampung §4)
-    const SZ = { glasses: [.58,.44], fish: [.48,.36], cup: [.42,.32], boat: [.50,.36], pot: [.46,.38], // loop10 coffee kecil: scanner menang Kal10
+    const SZ = { glasses: [.58,.44], fish: [.48,.36], cup: [.40,.30], boat: [.50,.36], pot: [.46,.38], // loop10 coffee kecil: scanner menang Kal10
       net: [.47,.33], dome: [.40,.36], shirt: [.50,.37], coconut: [.42,.31] }[kind] || [.46,.35];
-    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#3a2a1c','#ffe9b8'], pot: ['#f0e8d4','#8a5a3a'],
+    const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#7a4a3a','#ffe9b8'], pot: ['#f0e8d4','#8a5a3a'],
       net: ['#c8a878','#5e6e4a'], dome: ['#f0e8d4','#7a9a84'], coconut: ['#6a5c48','#e2d4b8'] }[kind]; // loop7 kopi bukan tanda paling kontras
     if (STYLE) { bg = STYLE[0]; fg = STYLE[1]; }
     const tex = canvasTex(256, 192, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h);
@@ -572,8 +572,12 @@ export function buildVillage(ctx) {
       put(crate, x, 1.35 + .17 + (i % 3) * .035, z, 0, (i % 3 - 1) * .22, 0); g.add(crate);
       const coil = mesh(new THREE.TorusGeometry(.17, .055, 8, 20), M.rope());
       coil.rotation.x = Math.PI / 2; coil.position.set(x + .48, 1.42, z + .3); g.add(coil); }
-    for (const [x, z] of [[-3.4, -2.7], [0.2, -2.65], [3.6, -2.75]]) {
-      const net = bx(1.5, .1, .8, M.matte('#3a4a42', .95)); put(net, x, 1.44, z, 0, .3, 0); g.add(net); } }
+    for (const [x, z] of [[-3.4, -2.7], [0.2, -2.65], [3.6, -2.75]]) { // loop11 slab jala -> tumpukan jala torus+gabus
+      [[.34, 1.42, 0], [.27, 1.52, .7], [.21, 1.60, 1.4]].forEach(([rr, yy, ry], ii) => {
+        const coil2 = mesh(new THREE.TorusGeometry(rr, .045, 8, 22), M.matte(ii % 2 ? '#46584c' : '#3a4a42', .95));
+        coil2.rotation.set(Math.PI / 2, 0, ry); coil2.scale.y = .45; coil2.position.set(x + (ii - 1) * .07, yy, z + (ii % 2) * .08); g.add(coil2); });
+      for (let i = 0; i < 3; i++) { const gb2 = mesh(new THREE.SphereGeometry(.055 + i * .012, 10, 8), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+        gb2.scale.y = .72; gb2.position.set(x - .38 + i * .36, 1.44, z + .34); g.add(gb2); } } }
 
 
   // ── TANAH KERING tetangga darat: kebun berlapis (fix4 kal13+rumah+tepi) ──
