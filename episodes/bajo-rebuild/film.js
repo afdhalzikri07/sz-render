@@ -573,10 +573,10 @@ export async function build(ctx) {
       const rk = who === 'ayah' ? rollK : Math.sin(t * .88 - 12 / 30 * 2.2);
       const S = R6.sit(act.p.G, dp(local[0], local[1], local[2]), yaw, .30);
       S.lean = lean - rk * (who === 'ayah' ? .055 : .040);           // counter-roll perahu beda fase (terbaca strip)
-      S.roll = (S.roll || 0) - rk * .05;
-      S.head = { ...head, tilt: (head.tilt || 0) + rk * .04 };
+      S.roll = (S.roll || 0) - rk * .03;
+      S.head = { ...head, tilt: (head.tilt || 0) + rk * .025 };
       S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .011; // napas/bob mikro
-      S.hipOff = [0, -rk * .06];                                     // pindah berat sisi brace
+      S.hipOff = [0, -rk * .04];                                     // pindah berat sisi brace
       const fd = V(Math.cos(yaw), 0, Math.sin(yaw));
       const soleL = dp(local[0] - .09, .1225, .13), soleR = dp(local[0] + .10, .1225, .13);
       S.feet = { L: { p: soleL, ank: R6.footAnkle(act.p.G, soleL, fd, .23), pitch: .23 },
@@ -637,7 +637,7 @@ export async function build(ctx) {
       Sf = seat(ayah, [.22, .12, 0], 1.38, .38 + pullEnv * .12, { pitch: .12 + pullEnv * .10 });
       Sf.bob = (Sf.bob || 0) - pullEnv * .03 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
       Sc = seat(anak, [.55, .12, .06], 2.30, .10 + pullEnv * .08, { pitch: .05 + pullEnv * .05, tilt: pullEnv * .12 }, 'anak');
-      lookF = V(.62, 1.02, 3.4); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
+      lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
       const hold = dp(.30, 1.04 + Math.sin(t * 2.1) * .012, .44);
@@ -831,7 +831,7 @@ export async function build(ctx) {
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
-    const cLean = yawPath([[8.72, .30], [10.44, .62], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
+    const cLean = yawPath([[8.72, .28], [10.44, .52], [11.22, 1.20], [14.38, 1.00], [16.86, .95],
       [17.90, .78], [18.60, .64], [19.42, .95], [22.28, 1.00]], t); // anak diagonal terus, tidak tabung tegak
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
