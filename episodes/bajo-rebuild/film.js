@@ -766,7 +766,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 48.55; gogOn = ayahOn; // loop8 dua tangan rail terlihat sebelum badan naik
-      fishPos = pathPt([[48.82, dp(-.58, .30, 1.08)], [49.22, dp(-.38, .66, 1.02)], [49.54, dp(-.18, 1.04, .90)], [49.88, dp(-.25, 1.05, .80)],
+      fishPos = pathPt([[48.82, dp(-.58, .30, 1.08)], [49.22, dp(-.38, .66, 1.02)], [49.54, dp(-.04, 1.04, .90)], [49.88, dp(-.25, 1.05, .80)],
         [50.22, dp(-.08, .96, .66)], [50.58, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop8 ikan tinggi dekat kamera
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
@@ -1480,7 +1480,7 @@ export async function build(ctx) {
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
-      P.sat += .28 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
+      P.sat += .14 * env(t, 30.66, 31.1, 34.0, 34.34) + .28 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
         + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .22 * env(t, 14.38, 14.8, 16.5, 16.86)
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06); // loop10 sat: Kal5 turun, Kal12/Kal14/Kal15 naik dari lantai/mepet
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
