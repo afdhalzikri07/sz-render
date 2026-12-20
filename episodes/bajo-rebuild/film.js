@@ -847,7 +847,7 @@ export async function build(ctx) {
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
-    const cLean = yawPath([[8.72, .32], [9.60, .96], [10.44, 1.28], [11.22, 1.24], [14.38, 1.00], [16.86, .98],
+    const cLean = yawPath([[8.72, .32], [9.60, .90], [10.44, 1.28], [11.22, 1.24], [14.38, 1.00], [16.86, .98],
       [17.90, 1.10], [18.60, 1.04], [19.42, 1.00], [22.28, 1.02]], t); // loop10 duck-dive diagonal + condong Kal6 ditahan tembus permukaan
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
@@ -884,8 +884,8 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .10; spearGrip.y += recoil * .08; // loop10 recoil Kal7 ditahan terlihat
-    const Sf = swim(fPos.clone().add(V(-recoil * .10, recoil * .08, 0)), fYaw, fLean - recoil * .34 + env(t, 20.2, 20.62, 20.95, 21.15) * .18, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .07; spearGrip.y += recoil * .06; // loop10 recoil Kal7 ditahan terlihat
+    const Sf = swim(fPos.clone().add(V(-recoil * .07, recoil * .06, 0)), fYaw, fLean - recoil * .30 + env(t, 20.2, 20.62, 20.95, 21.15) * .18, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
