@@ -572,11 +572,11 @@ export async function build(ctx) {
     const seat = (act, local, yaw, lean, head = {}, who = 'ayah') => {
       const rk = who === 'ayah' ? rollK : Math.sin(t * .88 - 12 / 30 * 2.2);
       const S = R6.sit(act.p.G, dp(local[0], local[1], local[2]), yaw, .30);
-      S.lean = lean - rk * (who === 'ayah' ? .055 : .040);           // counter-roll perahu beda fase (terbaca strip)
-      S.roll = (S.roll || 0) - rk * .03;
-      S.head = { ...head, tilt: (head.tilt || 0) + rk * .025 };
-      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .011; // napas/bob mikro
-      S.hipOff = [0, -rk * .04];                                     // pindah berat sisi brace
+      S.lean = lean - rk * (who === 'ayah' ? .045 : .035);           // counter-roll perahu beda fase (terbaca strip)
+      S.roll = (S.roll || 0) - rk * .02;
+      S.head = { ...head, tilt: (head.tilt || 0) + rk * .018 };
+      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .008; // napas/bob mikro
+      S.hipOff = [0, -rk * .03];                                     // pindah berat sisi brace
       const fd = V(Math.cos(yaw), 0, Math.sin(yaw));
       const soleL = dp(local[0] - .09, .1225, .13), soleR = dp(local[0] + .10, .1225, .13);
       S.feet = { L: { p: soleL, ank: R6.footAnkle(act.p.G, soleL, fd, .23), pitch: .23 },
