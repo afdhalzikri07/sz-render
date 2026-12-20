@@ -47,7 +47,7 @@ window.SZ = { ctx, api, L };
 const OUT = document.createElement('canvas'); OUT.width = 1080; OUT.height = 1920;
 window.grab = () => {
   const g = OUT.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, 1080, 1920);
-  const cs = [...document.querySelectorAll('canvas')].filter(c => c !== OUT).sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
+  const cs = [...document.querySelectorAll('canvas')].filter(c => c !== OUT && c.style.display !== 'none').sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0)); // loop10 grab lewati canvas mati
   for (const c of cs) g.drawImage(c, 0, 0, 1080, 1920);
   return OUT.toDataURL('image/jpeg', .94);
 };   // debug handle: the stage context, the film api and the layout module

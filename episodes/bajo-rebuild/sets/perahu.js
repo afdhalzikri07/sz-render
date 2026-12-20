@@ -69,7 +69,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, -.42, .40, .465, -.06, .05, .02); name.scale.setScalar(1.5); g.add(name); // loop9 LEPA penuh tengah lambung terbaca frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
+    put(name, -.50, .50, .475, -.06, .05, .02); name.scale.setScalar(1.42); g.add(name); // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -190,8 +190,8 @@ export function buildPerahu(ctx, { sea } = {}) {
   named.push('jala bibiran 12 pemberat timah 5 pelampung gabus');
 
   // ── KERANJANG foreground: pagi 1 ikan kecil / sore penuh pengisi ──
-  const basketPagi = keranjang(ctx, .30, 'pagi'); put(basketPagi, .18, .13, .40, 0, .5); g.add(basketPagi);
-  const basketSore = keranjang(ctx, .30, 'sore'); put(basketSore, .18, .13, .40, 0, .5); basketSore.visible = false; g.add(basketSore);
+  const basketPagi = keranjang(ctx, .30, 'pagi'); put(basketPagi, .34, .13, .40, 0, .5); g.add(basketPagi); // loop10 keranjang bebas huruf A
+  const basketSore = keranjang(ctx, .30, 'sore'); put(basketSore, .34, .13, .40, 0, .5); basketSore.visible = false; g.add(basketSore);
   named.push('keranjang anyaman dek foreground');
 
   // ── LENTERA minyak tergantung boom + cahaya hangat sore ──
@@ -354,9 +354,9 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.fillStyle = gr; c.fillRect(0, 0, w, h);
       c.globalCompositeOperation = 'destination-out';
       for (let i = 0; i < 46; i++) c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 9, 3 + rnd() * 12); });
-    for (let i = 0; i < 10; i++) { const m = new THREE.MeshBasicMaterial({ map: streakTex, color: '#e8f2e8', transparent: true, opacity: .14, depthWrite: false });
+    for (let i = 0; i < 14; i++) { const m = new THREE.MeshBasicMaterial({ map: streakTex, color: '#e8f2e8', transparent: true, opacity: .30, depthWrite: false });
       streakMats.push(m);
-      const st = mesh(new THREE.PlaneGeometry(.05 + rnd() * .08, .55 + rnd() * .85), m, false);
+      const st = mesh(new THREE.PlaneGeometry(.09 + rnd() * .13, .8 + rnd() * 1.2), m, false); // loop10 streak refleksi bawah hidup
       st.rotation.set(-Math.PI / 2, 0, (rnd() - .5) * .35);
       st.position.set(.3 + rnd() * 2.5, .024, 1.35 + rnd() * 2.0); st.renderOrder = 3; fgAir.add(st); }
     // petak karang/rumput laut gelap di bawah permukaan + batu foreground sudut
@@ -449,6 +449,14 @@ export function buildPerahu(ctx, { sea } = {}) {
       p8.renderOrder = 2; fgAir.add(p8); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
     splash.position.set(-.42, 0, 2.57); fgAir.add(splash); // kompensasi geser fgAir
+    // loop10 jetty diagonal foreground bawah frame0/Kal17: papan bercelah+tiang+tali, bukan air polos
+    for (const sg of [-1, 1]) { const jet = new THREE.Group(); jet.position.set(sg * 2.55, .02, 4.85); jet.rotation.y = sg * -.52; fgAir.add(jet);
+      for (let i = 0; i < 6; i++) { const pl = bx(2.3, .055, .30, i % 2 ? woodMid : woodDark, .01);
+        pl.position.set(0, .10 + (i % 3) * .012, -1.05 + i * .42); pl.rotation.y = (i % 2 ? .03 : -.025); jet.add(pl); }
+      for (const px of [-1.0, .95]) { const post2 = put(cyl(.055, .07, .85, woodDark, 9), px, -.18, .85); jet.add(post2); }
+      const coil2 = new THREE.Mesh(new THREE.TorusGeometry(.24, .075, 8, 22), ropeM);
+      coil2.rotation.x = Math.PI / 2; coil2.scale.y = .55; coil2.position.set(sg * -.55, .17, .55); jet.add(coil2);
+      const bk3 = keranjang(ctx, .40, sg < 0 ? 'pagi' : 'sore'); bk3.position.set(sg * .62, .13, .72); jet.add(bk3); }
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
     fgMats.push({ m: dropM, o: .92, splash: true });
     let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;

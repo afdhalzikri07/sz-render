@@ -55,7 +55,7 @@ export function buildVillage(ctx) {
   // papan ikon fungsi (tanpa teks): siluet cat di papan kecil tergantung eave
   function signBoard(kind, bg, fg) {
     // loop3: ukuran/style papan beda per fungsi (tabel loop3_kampung §4)
-    const SZ = { glasses: [.58,.44], fish: [.48,.36], cup: [.64,.48], boat: [.50,.36], pot: [.46,.38], // loop9 sign coffee/foreground terbaca
+    const SZ = { glasses: [.58,.44], fish: [.48,.36], cup: [.42,.32], boat: [.50,.36], pot: [.46,.38], // loop10 coffee kecil: scanner menang Kal10
       net: [.47,.33], dome: [.40,.36], shirt: [.50,.37], coconut: [.42,.31] }[kind] || [.46,.35];
     const STYLE = { fish: ['#c8a878','#7a4a26'], cup: ['#3a2a1c','#ffe9b8'], pot: ['#f0e8d4','#8a5a3a'],
       net: ['#c8a878','#5e6e4a'], dome: ['#f0e8d4','#7a9a84'], coconut: ['#6a5c48','#e2d4b8'] }[kind]; // loop7 kopi bukan tanda paling kontras

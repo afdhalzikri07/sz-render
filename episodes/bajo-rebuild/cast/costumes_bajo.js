@@ -197,9 +197,9 @@ export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eye
   hairCol: '#241a14', brow: '#241a14', bodyW: 1.14, top: .8, flare: 1.10,
   cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .32 },
   hair: hairSides('#241a14', -.7, .4, .22), hairTop: headBand('#c9a13b', '#a8842e', -1),
-  face(c) { for (const sg of [-1, 1]) { c.beginPath(); c.arc(sg * .97, -.28, .045, 0, TAU);
-      c.fillStyle = '#e8dcc0'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke(); }
-    c.beginPath(); c.arc(-.44, -.36, .02, 0, TAU); c.fillStyle = 'rgba(90,55,35,.7)'; c.fill(); },
+  face(c) { c.beginPath(); c.arc(-.97, -.28, .045, 0, TAU); // loop10 anting kiri emas saja
+      c.fillStyle = '#c9a13b'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke();
+    c.beginPath(); c.arc(.20, -.66, .02, 0, TAU); c.fillStyle = 'rgba(90,55,35,.7)'; c.fill(); },
   costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
     ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');

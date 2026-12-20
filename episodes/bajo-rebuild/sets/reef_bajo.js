@@ -260,11 +260,11 @@ export function buildReef(ctx) {
       const b = mesh(geo, matte(col, .97), x, y + rnd() * .22, z + (rnd() - .5) * .8);
       b.scale.set(1.35, .24, .8); b.rotation.y = rnd() * 3; }
   { // siluet kepala karang horizon 1 InstancedMesh (bukan 40 cone terpisah)
-    const heads = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 7), matte('#ffffff', .97), 44);
+    const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 7), matte('#ffffff', .97), 44); // loop10 kepala karang membulat, bukan piramida
     const o = new THREE.Object3D(), hc = new THREE.Color();
     for (let i = 0; i < 44; i++) { const hgt = (.55 + rnd() * .80) * (1 - Math.abs(i - 21.5) / 38); // loop9 kepala karang horizon rendah, bukan piramida gunung
       o.position.set(-11.5 + i * .53 + (rnd() - .5) * .38, -1.78 + hgt / 2 + (rnd() - .5) * .16, -5.2 - rnd() * 1.8);
-      o.scale.set(.55 + rnd() * .85, hgt, .4 + rnd() * .4);
+      o.scale.set(.65 + rnd() * .95, hgt * .52, .45 + rnd() * .45); // loop10 horizon rendah membulat
       o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);
       o.updateMatrix(); heads.setMatrixAt(i, o.matrix);
       heads.setColorAt(i, hc.set(i % 2 ? '#1a4e56' : '#27626c').multiplyScalar(.85 + rnd() * .3)); }
