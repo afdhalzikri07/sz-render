@@ -421,12 +421,12 @@ export function buildPerahu(ctx, { sea } = {}) {
     fgMats.push({ m: laceM, o: .62, pagi: [.95, .98, .95], sore: [1, .92, .78] }, { m: darkM5, o: .78, soreO: .94 });
     for (let i = 0; i < 26; i++) { const arc = mesh(new THREE.PlaneGeometry(1.2 + r5() * 1.1, .6 + r5() * .5), i % 3 ? laceM : darkM5, false);
       arc.rotation.set(-Math.PI / 2, 0, r5() * 6.28);
-      arc.position.set(-3.4 + i * .28 + (r5() - .5) * .3, .034, 4.05 + (i % 3) * .42 + (r5() - .5) * .25);
+      arc.position.set(-3.4 + i * .28 + (r5() - .5) * .3, .034, 2.95 + (i % 3) * .38 + (r5() - .5) * .25);
       arc.renderOrder = 4; fgAir.add(arc); crests.push({ o: arc, ph: r5() * 6.28, x: arc.position.x }); }
     for (let i = 0; i < 14; i++) { const p5 = mesh(new THREE.CircleGeometry(.5 + r5() * .45, 18), i % 2 ? darkM5 : weedM5, false);
       p5.rotation.x = -Math.PI / 2; p5.scale.set(1.7, .62, 1);
-      p5.position.set(-3.3 + i * .52 + (r5() - .5) * .3, .022, 4.25 + (i % 2) * .55); p5.renderOrder = 2; fgAir.add(p5); }
-    for (const [x, z] of [[-3.1, 4.35], [3.15, 4.3], [-2.2, 4.8], [2.3, 4.85]]) {
+      p5.position.set(-3.3 + i * .52 + (r5() - .5) * .3, .022, 3.15 + (i % 2) * .5); p5.renderOrder = 2; fgAir.add(p5); }
+    for (const [x, z] of [[-3.1, 3.3], [3.15, 3.25], [-2.2, 3.7], [2.3, 3.75]]) {
       const rock = mesh(new THREE.SphereGeometry(.34, 12, 8), M.matte('#4e5a52', .95));
       rock.scale.set(1.5, .42, 1); rock.position.set(x, .01, z); fgAir.add(rock); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya

@@ -555,12 +555,12 @@ export function buildVillage(ctx) {
   laundry(V(-6.9, 3.7, -11.7), V(-4.3, 3.65, -11.8), ['#8a9ab8', '#e0d0b8']);
   // loop5: foreground jetty rendah (peti/keranjang/jala/tali) isi sepertiga bawah Kal12/14
   { const fgCols = ['#8a6a42', '#6e5638', '#7a5a3a', '#5e6a5a'];
-    for (let i = 0; i < 9; i++) { const x = -4.6 + i * 1.15, z = -1.85 - (i % 2) * .45;
-      const crate = bx(.72, .42 + (i % 3) * .1, .55, M.timber(fgCols[i % 4], { tile: .35 }));
-      put(crate, x, 1.35 + .24 + (i % 3) * .05, z, 0, (i % 3 - 1) * .22, 0); g.add(crate);
+    for (let i = 0; i < 9; i++) { const x = -4.6 + i * 1.15, z = -2.95 - (i % 2) * .35;
+      const crate = bx(.55, .30 + (i % 3) * .07, .42, M.timber(fgCols[i % 4], { tile: .35 }));
+      put(crate, x, 1.35 + .17 + (i % 3) * .035, z, 0, (i % 3 - 1) * .22, 0); g.add(crate);
       const coil = mesh(new THREE.TorusGeometry(.17, .055, 8, 20), M.rope());
       coil.rotation.x = Math.PI / 2; coil.position.set(x + .48, 1.42, z + .3); g.add(coil); }
-    for (const [x, z] of [[-3.4, -1.55], [0.2, -1.5], [3.6, -1.6]]) {
+    for (const [x, z] of [[-3.4, -2.7], [0.2, -2.65], [3.6, -2.75]]) {
       const net = bx(1.5, .1, .8, M.matte('#3a4a42', .95)); put(net, x, 1.44, z, 0, .3, 0); g.add(net); } }
 
 

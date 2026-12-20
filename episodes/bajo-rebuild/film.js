@@ -952,7 +952,7 @@ export async function build(ctx) {
     const hudK = ss(seg(t, 8.9, 9.3)) * (1 - ss(seg(t, 21.9, 22.28)));
     const ropePt = V(-.58, Math.max(-2.35, Math.min(-.75, Jf.Hc.y + .18)), 1.27);
     hudDepth.set(t < 14.38 ? '2 m' : '3 m', null,
-      ropePt.x - .52, ropePt.y - .30, ropePt.z + .62, hudK, ropePt);
+      ropePt.x - .38, ropePt.y - .26, ropePt.z + 1.15, hudK, ropePt);
     if (t >= 11.7 && t < 14.38) hudInfo.set('', null, 0, -9, 0, 0);   // negasi alat = benda, bukan chip
     else if (t >= 14.38 && t < 16.86)
       hudInfo.set('45 dtk', null, spearGrip.x + .42, spearGrip.y - .42, spearGrip.z + .35, hudK, spearGrip);
@@ -1351,10 +1351,10 @@ export async function build(ctx) {
     const chipK = t >= 34.34 && t < 37.22 ? ss(seg(t, 35.68, 35.92)) * (1 - ss(seg(t, 37.02, 37.22))) : 0;
     chipDarat.material.opacity = chipK; chipDarat.visible = chipK > .01;
     chipDarat.scale.set(.80, .80, 1);
-    chipDarat.position.set(xrTetangga.spleenPos.x + .02, xrTetangga.spleenPos.y - .52, xrTetangga.spleenPos.z + .22);
+    chipDarat.position.set(xrTetangga.spleenPos.x + .02, xrTetangga.spleenPos.y - .44, xrTetangga.spleenPos.z + .38);
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.92, .92, 1);
-    chipBajo.position.set(xrWarga.spleenPos.x - .52, xrWarga.spleenPos.y - .78, xrWarga.spleenPos.z + .22);
+    chipBajo.position.set(xrWarga.spleenPos.x - .52, xrWarga.spleenPos.y - .62, xrWarga.spleenPos.z + .38);
     leadDarat.set(chipDarat.position.clone().add(V(.10, .07, 0)), xrTetangga.spleenPos.clone().add(V(-.02, -.20, 0)), chipK);
     leadBajo.set(chipBajo.position.clone().add(V(.14, .07, 0)), xrWarga.spleenPos.clone().add(V(-.06, -.20, 0)), chipK);
     // chip O2 beat 15-16, bar naik sinkron aliran/memeras
