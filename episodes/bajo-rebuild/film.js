@@ -385,10 +385,10 @@ export async function build(ctx) {
   // ── kamera: segmen per shot, cut terdaftar di kata kunci (camera_plan §3) ──
   const segCam = (keys) => spline(keys, true);
   const CAMS = [
-    [0, segCam([[0, -.62, 1.52, 4.85, .16, 1.02, 1.78, 50],
+    [0, segCam([[0, -.62, 1.52, 5.30, .16, 1.02, 1.78, 50],
                 [1.02, -.58, 1.46, 5.15, .14, 1.14, 1.80, 51],
-                [1.74, -.38, 1.44, 4.35, .08, 1.06, 1.82, 52],
-                [2.66, -.18, 1.40, 4.78, .22, 1.14, 1.80, 52],
+                [1.74, -.38, 1.44, 5.00, .08, 1.06, 1.82, 52],
+                [2.66, -.18, 1.40, 5.25, .22, 1.14, 1.80, 52],
                 [3.90, .05, 1.38, 4.85, .30, 1.10, 1.76, 52]])],
     [3.90, segCam([[3.90, -4.6, 3.9, 12.8, .2, .75, 1.55, 54],
                 [5.06, -3.9, 3.4, 12.2, .2, .70, 1.60, 54],
@@ -443,21 +443,21 @@ export async function build(ctx) {
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.95, 2.75, 4.90, 3.20, 2.02, -4.25, 52],
                 [42.32, 5.45, 3.05, 7.80, 2.60, 1.95, -4.55, 53]])],
-    [42.32, segCam([[42.32, .05, 2.36, -.55, -.62, 2.02, -3.55, 52],
-                [43.74, -.08, 2.32, -.95, -.66, 2.00, -3.55, 51],
-                [45.06, -.14, 2.30, -1.15, -.68, 2.00, -3.55, 51]])],
+    [42.32, segCam([[42.32, .05, 2.36, -.05, -.62, 2.02, -3.55, 52],
+                [43.74, -.08, 2.32, -.45, -.66, 2.00, -3.55, 51],
+                [45.06, -.14, 2.30, -.65, -.68, 2.00, -3.55, 51]])],
     [45.06, segCam([[45.06, 3.65, 1.75, 2.85, .80, .68, -.80, 51],
                 [46.42, 3.45, 1.68, 2.55, .85, .66, -.78, 50],
                 [47.20, 3.15, 1.60, 2.25, .95, .72, -.72, 50],
                 [48.10, 3.35, 1.68, 2.55, .85, .66, -.80, 50]])],
     [48.1, segCam([[48.10, -4.8, 3.4, 12.2, .2, .95, 1.60, 54],
                 [48.75, -3.9, 3.05, 10.8, .2, .95, 1.65, 54],
-                [49.22, -1.25, 1.75, 5.9, .12, .88, 1.80, 53],
-                [49.88, -.62, 1.42, 5.05, .14, .92, 1.82, 52],
-                [50.40, -.55, 1.40, 4.90, .20, .80, 1.80, 52],
+                [49.22, -1.25, 1.75, 6.6, .12, .88, 1.80, 53],
+                [49.88, -.62, 1.42, 5.85, .14, .92, 1.82, 52],
+                [50.40, -.55, 1.40, 5.70, .20, .80, 1.80, 52],
                 [51.06, -.55, 1.52, 5.30, .30, 1.04, 1.78, 52]])],
     [51.06, segCam([[51.06, -.55, 1.52, 5.30, .30, 1.04, 1.78, 52],
-                [52.14, -.32, 1.38, 4.45, .12, 1.08, 1.82, 52],
+                [52.14, -.32, 1.38, 5.05, .12, 1.08, 1.82, 52],
                 [53.34, -.28, 1.48, 4.90, .24, 1.08, 1.80, 52]])],
     [53.34, segCam([[53.34, -.28, 1.48, 4.90, .24, 1.08, 1.80, 52],
                 [54.56, -.45, 1.45, 5.15, .22, 1.12, 1.79, 51],
@@ -647,7 +647,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .30, pullK), lerp(-.10, -.24, pullK), lerp(-.02, .10, pullK)); // tarikan strap ke depan-bawah, terbaca kamera
+      const pullLocal = V(lerp(.20, .27, pullK), lerp(-.10, -.20, pullK), lerp(-.02, .06, pullK)); // tarikan strap ke depan-bawah, terbaca kamera
       const knotLocal = V(lerp(.20, .24, pullK), lerp(.005, -.05, pullK), lerp(-.03, .02, pullK));
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -737,8 +737,8 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.02, 1.22 + Math.sin(t * 2.0) * .012, .58), Math.min(1, u));
-      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .07; // arc angkat ke atas-depan wajah
+      gogPos = pose.pos.clone().lerp(dp(.06, 1.13 + Math.sin(t * 2.0) * .012, .50), Math.min(1, u));
+      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .05; // arc angkat ke atas-depan wajah
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: mixH(gripH(railF), gripH(pt('grip')), ss(seg(t, 51.06, 51.26))),
@@ -766,7 +766,7 @@ export async function build(ctx) {
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .22).addScaledVector(Jc.Tup, -.16);
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
-      gogPos = dp(.02, 1.22, .58).lerp(dp(.18, 1.10, .45), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u);
+      gogPos = dp(.06, 1.13, .50).lerp(dp(.18, 1.10, .45), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u);
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -824,8 +824,8 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.80, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.52, V(.42, -1.18, 2.78)],
-      [10.44, V(.40, -1.58, 2.88)], [11.22, V(.42, -1.82, 2.98)], [11.7, V(.48, -1.90, 3.00)],
+    const cPos = path([[8.72, V(.42, -.82, 2.72)], [9.52, V(.42, -.84, 2.74)],
+      [10.44, V(.40, -1.42, 2.90)], [11.22, V(.42, -1.82, 2.98)], [11.7, V(.48, -1.90, 3.00)],
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.42, 2.95)],
       [18.60, V(.50, -.78, 2.80)], [19.42, V(.55, -1.08, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
@@ -868,7 +868,8 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .20, .74 + Math.cos(t * 7.0 + ph) * amp, .36)); // siklus ~27f
     const recoil = env(t, 21.15, 21.28, 21.55, 22.0);
-    const Sf = swim(fPos.clone().add(V(-recoil * .14, recoil * .05, 0)), fYaw, fLean - recoil * .16 + env(t, 20.2, 20.62, 20.95, 21.15) * .10, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .05; spearGrip.y += recoil * .03;
+    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .03, 0)), fYaw, fLean - recoil * .16 + env(t, 20.2, 20.62, 20.95, 21.15) * .10, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
