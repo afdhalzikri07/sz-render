@@ -633,9 +633,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.08, .12, 0], 1.38, .42 + pullEnv * .24, { pitch: .12 + pullEnv * .18 }); // loop6 kepala tidak bertumpuk
+      Sf = seat(ayah, [.17, .12, 0], 1.38, .42 + pullEnv * .24, { pitch: .12 + pullEnv * .18 }); // loop6 kepala tidak bertumpuk
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.64, .12, .06], 2.30, .10 + pullEnv * .12, { pitch: .05 + pullEnv * .10, tilt: pullEnv * .26 }, 'anak');
+      Sc = seat(anak, [.59, .12, .06], 2.30, .10 + pullEnv * .12, { pitch: .05 + pullEnv * .10, tilt: pullEnv * .26 }, 'anak');
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -694,8 +694,8 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .055;
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24);
-      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.9, 50.35, 50.6, 50.9) * .17, roll: Math.sin(t * .88) * -.05 + env(t, 49.54, 49.9, 50.4, 50.9) * .20,
-        hipY: lerp(.50, .40, Math.min(1, climb)), lean: lerp(.60, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .10, head: { pitch: .14, tilt: rollK * .035 },
+      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.9, 50.35, 50.6, 50.9) * .13, roll: Math.sin(t * .88) * -.05 + env(t, 49.54, 49.9, 50.4, 50.9) * .20,
+        hipY: lerp(.53, .40, Math.min(1, climb)), lean: lerp(.50, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .10, head: { pitch: .14, tilt: rollK * .035 },
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
         _sole: { L: soleL, R: soleR } };
@@ -722,7 +722,7 @@ export async function build(ctx) {
         { ank: ayah.p.J.anR, kn: ayah.p.J.knR, wet: 1 - climb * .5, surfY: 0 });
       if (t >= 49.32 && t < 51.0) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata ayah`, a: null, b: eyePt(Jf, ayah.p.G.R, sg), max: .01, anchor: an });
-      if (t >= 49.35 && t < 50.05) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: railF, max: .01 });
+      if (t >= 49.35 && t < 49.90) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: railF, max: .01 });
       if (t >= 50.28 && t < 50.66) boatContactList.push({ name: 'tangan ayah L ↔ tali insang kerapu', a: ayah.p.palm('L'), b: fishGrip, max: .01 });
       if (t >= 50.52 && t < 50.96) boatContactList.push({ name: 'tangan anak R ↔ tali insang kerapu', a: anak.p.palm('R'), b: fishGrip, max: .01 });
       if (t >= 50.2 && t < 51.0) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu', a: ayah.p.palm('R'), b: railF2, max: .01 });
@@ -869,8 +869,8 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.28, 21.55, 22.0);
-    spearGrip.x -= recoil * .13; spearGrip.y += recoil * .07;
-    const Sf = swim(fPos.clone().add(V(-recoil * .15, recoil * .07, 0)), fYaw, fLean - recoil * .32 + env(t, 20.2, 20.62, 20.95, 21.15) * .10, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .08; spearGrip.y += recoil * .05;
+    const Sf = swim(fPos.clone().add(V(-recoil * .08, recoil * .04, 0)), fYaw, fLean - recoil * .24 + env(t, 20.2, 20.62, 20.95, 21.15) * .10, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
