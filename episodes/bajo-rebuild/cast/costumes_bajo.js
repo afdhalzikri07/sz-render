@@ -35,7 +35,7 @@ const hairCap = (col, colL) => Hd => { if (Hd.back > .6) return; Hd.frame(c => {
   c.beginPath(); c.moveTo(-.55, .88); c.quadraticCurveTo(0, 1.02, .55, .86); c.lineWidth = .045; c.strokeStyle = colL; c.globalAlpha = .7; c.stroke(); c.globalAlpha = 1; }); };
 
 // ── AYAH: kaos teal pudar + ikat kepala merah bata (basis worker_big) ──
-export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13, eyeS: .94, mouthY: -.55, faceS: .97, browW: 1.25, browLen: 1.05, browMin: 1, sweatSide: -1, base: '#2e5f5a', hairCol: '#241a14', brow: '#241a14', hat: undefined, wp: undefined, bodyW: 1.18, top: .86, flare: 1.02,
+export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13, eyeS: .94, mouthY: -.55, faceS: .97, browW: 1.25, browLen: 1.05, browMin: 1, sweatSide: -1, base: '#2e5f5a', hairCol: '#241a14', brow: '#241a14', hat: undefined, wp: undefined, bodyW: 1.27, top: .86, flare: 1.02,
   hair: hairSidesSoft('#241a14', '#54402c', -.24, .4, .115), hairTop: headBand('#a04a38', '#7c3527', 1),
   face(c) { c.fillStyle = 'rgba(60,54,70,.22)'; for (let i = 0; i < 9; i++) { const a = Math.PI * (1.2 + i / 8 * .6); c.beginPath(); c.arc(Math.cos(a) * .58, Math.sin(a) * .58 - .1, .016, 0, TAU); c.fill(); } c.beginPath(); c.moveTo(-.34, .30); c.quadraticCurveTo(0, .36, .34, .30); c.lineWidth = .028; c.strokeStyle = 'rgba(90,70,60,.32)'; c.stroke(); },
   costume(B) { B.band(0, .30, '#6b5636'); B.vline(0, 0, .28, .01, 'rgba(0,0,0,.35)');            // celana pendek khaki
