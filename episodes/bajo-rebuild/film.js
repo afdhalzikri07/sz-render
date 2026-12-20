@@ -128,7 +128,7 @@ export async function build(ctx) {
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .66); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
-  const scan = scanner(ctx); scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.y = .12; scan.group.scale.setScalar(1.85); // loop6 makro Kal10 ctx.scene.add(scan.group);
+  const scan = scanner(ctx); scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.y = .12; scan.group.scale.setScalar(1.85); ctx.scene.add(scan.group); // loop6 makro Kal10
   { const gelTube = new THREE.Group(); // tabung gel terbuka di peti samping scanner
     const tubeBody = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, .17, 14),
       new THREE.MeshStandardMaterial({ color: '#e8e4da', roughness: .5 }));
