@@ -410,9 +410,9 @@ export async function build(ctx) {
                 [14.38, .35, -.68, 9.40, -.28, -1.55, 2.85, 52],
                 [15.54, -1.85, -.45, 9.70, -.22, -1.48, 2.85, 52],
                 [16.40, -2.25, -.55, 10.20, -.08, -1.45, 2.85, 52],
-                [16.86, -1.45, -.85, 8.60, -.02, -1.25, 2.95, 52],
-                [17.90, .05, -.05, 7.60, .12, -.55, 2.90, 52],
-                [19.42, .35, .30, 6.90, .25, .02, 2.85, 52],
+                [16.86, -1.45, -.75, 8.60, -.02, -1.05, 2.95, 52],
+                [17.90, .05, .05, 7.60, .12, -.30, 2.90, 52],
+                [19.42, .35, .40, 6.90, .25, .22, 2.85, 52],
                 [19.92, -1.75, -.92, 7.20, .10, -1.45, 2.92, 50],
                 [20.98, -1.65, -1.02, 6.60, .18, -1.22, 2.95, 50],
                 [22.28, -1.50, -1.10, 6.75, .18, -1.22, 2.95, 50]])],
@@ -427,7 +427,7 @@ export async function build(ctx) {
                 [27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52]])],
     [27.40, segCam([[27.40, -2.15, 1.80, 2.35, -4.45, .50, -1.10, 52],
                 [27.90, -1.55, 2.05, 2.15, -1.20, 1.50, -2.80, 53],
-                [28.48, .05, 2.48, -.30, .68, 1.96, -3.86, 50],
+                [28.48, .00, 2.50, .20, .68, 1.96, -3.86, 50],
                 [29.54, .75, 2.42, .55, .48, 1.96, -3.80, 52],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])],
     [30.66, segCam([[30.66, -.05, 2.46, 3.30, .30, 1.94, -3.80, 56],
@@ -694,7 +694,7 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .095;
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24);
-      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.85, 50.35, 50.6, 50.9) * .16, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .26 - env(t, 50.22, 50.58, 50.9, 51.06) * .14,
+      Sf = { pos: dp(-.15, -.46, .90).lerp(dp(-.15, .12, 0), Math.min(1, climb)), yaw: lerp(1.30, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.85, 50.35, 50.6, 50.9) * .13, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .22 - env(t, 50.22, 50.58, 50.9, 51.06) * .14,
         hipY: lerp(.53, .40, Math.min(1, climb)), lean: lerp(.50, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .10, head: { pitch: .14, tilt: rollK * .035 },
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
@@ -730,14 +730,14 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.30, 51.62, 52.30, 52.80);
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .30, { pitch: .04 - liftEnv * .20 });
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .27, { pitch: .04 - liftEnv * .20 });
       Sf.bob = (Sf.bob || 0) + liftEnv * .09 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .02;
       Sc = seat(anak, [.55, .12, .06], 2.30, .08, {}, 'anak');
       lookF = t < 52.62 ? V(.55, 1.1, 4.8) : V(.9, 1.15, 5.2); lookC = V(-.5, 1.12, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.04, 1.10 + Math.sin(t * 2.0) * .012, .48), Math.min(1, u));
+      gogPos = pose.pos.clone().lerp(dp(.04, 1.08 + Math.sin(t * 2.0) * .012, .46), Math.min(1, u));
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .14; // arc angkat ke atas-depan wajah loop7
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -863,14 +863,14 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.16 * env(t, 20.20, 20.62, 20.95, 21.15) + .10 * thrustK); }
+      .addScaledVector(spearDir, -.13 * env(t, 20.20, 20.62, 20.95, 21.15) + .07 * thrustK); }
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
     spearGrip.x -= recoil * .03; spearGrip.y += recoil * .03;
-    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .03, 0)), fYaw, fLean - recoil * .34 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    const Sf = swim(fPos.clone().add(V(-recoil * .03, recoil * .03, 0)), fYaw, fLean - recoil * .30 + env(t, 20.2, 20.62, 20.95, 21.15) * .14, .62, t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
