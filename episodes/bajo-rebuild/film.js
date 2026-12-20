@@ -1438,10 +1438,10 @@ export async function build(ctx) {
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .09 * env(t, 8.72, 9.2, 11.4, 11.7) + .27 * env(t, 16.86, 17.3, 19.1, 19.42); // loop10 Kal6 bright turun
-      P.contrast -= .19 * env(t, 8.72, 9.2, 11.4, 11.7) + .43 * env(t, 30.66, 31.1, 34.0, 34.34)
+      P.contrast -= .19 * env(t, 8.72, 9.2, 11.4, 11.7) + .54 * env(t, 30.66, 31.1, 34.0, 34.34)
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
       P.contrast += .30 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9); // loop10 Kal5 kontras jaga, Kal1 mepet naik
-      P.expo += .72 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .25 * env(t, 34.34, 34.7, 36.9, 37.22); // loop10 Kal12 terang+sat pulih, chip krem utuh
+      P.expo += .88 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop10 Kal12 terang+sat pulih, chip krem utuh
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.expo += .22 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik

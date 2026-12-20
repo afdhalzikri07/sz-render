@@ -449,15 +449,11 @@ export function buildPerahu(ctx, { sea } = {}) {
       p8.renderOrder = 2; fgAir.add(p8); } }
   { // cipratan ayah naik dari air (beat17, ikut rippleK) + busa cincinnya
     splash.position.set(-.42, 0, 2.57); fgAir.add(splash); // kompensasi geser fgAir
-    // loop10 jetty diagonal foreground bawah frame0/Kal17: papan bercelah+tiang+tali, bukan air polos
-    { const jet = new THREE.Group(); jet.position.set(-1.72, -.02, 5.35); jet.rotation.y = .58; fgAir.add(jet); // loop10fix jetty kiri saja: bawah frame0/Kal17, Kal2 bersih
-      for (let i = 0; i < 7; i++) { const pl = bx(2.5, .055, .24, i % 2 ? woodMid : woodDark, .01);
-        pl.position.set(0, .06 + (i % 3) * .012, -1.15 + i * .38); pl.rotation.y = (i % 2 ? .03 : -.025); jet.add(pl); }
-      for (const px of [-1.05, 1.0]) { const post2 = put(cyl(.055, .07, .85, woodDark, 9), px, -.22, .9); jet.add(post2); }
-      const coil2 = new THREE.Mesh(new THREE.TorusGeometry(.24, .075, 8, 22), ropeM);
-      coil2.rotation.x = Math.PI / 2; coil2.scale.y = .55; coil2.position.set(-.55, .13, .6); jet.add(coil2);
-      const bk3 = keranjang(ctx, .40, 'pagi'); bk3.position.set(.68, .09, .78); jet.add(bk3);
-      const bk4 = keranjang(ctx, .34, 'sore'); bk4.position.set(-1.0, .09, -.55); jet.add(bk4); }
+    // loop10fix5 tali jala+gabus melintang bawah frame (jetty dicabut: slab Kal2)
+    fgAir.add(tube([[-3.1, .05, 3.30], [-1.6, .045, 3.85], [0, .05, 3.45], [1.6, .045, 3.90], [3.1, .05, 3.35]], .022, ropeM));
+    fgAir.add(tube([[-3.1, .04, 4.15], [-1.4, .04, 3.70], [.2, .045, 4.25], [1.8, .04, 3.75], [3.1, .04, 4.20]], .018, ropeM));
+    for (let i = 0; i < 9; i++) { const ck2 = mesh(new THREE.SphereGeometry(.085, 10, 8), M.matte(i % 2 ? '#c8543a' : '#e8dcc0', .8));
+      ck2.scale.y = .72; ck2.position.set(-2.8 + i * .7, .055, 3.55 + (i % 2) * .38); fgAir.add(ck2); }
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
     fgMats.push({ m: dropM, o: .92, splash: true });
     let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;
