@@ -488,8 +488,8 @@ export async function build(ctx) {
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
-                [32.30, -.18, 2.14, 1.30, .30, 1.96, -3.82, 54], // loop14fix2 macro scanner aman head% // loop14 true macro scanner
-                [33.46, -.04, 2.16, .62, .28, 1.92, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
+                [32.30, -.24, 2.14, 1.42, .22, 1.96, -3.82, 54], // loop14fix2 macro scanner aman head% // loop14 true macro scanner
+                [33.46, -.10, 2.16, .78, .18, 1.92, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop9 makro scanner+peneliti, dek bawah menyusut
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
@@ -524,8 +524,8 @@ export async function build(ctx) {
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     C[0] += Math.sin(t * .47) * .034; C[1] += Math.sin(t * .61 + 1.3) * .020; C[3] += Math.sin(t * .39 + .7) * .022; C[4] += Math.sin(t * .53 + 2.1) * .016;
-    const push = 1 - .088 * Math.sin(t * 1.95); // loop14fix2 push aman head% // loop14 push anti locked-off // loop13 push-in anti locked-off
-    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * 1.02) * .098; // loop14fix2 // loop14 arc lateral anti locked-off // loop13 arc lateral anti locked-off
+    const push = 1 - .070 * Math.sin(t * 1.95); // loop14fix2 push aman head% // loop14 push anti locked-off // loop13 push-in anti locked-off
+    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * 1.02) * .088; // loop14fix2 // loop14 arc lateral anti locked-off // loop13 arc lateral anti locked-off
     C[1] = C[4] + (C[1] - C[4]) * push; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .71) * .04; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -755,7 +755,7 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .13; // loop10 overshoot duduk+settle Kal17
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .20, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .38 - env(t, 50.22, 50.58, 50.9, 51.06) * .22, // loop13 dip dalam + roll perahu membayar berat // loop14
+      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .17, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .34 - env(t, 50.22, 50.58, 50.9, 51.06) * .22, // loop13 dip dalam + roll perahu membayar berat // loop14
         hipY: lerp(.56, .40, Math.min(1, climb)), lean: lerp(.62, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
@@ -798,7 +798,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.20, 1.12 + Math.sin(t * 2.0) * .014, .50), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
+      gogPos = pose.pos.clone().lerp(dp(.16, 1.12 + Math.sin(t * 2.0) * .014, .48), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -923,14 +923,14 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.24 * env(t, 20.15, 20.62, 20.95, 21.15) + .06 * thrustK ); } // loop14fix2
+      .addScaledVector(spearDir, -.22 * env(t, 20.15, 20.62, 20.95, 21.15) + .04 * thrustK ); } // loop14fix2
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
     spearGrip.x -= recoil * .02; spearGrip.y += recoil * .02; // loop14fix2 // loop14 recoil torso ditahan terbaca // loop13 recoil ditahan 21,15-22,28
-    const Sf = swim(fPos.clone().add(V(-recoil * .06, recoil * .06, 0)), fYaw, fLean - recoil * .40 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62,
+    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .05, 0)), fYaw, fLean - recoil * .36 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62,
       t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
@@ -943,7 +943,7 @@ export async function build(ctx) {
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
     const anakRail = t < 8.85 || (t >= 18.62 && t < 18.70); // loop14fix2
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
-      t >= 16.86 ? .62 : .42, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop13 kick besar antar sel Kal3+Kal6
+      t >= 16.86 ? .58 : .42, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop13 kick besar antar sel Kal3+Kal6
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .26), 'open'), ss(seg(t, 9.15, 9.55))); // loop10 stroke duck-dive besar
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
@@ -1123,7 +1123,7 @@ export async function build(ctx) {
       const liftK = env(t, 31.9, 32.4, 34.2, 34.34);
       S = { ...S, hands: { L: { mix: [{ a: [.08, .2, -.98] }, { chest: [.3, .22, -.32], kind: 'grip' }, liftK] },
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
-      if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .034, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .072 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
+      if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .065 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .55 })); S.Ekeep = true; }
