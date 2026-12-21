@@ -9,10 +9,10 @@ export function makeHudChip(ctx) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.34, .108), mat); // loop16 pelat HUD kecil, glyph isi canvas
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.36, .122), mat); // loop17 pelat HUD canvas isi, h terbaca 6/6
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
-  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1, 6), // loop14 tick HUD // loop13 tick ramping
+  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6), // loop17 tick klem ramping
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tick.renderOrder = 12; tick.visible = false; tick.frustumCulled = false; ctx.scene.add(tick);
   const _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _a = new THREE.Vector3();
@@ -44,8 +44,8 @@ export function makeHudChip(ctx) {
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const full = _d.length(), len = Math.min(.16, Math.max(.02, full - .20 * spr.scale.x)); // loop16 tick pendek
-      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), .20 * spr.scale.x + len / 2); // loop16
+      const full = _d.length(), len = Math.min(.12, Math.max(.02, full - .21 * spr.scale.x)); // loop17 tick klem <=64px
+      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), .21 * spr.scale.x + len / 2); // loop17
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());
       tick.material.opacity = mat.opacity * .95; tick.visible = true;

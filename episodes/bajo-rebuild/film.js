@@ -122,9 +122,9 @@ export async function build(ctx) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.9, 10), new THREE.MeshStandardMaterial({ color: '#5e4226', roughness: .9 }));
     post.position.set(-5.45, DECK + .46, -3.55); post.castShadow = true; ctx.scene.add(post); // loop13 papan KAMPUNG masuk frame // loop14
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
-    board.position.set(-5.45, DECK + .82, -3.55); board.rotation.y = .22; board.scale.set(1.04, 1.04, 1); board.castShadow = true; ctx.scene.add(board); // loop13 baris2 terbaca lebih besar // loop14
+    board.position.set(-5.45, DECK + .88, -3.55); board.rotation.y = .22; board.scale.set(1.20, 1.20, 1); board.castShadow = true; ctx.scene.add(board); // loop17 KAMPUNG skala terbaca dua baris
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
-    face.position.set(-5.45 - Math.sin(.22) * .04, DECK + .82, -3.55 + Math.cos(.22) * .04); face.rotation.y = .22; face.scale.set(1.04, 1.04, 1); ctx.scene.add(face); } // loop14
+    face.position.set(-5.45 - Math.sin(.22) * .04, DECK + .88, -3.55 + Math.cos(.22) * .04); face.rotation.y = .22; face.scale.set(1.20, 1.20, 1); ctx.scene.add(face); } // loop17
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
@@ -238,7 +238,7 @@ export async function build(ctx) {
     [13.31, BIDIK, .3], [14.38, FOKUS_AYAH, .45], [15.46, BIDIK, .14], [16.86, 'smile', .3], [17.6, 'grin', .22],
     [19.42, BIDIK, .3], [19.76, BIDIK, .14], [21.06, 'effort', .14], [22.28, 'calm', .45], [24.7, 'smile', .45], [42.3, 'calm', .45],
     [45.06, TAHAN_AYAH, .3], [46.42, 'effort', .14], [47.7, 'smile', .3],
-    [48.1, 'effort', .3], [49.88, 'grin', .14], [50.4, 'proud', .22], [51.06, 'grin', .22], [51.3, LEGA_AYAH, .3], [52.82, 'proud', .3],
+    [48.1, 'effort', .3], [49.88, 'grin', .14], [50.4, 'proud', .22], [50.92, 'grin', .12], [51.30, LEGA_AYAH, .3], // loop17 grin ayah terbukti t51.06 sebelum angkat [52.82, 'proud', .3],
     [53.34, 'calm', .45], [54.08, 'smile', .22], [55.2, 'proud', .3], [55.98, 'smile', .22], [56.44, 'calm', .45]], 3);
   const anak = actor(ANAK, [[0, 'smile', .3], [1.2, KAGUM_ANAK, .22], [2.16, 'grin', .14], [3.9, 'surprise', .14], [4.6, 'smile', .3], [5.18, 'smile', .3], [5.66, 'surprise', .14],
     [6.52, 'worry', .22], [7.46, 'smile', .22], [7.94, 'grin', .14], [8.3, 'smile', .22], [8.72, TAHAN_ANAK, .22], [9.14, TAHAN_ANAK, .14],
@@ -440,7 +440,7 @@ export async function build(ctx) {
   // ── kamera: segmen per shot, cut terdaftar di kata kunci (camera_plan §3) ──
   const segCam = (keys) => spline(keys, true);
   const CAMS = [
-    [0, segCam([[0, -1.12, 1.09, 5.05, .16, 1.05, 1.82, 52], // loop12 frame0 bawah air polos menyusut
+    [0, segCam([[0, -1.08, 1.09, 4.92, .16, 1.05, 1.82, 52], // loop17 frame0 hero kacamata lebih besar, head tidak naik jauh
                 [1.02, -1.04, 1.13, 5.15, .15, 1.08, 1.84, 52],
                 [1.74, -.82, 1.20, 4.98, .08, 1.06, 1.86, 53],
                 [2.66, -.58, 1.19, 5.20, .18, 1.06, 1.84, 52],
@@ -448,16 +448,16 @@ export async function build(ctx) {
     [3.90, segCam([[3.90, -4.6, 3.9, 12.8, .2, .75, 1.55, 54],
                 [5.06, -3.9, 3.4, 12.2, .2, .70, 1.60, 54],
                 [5.66, -3.4, 2.9, 11.4, .15, .55, 1.75, 54]])],
-    [5.66, segCam([[5.66, -.62, 1.62, 5.80, .22, .76, 1.80, 50], // loop16 Kal2 kamera samping-kiri: dua kepala + tangan pisah
-                [6.52, -.70, 1.56, 5.62, .24, .80, 1.80, 50],
-                [8.22, -.66, 1.56, 5.72, .26, .86, 1.78, 50],
+    [5.66, segCam([[5.66, -.92, 1.62, 5.85, .20, .76, 1.80, 50], // loop17 Kal2 samping: dua kepala + tangan pisah
+                [6.52, -.98, 1.56, 5.70, .22, .80, 1.80, 50],
+                [8.22, -.92, 1.56, 5.78, .24, .86, 1.78, 50],
                 [8.50, -.18, 1.45, 5.52, .38, .52, 1.76, 51],
                 [8.72, .30, 1.32, 5.25, .46, .12, 1.74, 52]])], // loop16 transisi landai turn turun
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
     // tilt naik split-level, whip-tilt 19,42, detail bidik. Tanpa lompatan.
     [8.72, segCam([[8.72, .30, 1.32, 5.25, .46, .12, 1.74, 52], // loop16 sambung Kal2 samping
-                [8.95, .12, .62, 6.55, .36, -.52, 2.58, 52], // loop16 kamera turun ikut duck, badan utuh frame
-                [9.25, -.02, .34, 6.60, .34, -.72, 2.74, 52],
+                [8.95, .12, .72, 6.35, .34, -.34, 2.58, 52], // loop17 duck: badan utuh di permukaan, bukan kepala saja
+                [9.25, -.02, .40, 6.45, .34, -.62, 2.74, 52],
                 [9.52, -.10, .12, 6.55, .30, -.92, 2.84, 52],
                 [10.44, -.14, -.22, 6.70, .26, -1.28, 2.90, 52],
                 [11.22, -.20, -.52, 6.85, .16, -1.48, 2.92, 52], // loop16 nol sel kosong, bawah frame reef bukan air polos
@@ -469,8 +469,8 @@ export async function build(ctx) {
                 [16.40, -1.70, -.50, 8.75, -.06, -1.44, 2.85, 52], // loop9 Kal5 dekat: subjek+ikan besar, kontras naik
                 [16.86, -1.45, -.82, 8.60, -.02, -1.20, 2.95, 52],
                 [17.90, .05, -.50, 6.90, .16, -.98, 2.90, 52], // loop9 rendah-dekat: berat naik + foreground karang Kal6
-                [18.60, -.28, -.58, 7.35, .10, -1.02, 2.90, 52], // loop16 ayunan ke bidik disebar, turn turun
-                [19.42, -.62, -.72, 7.35, .08, -1.12, 2.88, 52], // loop16 anak diagonal tetap frame, bukan tabung tengah
+                [18.60, -.45, -.58, 7.35, .10, -1.02, 2.90, 52], // loop17 anti-tabung: anak diagonal lepas tengah
+                [19.42, -.72, -.72, 7.35, .08, -1.12, 2.88, 52], // loop17
                 [19.92, -1.55, -.92, 7.20, .10, -1.45, 2.92, 50],
                 [20.98, -1.62, -1.02, 7.05, .12, -1.20, 2.95, 50],
                 [22.28, -1.50, -1.08, 7.15, .12, -1.20, 2.95, 50]])], // loop9 Kal7 recoil terbaca, ayah dalam frame
@@ -483,14 +483,14 @@ export async function build(ctx) {
                 [26.10, -1.55, 1.95, 3.10, -4.35, .55, -1.20, 53],
                 [26.55, -1.85, 1.88, 2.65, -4.42, .52, -1.15, 52], // loop12fix3 balita tetap frame // loop12 ayunan Kal10 mulai lebih awal: turn turun
                 [27.40, -2.12, 1.83, 2.32, -4.28, .62, -1.52, 52]])],
-    [27.40, segCam([[27.40, -2.12, 1.83, 2.32, -4.28, .62, -1.52, 52],
-                [27.62, -1.95, 1.92, 2.05, -3.30, .95, -2.10, 52], [27.88, -1.55, 2.00, 1.45, -1.70, 1.45, -3.00, 52], [28.12, -1.02, 2.06, .72, -.25, 1.82, -3.62, 52], // loop14 ayunan Kal10 4 langkah landai, turn turun // loop13 ayunan Kal10 disebar 3 langkah, turn turun
+    [26.95, segCam([[26.95, -1.98, 1.86, 2.48, -4.35, .58, -1.35, 52], // loop17 ayunan Kal10 mulai awal, turn <60
+                [27.40, -1.85, 1.94, 2.18, -3.55, .85, -1.95, 52], [27.85, -1.55, 2.00, 1.45, -1.70, 1.45, -3.00, 52], [28.12, -1.02, 2.06, .72, -.25, 1.82, -3.62, 52],
                 [28.32, -.32, 2.08, .10, .72, 1.90, -3.80, 50], // loop11fix2 kepala peneliti <=18%
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
-                [32.30, -.16, 2.18, 1.25, .14, 1.98, -3.82, 54], // loop16 makro scanner: dek bawah keluar frame
-                [33.46, -.04, 2.20, .90, .20, 1.96, -3.80, 54], // loop16 layar scanner memenuhi frame
+                [32.30, -.08, 2.20, 1.08, .30, 2.00, -3.82, 54], // loop17 makro scanner: dek bawah keluar frame
+                [33.46, .04, 2.22, .74, .38, 1.98, -3.80, 54], // loop17 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
@@ -501,18 +501,18 @@ export async function build(ctx) {
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
-    [42.32, segCam([[42.32, -.34, 2.16, -.12, -.76, 2.04, -3.52, 50], // loop16 makro limpa Kal15 lebih dekat, dek menyusut
-                [43.74, -.46, 2.14, .00, -.76, 2.04, -3.52, 49],
-                [45.06, -.50, 2.16, -.08, -.78, 2.04, -3.52, 49]])],
+    [42.32, segCam([[42.32, -.34, 2.12, -.12, -.76, 1.94, -3.52, 50], // loop17 makro limpa Kal15: look turun ke limpa, jarak/head tetap
+                [43.74, -.46, 2.10, .00, -.76, 1.94, -3.52, 49],
+                [45.06, -.50, 2.12, -.08, -.78, 1.94, -3.52, 49]])],
     [45.06, segCam([[45.06, 3.02, 1.52, 2.42, .84, .62, -.77, 50],
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -1.38, 1.44, 5.70, .06, .80, 1.74, 53], // loop16 Kal17 tanpa slab: lambung+air isi bawah
-                [48.75, -1.24, 1.32, 5.68, .04, .72, 1.76, 52],
-                [49.22, -1.16, 1.30, 5.78, -.02, .82, 1.80, 52],
-                [49.88, -1.04, 1.30, 5.72, -.02, .80, 1.82, 52],
-                [50.40, -.92, 1.28, 5.52, .10, .62, 1.80, 52],
+    [48.1, segCam([[48.10, -1.42, 1.38, 5.70, .10, .92, 1.74, 53], // loop17 P0 Kal17: cadik+aka+tali isi bawah, air polos menyusut
+                [48.75, -1.28, 1.28, 5.68, .08, .86, 1.76, 52],
+                [49.22, -1.20, 1.26, 5.78, .06, .96, 1.80, 52],
+                [49.88, -1.08, 1.26, 5.72, .06, .94, 1.82, 52],
+                [50.40, -.96, 1.24, 5.52, .14, .76, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.80, 1.46, 5.58, .24, .68, 1.78, 52],
                 [52.14, -1.00, 1.38, 5.48, .12, .60, 1.82, 50],
@@ -524,9 +524,9 @@ export async function build(ctx) {
                 [58.31, -.60, 1.53, 5.46, .22, 1.05, 1.78, 50]])],
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
-    C[0] += Math.sin(t * .47) * .042; C[1] += Math.sin(t * .61 + 1.3) * .026; C[3] += Math.sin(t * .39 + .7) * .034; C[4] += Math.sin(t * .53 + 2.1) * .026; // loop16 arc look anti locked-off
+    C[0] += Math.sin(t * .47) * .055; C[1] += Math.sin(t * .61 + 1.3) * .032; C[3] += Math.sin(t * .39 + .7) * .052; C[4] += Math.sin(t * .53 + 2.1) * .040; // loop17 arc look anti locked-off, tanpa push head naik
     const push = 1 - .074 * Math.sin(t * 1.95); // loop16 push anti locked-off, head% dijaga framecheck
-    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * 1.02) * .104; // loop16 arc lateral anti locked-off
+    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * 1.02) * .132; // loop17 arc lateral anti locked-off
     C[1] = C[4] + (C[1] - C[4]) * push; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .71) * .04; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -553,8 +553,8 @@ export async function build(ctx) {
   const wm = document.createElement('canvas'); wm.width = ctx.W; wm.height = ctx.H;
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H);
-    wm.style.display = (t >= 34.48 && t < 36.92) ? 'none' : ''; if (t < 3) return; const a = Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), corner = Math.floor((t - 3) / 6) % 3; // loop13 watermark fade tepi twist/payoff
-    const cornerUse = (t >= 42.32 && t < 48.1) ? 2 : (t >= 8.72 && t < 22.28) ? 1 : corner;
+    wm.style.display = (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : ''; if (t < 3) return; // loop17 display:none alpha0 twist+payoff, fade 53.15-53.60 tetap const a = Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), corner = Math.floor((t - 3) / 6) % 3; // loop13 watermark fade tepi twist/payoff
+    const cornerUse = (t >= 8.72 && t < 22.28) ? 0 : corner; // loop17 watermark bawah air atas-kiri lepas HUD depth; O2 sudut normal lepas rambut
     const [x, y] = [[150, 235], [ctx.W - 480, 235], [150, ctx.H * .50]][cornerUse]; // loop9 watermark atas kecil
     g.save(); g.globalAlpha = a; g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 3;
     g.beginPath(); g.arc(x - 118, y - 9, 17, 0, Math.PI * 2); g.stroke();
@@ -571,6 +571,7 @@ export async function build(ctx) {
     g.beginPath(); g.roundRect(70, 138, ctx.W - 140, 548, 56); g.fill(); } // loop9 shade di atas kepala
   // loop6: CapFont sudah di-await makeCaptions sebelum READY — tanpa race EndFont async
   const drawEndcard = t => { const g = ec.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H);
+    ec.style.display = t < 56.96 ? 'none' : ''; ec.style.opacity = String(ss(seg(t, 56.96, 57.30))); // loop17 display:none alpha0 + fade masuk
     if (t < 56.96) return;
     const W2 = ctx.W, cx = W2 / 2, pop = t0 => { const u = seg(t, t0, t0 + .20);
       return u <= 0 ? 0 : u < .5 ? .92 + .12 * ss(u * 2) : 1.04 - .04 * ss((u - .5) * 2); }; // maks 1,04 tanpa snap
@@ -695,9 +696,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.18, .12, -.01], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
+      Sf = seat(ayah, [-.10, .12, -.16], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.50, .12, .11], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
+      Sc = seat(anak, [.60, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -792,14 +793,14 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.30, 51.62, 52.30, 52.80);
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36, { pitch: .04 - liftEnv * .28 }); // loop10 torso ikut angkat Kal18
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.16 + liftEnv * .10 }); // loop17 grin wajah naik t51.06 + hold hidup
       Sf.bob = (Sf.bob || 0) + liftEnv * .13 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03;
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); // loop8 hold hidup
       lookF = t < 52.62 ? V(.55, 1.1, 4.8) : V(.9, 1.15, 5.2); lookC = V(-.5, 1.12, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.16, 1.12 + Math.sin(t * 2.0) * .014, .48), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
+      gogPos = pose.pos.clone().lerp(dp(.08, 1.20 + Math.sin(t * 2.0) * .014, .80), Math.min(1, u)); // loop17 hero insert payoff: kacamata ke kamera 2-3x terbaca
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -827,7 +828,7 @@ export async function build(ctx) {
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .22).addScaledVector(Jc.Tup, -.16);
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
-      gogPos = dp(.02, 1.25 + Math.sin(t * 2.0) * .016, .54).lerp(dp(.20, 1.21, .52), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u); gogPos.y += Math.sin(u * Math.PI) * .16; // loop16 handoff pusat frame setinggi wajah, tangan penyerah/penerima terbaca
+      gogPos = dp(-.02, 1.30 + Math.sin(t * 2.0) * .016, .84).lerp(dp(.14, 1.26, .80), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u); gogPos.y += Math.sin(u * Math.PI) * .16; // loop17 handoff hero dekat kamera, tangan utuh
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -886,15 +887,15 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    const cPos = path([[8.72, V(.34, -.42, 2.72)], [9.30, V(.34, -.68, 2.82)], [9.90, V(.36, -1.10, 2.92)], // loop16 duck: badan utuh di permukaan dulu, lalu diagonal tembus
+    const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
       [18.60, V(.62, -.58, 2.66)], [18.85, V(.66, -.60, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // loop13 naik diagonal kanan, permukaan tidak kosong
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
-    const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.60], [19.42, .72], [22.28, .62]], t); // loop16 yaw miring saat tembus permukaan
+    const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.28], [19.42, .72], [22.28, .62]], t); // loop17 yaw miring tembus permukaan anti-tabung
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, 1.08], [9.30, 1.34], [9.90, 1.46], [10.44, 1.36], [11.22, 1.26], [14.38, 1.00], [16.86, 1.08], // loop16 duck condong penuh
-      [17.90, 1.44], [18.60, 1.30], [19.42, 1.20], [22.28, 1.04]], t); // loop16 Kal6 condong ditahan tembus permukaan sel15-20, anti tabung
+      [17.90, 1.52], [18.60, 1.48], [19.42, 1.24], [22.28, 1.04]], t); // loop17 Kal6 condong ditahan tembus permukaan, anti tabung
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
@@ -930,12 +931,12 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = ss(seg(t, 21.15, 21.28)) * (1 - ss(seg(t, 21.95, 22.28))); // loop16 recoil plateau ditahan 2-3 sel strip
-    spearGrip.x -= recoil * .17; spearGrip.y += recoil * .07; guidePt.x -= recoil * .17; guidePt.y += recoil * .07; // loop16 tombak ikut mundur bersama torso, grip tidak menelan recoil
-    const Sf = swim(fPos.clone().add(V(-recoil * .12, recoil * .09, 0)), fYaw, fLean - recoil * .48 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop16 torso recoil staging, bukan amplitudo envelope saja
+    spearGrip.x -= recoil * .21; spearGrip.y += recoil * .09; guidePt.x -= recoil * .21; guidePt.y += recoil * .09; // loop17 recoil tombak+torso ditahan 2-3 sel
+    const Sf = swim(fPos.clone().add(V(-recoil * .17, recoil * .12, 0)), fYaw, fLean - recoil * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
       t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
-      { chest: [.18, .28, -.05], kind: 'open' }, env(t, 11.75, 11.90, 12.90, 13.25)), // loop16 tepuk dada ditahan terbaca
+      { chest: [.18, .28, -.05], kind: 'open' }, env(t, 11.75, 11.90, 13.05, 13.40)), // loop17 hold cek dada Kal4 ditahan
       barH(guidePt, spearDir), ss(seg(t, 13.30, 13.64)));
     if (t >= 14.38 && t < 16.86) handFL = gripH(reef.brainTop, 'open');
     if (t >= 17.60 && t < 19.42) handFL = mixH(barH(guidePt, spearDir), { aim: [.55, -.1, 2.80], kind: 'point' }, env(t, 17.70, 18.00, 19.10, 19.42)); // loop13 ayah menunjuk anak naik, hidup bukan beku membidik
@@ -1014,13 +1015,13 @@ export async function build(ctx) {
     const hudK = ss(seg(t, 8.9, 9.3)) * (1 - ss(seg(t, 21.9, 22.28)));
     const ropePt = V(-.58, Math.max(-2.35, Math.min(-.75, Jf.Hc.y + .18)), 1.27);
     hudDepth.set(t < 14.38 ? '2 m' : '3 m', null,
-      ropePt.x - .52, ropePt.y + .34, ropePt.z + 1.55, hudK, ropePt); // loop13 pelat 2m/3m jauh lepas wajah ayah // loop14
+      ropePt.x - .34, ropePt.y + .46, ropePt.z + 1.55, hudK, ropePt); // loop17 depth 6/6 utuh dalam frame lepas wajah/tepi
     if (t >= 11.7 && t < 14.38) hudInfo.set('', null, 0, -9, 0, 0);   // negasi alat = benda, bukan chip
     else if (t >= 14.38 && t < 16.86)
-      hudInfo.set('45 dtk', null, spearGrip.x + .54, spearGrip.y - .08, spearGrip.z + .45, hudK, spearGrip); // loop13 tag waktu lepas tombak/wajah // loop14
+      hudInfo.set('45 dtk', null, spearGrip.x + .62, spearGrip.y + .02, spearGrip.z + .45, hudK, spearGrip); // loop17 tag waktu utuh lepas wajah
     else if (t >= 16.86 && t < 19.42) hudInfo.set('', null, 0, -9, 0, 0); // anak naik = aksi
     else if (t >= 19.42)
-      hudInfo.set('90 dtk', null, spearGrip.x + .56, spearGrip.y - .02, spearGrip.z + .45, hudK, spearGrip); // loop13 // loop14
+      hudInfo.set('90 dtk', null, spearGrip.x + .64, spearGrip.y + .08, spearGrip.z + .45, hudK, spearGrip); // loop17
     else hudInfo.set('', null, 0, -9, 0, 0);
     return { gogPos: poseC.pos };
   }
@@ -1061,7 +1062,7 @@ export async function build(ctx) {
     { const in16 = t >= 45.06 && t < 48.1;
       // beat9 ibu di timur laut balita (fix kontak G4): posisi lama (-5.05,-1.42)
       // membuat bahu R→ketiak timur 0,84–0,87 m > lengan 0,61 m (FAIL 205,1 mm).
-      const bx = in16 ? .34 : -4.30, bz = in16 ? -.60 : -.80, ix = in16 ? -.22 : -3.92, iz = in16 ? -1.02 : -1.04; // loop16 ibu beat16 geser kiri, wajah utuh lepas balita/anak
+      const bx = in16 ? .46 : -4.30, bz = in16 ? -.52 : -.80, ix = in16 ? -.42 : -3.92, iz = in16 ? -1.14 : -1.04; // loop17 ibu16 wajah utuh lepas balita/anak, margin kiri
       const kick = Math.sin(t * 9), bob = sea.heightAt(bx, bz, t) * .6;
       const S = { pos: V(bx, (in16 ? -.60 : -.52) + bob, bz), yaw: 1.45, lean: .38, hipY: .52, head: { pitch: 0 },
         feet: { L: { ank: V(bx - .22, -.08 + kick * .09, bz - .33), pitch: .6 }, R: { ank: V(bx + .2, -.1 - kick * .09, bz - .35), pitch: .6 } },
@@ -1503,8 +1504,8 @@ export async function build(ctx) {
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
       fgTwist.visible = (t >= 27.40 && t < 30.66) || (t >= 34.34 && t < 37.22); // loop13 formula dipecah: Kal11 insert bersih
       if (fgTwist.visible) { fgTwist.position.set(0, 1.10, -1.92); animHaul12(fgTwist, ts, 0); }
-      fgBoat.visible = t < 5.66 || t >= 48.10; // loop16fix jala rendah tepi bawah Kal17 (tekstur pairs), di bawah garis aksi
-      if (fgBoat.visible) { fgBoat.position.set(-.1, t >= 51.06 ? -.24 : t >= 48.10 ? -.10 : .04, t >= 48.10 ? 2.40 : 3.05); fgBoat.rotation.x = t >= 48.10 ? -.16 : -.22; animHaul12(fgBoat, ts, 2.1); } // loop16 jala payoff turun, tidak menelan torso/tangan
+      fgBoat.visible = t < 5.66 || t >= 51.06; // loop17 slab jala Kal17 OFF: bawah diisi cadik dunia, bukan template
+      if (fgBoat.visible) { fgBoat.position.set(-.1, t >= 51.06 ? -.30 : .04, t >= 51.06 ? 2.55 : 3.05); fgBoat.rotation.x = t >= 51.06 ? -.16 : -.22; animHaul12(fgBoat, ts, 2.1); } // loop17 jala payoff rendah di bawah cadik
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,

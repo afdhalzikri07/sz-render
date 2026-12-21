@@ -47,7 +47,7 @@ export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13
   EX: { calm: { open:.55, browA:1, browY:.02, smile:.45, mw:.17, mouthX:.35, wide:0, sweat:0, teeth:0 },
     proud: { open:.50, browA:1, browY:.06, smile:.55, mw:.16, mouthX:.45, wide:0, sweat:0, teeth:0 },
     smile: { open:.48, browA:1, smile:.65, mw:.17, mouthX:.45, wide:0, sweat:0, teeth:0 },
-    grin: { open:.50, browA:1, smile:.82, mopen:.34, mw:.23, mouthX:.28, teeth:1, squint:0, tongue:0, sweat:0 }, // loop16 grin ayah terbaca payoff
+    grin: { open:.50, browA:1, smile:.92, mopen:.42, mw:.26, mouthX:.20, teeth:1, squint:0, tongue:0, sweat:0 }, // loop17 grin ayah t51.06 bergigi terbaca
     effort: { open:.40, lidTilt:.55, squint:.30, browA:1, browTilt:.70, browY:-.05, smile:-.20, mopen:.42, teeth:2, mw:.21, sweat:.6 } } };
 
 // ── ANAK: kaos garis mustard, tanpa ransel (basis kid) ──
@@ -152,7 +152,7 @@ const CROWD_DNA = {
   anak: [
     [.32,-.05,1.16,-.45,.75,.32,'moleL',.82,.62,.18,0],[.29,-.09,1.05,-.50,.90,.22,'freck2',.70,.45,.16,-.3],
     [.34,-.04,1.20,-.43,.65,.40,'moleR2',.88,.70,.19,.3]] };
-const crowdFace = mark => (c, E) => { c.fillStyle = 'rgba(60,38,28,.62)'; // loop16 marks lembut, tidak jadi noda
+const crowdFace = mark => (c, E) => { c.fillStyle = 'rgba(60,38,28,.72)'; // loop17 marks terbaca grayscale, tidak jadi noda
   const mole = (x,y) => { c.beginPath(); c.arc(x,y,.023,0,TAU); c.fill(); }; // loop14
   const ear = x => { c.beginPath(); c.arc(x,-.28,.04,0,TAU); c.fillStyle='#c9a13b'; c.fill(); c.lineWidth=.018; c.strokeStyle=OUT; c.stroke(); };
   if (mark==='moleL') mole(-.46,-.38); else if (mark==='moleR') mole(.44,-.36);

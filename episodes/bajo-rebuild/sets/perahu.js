@@ -100,6 +100,29 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (let i = 0; i < 7; i++) { const ring = mesh(new THREE.TorusGeometry(.084, .008, 6, 16), M.timber('#7d6234', { tile: .3 }));
       ring.rotation.y = Math.PI / 2; ring.position.set(-1.5 + i * .5, .02, -1.75); g.add(ring); } }
   named.push('cadik pelampung bambu 3,6m 7 ruas', 'aka x2 + lashing rotan silang');
+  // loop17 cadik sisi kamera: aka diagonal + pelampung bambu beruas + lashing +
+  // tali jala gantung + gabus, mengisi bawah frame Kal17 sebagai dunia terbaca
+  // (bukan slab jala/template). Aka di x -1.55/+1.65 lepas garis aksi tengah.
+  const cadikNear = new THREE.Group(); cadikNear.name = 'cadik_sisi_kamera'; g.add(cadikNear);
+  for (const ax of [-1.55, 1.65]) {
+    cadikNear.add(tube([[ax, .50, .30], [ax, .40, 1.05], [ax, .26, 1.78]], .042, bamboo));
+    for (const [lx, ly, lz] of [[ax, .49, .36], [ax, .27, 1.70]])
+      for (const s of [-1, 1]) cadikNear.add(tube([[lx - .10, ly + .06, lz - .05], [lx + .10, ly - .06, lz + .05]], .013, ropeM)),
+        cadikNear.add(tube([[lx + .10, ly + .06, lz - .05], [lx - .10, ly - .06, lz + .05]], .013, ropeM)); }
+  { const floatN = mesh(G.lathe([[.001, -2.05], [.06, -1.65], [.095, -.7], [.095, .7], [.06, 1.65], [.001, 2.05]], 16), bamboo);
+    floatN.rotation.z = Math.PI / 2; floatN.position.set(.05, .03, 1.82); cadikNear.add(floatN);
+    for (let i = 0; i < 8; i++) { const ring = mesh(new THREE.TorusGeometry(.097, .010, 6, 16), M.timber('#7d6234', { tile: .3 }));
+      ring.rotation.y = Math.PI / 2; ring.position.set(-1.75 + i * .5, .03, 1.82); cadikNear.add(ring); }
+    // tali dari aka ke pelampung + gabus miring di tali (benda, bukan bidang)
+    cadikNear.add(tube([[-1.55, .30, 1.55], [-.7, .10, 1.86], [.2, .16, 1.78], [1.1, .09, 1.88], [1.65, .28, 1.58]], .016, ropeM));
+    for (let i = 0; i < 6; i++) { const ck = mesh(new THREE.SphereGeometry(.045, 11, 8),
+        M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
+      ck.scale.set(1.55, .58, .8); ck.rotation.z = (i % 3 - 1) * .28;
+      ck.position.set(-1.25 + i * .52, .10 + (i % 2) * .05, 1.86 + (i % 2) * .07); cadikNear.add(ck); }
+    // dayung sandar aka kanan + keranjang kecil di pelampung kiri
+    cadikNear.add(tube([[1.95, .62, .55], [1.78, .30, 1.35], [1.72, .08, 1.95]], .026, woodMid));
+    const blade = bx(.16, .42, .03, woodMid); put(blade, 1.70, .02, 2.02, .5, 0, .12); cadikNear.add(blade); }
+  named.push('cadik sisi kamera aka+pelampung beruas+lashing+tali+gabus+dayung');
 
   // ── MAST + BOOM + LAYAR TANJA (tergulung pagi, setengah buka sore) ──
   const mastTop = V(-.92, 2.72, -.05);
@@ -526,7 +549,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     for (const sm of smears) sm.material.opacity = .14 + .10 * soreK;
     for (const m of streakMats) { m.color.setRGB(.91 + .09 * soreK, .95 - .27 * soreK, .91 - .55 * soreK); m.opacity = .12 + .02 * soreK; }
   }
-  return { group: g, fgAir, named, anchors,
+  return { group: g, fgAir, cadikNear, named, anchors, // loop17
     railPoint(x, sg = 1) { const u = x / 5.2 + .5; return V(x, sheerAt(u) + .015, sg * beamAt(u)); },
     deckPoint(local, t) { g.updateMatrixWorld(true); return (local.isVector3 ? local.clone() : V(...local)).applyMatrix4(g.matrixWorld); },
     setVisible(v) { g.visible = v; if (!v) lentera.set({ show: false }); },

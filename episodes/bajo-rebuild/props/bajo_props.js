@@ -16,7 +16,7 @@ const put = (o, x, y, z, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o
 // (0,78H, H = lebar kepala 0,52). Cup kiri Ø 3% lebih besar.
 export function kacamata(ctx, { red = true } = {}) {
   const g = new THREE.Group(); g.name = 'kacamata_kayu';
-  const wood = M.timber('#7d4f2a', { tile: .16, worn: .55 }), woodDark = M.timber('#5e3a1e', { tile: .14, worn: .4 });
+  const wood = M.timber('#9a6a38', { tile: .16, worn: .45 }), woodDark = M.timber('#6e4522', { tile: .14, worn: .35 }); // loop17 hero kayu terang terbaca
   const resin = M.matte('#8a7a62', .95), rubber = M.matte('#33261e', .9);
   const lensMat = new THREE.MeshPhysicalMaterial({ color: '#9fc4b4', roughness: .08, metalness: 0, transparent: true, opacity: .22, envMapIntensity: 1.6, side: THREE.DoubleSide });
   const dropMat = new THREE.MeshPhysicalMaterial({ color: '#cfe8ee', roughness: .05, transparent: true, opacity: .75, envMapIntensity: 2 });
@@ -27,23 +27,23 @@ export function kacamata(ctx, { red = true } = {}) {
     const inner = mesh(G.lathe([[.66, -.018], [.8, -.006], [.84, .008], [.76, .034]].map(([r, y]) => [r * R, y]), 32), woodDark);
     inner.rotation.x = Math.PI / 2; inner.material = woodDark; c.add(inner);
     const lens = mesh(new THREE.CircleGeometry(R * .78, 36), lensMat, false); lens.position.z = .028; c.add(lens);
-    const streak = mesh(G.rbox(R * .7, R * .09, .002, .001), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .16 }), false);
+    const streak = mesh(G.rbox(R * .7, R * .09, .002, .001), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .30 }), false); // loop17 kilau lensa hero
     streak.position.set(-R * .12, R * .28, .032); streak.rotation.z = -.62; c.add(streak);
-    const seal = mesh(new THREE.TorusGeometry(R * .8, R * .11, 10, 36), resin); seal.position.z = .032; c.add(seal);       // cincin segel resin kasar
+    const seal = mesh(new THREE.TorusGeometry(R * .8, R * .15, 10, 36), resin); seal.position.z = .032; c.add(seal);       // loop17 segel tebal terbaca
     for (let i = 0; i < 5; i++) { const lash = mesh(new THREE.TorusGeometry(R * .9, .0035, 6, 32), M.rope()); lash.position.z = -.016 + i * .008; c.add(lash); } // lashing senar leher cup
     for (let i = 0; i < 4; i++) { const a = -0.9 + i * .55, d = mesh(new THREE.SphereGeometry(.006 + (i % 2) * .003, 10, 8), dropMat, false);
       d.position.set(Math.sin(a) * R * .92, -Math.cos(a) * R * .95, .04); d.scale.y = 1.35; c.add(d); }                    // tetes air bibir bawah
     c.position.x = sg * .115; if (sg > 0) { const notch = mesh(G.rbox(.012, .01, .02, .003), woodDark); notch.position.set(.02, R * .98, .01); c.add(notch); }
     return c; };
-  const cupL = cup(-1, .092), cupR = cup(1, .089); g.add(cupL, cupR);
+  const cupL = cup(-1, .114), cupR = cup(1, .111); g.add(cupL, cupR); // loop17 cup hero besar 2-3x terbaca audit buta
   // jembatan: 2 lilit senar gelap sag tipis + benang merah 3 putaran sisi kiri
   for (const dy of [-.008, .008]) { const pts = [[-.034, dy, .018], [0, dy - .006, .03], [.034, dy, .018]];
     g.add(mesh(G.tube(pts, .0032, 6), M.matte('#2e2a26', .7))); }
-  for (let i = 0; i < (red ? 3 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.016, .006, 7, 20), M.matte('#c23b2a', .8));
-    wrap.position.set(-.03 + i * .011, -.002, .045); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
+  for (let i = 0; i < (red ? 5 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.020, .008, 7, 20), M.matte('#c23b2a', .8)); // loop17 benang merah hero
+    wrap.position.set(-.04 + i * .013, -.002, .048); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
   const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .215, .01 + Math.sin(a) * .015, -.015 - Math.sin(a) * .24]); }
-  const strap = mesh(G.tube(strapPts, .021, 8), M.matte('#4a3428', .9)); strap.scale.y = .45; g.add(strap);
+  const strap = mesh(G.tube(strapPts, .027, 8), M.matte('#4a3428', .9)); strap.scale.y = .45; g.add(strap); // loop17 strap terbaca
   const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.22, .005, -.03); knot.scale.set(1.2, .8, .9); g.add(knot);
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
   // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)
@@ -65,7 +65,7 @@ export function kacamata(ctx, { red = true } = {}) {
   setStrap(null, null);
   return { group: g, setStrap, anchors: { grip: V(0, 0, .015), cupL: V(-.115, 0, .032), cupR: V(.115, 0, .032),
     sealL: V(-.115, 0, .032), sealR: V(.115, 0, .032), flangeL: V(-.115, 0, -.026), flangeR: V(.115, 0, -.026),
-    cupSideL: V(-.205, 0, -.01), cupSideR: V(.205, 0, -.01), strapKnot: V(.22, .005, -.03),
+    cupSideL: V(-.238, 0, -.01), cupSideR: V(.238, 0, -.01), strapKnot: V(.22, .005, -.03), // loop17 sisi cup besar
     strapEndL: V(-.215, .01, -.015), strapEndR: V(.225, -.12, -.03) } };
 }
 
