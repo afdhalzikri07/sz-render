@@ -577,6 +577,7 @@ export function buildVillage(ctx) {
       coil.rotation.x = Math.PI / 2; coil.position.set(x + .48, 1.42, z + .3); g.add(coil); }
     for (const [x, z] of [[-3.4, -2.7], [0.2, -2.65], [3.6, -2.75]]) { // loop11 slab jala -> tumpukan jala torus+gabus
       [[.28, 1.42, 0], [.22, 1.50, .7], [.17, 1.57, 1.4]].forEach(([rr, yy, ry], ii) => {
+        const coil2 = mesh(new THREE.TorusGeometry(rr, .038, 8, 22), M.matte(ii % 2 ? '#46584c' : '#3a4a42', .95));
         coil2.rotation.set(Math.PI / 2, 0, ry); coil2.scale.y = .45; coil2.position.set(x + (ii - 1) * .07, yy, z + (ii % 2) * .08); g.add(coil2); });
       for (let i = 0; i < 3; i++) { const gb2 = mesh(new THREE.SphereGeometry(.042 + i * .009, 10, 8), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
         gb2.scale.y = .72; gb2.position.set(x - .38 + i * .36, 1.44, z + .34); g.add(gb2); } } }

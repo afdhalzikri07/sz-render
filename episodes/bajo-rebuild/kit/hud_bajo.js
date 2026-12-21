@@ -29,6 +29,7 @@ export function makeHudChip(ctx) {
       for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % 492, 20 + (i * 37) % 100, 5, 2);
       c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; // loop9 HUD teks gelap
       c.font = '700 108px CapFont, "Noto Sans", sans-serif'; const tw = c.measureText(text).width; if (tw > 440) c.font = `700 ${Math.floor(108 * 440 / tw)}px CapFont, "Noto Sans", sans-serif`;
+      c.fillText(text, 256, 74);
       tex.needsUpdate = true; }
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
@@ -44,6 +45,7 @@ export function makeHudChip(ctx) {
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
       const full = _d.length(), len = Math.min(.22, Math.max(.02, full - .24 * spr.scale.x));
+      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), .24 * spr.scale.x + len / 2);
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());
       tick.material.opacity = mat.opacity * .95; tick.visible = true;
