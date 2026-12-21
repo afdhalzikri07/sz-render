@@ -107,7 +107,7 @@ export function buildReef(ctx) {
   // ── boulder Porites + brain Platygyra (satu hero celah ayah beat 5) ──
   const brainTex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#77806a'; c.fillRect(0, 0, w, h);
     // alur meander Platygyra: titik disimpan dulu, lembah+punggung satu path
-    for (let i = 0; i < 46; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28; // loop13 alur brain rapat terbaca
+    for (let i = 0; i < 58; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28; // loop16 alur brain >=8 terbaca crop
       const pts = [[x, y]];
       for (let st = 0; st < 30; st++) { a += (rnd() - .5) * .7; x += Math.cos(a) * 9; y += Math.sin(a) * 9; pts.push([x, y]); }
       for (const [lw, col, off] of [[7, '#3e4c38', 2], [3, '#b4bc96', 0]]) { // loop13 lembah+punggung brain kontras
@@ -116,7 +116,7 @@ export function buildReef(ctx) {
         c.stroke(); } }
     for (let i = 0; i < 500; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,230,190,.25)' : 'rgba(60,64,40,.3)';
       c.fillRect(rnd() * w, rnd() * h, 2, 2); } }, { repeat: true });
-  brainTex.repeat.set(1.6, 1.1); // loop13 meander besar
+  brainTex.repeat.set(1.9, 1.25); // loop16 meander rapat
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
   brainHero.scale.set(1.05, .50, .85); brainHero.position.y = -2.34; // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
@@ -145,7 +145,7 @@ export function buildReef(ctx) {
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
     const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
     disc2.position.y = .20; anemone.add(disc2);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.020, .034, .30, 6), matte('#9a7a8e', .85), 170); // loop13 tentakel pendek gemuk
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.024, .038, .26, 6), matte('#a8889c', .85), 170); // loop16 anemone tentakel pendek gemuk ujung terbaca, bukan silinder datar
     const o = new THREE.Object3D();
     for (let i = 0; i < 170; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
       o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);

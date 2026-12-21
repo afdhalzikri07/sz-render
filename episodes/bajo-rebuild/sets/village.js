@@ -433,13 +433,13 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(2.95, .54, .04, M.matte('#274b52', .7)); put(strip, -0.52, H3.floor + 2.20, H3.d / 2 + .55); H3.g.add(strip);
-    for (const dx of [-2.1, .4]) { const sp2 = cyl(.035, .04, .62, darkWood, 8); put(sp2, dx - .3, H3.floor + 1.84, H3.d / 2 + .52); H3.g.add(sp2); }
+    const strip = bx(2.95, .54, .04, M.matte('#274b52', .7)); put(strip, -0.10, H3.floor + 2.24, H3.d / 2 + .62); H3.g.add(strip); // loop16 WARUNG geser kanan-maju, W lepas tiang
+    for (const dx of [-1.72, 1.52]) { const sp2 = cyl(.035, .04, .62, darkWood, 8); put(sp2, dx, H3.floor + 1.88, H3.d / 2 + .58); H3.g.add(sp2); } // loop16 tiang di luar huruf W dan O
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(2.85, .52), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false);
-      put(wf, -0.52, H3.floor + 2.20, H3.d / 2 + .575); H3.g.add(wf); }
-    { const recess = bx(2.0, 1.18, .06, M.matte('#26343a', .95)); put(recess, -.45, H3.floor + 1.02, H3.d / 2 - .10); H3.g.add(recess);
-      const shelf = bx(1.85, .05, .22, darkWood); put(shelf, -.45, H3.floor + 1.28, H3.d / 2 + .02); H3.g.add(shelf); }
+      put(wf, -0.10, H3.floor + 2.24, H3.d / 2 + .645); H3.g.add(wf); } // loop16
+    { const recess = bx(2.65, 1.30, .06, M.matte('#26343a', .95)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .06); H3.g.add(recess); // loop16 bukaan H3 lebar gelap terbaca
+      const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
     const strip2 = bx(1.7, .09, .045, M.matte('#e8dcc0', .7)); put(strip2, -.1, H3.floor + 1.76, H3.d / 2 + .065); H3.g.add(strip2); // loop13 strip krem di bawah papan, tidak memotong teks
     for (let i = 0; i < 4; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));

@@ -47,7 +47,7 @@ export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13
   EX: { calm: { open:.55, browA:1, browY:.02, smile:.45, mw:.17, mouthX:.35, wide:0, sweat:0, teeth:0 },
     proud: { open:.50, browA:1, browY:.06, smile:.55, mw:.16, mouthX:.45, wide:0, sweat:0, teeth:0 },
     smile: { open:.48, browA:1, smile:.65, mw:.17, mouthX:.45, wide:0, sweat:0, teeth:0 },
-    grin: { open:.50, browA:1, smile:.70, mopen:.28, mw:.20, mouthX:.40, teeth:1, squint:0, tongue:0, sweat:0 },
+    grin: { open:.50, browA:1, smile:.82, mopen:.34, mw:.23, mouthX:.28, teeth:1, squint:0, tongue:0, sweat:0 }, // loop16 grin ayah terbaca payoff
     effort: { open:.40, lidTilt:.55, squint:.30, browA:1, browTilt:.70, browY:-.05, smile:-.20, mopen:.42, teeth:2, mw:.21, sweat:.6 } } };
 
 // ── ANAK: kaos garis mustard, tanpa ransel (basis kid) ──
@@ -101,7 +101,7 @@ export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY:
   hand: ['#2c2832'], glove: { col: '#2c2832', cuff: '#6a7048', flare: .16 }, boot: { col: '#4d4034', sole: '#1b140e', lace: '#d9c09a' },
   EX: { calm: { open:.70, browA:1, browAsym:.35, smile:.40, mw:.16, mouthX:-.35, wide:0, sweat:0, teeth:0 },
     smile: { open:.65, browA:1, browAsym:.35, smile:.55, mw:.15, mouthX:-.35, wide:0, sweat:0, teeth:0 },
-    grin: { open:.68, browA:1, browAsym:.45, smile:.75, mopen:.32, teeth:1, mw:.19, mouthX:-.30, squint:0, tongue:0, sweat:0 },
+    grin: { open:.68, browA:1, browAsym:.35, smile:.85, mopen:.38, teeth:1, mw:.22, mouthX:-.18, squint:0, tongue:0, sweat:0 }, // loop16 grin peneliti utuh lepas cup/kabel
     surprise: { wide:.45, open:.75, browA:1, browY:.10, browAsym:.8, smile:-.05, mopen:.30, mw:.10, mouthX:-.5, sweat:0, teeth:0 },
     think: { open:.70, lookX:.9, lookY:.7, browA:1, browAsym:.9, smile:-.10, mw:.09, mouthX:-.7, sweat:0 } } };
 
@@ -152,7 +152,7 @@ const CROWD_DNA = {
   anak: [
     [.32,-.05,1.16,-.45,.75,.32,'moleL',.82,.62,.18,0],[.29,-.09,1.05,-.50,.90,.22,'freck2',.70,.45,.16,-.3],
     [.34,-.04,1.20,-.43,.65,.40,'moleR2',.88,.70,.19,.3]] };
-const crowdFace = mark => (c, E) => { c.fillStyle = 'rgba(60,38,28,.78)'; // loop14 marks wajah terbaca
+const crowdFace = mark => (c, E) => { c.fillStyle = 'rgba(60,38,28,.62)'; // loop16 marks lembut, tidak jadi noda
   const mole = (x,y) => { c.beginPath(); c.arc(x,y,.023,0,TAU); c.fill(); }; // loop14
   const ear = x => { c.beginPath(); c.arc(x,-.28,.04,0,TAU); c.fillStyle='#c9a13b'; c.fill(); c.lineWidth=.018; c.strokeStyle=OUT; c.stroke(); };
   if (mark==='moleL') mole(-.46,-.38); else if (mark==='moleR') mole(.44,-.36);

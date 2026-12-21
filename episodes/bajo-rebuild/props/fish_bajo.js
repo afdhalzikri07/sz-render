@@ -95,8 +95,8 @@ export function buildFish(ctx) {
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
-    const f = fish({ len: .28, hgt: .13, col: '#f0ead8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' }); // loop14 kardinal besar
-    const off13 = [[0, 0, 0], [.36, .12, .20], [.68, -.05, -.14], [.18, -.32, .30], [.58, -.36, .06]][i]; const bx = .82 + off13[0], by = -2.18 + off13[1], bz = 1.82 + off13[2]; // loop13 kardinal sebar non-grid, tidak berimpit
+    const f = fish({ len: .24, hgt: .12, col: '#f0ead8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' }); // loop16 kardinal len spec <=0,24
+    const off13 = [[0, 0, 0], [.44, .14, .22], [.88, -.04, -.16], [.22, -.36, .34], [.70, -.40, .08]][i]; const bx = 1.02 + off13[0], by = -2.30 + off13[1], bz = 1.78 + off13[2]; // loop16 kardinal lane kanan-bawah, jarak pusat lebar, lepas wajah/pelat
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
   // kakatua besar menggerus karang background kiri + sedimen
