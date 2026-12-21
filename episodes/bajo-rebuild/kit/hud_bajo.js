@@ -9,7 +9,7 @@ export function makeHudChip(ctx) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.52, .15), mat); // loop14 pelat HUD // loop13 pelat ringkas, teks memenuhi pelat
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.40, .125), mat); // loop14 pelat HUD // loop13 pelat ringkas, teks memenuhi pelat
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
   const tick = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1, 6), // loop14 tick HUD // loop13 tick ramping
@@ -28,13 +28,12 @@ export function makeHudChip(ctx) {
       c.fillStyle = 'rgba(232,224,204,.16)';                     // aus garam di tepi
       for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % 492, 20 + (i * 37) % 100, 5, 2);
       c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; // loop9 HUD teks gelap
-      c.font = '700 108px CapFont, "Noto Sans", sans-serif'; // loop13 glyph besar di pelat kecil
-      c.fillText(text, 256, 74);
+      c.font = '700 108px CapFont, "Noto Sans", sans-serif'; const tw = c.measureText(text).width; if (tw > 440) c.font = `700 ${Math.floor(108 * 440 / tw)}px CapFont, "Noto Sans", sans-serif`;
       tex.needsUpdate = true; }
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(1, Math.min(1.35, dist / 4.2)); spr.scale.set(k, k, 1); } // loop13 cap skala HUD
+      const k = Math.max(1, Math.min(1.15, dist / 4.2)); spr.scale.set(k, k, 1); } // loop13 cap skala HUD
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;
@@ -44,8 +43,7 @@ export function makeHudChip(ctx) {
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const full = _d.length(), len = Math.max(.02, full - .30 * spr.scale.x); // tick tepi pelat -> jangkar
-      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), .30 * spr.scale.x + len / 2);
+      const full = _d.length(), len = Math.min(.22, Math.max(.02, full - .24 * spr.scale.x));
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());
       tick.material.opacity = mat.opacity * .95; tick.visible = true;

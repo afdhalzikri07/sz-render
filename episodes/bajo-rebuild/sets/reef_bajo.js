@@ -107,19 +107,19 @@ export function buildReef(ctx) {
   // ── boulder Porites + brain Platygyra (satu hero celah ayah beat 5) ──
   const brainTex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#77806a'; c.fillRect(0, 0, w, h);
     // alur meander Platygyra: titik disimpan dulu, lembah+punggung satu path
-    for (let i = 0; i < 30; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28; // loop13 alur brain rapat terbaca
+    for (let i = 0; i < 46; i++) { let x = rnd() * w, y = rnd() * h, a = rnd() * 6.28; // loop13 alur brain rapat terbaca
       const pts = [[x, y]];
       for (let st = 0; st < 30; st++) { a += (rnd() - .5) * .7; x += Math.cos(a) * 9; y += Math.sin(a) * 9; pts.push([x, y]); }
-      for (const [lw, col, off] of [[10, '#3e4c38', 3], [4, '#b4bc96', 0]]) { // loop13 lembah+punggung brain kontras
+      for (const [lw, col, off] of [[7, '#3e4c38', 2], [3, '#b4bc96', 0]]) { // loop13 lembah+punggung brain kontras
         c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath();
         pts.forEach(([px, py], j) => j ? c.lineTo(px + off, py + off) : c.moveTo(px + off, py + off));
         c.stroke(); } }
     for (let i = 0; i < 500; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,230,190,.25)' : 'rgba(60,64,40,.3)';
       c.fillRect(rnd() * w, rnd() * h, 2, 2); } }, { repeat: true });
-  brainTex.repeat.set(1.05, .75); // loop13 meander besar
+  brainTex.repeat.set(1.6, 1.1); // loop13 meander besar
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.18, .58, .92); brainHero.position.y = -2.28; // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
+  brainHero.scale.set(1.05, .50, .85); brainHero.position.y = -2.34; // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
@@ -157,7 +157,7 @@ export function buildReef(ctx) {
   for (const [x, z, s, rz] of [[-4.35, -1.5, 1.15, .16], [4.55, -1.7, .95, -.2]]) {
     const prof = [[.2, 0], [.3, .18], [.34, .55], [.36, .85], [.32, .92], [.26, .86], [.27, .55], [.24, .2]]
       .map(([r, y]) => [r * s, y * s]);
-    const sp = mesh(M.G.lathe(prof, 20), matte('#6c548e', .94), x, -3.2, z); sp.rotation.z = rz;
+    const sp = mesh(M.G.lathe(prof, 20), matte('#6e6276', .94), x, -3.2, z); sp.rotation.z = rz;
     sp.material = sp.material.clone(); sp.material.side = THREE.DoubleSide; }
 
   // ── kima Tridacna (menutup pelan saat bayangan lewat, update) ──
@@ -187,9 +187,9 @@ export function buildReef(ctx) {
       o.rotation.set((rnd() - .5) * .22, rnd() * Math.PI, (rnd() - .5) * .3);
       o.scale.set(wScale, hMin + rnd() * (hMax - hMin), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); }
     inst.receiveShadow = true; g.add(inst); return inst; };
-  const enhalus = grass(46, '#46684a', 1.9, 1.15, 1.85, // loop13 lamun kusam
+  const enhalus = grass(46, '#4d6b52', 1.9, 1.05, 1.65, // loop13 lamun kusam
     [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]]);
-  const thalassia = grass(150, '#4a7050', 1, .42, .78, // loop13
+  const thalassia = grass(150, '#52755a', 1, .38, .70, // loop13
     [[-2.7, 2.6, 2.2, 2.4], [2.8, 2.5, 2.2, 2.4], [-1.2, .7, 3.4, 1.5], [1.6, .55, 3.2, 1.5], [0, 4.15, 4.6, .8]]);
 
   // ── bulu babi Diadema + bintang laut Linckia ──
@@ -264,10 +264,10 @@ export function buildReef(ctx) {
     const o = new THREE.Object3D(), hc = new THREE.Color();
     for (let i = 0; i < 44; i++) { const hgt = (.55 + rnd() * .80) * (1 - Math.abs(i - 21.5) / 38); // loop9 kepala karang horizon rendah, bukan piramida gunung
       o.position.set(-11.5 + i * .53 + (rnd() - .5) * .72, -1.78 + hgt / 2 + (rnd() - .5) * .30, -5.2 - rnd() * 2.4); // loop13 kubah horizon celah tak rata
-      o.scale.set(.65 + rnd() * 1.45, hgt * (.26 + rnd() * .30), .45 + rnd() * .45); // loop13 kubah bervariasi kuat, bukan bantal seragam
+      o.scale.set(.55 + rnd() * 1.1, hgt * (.20 + rnd() * .24), .45 + rnd() * .45); // loop13 kubah bervariasi kuat, bukan bantal seragam
       o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);
       o.updateMatrix(); heads.setMatrixAt(i, o.matrix);
-      heads.setColorAt(i, hc.set(i % 2 ? '#1a4e56' : '#27626c').multiplyScalar(.85 + rnd() * .3)); }
+      heads.setColorAt(i, hc.set(i % 2 ? '#3d6a72' : '#4a7a80').multiplyScalar(.85 + rnd() * .3)); }
     heads.instanceMatrix.needsUpdate = true; if (heads.instanceColor) heads.instanceColor.needsUpdate = true;
     g.add(heads); }
   // loop2 dinding teal: BUKAN bidang datar. Dua lapis siluet punggungan
@@ -341,11 +341,22 @@ export function buildReef(ctx) {
   // loop12 siluet karang foreground tepi bawah Kal6 (bukan lane kardinal)
   for (const [x, z, r] of [[-1.95, 5.15, .44], [2.05, 5.25, .48]]) {
     const fg12 = mesh(new THREE.SphereGeometry(r, 20, 14), brainMat, x, -2.86, z); fg12.scale.set(1.3, .62, 1); } // loop13 siluet fg Kal6 tidak menelan frame
-  { const bdTex = canvasTex(64, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h);
-      gr.addColorStop(0, '#1a7a8c'); gr.addColorStop(.45, '#12808e'); gr.addColorStop(1, '#0d5e70');
-      c.fillStyle = gr; c.fillRect(0, 0, w, h); });
-    const bd = new THREE.Mesh(new THREE.PlaneGeometry(34, 7), new THREE.MeshBasicMaterial({ map: bdTex, fog: false }));
-    bd.position.set(0, .55, -7.5); g.add(bd); } // loop14 backdrop teal tutup langit bocor bawah air t20,80
+  { const bdTex = canvasTex(512, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#7fa8ac'); gr.addColorStop(.45, '#5f8f96'); gr.addColorStop(1, '#47737e');
+      c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9; i++) { const x = 20 + i * 58; const sg = c.createLinearGradient(x, 0, x + 60, h);
+        sg.addColorStop(0, 'rgba(240,248,225,.20)'); sg.addColorStop(1, 'rgba(240,248,225,0)');
+        c.fillStyle = sg; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 26, 0); c.lineTo(x + 86, h); c.lineTo(x + 40, h); c.closePath(); c.fill(); }
+      c.fillStyle = 'rgba(52,84,88,.55)';
+      for (let i = 0; i < 26; i++) { const x = (i * 83) % w, bw = 40 + (i * 37) % 90, bh = 22 + (i * 29) % 48;
+        c.beginPath(); c.ellipse(x, h - bh * .3, bw, bh, 0, 0, 7); c.fill(); }
+      for (let i = 0; i < 700; i++) { c.fillStyle = i % 2 ? 'rgba(235,245,240,.16)' : 'rgba(40,70,76,.14)';
+        c.fillRect((i * 197) % w, (i * 89) % h, 2, 2); }
+      c.strokeStyle = 'rgba(240,248,230,.22)'; c.lineWidth = 2;
+      for (let i = 0; i < 46; i++) { const x = (i * 113) % w, y = (i * 61) % h;
+        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 16, y - 6, x + 36, y + 2); c.stroke(); } });
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(36, 7.5), new THREE.MeshBasicMaterial({ map: bdTex, fog: false }));
+    bd.position.set(0, .7, -7.5); g.add(bd); }
   const brainTop = V(-1.28, -1.82, 2.72);
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;

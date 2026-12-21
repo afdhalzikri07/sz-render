@@ -393,14 +393,14 @@ export function buildVillage(ctx) {
     if (lifeSigns.length) named.push('tanda hidup ' + name + ': ' + lifeSigns.join(','));
     g.add(h); return { g: h, floor, tz, w, d, top };
   }
-  const H1 = house({ x: -4.6, z: -7.5, w: 3.5, d: 2.7, floor: 1.45, wallH: 1.95, rotY: -.04, wall: '#bfe3da', trim: '#f3e9c8', accent: '#7fa89c', roof: '#d9a86a', pitch: .60, sign: 'glasses', fence: 'baluster', doorX: .8, porchKind: 'full', signX: -.36, stairX: .28, accentGelap: '#5e8578', seedV: 101, battenGap: .40, skirtH: .30, curtainSide: -1, flowerBox: true, doorOpen: .55, lifeSigns: ['patch', 'peel'], name: 'rumah ayah–anak' });
+  const H1 = house({ x: -4.6, z: -7.5, w: 3.5, d: 2.7, floor: 1.45, wallH: 1.95, rotY: -.04, wall: '#bfe3da', trim: '#f3e9c8', accent: '#7fa89c', roof: '#c98f5a', pitch: .60, sign: 'glasses', fence: 'baluster', doorX: .8, porchKind: 'full', signX: -.36, stairX: .28, accentGelap: '#5e8578', seedV: 101, battenGap: .40, skirtH: .30, curtainSide: -1, flowerBox: true, doorOpen: .55, lifeSigns: ['patch', 'peel'], name: 'rumah ayah–anak' });
   const H2 = house({ x: -1.2, z: -7.6, w: 3.0, d: 2.4, floor: 1.65, wallH: 1.80, rotY: .03, wall: '#f6d9a8', trim: '#c99a6b', accent: '#c97e52', plank: 'h', roof: '#c98f4e', pitch: .52, sign: 'fish', fence: 'rails', doorX: -.7, porchKind: 'half', signX: .34, stairX: -.30, batten: '#b98a5a', accentGelap: '#9a6a42', seedV: 202, battenGap: .34, railYs: [.40, 1.52], skirtH: .24, curtainSide: 1, flowerBox: false, doorOpen: .25, signTilt: .07, lifeSigns: ['salt', 'soot'], name: 'rumah jemur ikan' });
-  const H3 = house({ x: 2.4, z: -7.5, w: 4.2, d: 3.0, floor: 1.40, wallH: 2.10, rotY: 0, wall: '#d7e8b8', trim: '#d9c9a0', accent: '#b4654a', roof: '#e8c078', pitch: .56, sign: 'cup', fence: 'none', doorX: 1.2, porchKind: 'canopy', signX: -.38, stairX: 99, accentGelap: '#8a9a72', seedV: 303, battenGap: .46, railYs: [.56, 1.86], skirtH: .36, curtainSide: 1, flowerBox: false, doorOpen: 1.05, signTilt: -.05, lifeSigns: ['chalk'], name: 'warung' });
+  const H3 = house({ x: 2.4, z: -7.5, w: 4.2, d: 3.0, floor: 1.40, wallH: 2.10, rotY: 0, wall: '#d7e8b8', trim: '#d9c9a0', accent: '#b4654a', roof: '#d8b878', pitch: .56, sign: 'cup', fence: 'none', doorX: 1.2, porchKind: 'canopy', signX: -.38, stairX: 99, accentGelap: '#8a9a72', seedV: 303, battenGap: .46, railYs: [.56, 1.86], skirtH: .36, curtainSide: 1, flowerBox: false, doorOpen: 1.05, signTilt: -.05, lifeSigns: ['chalk'], name: 'warung' });
   const H4 = house({ x: 5.9, z: -7.6, w: 3.4, d: 3.1, floor: 1.85, wallH: 1.85, rotY: .05, wall: '#f4c6a5', trim: '#a87a5a', accent: '#7a9aa0', roof: '#aebfc0', roofKind: 'seng', pitch: .68, sign: 'boat', fence: 'xcross', doorX: 0, porchKind: 'narrow', ridge: 'z', signX: 0, stairX: -.38, accentGelap: '#b98a68', seedV: 404, battenGap: .44, railYs: [.44, 1.40], skirtH: .28, curtainSide: -1, flowerBox: false, doorOpen: .15, signTilt: .04, lifeSigns: ['paintspots', 'rust'], name: 'rumah perahu' });
-  const H5 = house({ x: -5.5, z: -12.6, w: 3.1, d: 2.6, floor: 1.80, wallH: 1.90, rotY: -.05, wall: '#c3d9ec', trim: '#eef0e2', accent: '#7a9ab8', plank: 'h', roof: '#b98a58', pitch: .64, sign: 'pot', fence: 'baluster', doorX: -.7, porchKind: 'narrow', signX: .32, stairX: -.28, accentGelap: '#5e7a94', seedV: 505, battenGap: .38, railYs: [.52, 1.48], skirtH: .32, curtainSide: 1, flowerBox: false, doorOpen: .75, signTilt: -.08, lifeSigns: ['soot'], name: 'rumah dapur berasap' });
-  const H6 = house({ x: -2.0, z: -12.5, w: 3.6, d: 2.5, floor: 1.60, wallH: 1.78, rotY: .02, wall: '#ead9b0', trim: '#b09a6e', accent: '#8a7a52', roof: '#dcb078', pitch: .50, sign: 'net', fence: 'none', doorX: .9, porchKind: 'none', signX: -.34, stairX: 99, batten: '#a08a5e', accentGelap: '#6e5e3e', seedV: 606, battenGap: .50, railYs: [.42, 1.36], skirtH: .26, curtainSide: -1, flowerBox: false, doorOpen: .45, signTilt: .06, lifeSigns: ['salt', 'moss'], name: 'rumah jala' });
+  const H5 = house({ x: -5.5, z: -12.6, w: 3.1, d: 2.6, floor: 1.80, wallH: 1.90, rotY: -.05, wall: '#c3d9ec', trim: '#eef0e2', accent: '#7a9ab8', plank: 'h', roof: '#a87e52', pitch: .64, sign: 'pot', fence: 'baluster', doorX: -.7, porchKind: 'narrow', signX: .32, stairX: -.28, accentGelap: '#5e7a94', seedV: 505, battenGap: .38, railYs: [.52, 1.48], skirtH: .32, curtainSide: 1, flowerBox: false, doorOpen: .75, signTilt: -.08, lifeSigns: ['soot'], name: 'rumah dapur berasap' });
+  const H6 = house({ x: -2.0, z: -12.5, w: 3.6, d: 2.5, floor: 1.60, wallH: 1.78, rotY: .02, wall: '#ead9b0', trim: '#b09a6e', accent: '#8a7a52', roof: '#b89a68', pitch: .50, sign: 'net', fence: 'none', doorX: .9, porchKind: 'none', signX: -.34, stairX: 99, batten: '#a08a5e', accentGelap: '#6e5e3e', seedV: 606, battenGap: .50, railYs: [.42, 1.36], skirtH: .26, curtainSide: -1, flowerBox: false, doorOpen: .45, signTilt: .06, lifeSigns: ['salt', 'moss'], name: 'rumah jala' });
   const H7 = house({ x: 1.6, z: -12.6, w: 2.9, d: 2.9, floor: 2.00, wallH: 2.05, rotY: 0, wall: '#f4efdd', trim: '#a9bfa0', accent: '#a9bfa0', roof: '#8fae94', pitch: .72, sign: 'dome', fence: 'baluster11', doorX: 0, porchKind: 'full', signX: .30, stairX: 0, batten: '#8aa884', accentGelap: '#7a9474', seedV: 707, battenGap: .36, skirtH: .30, curtainSide: -1, flowerBox: false, doorOpen: .35, lifeSigns: ['sandals', 'schedule'], name: 'surau kecil' });
-  const H8 = house({ x: 4.9, z: -12.5, w: 3.7, d: 2.8, floor: 1.55, wallH: 1.92, rotY: -.03, wall: '#f2c9bb', trim: '#f7ecd8', accent: '#c98a7a', plank: 'h', roof: '#d4a05e', pitch: .58, sign: 'shirt', fence: 'xcross', doorX: 1.0, porchKind: 'full', signX: -.32, stairX: .30, accentGelap: '#a87a6a', seedV: 808, battenGap: .42, railYs: [.50, 1.54], skirtH: .34, curtainSide: 1, flowerBox: true, doorOpen: .65, signTilt: -.03, lifeSigns: ['patch', 'height'], name: 'rumah keluarga' });
+  const H8 = house({ x: 4.9, z: -12.5, w: 3.7, d: 2.8, floor: 1.55, wallH: 1.92, rotY: -.03, wall: '#f2c9bb', trim: '#f7ecd8', accent: '#c98a7a', plank: 'h', roof: '#c49a72', pitch: .58, sign: 'shirt', fence: 'xcross', doorX: 1.0, porchKind: 'full', signX: -.32, stairX: .30, accentGelap: '#a87a6a', seedV: 808, battenGap: .42, railYs: [.50, 1.54], skirtH: .34, curtainSide: 1, flowerBox: true, doorOpen: .65, signTilt: -.03, lifeSigns: ['patch', 'height'], name: 'rumah keluarga' });
   const H9 = house({ x: 7.9, z: -12.4, w: 3.2, d: 3.0, floor: 1.50, wallH: 2.00, rotY: .06, wall: '#dec49a', trim: '#8a6f4c', accent: '#8a6f4c', roof: '#b7a586', roofKind: 'seng', pitch: .62, sign: 'coconut', fence: 'rails', doorX: -.8, porchKind: 'none', ridge: 'z', signX: 0, stairX: 99, accentGelap: '#6e5638', seedV: 909, battenGap: .48, skirtH: .22, curtainSide: -1, flowerBox: false, doorOpen: .9, signTilt: .09, lifeSigns: ['kelapa', 'rust'], name: 'gudang kopra' });
 
   // dressing per fungsi rumah
@@ -422,7 +422,7 @@ export function buildVillage(ctx) {
       const pan = mesh(new THREE.CylinderGeometry(.16, .1, .045, 18), M.brass()); put(pan, -.95 + s * .4, H2.floor + 1.24, H2.tz + .42); H2.g.add(pan); }
     named.push('keranjang garam', 'timbangan gantung kuningan'); }
   { // H3 warung: counter, toples berderet, bangku, strip nama warna, gelas
-    at(H3, put(bx(2.7, .78, .62, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.15, H3.floor + .4, H3.tz + .34); // loop14 bukaan H3 counter maju terbaca
+    at(H3, put(bx(3.0, .78, .62, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.3, H3.floor + .4, H3.tz + .34); // loop14 bukaan H3 counter maju terbaca
     const jarCols = ['#c86a4a', '#c9a13b', '#6a8a72', '#8a6a9a', '#b4654a', '#5e7a8a'];
     jarCols.forEach((col, i) => { const jar = mesh(new THREE.CylinderGeometry(.075, .085, .24, 14),
       new THREE.MeshPhysicalMaterial({ color: col, roughness: .15, transparent: true, opacity: .82, envMapIntensity: 1.4 }));
@@ -433,10 +433,13 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(3.15, .54, .04, M.matte('#274b52', .7)); put(strip, -.1, H3.floor + 2.10, H3.d / 2 + .06); H3.g.add(strip); // loop14 WARUNG BAJO besar utuh frame0
-    { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); }); // loop14
-      const wf = mesh(new THREE.PlaneGeometry(3.05, .52), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false); // loop14
-      put(wf, -.1, H3.floor + 2.10, H3.d / 2 + .085); H3.g.add(wf); } // loop13 // loop14
+    const strip = bx(2.95, .54, .04, M.matte('#274b52', .7)); put(strip, -.85, H3.floor + 2.42, H3.d / 2 + .06); H3.g.add(strip);
+    for (const dx of [-2.1, .4]) { const sp2 = cyl(.035, .04, .62, darkWood, 8); put(sp2, dx, H3.floor + 2.02, H3.d / 2 + .04); H3.g.add(sp2); }
+    { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
+      const wf = mesh(new THREE.PlaneGeometry(2.85, .52), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false);
+      put(wf, -.85, H3.floor + 2.42, H3.d / 2 + .085); H3.g.add(wf); }
+    { const recess = bx(2.0, 1.18, .06, M.matte('#26343a', .95)); put(recess, -.45, H3.floor + 1.02, H3.d / 2 - .10); H3.g.add(recess);
+      const shelf = bx(1.85, .05, .22, darkWood); put(shelf, -.45, H3.floor + 1.28, H3.d / 2 + .02); H3.g.add(shelf); }
     const strip2 = bx(1.7, .09, .045, M.matte('#e8dcc0', .7)); put(strip2, -.1, H3.floor + 1.76, H3.d / 2 + .065); H3.g.add(strip2); // loop13 strip krem di bawah papan, tidak memotong teks
     for (let i = 0; i < 4; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
@@ -570,13 +573,12 @@ export function buildVillage(ctx) {
     for (let i = 0; i < 9; i++) { const x = -4.6 + i * 1.15, z = -2.95 - (i % 2) * .35;
       const crate = bx(.55, .30 + (i % 3) * .07, .42, M.timber(fgCols[i % 4], { tile: .35 }));
       put(crate, x, 1.35 + .17 + (i % 3) * .035, z, 0, (i % 3 - 1) * .22, 0); g.add(crate);
-      const coil = mesh(new THREE.TorusGeometry(.17, .055, 8, 20), M.rope());
+      const coil = mesh(new THREE.TorusGeometry(.13, .04, 8, 20), M.rope());
       coil.rotation.x = Math.PI / 2; coil.position.set(x + .48, 1.42, z + .3); g.add(coil); }
     for (const [x, z] of [[-3.4, -2.7], [0.2, -2.65], [3.6, -2.75]]) { // loop11 slab jala -> tumpukan jala torus+gabus
-      [[.34, 1.42, 0], [.27, 1.52, .7], [.21, 1.60, 1.4]].forEach(([rr, yy, ry], ii) => {
-        const coil2 = mesh(new THREE.TorusGeometry(rr, .045, 8, 22), M.matte(ii % 2 ? '#46584c' : '#3a4a42', .95));
+      [[.28, 1.42, 0], [.22, 1.50, .7], [.17, 1.57, 1.4]].forEach(([rr, yy, ry], ii) => {
         coil2.rotation.set(Math.PI / 2, 0, ry); coil2.scale.y = .45; coil2.position.set(x + (ii - 1) * .07, yy, z + (ii % 2) * .08); g.add(coil2); });
-      for (let i = 0; i < 3; i++) { const gb2 = mesh(new THREE.SphereGeometry(.055 + i * .012, 10, 8), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+      for (let i = 0; i < 3; i++) { const gb2 = mesh(new THREE.SphereGeometry(.042 + i * .009, 10, 8), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
         gb2.scale.y = .72; gb2.position.set(x - .38 + i * .36, 1.44, z + .34); g.add(gb2); } } }
 
 
@@ -605,7 +607,7 @@ export function buildVillage(ctx) {
     const leafM = ['#4a7a42', '#5e8a4a', '#3e6e3a', '#63914f'].map(c => M.matte(c, .92));
     const cabai = (x, z, y) => { const grp = new THREE.Group(); grp.position.set(x, y, z); garden.add(grp);
       grp.add(put(cyl(.012, .018, .34, M.timber('#6e5638', { tile: .3 }), 6), 0, .17, 0));
-      for (let i = 0; i < 5; i++) { const lm = leafM[i % 3].clone(); lm.flatShading = true; const b = mesh(new THREE.SphereGeometry(.065 + R() * .035, 7, 5), lm, false); // loop14 daun cabai kecil berfaset, tokoh tidak terkubur
+      for (let i = 0; i < 5; i++) { const lm = leafM[i % 3].clone(); lm.flatShading = true; const b = mesh(new THREE.SphereGeometry(.05 + R() * .028, 7, 5), lm, false); // loop14 daun cabai kecil berfaset, tokoh tidak terkubur
         b.scale.y = .8; put(b, (R() - .5) * .22, .38 + R() * .14, (R() - .5) * .22); grp.add(b); }
       for (let i = 0; i < 8; i++) { const f = mesh(new THREE.ConeGeometry(.026, .08, 7), M.matte(i % 2 ? '#d87a34' : '#c23b2a', .7), false);
         const a = i * 1.05; put(f, Math.cos(a) * .15, .34 + (i % 3) * .07, Math.sin(a) * .15, Math.PI, 0, 0); grp.add(f); } };
@@ -621,7 +623,7 @@ export function buildVillage(ctx) {
       for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + .4, hh = .4 + (i % 3) * .07;
         grp.add(tube([[0, 0, 0], [Math.cos(a) * .1, hh * .7, Math.sin(a) * .1], [Math.cos(a) * .2, hh, Math.sin(a) * .2]], .011, leafM[1]));
         const leaf = mesh(new THREE.CircleGeometry(.17, 9), new THREE.MeshStandardMaterial({ color: i % 2 ? '#63914f' : '#527a4a', roughness: .92, side: THREE.DoubleSide }), false);
-        leaf.scale.set(.85 + (i % 3) * .22, 1.15 + (i % 2) * .4, 1); put(leaf, Math.cos(a) * .24, hh + .04, Math.sin(a) * .24, -.55 - (i % 3) * .18, -a, (i % 2) * .3); grp.add(leaf); } };
+        leaf.scale.set(.68 + (i % 3) * .18, .92 + (i % 2) * .32, 1); put(leaf, Math.cos(a) * .24, hh + .04, Math.sin(a) * .24, -.55 - (i % 3) * .18, -a, (i % 2) * .3); grp.add(leaf); } };
     // 3 bedengan diagonal + alur + isi
     const beds = [[-7.55, -2.80, 2.2, 'cabai', 10], [-7.90, -3.15, 1.9, 'singkong', 7], [-8.20, -3.45, 1.6, 'talas', 6]];
     for (const [cx, cz, len, kind, n] of beds) {
@@ -713,6 +715,10 @@ export function buildVillage(ctx) {
       hut.add(tube([[-1.0, 2.02, .95], [1.0, 2.02, .95]], .01, M.rope()));
       for (let i = 0; i < 8; i++) { const ubi = mesh(new THREE.ConeGeometry(.045, .34, 8), M.matte('#a8845e', .9), false);
         put(ubi, -.85 + i * .24, 1.82, .95, Math.PI, 0, 0); hut.add(ubi); } }
+    for (let i = 0; i < 14; i++) { const st2 = mesh(new THREE.DodecahedronGeometry(.07 + R() * .06), stoneM[i % 3]);
+      put(st2, -9.6 + i * .22 + (R() - .5) * .1, .70, -2.62 - (i % 3) * .16, R() * 3, R() * 3, 0); garden.add(st2);
+      const tuft = mesh(new THREE.ConeGeometry(.09, .30, 7), leafM[i % 3], false);
+      put(tuft, -9.5 + i * .24, .82, -2.78 - (i % 2) * .2, (R() - .5) * .3, 0, (R() - .5) * .3); garden.add(tuft); }
     named.push('terrace tanah kebun beralur', 'batu penahan tepi tanah', 'bedengan cabai', 'bedengan singkong muda',
       'bedengan talas', 'parit air kebun + ember', 'pagar bambu foreground diagonal', 'pagar belakang + gerbang anyaman',
       'tanaman cabai berbuah', 'singkong daun menjari', 'talas daun lebar', 'rumpun semak kebun berbunga',
@@ -913,12 +919,12 @@ export function buildVillage(ctx) {
 
   // ── PENUTUP HORIZON: mangrove ujung + bukit haze + perahu layar jauh ──
   for (const [cx, cz] of [[-13.5, -13], [13, -12], [-16, -6], [15.5, -5]]) {
-    for (let i = 0; i < 9; i++) { const tree = mesh(new THREE.IcosahedronGeometry(1.1 + R() * 1.1, 1), M.matte(['#3e5c44', '#46684c', '#39543e'][i % 3], .98), false);
+    for (let i = 0; i < 9; i++) { const treeM = M.matte(['#3e5c44', '#46684c', '#39543e'][i % 3], .98); treeM.flatShading = true; const tree = mesh(new THREE.IcosahedronGeometry(1.1 + R() * 1.1, 1), treeM, false);
       tree.scale.y = .78; put(tree, cx + (R() - .5) * 5, 1.5 + R() * 1.3, cz + (R() - .5) * 3.4); g.add(tree);
       const trunk = cyl(.09, .13, 1.8, postM, 7); put(trunk, tree.position.x, .6, tree.position.z); g.add(trunk); } }
   named.push('mangrove kedua ujung kampung');
   for (const [x, z, r, col] of [[-26, -52, 30, '#7a94a4'], [8, -60, 38, '#86a2ae'], [34, -48, 24, '#74909e']]) {
-    const hill = mesh(new THREE.SphereGeometry(r, 24, 14), M.matte(col, 1), false);
+    const hillM = M.matte(col, 1); hillM.flatShading = true; const hill = mesh(new THREE.SphereGeometry(r, 24, 14), hillM, false);
     hill.scale.y = .2; put(hill, x, -1.5, z); g.add(hill); }
   named.push('bukit berhaze penutup horizon');
   { const far = new THREE.Group(); const hull = bx(2.6, .4, .5, M.matte('#4a3e32', .9)); hull.position.y = .25; far.add(hull);
