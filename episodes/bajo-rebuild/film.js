@@ -1017,7 +1017,7 @@ export async function build(ctx) {
     const hudK = ss(seg(t, 8.9, 9.3)) * (1 - ss(seg(t, 21.9, 22.28)));
     const ropePt = V(-.58, Math.max(-2.35, Math.min(-.75, Jf.Hc.y + .18)), 1.27);
     hudDepth.set(t < 14.38 ? '2 m' : '3 m', null,
-      Jf.Hc.x - .95, Jf.Hc.y + .58, Jf.Hc.z + 1.05, hudK, ropePt); // loop18 depth 6/6 dekat hero dalam frame glyph utuh
+      Jf.Hc.x - .50, Jf.Hc.y + .78, Jf.Hc.z + 1.30, hudK, ropePt); // loop18 depth 6/6 dekat hero dalam frame glyph utuh
     if (t >= 11.7 && t < 14.38) hudInfo.set('', null, 0, -9, 0, 0);   // negasi alat = benda, bukan chip
     else if (t >= 14.38 && t < 16.86)
       hudInfo.set('45 dtk', null, spearGrip.x + .78, spearGrip.y + .18, spearGrip.z + .55, hudK, spearGrip); // loop18 tag waktu glyph utuh
@@ -1064,7 +1064,7 @@ export async function build(ctx) {
     { const in16 = t >= 45.06 && t < 48.1;
       // beat9 ibu di timur laut balita (fix kontak G4): posisi lama (-5.05,-1.42)
       // membuat bahu R→ketiak timur 0,84–0,87 m > lengan 0,61 m (FAIL 205,1 mm).
-      const bx = in16 ? -.02 : -4.30, bz = in16 ? -.48 : -.80, ix = in16 ? -.88 : -3.92, iz = in16 ? -.98 : -1.04; // loop18 ibu16 utuh kiri, wajah lepas balita/tiang
+      const bx = in16 ? .30 : -4.30, bz = in16 ? -.48 : -.80, ix = in16 ? -.52 : -3.92, iz = in16 ? -.98 : -1.04; // loop18 ibu16 utuh kiri, wajah lepas balita/tiang
       const kick = Math.sin(t * 9), bob = sea.heightAt(bx, bz, t) * .6;
       const S = { pos: V(bx, (in16 ? -.60 : -.52) + bob, bz), yaw: 1.45, lean: .38, hipY: .52, head: { pitch: 0 },
         feet: { L: { ank: V(bx - .22, -.08 + kick * .09, bz - .33), pitch: .6 }, R: { ank: V(bx + .2, -.1 - kick * .09, bz - .35), pitch: .6 } },
