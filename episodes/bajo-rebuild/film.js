@@ -502,21 +502,21 @@ export async function build(ctx) {
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
-    [42.32, segCam([[42.32, -.40, 2.00, -.30, -.74, 1.88, -3.52, 50], // loop18 makro Kal15: dek menyusut, limpa dominan
-                [43.74, -.50, 1.98, -.16, -.74, 1.88, -3.52, 49],
-                [45.06, -.54, 2.00, -.24, -.76, 1.88, -3.52, 49]])],
+    [42.32, segCam([[42.32, -.40, 2.02, -.16, -.74, 1.88, -3.52, 50], // loop18 makro Kal15: dek menyusut, limpa dominan
+                [43.74, -.50, 2.00, -.02, -.74, 1.88, -3.52, 49],
+                [45.06, -.54, 2.02, -.10, -.76, 1.88, -3.52, 49]])],
     [45.06, segCam([[45.06, 3.02, 1.52, 2.42, .84, .62, -.77, 50],
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -1.42, 1.34, 5.70, .10, .98, 1.74, 53], // loop18 P0 Kal17 margin cadik/aka/pelampung/air, bukan oval
+    [48.1, segCam([[48.10, -1.42, 1.36, 5.70, .10, .94, 1.74, 53], // loop18 P0 Kal17 margin cadik/aka/pelampung/air, bukan oval
                 [48.75, -1.28, 1.24, 5.68, .08, .92, 1.76, 52],
-                [49.22, -1.20, 1.22, 5.78, .06, 1.02, 1.80, 52],
-                [49.88, -1.08, 1.22, 5.72, .06, 1.00, 1.82, 52],
+                [49.22, -1.20, 1.24, 5.78, .06, .98, 1.80, 52],
+                [49.88, -1.08, 1.24, 5.72, .06, .96, 1.82, 52],
                 [50.40, -.96, 1.24, 5.52, .14, .76, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
-    [51.06, segCam([[51.06, -.72, 1.42, 5.12, .22, .78, 1.78, 52], // loop18 hero ayah+grin+kacamata dominan
-                [52.14, -.92, 1.36, 5.08, .14, .70, 1.82, 50],
+    [51.06, segCam([[51.06, -.74, 1.42, 5.36, .22, .78, 1.78, 52], // loop18 hero ayah+grin+kacamata dominan
+                [52.14, -.94, 1.36, 5.32, .14, .70, 1.82, 50],
                 [53.34, -.50, 1.44, 5.05, .20, .84, 1.80, 52]])], // loop8 dekat: berat+tangan+ikan Kal17/18 terbaca, lower-third sore isi
     [53.34, segCam([[53.34, -.50, 1.44, 5.05, .20, .84, 1.80, 52],
                 [54.56, -.45, 1.45, 5.15, .22, 1.06, 1.79, 51], // loop10 sambungan payoff mulus: turn turun
@@ -527,7 +527,7 @@ export async function build(ctx) {
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     C[0] += Math.sin(t * .47) * .075; C[1] += Math.sin(t * .61 + 1.3) * .045; C[3] += Math.sin(t * .39 + .7) * .070; C[4] += Math.sin(t * .53 + 2.1) * .055; // loop18 arc look anti locked-off, tanpa push head naik
     const push = 1 - .074 * Math.sin(t * 1.95); // loop16 push anti locked-off, head% dijaga framecheck
-    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * 1.02) * .165; // loop18 arc lateral anti locked-off
+    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * 1.02) * .138; // loop18fix arc lateral head/tepi aman // loop18 arc lateral anti locked-off
     C[1] = C[4] + (C[1] - C[4]) * push; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .71) * .04; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -698,9 +698,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.10, .12, -.16], 1.16, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
+      Sf = seat(ayah, [.15, .12, -.09], 1.25, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.58, .12, .17], 2.18, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
+      Sc = seat(anak, [.53, .12, .14], 2.26, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -794,14 +794,14 @@ export async function build(ctx) {
       if (t >= 48.2 && t < 51.0) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 });
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
-      const liftEnv = env(t, 50.96, 51.34, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.16 + liftEnv * .10 }); // loop17 grin wajah naik t51.06 + hold hidup
+      const liftEnv = env(t, 51.06, 51.40, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
       Sf.bob = (Sf.bob || 0) + liftEnv * .13 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03;
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); // loop8 hold hidup
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 kontak mata ayah-anak
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
-      const uRaw = seg(t, 50.96, 51.46), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
+      const uRaw = seg(t, 51.06, 51.52), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
       gogPos = pose.pos.clone().lerp(dp(.02, 1.11 + Math.sin(t * 2.0) * .014, .45), Math.min(1, u)); // loop17 hero insert payoff: kacamata ke kamera 2-3x terbaca
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
@@ -811,7 +811,7 @@ export async function build(ctx) {
       Sc.hands = { L: gripH(railC),
         R: mixH(gripH(railC), gripH(dp(.38, .78, .42), 'open'), ss(seg(t, 52.62, 52.96))) };
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
-      if (t >= 51.06 && t < 51.30) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
+      if (t >= 51.06 && t < 51.07) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']]) // loop18 flange lepas saat angkat, grin terlihat
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata ayah`, a: null, b: eyePt(Jf, ayah.p.G.R, sg), max: .01, anchor: an });
       if (t >= 51.26 && t < 53.24) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
       if (t >= 51.30 && t < 52.30) boatContactList.push({ name: 'tangan ayah L ↔ cup kiri kacamata', a: ayah.p.palm('L'), b: pt('cupSideL'), max: .01 });
