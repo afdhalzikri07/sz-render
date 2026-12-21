@@ -694,9 +694,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.14, .12, -.04], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
+      Sf = seat(ayah, [.20, .12, -.02], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.52, .12, .10], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
+      Sc = seat(anak, [.50, .12, .10], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -707,7 +707,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .24, pullK), lerp(-.10, -.20, pullK), lerp(-.02, .04, pullK)); // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const pullLocal = V(lerp(.20, .22, pullK), lerp(-.10, -.18, pullK), lerp(-.02, .03, pullK)); // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
       const knotLocal = V(lerp(.20, .24, pullK), lerp(.005, -.05, pullK), lerp(-.03, .02, pullK));
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
