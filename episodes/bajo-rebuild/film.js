@@ -710,8 +710,8 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .26, pullK), lerp(-.10, -.24, pullK), lerp(-.02, .06, pullK)); // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
-      const knotLocal = V(lerp(.20, .28, pullK), lerp(.005, -.12, pullK), lerp(-.03, .04, pullK)); // loop16 simpul ikut diagonal
+      const pullLocal = V(lerp(.18, .21, pullK), lerp(-.08, -.18, pullK), lerp(-.02, .04, pullK)); // loop17 strap dalam reach tangan ayah // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const knotLocal = V(lerp(.18, .23, pullK), lerp(.005, -.09, pullK), lerp(-.03, .03, pullK)); // loop16 simpul ikut diagonal
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
       let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.40, 6.64)));
@@ -896,7 +896,7 @@ export async function build(ctx) {
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.60], [19.42, .72], [22.28, .62]], t); // loop17 yaw miring tembus permukaan anti-tabung
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, 1.08], [9.30, 1.34], [9.90, 1.46], [10.44, 1.36], [11.22, 1.26], [14.38, 1.00], [16.86, 1.08], // loop16 duck condong penuh
-      [17.90, 1.48], [18.60, 1.32], [19.42, 1.24], [22.28, 1.04]], t); // loop17 Kal6 condong ditahan tembus permukaan, anti tabung
+      [17.90, 1.46], [18.60, 1.30], [19.42, 1.24], [22.28, 1.04]], t); // loop17 Kal6 condong ditahan tembus permukaan, anti tabung
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);

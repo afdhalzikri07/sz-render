@@ -65,7 +65,7 @@ export function kacamata(ctx, { red = true } = {}) {
   setStrap(null, null);
   return { group: g, setStrap, anchors: { grip: V(0, 0, .015), cupL: V(-.115, 0, .032), cupR: V(.115, 0, .032),
     sealL: V(-.115, 0, .032), sealR: V(.115, 0, .032), flangeL: V(-.115, 0, -.026), flangeR: V(.115, 0, -.026),
-    cupSideL: V(-.225, 0, -.01), cupSideR: V(.225, 0, -.01), strapKnot: V(.22, .005, -.03), // loop17 sisi cup besar
+    cupSideL: V(-.215, 0, -.01), cupSideR: V(.215, 0, -.01), strapKnot: V(.22, .005, -.03), // loop17 sisi cup besar
     strapEndL: V(-.215, .01, -.015), strapEndR: V(.225, -.12, -.03) } };
 }
 

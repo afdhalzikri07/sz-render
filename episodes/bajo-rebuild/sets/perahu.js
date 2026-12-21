@@ -124,18 +124,18 @@ export function buildPerahu(ctx, { sea } = {}) {
     const blade = bx(.16, .42, .03, woodMid); put(blade, 1.70, .02, 2.02, .5, 0, .12); cadikNear.add(blade); }
   // loop17 pancang foreground + tali sag + gabus + ikan jemur: dunia terbaca
   // mengisi bawah frame Kal17 (bukan slab), tiang di tepi lepas garis aksi
-  for (const px of [-2.05, 2.15]) {
-    const post = cyl(.045, .055, 1.55, bamboo, 10); put(post, px, .42, 2.35, .06, 0, px < 0 ? .05 : -.04); cadikNear.add(post);
+  for (const px of [-1.35, 1.05]) { // loop17 pancang masuk frame tepi
+    const post = cyl(.045, .055, 1.95, bamboo, 10); put(post, px, .62, 2.35, .06, 0, px < 0 ? .05 : -.04); cadikNear.add(post);
     for (let i = 0; i < 3; i++) { const ring = mesh(new THREE.TorusGeometry(.052, .009, 6, 14), M.timber('#7d6234', { tile: .3 }));
-      put(ring, px, .05 + i * .42, 2.35, Math.PI / 2); cadikNear.add(ring); }
-    const cap = mesh(new THREE.SphereGeometry(.07, 10, 8), woodDark); put(cap, px, 1.22, 2.35); cadikNear.add(cap); }
-  cadikNear.add(tube([[-2.05, 1.12, 2.35], [-1.0, .72, 2.48], [0, .62, 2.52], [1.1, .74, 2.48], [2.15, 1.12, 2.35]], .018, ropeM));
-  cadikNear.add(tube([[-2.05, .78, 2.38], [-.9, .42, 2.55], [.2, .34, 2.58], [1.2, .44, 2.55], [2.15, .78, 2.38]], .014, ropeM));
+      put(ring, px, .15 + i * .52, 2.35, Math.PI / 2); cadikNear.add(ring); }
+    const cap = mesh(new THREE.SphereGeometry(.07, 10, 8), woodDark); put(cap, px, 1.62, 2.35); cadikNear.add(cap); }
+  cadikNear.add(tube([[-1.35, 1.48, 2.35], [-.7, 1.02, 2.48], [-.1, .94, 2.52], [.5, 1.04, 2.48], [1.05, 1.48, 2.35]], .020, ropeM)); // loop17 tali sag isi bawah frame
+  cadikNear.add(tube([[-1.35, 1.08, 2.38], [-.6, .68, 2.55], [.1, .60, 2.58], [.7, .70, 2.55], [1.05, 1.08, 2.38]], .016, ropeM));
   for (let i = 0; i < 7; i++) { const ck = mesh(new THREE.SphereGeometry(.055, 11, 8),
       M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
     ck.scale.set(1.55, .58, .8); ck.rotation.z = (i % 3 - 1) * .3;
-    ck.position.set(-1.65 + i * .55, .66 - Math.sin(i / 6 * Math.PI) * .16, 2.50); cadikNear.add(ck); }
-  for (const [fx, fy] of [[-1.35, .48], [.85, .50], [1.55, .62]]) {
+    ck.position.set(-1.05 + i * .32, 1.00 - Math.sin(i / 6 * Math.PI) * .14, 2.50); cadikNear.add(ck); }
+  for (const [fx, fy] of [[-.85, .78], [.35, .76], [.80, .88]]) {
     const ik = mesh(new THREE.SphereGeometry(.11, 12, 9), M.matte('#c8a878', .8));
     ik.scale.set(.45, 1.5, .22); ik.rotation.z = .12; ik.position.set(fx, fy, 2.52); cadikNear.add(ik);
     cadikNear.add(tube([[fx, fy + .18, 2.52], [fx, fy + .34, 2.50]], .008, ropeM)); }
