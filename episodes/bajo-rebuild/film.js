@@ -694,9 +694,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.02, .12, -.10], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
+      Sf = seat(ayah, [.10, .12, -.06], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.60, .12, .10], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
+      Sc = seat(anak, [.58, .12, .10], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -707,7 +707,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .32, pullK), lerp(-.10, -.28, pullK), lerp(-.02, .08, pullK)); // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const pullLocal = V(lerp(.20, .28, pullK), lerp(-.10, -.24, pullK), lerp(-.02, .06, pullK)); // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
       const knotLocal = V(lerp(.20, .24, pullK), lerp(.005, -.05, pullK), lerp(-.03, .02, pullK));
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -755,7 +755,7 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .13; // loop10 overshoot duduk+settle Kal17
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.44, .82).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.70, 50.20, 50.55, 50.92) * .13, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .34 - env(t, 50.22, 50.58, 50.9, 51.06) * .22, // loop13 dip dalam + roll perahu membayar berat
+      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.70, 50.20, 50.55, 50.92) * .11, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .34 - env(t, 50.22, 50.58, 50.9, 51.06) * .22, // loop13 dip dalam + roll perahu membayar berat
         hipY: lerp(.56, .40, Math.min(1, climb)), lean: lerp(.62, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
@@ -798,8 +798,8 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.02, 1.16 + Math.sin(t * 2.0) * .014, .55), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
-      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .18; // loop13 arc angkat besar terbaca strip
+      gogPos = pose.pos.clone().lerp(dp(.02, 1.13 + Math.sin(t * 2.0) * .014, .50), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
+      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .13; // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: gripH(pt('grip')),
@@ -826,7 +826,7 @@ export async function build(ctx) {
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .22).addScaledVector(Jc.Tup, -.16);
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
-      gogPos = dp(.02, 1.16 + Math.sin(t * 2.0) * .016, .55).lerp(dp(.20, 1.20, .58), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u); // loop13 handoff tinggi pusat frame, bukan kecil di dada
+      gogPos = dp(.02, 1.16 + Math.sin(t * 2.0) * .016, .55).lerp(dp(.20, 1.17, .52), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u); // loop13 handoff tinggi pusat frame, bukan kecil di dada
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -923,14 +923,14 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.22 * env(t, 20.15, 20.62, 20.95, 21.15) + .14 * thrustK); } // loop13 antisipasi tarik jauh -> thrust, envelope terbaca 0,1dtk
+      .addScaledVector(spearDir, -.18 * env(t, 20.15, 20.62, 20.95, 21.15) + .10 * thrustK); } // loop13 antisipasi tarik jauh -> thrust, envelope terbaca 0,1dtk
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .09; spearGrip.y += recoil * .08; // loop13 recoil ditahan 21,15-22,28
-    const Sf = swim(fPos.clone().add(V(-recoil * .10, recoil * .08, 0)), fYaw, fLean - recoil * .38 + env(t, 20.15, 20.62, 20.95, 21.15) * .26, .62, // loop13 torso recoil mundur-naik, antisipasi condong t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
+    spearGrip.x -= recoil * .06; spearGrip.y += recoil * .06; // loop13 recoil ditahan 21,15-22,28
+    const Sf = swim(fPos.clone().add(V(-recoil * .06, recoil * .06, 0)), fYaw, fLean - recoil * .38 + env(t, 20.15, 20.62, 20.95, 21.15) * .26, .62, // loop13 torso recoil mundur-naik, antisipasi condong t >= 14.38 && t < 16.86 ? 2.2 : 2.8,
       t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
@@ -1164,16 +1164,16 @@ export async function build(ctx) {
         S = t < 27.55 ? A.stepInto(peneliti.p.G, R6.stand(peneliti.p.G, V(3.6, DECKS, -2.95), 2.6, t, { seed: 11 }),
           jogS.pos, jogS.yaw, ss(seg(t, 27.4, 27.55)), { to: jogS }) : jogS; }
       else if (t < 28.72) { const stop = fixRun(A.run(peneliti.p.G, q => V(3.6 - q * .72, DECKS, -2.95 - q * .1), 3.4, { stride: 1.35, amp: .8, lean: .22 }), DECKS);
-        S = A.stepInto(peneliti.p.G, stop, V(1.14, DECKS, -3.14), 1.92, ss(seg(t, 28.18, 28.72)),
-          { to: R6.stand(peneliti.p.G, V(1.14, DECKS, -3.14), 1.92, t, { seed: 11 }) }); }
-      else if (t < 30.66) { S = R6.stand(peneliti.p.G, V(1.14, DECKS, -3.14), 2.05, t, { seed: 11 }); // loop13 peneliti menghadap kamera, lepas scanner
+        S = A.stepInto(peneliti.p.G, stop, V(1.08, DECKS, -3.18), 1.92, ss(seg(t, 28.18, 28.72)),
+          { to: R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 1.92, t, { seed: 11 }) }); }
+      else if (t < 30.66) { S = R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 2.05, t, { seed: 11 }); // loop13 peneliti menghadap kamera, lepas scanner
         const pointK = env(t, 28.48, 28.8, 29.5, 29.9);
         S = A.over(S, A.point([.72, DECK + .85, -3.86], { side: 'L', k: pointK }));
         S = { ...S, hands: { ...S.hands, R: { a: [.35, .25, -.7], kind: 'grip' } } };
         if (t > 29.54) S = { ...S, head: { yaw: Math.sin(t * 4.6) * .14 * env(t, 29.54, 29.8, 30.3, 30.66), pitch: .04 } }; }
       else if (t < 34.34) { // berlutut dekat warga; probe di tangan (hold+inHand), kepala ke bellyPt joint warga
         const kneelS = R6.kneel(peneliti.p.G, V(-.02, DECKS, -2.92), 2.05, 1, 'R');
-        if (t < 31.3) S = A.stepInto(peneliti.p.G, R6.stand(peneliti.p.G, V(1.14, DECKS, -3.14), 1.92, t, { seed: 11 }),
+        if (t < 31.3) S = A.stepInto(peneliti.p.G, R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 1.92, t, { seed: 11 }),
           V(-.02, DECKS, -2.92), 2.05, ss(seg(t, 30.66, 31.3)), { to: kneelS });
         else S = kneelS;
         const reachK = ss(seg(t, 32.3, 32.76));
