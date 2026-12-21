@@ -452,13 +452,13 @@ export function buildPerahu(ctx, { sea } = {}) {
     // loop10fix5 tali jala+gabus melintang bawah frame (jetty dicabut: slab Kal2)
     fgAir.add(tube([[-3.1, .05, 3.30], [-1.6, .045, 3.85], [0, .05, 3.45], [1.6, .045, 3.90], [3.1, .05, 3.35]], .022, ropeM));
     fgAir.add(tube([[-3.1, .04, 4.15], [-1.4, .04, 3.70], [.2, .045, 4.25], [1.8, .04, 3.75], [3.1, .04, 4.20]], .018, ropeM));
-    for (let i = 0; i < 9; i++) { const ck2 = mesh(new THREE.SphereGeometry(.085, 10, 8), M.matte(i % 2 ? '#c8543a' : '#e8dcc0', .8));
-      ck2.scale.y = .72; ck2.position.set(-2.8 + i * .7, .055, 3.55 + (i % 2) * .38); fgAir.add(ck2); }
+    for (let i = 0; i < 9; i++) { const ck2 = mesh(new THREE.SphereGeometry(.048, 10, 8), M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85)); // loop13 gabus air kecil
+      ck2.scale.set(1.5, .6, .8); ck2.rotation.z = (i % 3 - 1) * .25; ck2.position.set(-2.8 + i * .7, .055, 3.55 + (i % 2) * .38); fgAir.add(ck2); }
     // loop11 foreground bawah Kal17: tali jala diagonal + gabus besar dekat kamera, tekstur tepi bawah
     fgAir.add(tube([[-3.4, .05, 5.55], [-1.7, .04, 6.05], [0, .05, 5.65], [1.7, .04, 6.10], [3.4, .05, 5.60]], .026, ropeM)); // loop11fix2 foreground Kal17 masuk frame
     fgAir.add(tube([[-3.4, .04, 6.35], [-1.5, .045, 5.90], [.3, .04, 6.45], [1.9, .045, 5.95], [3.4, .04, 6.40]], .020, ropeM));
-    for (let i = 0; i < 10; i++) { const ck3 = mesh(new THREE.SphereGeometry(.13, 11, 8), M.matte(i % 2 ? '#d86a3a' : '#f0e2c4', .78));
-      ck3.scale.y = .70; ck3.position.set(-3.05 + i * .68, .06, 5.78 + (i % 2) * .42); fgAir.add(ck3); }
+    for (let i = 0; i < 10; i++) { const ck3 = mesh(new THREE.SphereGeometry(.062, 11, 8), M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85)); // loop13 gabus foreground bukan telur
+      ck3.scale.set(1.5, .6, .8); ck3.rotation.z = (i % 3 - 1) * .25; ck3.position.set(-3.05 + i * .68, .06, 5.78 + (i % 2) * .42); fgAir.add(ck3); }
     const dropM = new THREE.MeshBasicMaterial({ color: '#f4fbf6', transparent: true, opacity: .92, depthWrite: false });
     fgMats.push({ m: dropM, o: .92, splash: true });
     let sd3 = 733; const rr = () => (sd3 = (sd3 * 1103515245 + 12345) % 2147483648) / 2147483648;

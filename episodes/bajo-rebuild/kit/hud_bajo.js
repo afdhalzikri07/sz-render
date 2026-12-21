@@ -9,10 +9,10 @@ export function makeHudChip(ctx) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.66, .186), mat); // loop5: tag kedalaman terbaca
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.50, .145), mat); // loop13 pelat ringkas, teks memenuhi pelat
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
-  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 6), // loop9 tick terbaca
+  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6), // loop13 tick ramping
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tick.renderOrder = 12; tick.visible = false; tick.frustumCulled = false; ctx.scene.add(tick);
   const _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _a = new THREE.Vector3();
@@ -28,13 +28,13 @@ export function makeHudChip(ctx) {
       c.fillStyle = 'rgba(232,224,204,.16)';                     // aus garam di tepi
       for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % 492, 20 + (i * 37) % 100, 5, 2);
       c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; // loop9 HUD teks gelap
-      c.font = '700 92px CapFont, "Noto Sans", sans-serif';
+      c.font = '700 108px CapFont, "Noto Sans", sans-serif'; // loop13 glyph besar di pelat kecil
       c.fillText(text, 256, 74);
       tex.needsUpdate = true; }
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(1, Math.min(1.7, dist / 4.2)); spr.scale.set(k, k, 1); } // loop11 tag kedalaman tidak raksasa
+      const k = Math.max(1, Math.min(1.35, dist / 4.2)); spr.scale.set(k, k, 1); } // loop13 cap skala HUD
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;
