@@ -695,9 +695,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.16, .12, -.02], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
+      Sf = seat(ayah, [.18, .12, -.01], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.56, .12, .14], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
+      Sc = seat(anak, [.50, .12, .11], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -708,8 +708,8 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .25, pullK), lerp(-.10, -.23, pullK), lerp(-.02, .06, pullK)); // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
-      const knotLocal = V(lerp(.20, .27, pullK), lerp(.005, -.11, pullK), lerp(-.03, .04, pullK)); // loop16 simpul ikut diagonal
+      const pullLocal = V(lerp(.20, .26, pullK), lerp(-.10, -.24, pullK), lerp(-.02, .06, pullK)); // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const knotLocal = V(lerp(.20, .28, pullK), lerp(.005, -.12, pullK), lerp(-.03, .04, pullK)); // loop16 simpul ikut diagonal
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
       let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.40, 6.64)));
@@ -942,7 +942,7 @@ export async function build(ctx) {
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
-    const anakRail = t < 8.85 || (t >= 18.30 && t < 18.62); // loop16 kontak rail sebelum tangan lepas stroke
+    const anakRail = t < 8.85 || (t >= 18.55 && t < 18.62); // loop16 kontak rail sebelum tangan lepas stroke
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
       t >= 16.86 ? .58 : .42, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop13 kick besar antar sel Kal3+Kal6
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
@@ -950,7 +950,7 @@ export async function build(ctx) {
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
       { chest: [.24, .24, -.05], kind: 'open' }, env(t, 12.00, 12.15, 13.10, 13.45)); // loop16 cek anak ditahan
     if (t >= 16.86 && t < 19.42) handCR = mixH(gripH(stroke(cPos, 2.2, .30), 'open'), { head: [.3, .9, .3], kind: 'open' }, ss(seg(t, 18.55, 18.85)));
-    Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 17.95, 18.25))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.62, 18.85))), R: handCR }; // loop14fix2
+    Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.62, 18.85))), R: handCR }; // loop14fix2
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
