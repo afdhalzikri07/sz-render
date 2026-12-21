@@ -801,7 +801,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.06, 1.14 + Math.sin(t * 2.0) * .014, .50), Math.min(1, u)); // loop17 hero insert payoff: kacamata ke kamera 2-3x terbaca
+      gogPos = pose.pos.clone().lerp(dp(.04, 1.12 + Math.sin(t * 2.0) * .014, .47), Math.min(1, u)); // loop17 hero insert payoff: kacamata ke kamera 2-3x terbaca
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
