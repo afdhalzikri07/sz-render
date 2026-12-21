@@ -893,7 +893,7 @@ export async function build(ctx) {
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.65], [19.42, .72], [22.28, .62]], t);
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, .85], [9.30, 1.15], [9.90, 1.38], [10.44, 1.32], [11.22, 1.24], [14.38, 1.00], [16.86, 1.05], // loop14
-      [17.90, 1.38], [18.60, 1.32], [19.42, 1.10], [22.28, 1.04]], t); // loop13 duck-dive condong sejak awal + Kal6 condong ditahan tembus permukaan, anti tabung // loop14
+      [17.90, 1.34], [18.60, 1.26], [19.42, 1.08], [22.28, 1.04]], t); // loop13 duck-dive condong sejak awal + Kal6 condong ditahan tembus permukaan, anti tabung // loop14
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
