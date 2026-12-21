@@ -489,7 +489,7 @@ export async function build(ctx) {
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
                 [32.30, -.24, 2.14, 1.42, .22, 1.96, -3.82, 54], // loop14fix2 macro scanner aman head% // loop14 true macro scanner
-                [33.46, -.10, 2.16, .78, .18, 1.84, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
+                [33.46, -.10, 2.16, .78, .18, 1.92, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop9 makro scanner+peneliti, dek bawah menyusut
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
@@ -1183,7 +1183,7 @@ export async function build(ctx) {
         const gripPath = V(-.503 + .097 * sweep, 2.206, -3.227 - .025 * sweep);
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
         S = { ...S, lean: .34, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; }
-      else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-1.02, DECKS, -4.08), 1.25, t, { seed: 11 }); // loop10 peneliti twist dalam frame
+      else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-0.05, DECKS, -4.15), 1.25, t, { seed: 11 }); // loop10 peneliti twist dalam frame
         S = A.over(S, A.point([.55, 2.18, -3.4], { side: 'R', k: env(t, 35.55, 35.72, 36.95, 37.22) }));
         if (t > 36.58) S = A.over(S, A.nod(seg(t, 36.58, 37.15), { n: 2, amp: .12 }));
         S = { ...S, hands: { ...S.hands, L: { a: [.32, .28, -.72], kind: 'grip' } } };
@@ -1413,7 +1413,7 @@ export async function build(ctx) {
     const chipK13 = t >= 37.22 && t < 39.54 ? ss(seg(t, 37.45, 37.7)) * (1 - ss(seg(t, 39.25, 39.54))) : 0; // loop10 chip skala Kal13
     chipDarat.material.opacity = Math.max(chipK, chipK13); chipDarat.visible = Math.max(chipK, chipK13) > .01;
     chipDarat.scale.set(chipK13 > .01 ? .54 : .48, chipK13 > .01 ? .54 : .48, 1); // loop13 chip Kal12 besar lagi
-    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + 1.05, xrTetangga.spleenPos.y + .72, xrTetangga.spleenPos.z + .95); // loop14 chip darat lepas wajah // loop12 chip Kal13 lepas wajah tetangga
+    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + 1.28, xrTetangga.spleenPos.y + .52, xrTetangga.spleenPos.z + .95); // loop14 chip darat lepas wajah // loop12 chip Kal13 lepas wajah tetangga
     else chipDarat.position.set(-.30, 1.86, -2.60); // loop13 chip besar utuh baseline sejajar
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.48, .48, 1); // loop13 chip BAJO besar lagi
@@ -1480,15 +1480,15 @@ export async function build(ctx) {
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
       P.sat += .24 * env(t, 30.66, 31.1, 34.0, 34.34) + .40 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
-        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .20 * env(t, 14.38, 14.8, 16.5, 16.86)
+        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .12 * env(t, 14.38, 14.8, 16.5, 16.86)
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
-        - .02 * env(t, 8.72, 9.2, 11.4, 11.7) - .08 * env(t, 11.7, 12.1, 14.0, 14.38)
+        - .02 * env(t, 8.72, 9.2, 11.4, 11.7) - .04 * env(t, 11.7, 12.1, 14.0, 14.38)
         - .12 * env(t, 16.86, 17.3, 19.1, 19.42) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) + .24 * env(t, 16.86, 17.3, 19.1, 19.42); // loop10 Kal6 bright turun
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
-      P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .74 * env(t, 30.66, 31.1, 34.0, 34.34)
+      P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .66 * env(t, 30.66, 31.1, 34.0, 34.34)
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
       P.contrast += .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
       P.expo += 1.02 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop11 Kal12 bright pulih, chip krem utuh
