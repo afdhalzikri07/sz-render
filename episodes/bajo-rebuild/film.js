@@ -471,8 +471,8 @@ export async function build(ctx) {
                 [17.90, .05, -.50, 6.90, .16, -.98, 2.90, 52], // loop9 rendah-dekat: berat naik + foreground karang Kal6
                 [19.42, .30, .10, 6.90, .35, -.85, 2.85, 52], // loop14 sel akhir Kal6 anak tetap frame
                 [19.92, -1.75, -.92, 7.20, .10, -1.45, 2.92, 50],
-                [20.98, -1.62, -1.02, 7.05, .05, -1.20, 2.95, 50],
-                [22.28, -1.50, -1.08, 7.15, .05, -1.20, 2.95, 50]])], // loop9 Kal7 recoil terbaca, ayah dalam frame
+                [20.98, -1.62, -1.02, 7.05, .12, -1.20, 2.95, 50],
+                [22.28, -1.50, -1.08, 7.15, .12, -1.20, 2.95, 50]])], // loop9 Kal7 recoil terbaca, ayah dalam frame
     [22.28, segCam([[22.28, .10, 1.32, 5.50, .66, .72, 1.70, 52],
                 [23.70, .26, 1.30, 5.30, .68, .76, 1.70, 52],
                 [24.74, .52, 1.34, 5.50, .55, 1.00, 1.72, 52]])],
@@ -711,7 +711,7 @@ export async function build(ctx) {
       const knotLocal = V(lerp(.20, .27, pullK), lerp(.005, -.09, pullK), lerp(-.03, .04, pullK)); // loop14
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
-      let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.52, 6.76)));
+      let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.40, 6.64)));
       handR = mixH(handR, gripH(pt('cupR'), 'open'), ss(seg(t, 7.94, 8.10)));                    // ketuk rim
       handR = mixH(handR, gripH(railF), ss(seg(t, 8.22, 8.5)));
       Sf.hands = { R: handR, L: mixH(gripH(pt('cupSideL'), 'open'), gripH(railF), ss(seg(t, 8.34, 8.58))) }; // loop8 tangan L tahan cup sampai settle
@@ -929,8 +929,8 @@ export async function build(ctx) {
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .04; spearGrip.y += recoil * .04; // loop14fix2 // loop14 recoil torso ditahan terbaca // loop13 recoil ditahan 21,15-22,28
-    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .05, 0)), fYaw, fLean - recoil * .44 + env(t, 20.15, 20.62, 20.95, 21.15) * .26, .62,
+    spearGrip.x -= recoil * .02; spearGrip.y += recoil * .02; // loop14fix2 // loop14 recoil torso ditahan terbaca // loop13 recoil ditahan 21,15-22,28
+    const Sf = swim(fPos.clone().add(V(-recoil * .05, recoil * .05, 0)), fYaw, fLean - recoil * .34 + env(t, 20.15, 20.62, 20.95, 21.15) * .26, .62,
       t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
