@@ -694,9 +694,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.10, .12, -.06], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
+      Sf = seat(ayah, [.14, .12, -.04], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.58, .12, .10], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
+      Sc = seat(anak, [.52, .12, .10], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -707,7 +707,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .28, pullK), lerp(-.10, -.24, pullK), lerp(-.02, .06, pullK)); // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const pullLocal = V(lerp(.20, .24, pullK), lerp(-.10, -.20, pullK), lerp(-.02, .04, pullK)); // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
       const knotLocal = V(lerp(.20, .24, pullK), lerp(.005, -.05, pullK), lerp(-.03, .02, pullK));
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -798,7 +798,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.02, 1.13 + Math.sin(t * 2.0) * .014, .50), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
+      gogPos = pose.pos.clone().lerp(dp(.02, 1.10 + Math.sin(t * 2.0) * .014, .46), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .13; // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -923,7 +923,7 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.18 * env(t, 20.15, 20.62, 20.95, 21.15) + .10 * thrustK); } // loop13 antisipasi tarik jauh -> thrust, envelope terbaca 0,1dtk
+      .addScaledVector(spearDir, -.18 * env(t, 20.15, 20.62, 20.95, 21.15) + .08 * thrustK); } // loop13 antisipasi tarik jauh -> thrust, envelope terbaca 0,1dtk
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
@@ -1166,7 +1166,7 @@ export async function build(ctx) {
       else if (t < 28.72) { const stop = fixRun(A.run(peneliti.p.G, q => V(3.6 - q * .72, DECKS, -2.95 - q * .1), 3.4, { stride: 1.35, amp: .8, lean: .22 }), DECKS);
         S = A.stepInto(peneliti.p.G, stop, V(1.08, DECKS, -3.18), 1.92, ss(seg(t, 28.18, 28.72)),
           { to: R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 1.92, t, { seed: 11 }) }); }
-      else if (t < 30.66) { S = R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 2.05, t, { seed: 11 }); // loop13 peneliti menghadap kamera, lepas scanner
+      else if (t < 30.66) { S = R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 1.92, t, { seed: 11 }); // loop13 peneliti tatapan ke kamera, yaw aman kaki
         const pointK = env(t, 28.48, 28.8, 29.5, 29.9);
         S = A.over(S, A.point([.72, DECK + .85, -3.86], { side: 'L', k: pointK }));
         S = { ...S, hands: { ...S.hands, R: { a: [.35, .25, -.7], kind: 'grip' } } };
@@ -1203,7 +1203,7 @@ export async function build(ctx) {
         const handlePt = carryH.clone().add(V(0, .48, 0));
         S = { ...S, hands: { ...S.hands, R: { bar: { p: handlePt, d: V(Math.cos(2.2), 0, Math.sin(2.2)), len: .2 }, p: handlePt, kind: 'grip' } } };
         peneliti._scanHandle = handlePt; }
-      peneliti.draw(S, t, t < 28.48 ? [.72, DECK + .85, -3.86] : t < 30.66 ? [-.3, 2.05, .4] : t < 34.34 ? bellyPt.toArray() : t < 37.22 ? [-.85, 2.25, -3.55] : t < 39.54 ? [-8.65, 1.9, -4.55] : t < 42.32 ? [4.15, 2.25, -4.05] : [-.85, 2.25, -3.55]); } // loop13 tatapan ke kamera Kal10
+      peneliti.draw(S, t, t < 28.20 ? [.72, DECK + .85, -3.86] : t < 30.66 ? [-.3, 2.05, .4] : t < 34.34 ? bellyPt.toArray() : t < 37.22 ? [-.85, 2.25, -3.55] : t < 39.54 ? [-8.65, 1.9, -4.55] : t < 42.32 ? [4.15, 2.25, -4.05] : [-.85, 2.25, -3.55]); } // loop13 tatapan ke kamera Kal10
     // scanner: ditenteng masuk beat10, ditaruh di peti 28,48-28,75, diam sesudahnya
     if (t >= 24.74 && t < 28.75) {
       const settle = ss(seg(t, 27.98, 28.22)); // loop11 settle awal: layar frontal di still Kal10
