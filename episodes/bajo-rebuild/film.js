@@ -489,14 +489,14 @@ export async function build(ctx) {
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
                 [32.30, -.24, 2.14, 1.42, .22, 1.96, -3.82, 54], // loop14fix2 macro scanner aman head% // loop14 true macro scanner
-                [33.46, -.10, 2.16, .78, .18, 1.92, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
+                [33.46, -.10, 2.16, .78, .18, 1.84, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop9 makro scanner+peneliti, dek bawah menyusut
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
                 [37.22, .06, 2.08, -.28, .04, 1.86, -3.57, 53]])], // loop9 sambungan mulus + slab bawah terpotong, chip utuh
-    [37.22, segCam([[37.22, -6.05, 2.38, -1.70, -8.60, 1.50, -4.55, 50],
-                [38.40, -6.15, 2.42, -1.85, -8.60, 1.48, -4.55, 50],
-                [39.54, -6.05, 2.40, -1.65, -8.60, 1.52, -4.55, 50]])], // loop11 Kal13 dekat: chip+limpa skala terbaca
+    [37.22, segCam([[37.22, -6.05, 2.66, -2.15, -8.60, 1.42, -4.55, 50],
+                [38.40, -6.15, 2.70, -2.30, -8.60, 1.40, -4.55, 50],
+                [39.54, -6.05, 2.68, -2.10, -8.60, 1.44, -4.55, 50]])], // loop11 Kal13 dekat: chip+limpa skala terbaca
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
@@ -509,8 +509,8 @@ export async function build(ctx) {
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.42, 1.52, 5.85, .10, .88, 1.72, 53],
                 [48.75, -1.24, 1.36, 5.82, .07, .78, 1.76, 52],
-                [49.22, -1.18, 1.30, 5.98, -.02, .94, 1.80, 52], // loop12fix3 kepala ayah <=18 // loop12 Kal17 look naik: lambung+jala isi bawah, anak x<=90
-                [49.88, -1.04, 1.29, 5.88, -.02, .90, 1.82, 52],
+                [49.22, -1.18, 1.34, 5.98, -.02, 1.04, 1.80, 52], // loop12fix3 kepala ayah <=18 // loop12 Kal17 look naik: lambung+jala isi bawah, anak x<=90
+                [49.88, -1.04, 1.33, 5.88, -.02, 1.00, 1.82, 52],
                 [50.40, -.92, 1.29, 5.62, .12, .60, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.80, 1.46, 5.58, .24, .68, 1.78, 52],
@@ -1183,7 +1183,7 @@ export async function build(ctx) {
         const gripPath = V(-.503 + .097 * sweep, 2.206, -3.227 - .025 * sweep);
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
         S = { ...S, lean: .34, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; }
-      else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-1.28, DECKS, -3.85), 1.25, t, { seed: 11 }); // loop10 peneliti twist dalam frame
+      else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-1.02, DECKS, -4.08), 1.25, t, { seed: 11 }); // loop10 peneliti twist dalam frame
         S = A.over(S, A.point([.55, 2.18, -3.4], { side: 'R', k: env(t, 35.55, 35.72, 36.95, 37.22) }));
         if (t > 36.58) S = A.over(S, A.nod(seg(t, 36.58, 37.15), { n: 2, amp: .12 }));
         S = { ...S, hands: { ...S.hands, L: { a: [.32, .28, -.72], kind: 'grip' } } };
@@ -1480,17 +1480,17 @@ export async function build(ctx) {
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
       P.sat += .24 * env(t, 30.66, 31.1, 34.0, 34.34) + .40 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
-        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .38 * env(t, 14.38, 14.8, 16.5, 16.86)
+        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .20 * env(t, 14.38, 14.8, 16.5, 16.86)
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
-        - .10 * env(t, 8.72, 9.2, 11.4, 11.7) - .20 * env(t, 11.7, 12.1, 14.0, 14.38)
-        - .18 * env(t, 16.86, 17.3, 19.1, 19.42) - .07 * env(t, 19.42, 19.9, 21.9, 22.28);
+        - .02 * env(t, 8.72, 9.2, 11.4, 11.7) - .08 * env(t, 11.7, 12.1, 14.0, 14.38)
+        - .12 * env(t, 16.86, 17.3, 19.1, 19.42) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
-      P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) + .20 * env(t, 16.86, 17.3, 19.1, 19.42); // loop10 Kal6 bright turun
+      P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) + .24 * env(t, 16.86, 17.3, 19.1, 19.42); // loop10 Kal6 bright turun
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .74 * env(t, 30.66, 31.1, 34.0, 34.34)
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
-      P.contrast += .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28); // loop10 Kal5 kontras jaga, Kal1 mepet naik
+      P.contrast += .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
       P.expo += 1.02 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop11 Kal12 bright pulih, chip krem utuh
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
@@ -1502,7 +1502,7 @@ export async function build(ctx) {
       fgTwist.visible = (t >= 27.40 && t < 30.66) || (t >= 34.34 && t < 37.22); // loop13 formula dipecah: Kal11 insert bersih
       if (fgTwist.visible) { fgTwist.position.set(0, 1.10, -1.92); animHaul12(fgTwist, ts, 0); }
       fgBoat.visible = t < 5.66 || t >= 48.10; // loop14 jala beraksi isi bawah Kal17/18/19, slab polos hilang // loop13 jala air hanya frame0+Kal17, bukan tempelan tiap beat
-      if (fgBoat.visible) { fgBoat.position.set(-.1, t >= 48.10 ? -.30 : .04, t >= 48.10 ? 3.10 : 3.05); fgBoat.rotation.x = t >= 48.10 ? -.34 : -.22; animHaul12(fgBoat, ts, 2.1); } // loop14 jala miring dekat kamera, ikan/gabus beraksi di slab
+      if (fgBoat.visible) { fgBoat.position.set(-.1, t >= 48.10 ? -.10 : .04, t >= 48.10 ? 2.80 : 3.05); fgBoat.rotation.x = t >= 48.10 ? -.30 : -.22; animHaul12(fgBoat, ts, 2.1); } // loop14 jala miring dekat kamera, ikan/gabus beraksi di slab
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,
