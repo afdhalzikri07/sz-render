@@ -552,7 +552,7 @@ export async function build(ctx) {
   const wm = document.createElement('canvas'); wm.width = ctx.W; wm.height = ctx.H;
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H);
-    wm.style.display = (t >= 53.60 || (t >= 34.48 && t < 36.92)) ? 'none' : ''; // loop13 watermark fade di tepi twist/payoff, mati hanya saat alpha 0 if (t < 3 || t >= 53.34) return; const a = Math.min(1, (t - 3) / .33) * .42 * (1 - seg(t, 56.30, 56.55)) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)), corner = Math.floor((t - 3) / 6) % 3; // loop6: watermark minggir twist
+    wm.style.display = (t >= 53.60 || (t >= 34.48 && t < 36.92)) ? 'none' : ''; if (t < 3 || t >= 53.60) return; const a = Math.min(1, (t - 3) / .33) * .42 * (1 - seg(t, 56.30, 56.55)) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)), corner = Math.floor((t - 3) / 6) % 3; // loop13 watermark fade tepi twist/payoff
     const cornerUse = (t >= 42.32 && t < 48.1) ? 2 : corner;
     const [x, y] = [[150, 235], [ctx.W - 480, 235], [150, ctx.H * .50]][cornerUse]; // loop9 watermark atas kecil
     g.save(); g.globalAlpha = a; g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 3;
