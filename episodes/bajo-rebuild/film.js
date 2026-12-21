@@ -489,8 +489,8 @@ export async function build(ctx) {
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
-                [32.30, -.10, 2.18, 1.25, .22, 1.98, -3.82, 54], // loop16 makro scanner: dek bawah keluar frame
-                [33.46, .02, 2.20, .90, .30, 1.96, -3.80, 54], // loop16 layar scanner memenuhi frame
+                [32.30, -.16, 2.18, 1.25, .14, 1.98, -3.82, 54], // loop16 makro scanner: dek bawah keluar frame
+                [33.46, -.04, 2.20, .90, .20, 1.96, -3.80, 54], // loop16 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
@@ -695,9 +695,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.10, .12, -.04], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
+      Sf = seat(ayah, [.16, .12, -.02], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.60, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
+      Sc = seat(anak, [.56, .12, .14], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -708,8 +708,8 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .28, pullK), lerp(-.10, -.26, pullK), lerp(-.02, .07, pullK)); // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
-      const knotLocal = V(lerp(.20, .30, pullK), lerp(.005, -.13, pullK), lerp(-.03, .05, pullK)); // loop16 simpul ikut diagonal
+      const pullLocal = V(lerp(.20, .25, pullK), lerp(-.10, -.23, pullK), lerp(-.02, .06, pullK)); // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const knotLocal = V(lerp(.20, .27, pullK), lerp(.005, -.11, pullK), lerp(-.03, .04, pullK)); // loop16 simpul ikut diagonal
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
       let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.40, 6.64)));
@@ -942,7 +942,7 @@ export async function build(ctx) {
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
-    const anakRail = t < 8.85 || (t >= 18.62 && t < 18.70); // loop14fix2
+    const anakRail = t < 8.85 || (t >= 18.30 && t < 18.62); // loop16 kontak rail sebelum tangan lepas stroke
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
       t >= 16.86 ? .58 : .42, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop13 kick besar antar sel Kal3+Kal6
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
@@ -1124,7 +1124,7 @@ export async function build(ctx) {
       const liftK = env(t, 31.9, 32.4, 34.2, 34.34);
       S = { ...S, hands: { L: { mix: [{ a: [.08, .2, -.98] }, { chest: [.3, .22, -.32], kind: 'grip' }, liftK] },
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
-      if (t >= 30.66 && t < 34.34) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.2) * .010, lean: (S.lean || 0) + Math.sin((t - 32.76) * 2.6) * .025 * ss(seg(t, 32.76, 33.1)), head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) } }; } // loop16 warga mengikuti sapuan, hold Kal11 hidup
+      if (t >= 30.66 && t < 34.34) { S = { ...S, head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) } }; } // loop16 warga mengikuti sapuan, hold Kal11 hidup
       if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .065 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
@@ -1184,7 +1184,7 @@ export async function build(ctx) {
         const sweep = Math.sin((t - 32.76) * 2.6) * ss(seg(t, 32.76, 33.1));
         const gripPath = V(-.503 + .097 * sweep, 2.206, -3.227 - .025 * sweep);
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
-        S = { ...S, lean: .34 + Math.sin((t - 32.76) * 2.6) * .03 * ss(seg(t, 32.76, 33.1)), bob: (S.bob || 0) + Math.sin(t * 2.4) * .008, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)), pitch: .10 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop16 verb pindai: kepala+badan mengikuti sapuan probe
+        S = { ...S, lean: .34, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)), pitch: .10 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop16 verb pindai: kepala+badan mengikuti sapuan probe
       else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-0.05, DECKS, -4.15), 1.25, t, { seed: 11 }); // loop10 peneliti twist dalam frame
         S = A.over(S, A.point([.55, 2.18, -3.4], { side: 'R', k: env(t, 35.55, 35.72, 36.95, 37.22) }));
         if (t > 36.58) S = A.over(S, A.nod(seg(t, 36.58, 37.15), { n: 2, amp: .12 }));
