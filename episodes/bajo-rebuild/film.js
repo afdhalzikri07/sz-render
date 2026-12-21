@@ -449,8 +449,8 @@ export async function build(ctx) {
                 [5.06, -3.9, 3.4, 12.2, .2, .70, 1.60, 54],
                 [5.66, -3.4, 2.9, 11.4, .15, .55, 1.75, 54]])],
     [5.66, segCam([[5.66, -.92, 1.62, 5.85, .20, .76, 1.80, 50], // loop17 Kal2 samping: dua kepala + tangan pisah
-                [6.52, -.98, 1.56, 5.70, .22, .80, 1.80, 50],
-                [8.22, -.92, 1.56, 5.78, .24, .86, 1.78, 50],
+                [6.52, -.98, 1.56, 5.70, .30, .80, 1.80, 50],
+                [8.22, -.92, 1.56, 5.78, .32, .86, 1.78, 50],
                 [8.50, -.18, 1.45, 5.52, .38, .52, 1.76, 51],
                 [8.72, .30, 1.32, 5.25, .46, .12, 1.74, 52]])], // loop16 transisi landai turn turun
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
@@ -489,8 +489,8 @@ export async function build(ctx) {
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
-                [32.30, -.08, 2.20, 1.08, .30, 2.00, -3.82, 54], // loop17 makro scanner: dek bawah keluar frame
-                [33.46, .04, 2.22, .74, .38, 1.98, -3.80, 54], // loop17 layar scanner memenuhi frame
+                [32.30, -.12, 2.20, 1.18, .18, 2.00, -3.82, 54], // loop17 makro scanner: dek bawah keluar frame
+                [33.46, -.02, 2.22, .86, .24, 1.98, -3.80, 54], // loop17 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
@@ -697,9 +697,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [-.10, .12, -.16], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
+      Sf = seat(ayah, [.02, .12, -.14], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop14fix2
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.60, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
+      Sc = seat(anak, [.54, .12, .14], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop14fix2
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -801,7 +801,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
-      gogPos = pose.pos.clone().lerp(dp(.08, 1.20 + Math.sin(t * 2.0) * .014, .80), Math.min(1, u)); // loop17 hero insert payoff: kacamata ke kamera 2-3x terbaca
+      gogPos = pose.pos.clone().lerp(dp(.08, 1.20 + Math.sin(t * 2.0) * .014, .62), Math.min(1, u)); // loop17 hero insert payoff: kacamata ke kamera 2-3x terbaca
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -829,7 +829,7 @@ export async function build(ctx) {
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .22).addScaledVector(Jc.Tup, -.16);
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
-      gogPos = dp(-.02, 1.30 + Math.sin(t * 2.0) * .016, .84).lerp(dp(.14, 1.26, .80), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u); gogPos.y += Math.sin(u * Math.PI) * .16; // loop17 handoff hero dekat kamera, tangan utuh
+      gogPos = dp(-.02, 1.30 + Math.sin(t * 2.0) * .016, .66).lerp(dp(.14, 1.26, .64), ss(seg(t, 53.34, 54.32))).lerp(chestPt, u); gogPos.y += Math.sin(u * Math.PI) * .16; // loop17 handoff hero dekat kamera, tangan utuh
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -893,10 +893,10 @@ export async function build(ctx) {
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
       [18.60, V(.62, -.58, 2.66)], [18.85, V(.66, -.60, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // loop13 naik diagonal kanan, permukaan tidak kosong
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
-    const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.28], [19.42, .72], [22.28, .62]], t); // loop17 yaw miring tembus permukaan anti-tabung
+    const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.45], [19.42, .72], [22.28, .62]], t); // loop17 yaw miring tembus permukaan anti-tabung
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
     const cLean = yawPath([[8.72, 1.08], [9.30, 1.34], [9.90, 1.46], [10.44, 1.36], [11.22, 1.26], [14.38, 1.00], [16.86, 1.08], // loop16 duck condong penuh
-      [17.90, 1.52], [18.60, 1.48], [19.42, 1.24], [22.28, 1.04]], t); // loop17 Kal6 condong ditahan tembus permukaan, anti tabung
+      [17.90, 1.52], [18.60, 1.38], [19.42, 1.24], [22.28, 1.04]], t); // loop17 Kal6 condong ditahan tembus permukaan, anti tabung
     const swim = (pos, yaw, lean, hipY, kickHz, kickAmp, phase, headPitch) => {
       const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));
       const kick = Math.sin(t * kickHz * 2.6 + phase);
