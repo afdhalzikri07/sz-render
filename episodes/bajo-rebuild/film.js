@@ -513,8 +513,8 @@ export async function build(ctx) {
                 [49.88, -1.04, 1.29, 5.88, -.02, .90, 1.82, 52],
                 [50.40, -.92, 1.29, 5.62, .12, .60, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
-    [51.06, segCam([[51.06, -.80, 1.46, 5.38, .24, .68, 1.78, 52],
-                [52.14, -1.00, 1.38, 5.18, .12, .60, 1.82, 50],
+    [51.06, segCam([[51.06, -.80, 1.46, 5.58, .24, .68, 1.78, 52],
+                [52.14, -1.00, 1.38, 5.48, .12, .60, 1.82, 50],
                 [53.34, -.50, 1.44, 5.05, .20, .84, 1.80, 52]])], // loop8 dekat: berat+tangan+ikan Kal17/18 terbaca, lower-third sore isi
     [53.34, segCam([[53.34, -.50, 1.44, 5.05, .20, .84, 1.80, 52],
                 [54.56, -.45, 1.45, 5.15, .22, 1.06, 1.79, 51], // loop10 sambungan payoff mulus: turn turun
@@ -948,7 +948,7 @@ export async function build(ctx) {
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .26), 'open'), ss(seg(t, 9.15, 9.55))); // loop10 stroke duck-dive besar
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
       { chest: [.24, .24, -.05], kind: 'open' }, env(t, 12.02, 12.14, 12.55, 12.82));
-    if (t >= 16.86 && t < 19.42) handCR = mixH(gripH(stroke(cPos, 2.2, .34), 'open'), { head: [.3, .9, .3], kind: 'open' }, ss(seg(t, 18.55, 18.85)));
+    if (t >= 16.86 && t < 19.42) handCR = mixH(gripH(stroke(cPos, 2.2, .30), 'open'), { head: [.3, .9, .3], kind: 'open' }, ss(seg(t, 18.55, 18.85)));
     Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.85, 19.15))), R: handCR }; // loop14fix2
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
