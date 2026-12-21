@@ -1412,8 +1412,8 @@ export async function build(ctx) {
     const chipK = t >= 34.34 && t < 37.22 ? ss(seg(t, 35.68, 35.92)) * (1 - ss(seg(t, 37.02, 37.22))) : 0;
     const chipK13 = t >= 37.22 && t < 39.54 ? ss(seg(t, 37.45, 37.7)) * (1 - ss(seg(t, 39.25, 39.54))) : 0; // loop10 chip skala Kal13
     chipDarat.material.opacity = Math.max(chipK, chipK13); chipDarat.visible = Math.max(chipK, chipK13) > .01;
-    chipDarat.scale.set(chipK13 > .01 ? .54 : .48, chipK13 > .01 ? .54 : .48, 1); // loop13 chip Kal12 besar lagi
-    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + 1.28, xrTetangga.spleenPos.y + .52, xrTetangga.spleenPos.z + .95); // loop14 chip darat lepas wajah // loop12 chip Kal13 lepas wajah tetangga
+    chipDarat.scale.set(chipK13 > .01 ? .48 : .48, chipK13 > .01 ? .48 : .48, 1); // loop13 chip Kal12 besar lagi
+    if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + 1.02, xrTetangga.spleenPos.y + .38, xrTetangga.spleenPos.z + .95); // loop14 chip darat lepas wajah // loop12 chip Kal13 lepas wajah tetangga
     else chipDarat.position.set(-.30, 1.86, -2.60); // loop13 chip besar utuh baseline sejajar
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.48, .48, 1); // loop13 chip BAJO besar lagi
@@ -1490,8 +1490,8 @@ export async function build(ctx) {
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .66 * env(t, 30.66, 31.1, 34.0, 34.34)
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54); // loop10 Kal3/Kal11/Kal13 kontras turun
-      P.contrast += .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
-      P.expo += 1.02 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop11 Kal12 bright pulih, chip krem utuh
+      P.contrast += .05 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
+      P.expo += 1.12 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop11 Kal12 bright pulih, chip krem utuh
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik
