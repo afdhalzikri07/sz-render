@@ -1423,7 +1423,7 @@ export async function build(ctx) {
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.48, .48, 1); // loop13 chip BAJO besar lagi
     chipBajo.position.set(.30, 1.86, -2.60); // loop13 sebaris DARAT
-    fgCrates.visible = t >= 27.40 && t < 30.66; // loop18 peti fg hanya Kal10; Kal11/twist bawah bersih ruang napas
+    fgCrates.visible = t >= 27.40 && t < 37.22; fgCrates.position.y = t < 30.66 ? 0 : -.22; // loop18 peti fg rendah tepi bawah Kal11/twist, hero lepas
     leadDarat.set(chipDarat.position.clone().add(V(.10, .10, 0)), xrTetangga.spleenPos.clone().add(V(-.02, -.16, 0)), Math.max(chipK, chipK13));
     leadBajo.set(chipBajo.position.clone().add(V(-.10, .10, 0)), xrWarga.spleenPos.clone().add(V(.02, -.18, 0)), chipK);
     // chip O2 beat 15-16, bar naik sinkron aliran/memeras
