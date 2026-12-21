@@ -9,10 +9,10 @@ export function makeHudChip(ctx) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.50, .145), mat); // loop13 pelat ringkas, teks memenuhi pelat
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.52, .15), mat); // loop14 pelat HUD // loop13 pelat ringkas, teks memenuhi pelat
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
-  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6), // loop13 tick ramping
+  const tick = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1, 6), // loop14 tick HUD // loop13 tick ramping
     new THREE.MeshBasicMaterial({ color: '#e8e0cc', transparent: true, opacity: 0, depthTest: true }));
   tick.renderOrder = 12; tick.visible = false; tick.frustumCulled = false; ctx.scene.add(tick);
   const _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _a = new THREE.Vector3();

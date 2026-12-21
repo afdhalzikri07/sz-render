@@ -152,8 +152,8 @@ const CROWD_DNA = {
   anak: [
     [.32,-.05,1.16,-.45,.75,.32,'moleL',.82,.62,.18,0],[.29,-.09,1.05,-.50,.90,.22,'freck2',.70,.45,.16,-.3],
     [.34,-.04,1.20,-.43,.65,.40,'moleR2',.88,.70,.19,.3]] };
-const crowdFace = mark => (c, E) => { c.fillStyle = 'rgba(70,45,35,.75)';
-  const mole = (x,y) => { c.beginPath(); c.arc(x,y,.021,0,TAU); c.fill(); };
+const crowdFace = mark => (c, E) => { c.fillStyle = 'rgba(60,38,28,.88)'; // loop14 marks wajah terbaca
+  const mole = (x,y) => { c.beginPath(); c.arc(x,y,.027,0,TAU); c.fill(); }; // loop14
   const ear = x => { c.beginPath(); c.arc(x,-.28,.04,0,TAU); c.fillStyle='#c9a13b'; c.fill(); c.lineWidth=.018; c.strokeStyle=OUT; c.stroke(); };
   if (mark==='moleL') mole(-.46,-.38); else if (mark==='moleR') mole(.44,-.36);
   else if (mark==='moleR2') mole(.42,-.40); else if (mark==='moleC') mole(-.20,-.64);

@@ -81,7 +81,7 @@ export function buildFish(ctx) {
   }
   // chromis di atas staghorn kiri
   for (let i = 0; i < 11; i++) {
-    const f = fish({ len: .15, hgt: .068, col: '#4f9a94', colB: '#b8e8d8', tailCol: '#3e8a84' });
+    const f = fish({ len: .15, hgt: .068, col: '#35b8a8', colB: '#c8f2e2', tailCol: '#3e8a84' }); // loop14 chromis palette
     const a0 = rnd() * 6.28, r = .35 + rnd() * .55, y0 = -1.78 + rnd() * .5;
     add(f, t => { const dart = Math.floor(t * .8 + i) + ss(((t * .8 + i) % 1) * 2.2); // dart-pause
       const a = a0 + dart * .55;
@@ -95,7 +95,7 @@ export function buildFish(ctx) {
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
-    const f = fish({ len: .23, hgt: .11, col: '#e2ded2', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' });
+    const f = fish({ len: .28, hgt: .13, col: '#f0ead8', tailCol: '#c8c4b8', bands: [.22, -.16], longFin: true, bandCol: '#211e2a' }); // loop14 kardinal besar
     const off13 = [[0, 0, 0], [.36, .12, .20], [.68, -.05, -.14], [.18, -.32, .30], [.58, -.36, .06]][i]; const bx = .82 + off13[0], by = -2.18 + off13[1], bz = 1.82 + off13[2]; // loop13 kardinal sebar non-grid, tidak berimpit
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }

@@ -422,7 +422,7 @@ export function buildVillage(ctx) {
       const pan = mesh(new THREE.CylinderGeometry(.16, .1, .045, 18), M.brass()); put(pan, -.95 + s * .4, H2.floor + 1.24, H2.tz + .42); H2.g.add(pan); }
     named.push('keranjang garam', 'timbangan gantung kuningan'); }
   { // H3 warung: counter, toples berderet, bangku, strip nama warna, gelas
-    at(H3, put(bx(2.5, .78, .55, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.15, H3.floor + .4, H3.tz + .18);
+    at(H3, put(bx(2.7, .78, .62, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.15, H3.floor + .4, H3.tz + .34); // loop14 bukaan H3 counter maju terbaca
     const jarCols = ['#c86a4a', '#c9a13b', '#6a8a72', '#8a6a9a', '#b4654a', '#5e7a8a'];
     jarCols.forEach((col, i) => { const jar = mesh(new THREE.CylinderGeometry(.075, .085, .24, 14),
       new THREE.MeshPhysicalMaterial({ color: col, roughness: .15, transparent: true, opacity: .82, envMapIntensity: 1.4 }));
@@ -433,10 +433,10 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(2.3, .42, .04, M.matte('#274b52', .7)); put(strip, -.1, H3.floor + 2.04, H3.d / 2 + .06); H3.g.add(strip); // loop13 WARUNG BAJO naik utuh lepas ikan gantung/toples
-    { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 76px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 98); });
-      const wf = mesh(new THREE.PlaneGeometry(2.24, .40), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false);
-      put(wf, -.1, H3.floor + 2.04, H3.d / 2 + .085); H3.g.add(wf); } // loop13
+    const strip = bx(3.15, .54, .04, M.matte('#274b52', .7)); put(strip, -.1, H3.floor + 2.10, H3.d / 2 + .06); H3.g.add(strip); // loop14 WARUNG BAJO besar utuh frame0
+    { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); }); // loop14
+      const wf = mesh(new THREE.PlaneGeometry(3.05, .52), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false); // loop14
+      put(wf, -.1, H3.floor + 2.10, H3.d / 2 + .085); H3.g.add(wf); } // loop13 // loop14
     const strip2 = bx(1.7, .09, .045, M.matte('#e8dcc0', .7)); put(strip2, -.1, H3.floor + 1.76, H3.d / 2 + .065); H3.g.add(strip2); // loop13 strip krem di bawah papan, tidak memotong teks
     for (let i = 0; i < 4; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
@@ -605,7 +605,7 @@ export function buildVillage(ctx) {
     const leafM = ['#4a7a42', '#5e8a4a', '#3e6e3a', '#63914f'].map(c => M.matte(c, .92));
     const cabai = (x, z, y) => { const grp = new THREE.Group(); grp.position.set(x, y, z); garden.add(grp);
       grp.add(put(cyl(.012, .018, .34, M.timber('#6e5638', { tile: .3 }), 6), 0, .17, 0));
-      for (let i = 0; i < 5; i++) { const b = mesh(new THREE.SphereGeometry(.09 + R() * .05, 9, 7), leafM[i % 3], false);
+      for (let i = 0; i < 5; i++) { const lm = leafM[i % 3].clone(); lm.flatShading = true; const b = mesh(new THREE.SphereGeometry(.065 + R() * .035, 7, 5), lm, false); // loop14 daun cabai kecil berfaset, tokoh tidak terkubur
         b.scale.y = .8; put(b, (R() - .5) * .22, .38 + R() * .14, (R() - .5) * .22); grp.add(b); }
       for (let i = 0; i < 8; i++) { const f = mesh(new THREE.ConeGeometry(.026, .08, 7), M.matte(i % 2 ? '#d87a34' : '#c23b2a', .7), false);
         const a = i * 1.05; put(f, Math.cos(a) * .15, .34 + (i % 3) * .07, Math.sin(a) * .15, Math.PI, 0, 0); grp.add(f); } };
@@ -842,7 +842,7 @@ export function buildVillage(ctx) {
             for (let vi = 0; vi < bp.count; vi++) { const n = 1 + Math.sin(bp.getX(vi) * 21 + bi * 7) * .13 + Math.cos(bp.getY(vi) * 17 + vi) * .09;
               bp.setXYZ(vi, bp.getX(vi) * n, bp.getY(vi) * n, bp.getZ(vi) * n); }
             bg8.computeVertexNormals();
-            const blob = mesh(bg8, M.matte(['#3e5c44', '#46684c', '#52755a', '#39543e', '#4c7052', '#5d8060', '#42634a'][bi % 7], .95), false);
+            const blobM = M.matte(['#3e5c44', '#46684c', '#52755a', '#39543e', '#4c7052', '#5d8060', '#42634a'][bi % 7], .95); blobM.flatShading = true; const blob = mesh(bg8, blobM, false); // loop14 tajuk flatShading berfaset
             blob.scale.set(1.15, .78, 1); blob.rotation.y = R() * 3;
             put(blob, tx + (R() - .5) * 1.25, 2.1 + R() * .65, tz + (R() - .5) * .85); g.add(blob); }
         foamRing(tx, tz, 1.5, .45); }

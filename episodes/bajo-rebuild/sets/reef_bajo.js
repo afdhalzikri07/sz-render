@@ -119,7 +119,7 @@ export function buildReef(ctx) {
   brainTex.repeat.set(1.05, .75); // loop13 meander besar
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.38, .70, 1.06); brainHero.position.y = -2.28; // loop9 brain scaleY<=0.72 anti kubah
+  brainHero.scale.set(1.18, .58, .92); brainHero.position.y = -2.28; // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
   for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
@@ -341,6 +341,11 @@ export function buildReef(ctx) {
   // loop12 siluet karang foreground tepi bawah Kal6 (bukan lane kardinal)
   for (const [x, z, r] of [[-1.95, 5.15, .44], [2.05, 5.25, .48]]) {
     const fg12 = mesh(new THREE.SphereGeometry(r, 20, 14), brainMat, x, -2.86, z); fg12.scale.set(1.3, .62, 1); } // loop13 siluet fg Kal6 tidak menelan frame
+  { const bdTex = canvasTex(64, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#1a7a8c'); gr.addColorStop(.45, '#12808e'); gr.addColorStop(1, '#0d5e70');
+      c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(34, 7), new THREE.MeshBasicMaterial({ map: bdTex, fog: false }));
+    bd.position.set(0, .55, -7.5); g.add(bd); } // loop14 backdrop teal tutup langit bocor bawah air t20,80
   const brainTop = V(-1.28, -1.82, 2.72);
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;
