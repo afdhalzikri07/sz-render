@@ -1503,8 +1503,8 @@ export async function build(ctx) {
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
       fgTwist.visible = (t >= 27.40 && t < 30.66) || (t >= 34.34 && t < 37.22); // loop13 formula dipecah: Kal11 insert bersih
       if (fgTwist.visible) { fgTwist.position.set(0, 1.10, -1.92); animHaul12(fgTwist, ts, 0); }
-      fgBoat.visible = t < 5.66 || t >= 51.06; // loop16 slab jala Kal17 dibuang dari garis aksi; payoff saja, rendah
-      if (fgBoat.visible) { fgBoat.position.set(-.1, t >= 51.06 ? -.24 : .04, t >= 51.06 ? 2.55 : 3.05); fgBoat.rotation.x = t >= 51.06 ? -.16 : -.22; animHaul12(fgBoat, ts, 2.1); } // loop16 jala payoff turun, tidak menelan torso/tangan
+      fgBoat.visible = t < 5.66 || t >= 48.10; // loop16fix jala rendah tepi bawah Kal17 (tekstur pairs), di bawah garis aksi
+      if (fgBoat.visible) { fgBoat.position.set(-.1, t >= 48.10 ? -.34 : .04, t >= 48.10 ? 2.55 : 3.05); fgBoat.rotation.x = t >= 48.10 ? -.16 : -.22; animHaul12(fgBoat, ts, 2.1); } // loop16 jala payoff turun, tidak menelan torso/tangan
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,
