@@ -128,7 +128,7 @@ export async function build(ctx) {
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
-  const scan = scanner(ctx); scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.y = .12; scan.group.scale.setScalar(1.88); ctx.scene.add(scan.group); // loop10 makro scanner Kal10 memenuhi frame
+  const scan = scanner(ctx); scan.group.position.set(.72, DECK + .554, -3.86); scan.group.rotation.y = .12; scan.group.scale.setScalar(2.02); // loop14 true macro scanner layar besar ctx.scene.add(scan.group); // loop10 makro scanner Kal10 memenuhi frame
   { const gelTube = new THREE.Group(); // tabung gel terbuka di peti samping scanner
     const tubeBody = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, .17, 14),
       new THREE.MeshStandardMaterial({ color: '#e8e4da', roughness: .5 }));
@@ -488,8 +488,8 @@ export async function build(ctx) {
                 [29.54, -.12, 2.10, .28, .72, 1.92, -3.82, 51],
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
-                [32.30, -.10, 2.10, .55, .30, 1.96, -3.82, 54], // loop14 true macro scanner
-                [33.46, .02, 2.08, -.15, .38, 1.94, -3.80, 54], // loop14 layar scanner memenuhi frame
+                [32.30, -.30, 2.14, 1.45, .18, 1.98, -3.82, 54], // loop14fix2 macro scanner aman head% // loop14 true macro scanner
+                [33.46, -.16, 2.16, .75, .10, 1.94, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop9 makro scanner+peneliti, dek bawah menyusut
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
@@ -524,8 +524,8 @@ export async function build(ctx) {
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     C[0] += Math.sin(t * .47) * .034; C[1] += Math.sin(t * .61 + 1.3) * .020; C[3] += Math.sin(t * .39 + .7) * .022; C[4] += Math.sin(t * .53 + 2.1) * .016;
-    const push = 1 - .105 * Math.sin(t * 1.57); // loop14 push anti locked-off // loop13 push-in anti locked-off
-    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .115; // loop14 arc lateral anti locked-off // loop13 arc lateral anti locked-off
+    const push = 1 - .080 * Math.sin(t * 1.57); // loop14fix2 push aman head% // loop14 push anti locked-off // loop13 push-in anti locked-off
+    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .088; // loop14fix2 // loop14 arc lateral anti locked-off // loop13 arc lateral anti locked-off
     C[1] = C[4] + (C[1] - C[4]) * push; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .71) * .04; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -694,9 +694,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [-.02, .12, -.06], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop13 ayah kiri utuh, tidak separuh di belakang anak
+      Sf = seat(ayah, [.08, .12, -.03], 1.30, .34 + pullEnv * .30, { pitch: .10 + pullEnv * .22 }); // loop14fix2
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.60, .12, .16], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop13 anak kanan-depan utuh, jarak dua kepala terbaca
+      Sc = seat(anak, [.56, .12, .13], 2.30, .08 + pullEnv * .10, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .20 }, 'anak'); // loop14fix2
       lookF = V(.75, 1.05, 4.6); lookC = t < 8.22 ? V(-.45, 1.1, 5.2) : V(-.7, 1.2, 5.2);
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -707,7 +707,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.20, .34, pullK), lerp(-.10, -.27, pullK), lerp(-.02, .06, pullK)); // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const pullLocal = V(lerp(.20, .27, pullK), lerp(-.10, -.22, pullK), lerp(-.02, .05, pullK)); // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
       const knotLocal = V(lerp(.20, .27, pullK), lerp(.005, -.09, pullK), lerp(-.03, .04, pullK)); // loop14
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -799,7 +799,7 @@ export async function build(ctx) {
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.30, 51.74), u = ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .08;
       gogPos = pose.pos.clone().lerp(dp(.02, 1.10 + Math.sin(t * 2.0) * .014, .46), Math.min(1, u)); // loop13 angkat tinggi-depan kamera, tangan+cup satu siluet
-      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .21; // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
+      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .16; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: gripH(pt('grip')),
@@ -885,7 +885,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    const cPos = path([[8.72, V(.30, -.55, 2.72)], [9.30, V(.32, -.72, 2.80)], [9.90, V(.36, -1.08, 2.90)], // loop14 duck badan utuh condong tembus permukaan
+    const cPos = path([[8.72, V(.34, -.62, 2.72)], [9.30, V(.34, -.76, 2.80)], [9.90, V(.36, -1.08, 2.90)], // loop14fix2
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
       [18.60, V(.62, -.58, 2.66)], [18.85, V(.66, -.60, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // loop13 naik diagonal kanan, permukaan tidak kosong
@@ -923,15 +923,15 @@ export async function build(ctx) {
       : t < 19.42 ? V(.85, -.12, .30).normalize() : V(.99, -.10, .05).normalize();
     if (t >= 11.7 && t < 14.38) spearGrip.y += .16 * ss(seg(t, 13.30, 13.64));
     if (t >= 19.42) { spearGrip = V(-.18, -1.42, 2.98)
-      .addScaledVector(spearDir, -.26 * env(t, 20.15, 20.62, 20.95, 21.15) + .15 * thrustK); } // loop13 antisipasi tarik jauh -> thrust, envelope terbaca 0,1dtk // loop14
+      .addScaledVector(spearDir, -.22 * env(t, 20.15, 20.62, 20.95, 21.15) + .10 * thrustK ); } // loop14fix2
     const guidePt = spearGrip.clone().addScaledVector(spearDir, .24);
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = env(t, 21.15, 21.30, 21.78, 22.28);
-    spearGrip.x -= recoil * .13; spearGrip.y += recoil * .11; // loop14 recoil torso ditahan terbaca // loop13 recoil ditahan 21,15-22,28
-    const Sf = swim(fPos.clone().add(V(-recoil * .13, recoil * .11, 0)), fYaw, fLean - recoil * .52 + env(t, 20.15, 20.62, 20.95, 21.15) * .26, .62, // loop13 torso recoil mundur-naik, antisipasi condong t >= 14.38 && t < 16.86 ? 2.2 : 2.8, // loop14
-      t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18);
+    spearGrip.x -= recoil * .08; spearGrip.y += recoil * .08; // loop14fix2 // loop14 recoil torso ditahan terbaca // loop13 recoil ditahan 21,15-22,28
+    const Sf = swim(fPos.clone().add(V(-recoil * .08, recoil * .08, 0)), fYaw, fLean - recoil * .52 + env(t, 20.15, 20.62, 20.95, 21.15) * .26, .62,
+      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
       { chest: [.18, .28, -.05], kind: 'open' }, env(t, 11.80, 11.92, 12.35, 12.60)),
@@ -941,7 +941,7 @@ export async function build(ctx) {
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
-    const anakRail = t < 9.05 || (t >= 18.62 && t < 18.70);
+    const anakRail = t < 8.85 || (t >= 18.62 && t < 18.70); // loop14fix2
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
       t >= 16.86 ? .58 : .40, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop13 kick besar antar sel Kal3+Kal6
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
@@ -949,7 +949,7 @@ export async function build(ctx) {
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
       { chest: [.24, .24, -.05], kind: 'open' }, env(t, 12.02, 12.14, 12.55, 12.82));
     if (t >= 16.86 && t < 19.42) handCR = mixH(gripH(stroke(cPos, 2.2, .30), 'open'), { head: [.3, .9, .3], kind: 'open' }, ss(seg(t, 18.55, 18.85)));
-    Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 9.05, 9.45))), gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.85, 19.15))), R: handCR };
+    Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.85, 19.15))), R: handCR }; // loop14fix2
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1123,7 +1123,7 @@ export async function build(ctx) {
       const liftK = env(t, 31.9, 32.4, 34.2, 34.34);
       S = { ...S, hands: { L: { mix: [{ a: [.08, .2, -.98] }, { chest: [.3, .22, -.32], kind: 'grip' }, liftK] },
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
-      if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .040, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .085 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop13 hold hidup twist: napas+condong terbaca sebelum snap // loop14
+      if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .065 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .55 })); S.Ekeep = true; }
