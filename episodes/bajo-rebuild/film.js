@@ -489,7 +489,7 @@ export async function build(ctx) {
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.20, 2.80, .34, 1.98, -3.80, 54],
                 [32.30, -.24, 2.14, 1.42, .22, 1.96, -3.82, 54], // loop14fix2 macro scanner aman head% // loop14 true macro scanner
-                [33.46, -.10, 2.16, .78, .18, 1.92, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
+                [33.46, -.14, 2.16, 1.02, .14, 1.90, -3.76, 54], // loop14fix2 // loop14 layar scanner memenuhi frame
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop9 makro scanner+peneliti, dek bawah menyusut
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
