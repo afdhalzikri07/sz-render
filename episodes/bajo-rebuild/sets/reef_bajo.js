@@ -119,10 +119,10 @@ export function buildReef(ctx) {
   brainTex.repeat.set(2.3, 1.45); // loop17 meander rapat
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.05, .50, .85); brainHero.position.y = -2.34; // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
-  for (const [x, y, z, r] of [[2.15, -2.95, 2.5, .42], [-2.15, -3.0, 2.35, .38], [.9, -3.05, .9, .34]]) {
+  brainHero.scale.set(.92, .44, .78); brainHero.position.y = -2.40; // loop18 brain hero tidak menelan frame // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
+  for (const [x, y, z, r] of [[2.85, -3.02, 2.5, .36], [-2.85, -3.04, 2.35, .32]]) { // loop18 brain non-hero tepi saja
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
-  for (const [x, y, z, r] of [[-3.7, -2.8, 1.9, .72], [3.85, -2.85, 1.75, .66], [-.95, -3.02, .55, .4], [1.35, -3.04, .35, .36], [-5.2, -2.7, -.8, .95], [5.4, -2.75, -1.0, .9]]) {
+  for (const [x, y, z, r] of [[-4.1, -2.92, 1.9, .62], [4.2, -2.95, 1.75, .56], [-5.6, -2.85, -.8, .85], [5.8, -2.88, -1.0, .8]]) { // loop18 domes tengah dihapus, tepi pipih
     const geo = new THREE.SphereGeometry(r, 24, 17), p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) { const n = 1 + Math.sin(p.getX(i) * 14 + p.getY(i) * 11) * .035;
       p.setXYZ(i, p.getX(i) * n, p.getY(i) * n, p.getZ(i) * n); }
@@ -136,7 +136,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(2.42, -3.08, 1.42); g.add(anemone);
+  const anemone = new THREE.Group(); anemone.position.set(3.05, -3.10, .85); anemone.scale.setScalar(.78); g.add(anemone); // loop18 anemone tepi belakang
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -145,9 +145,9 @@ export function buildReef(ctx) {
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
     const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
     disc2.position.y = .20; anemone.add(disc2);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.024, .038, .26, 6), matte('#a8889c', .85), 170); // loop16 anemone tentakel pendek gemuk ujung terbaca, bukan silinder datar
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.026, .040, .30, 6), matte('#b08aa4', .85), 95); // loop18 tentakel terbaca // loop16 anemone tentakel pendek gemuk ujung terbaca, bukan silinder datar
     const o = new THREE.Object3D();
-    for (let i = 0; i < 170; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
+    for (let i = 0; i < 95; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
       o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);
       o.rotation.set(Math.sin(a) * r * 1.4, 0, -Math.cos(a) * r * 1.4);
       o.scale.setScalar(.80 + rnd() * .35); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); } // loop13 efektif <=0,35
@@ -187,9 +187,9 @@ export function buildReef(ctx) {
       o.rotation.set((rnd() - .5) * .22, rnd() * Math.PI, (rnd() - .5) * .3);
       o.scale.set(wScale, hMin + rnd() * (hMax - hMin), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); }
     inst.receiveShadow = true; g.add(inst); return inst; };
-  const enhalus = grass(46, '#4d6b52', 1.9, 1.05, 1.65, // loop13 lamun kusam
+  const enhalus = grass(18, '#5a7a62', 1.5, .80, 1.20,
     [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]]);
-  const thalassia = grass(150, '#52755a', 1, .38, .70, // loop13
+  const thalassia = grass(55, '#5f8266', .85, .30, .52,
     [[-2.7, 2.6, 2.2, 2.4], [2.8, 2.5, 2.2, 2.4], [-1.2, .7, 3.4, 1.5], [1.6, .55, 3.2, 1.5], [0, 4.15, 4.6, .8]]);
 
   // ── bulu babi Diadema + bintang laut Linckia ──
@@ -230,7 +230,7 @@ export function buildReef(ctx) {
       o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       o.scale.set(.7 + rnd() * 2.1, .45 + rnd() * .8, .7 + rnd() * 1.5); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
     fgRub.receiveShadow = true; g.add(fgRub); }
-  grass(210, '#46684a', .95, .20, .42, // loop13
+  grass(55, '#557a5e', .8, .16, .30,
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
@@ -240,7 +240,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
-  grass(160, '#3f6248', 1.15, .24, .46, // loop13
+  grass(36, '#4f7260', .9, .18, .32,
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
   for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
@@ -355,5 +355,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .075 + .045 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph));
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(2.42, -2.75, 1.42) };
+  return { group: g, update, brainTop, anemonePos: V(3.05, -2.82, .85) }; // loop18
 }

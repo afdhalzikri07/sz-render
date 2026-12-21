@@ -86,7 +86,7 @@ export async function build(ctx) {
   const cast = [ayah, anak, peneliti, warga, tetangga];
   const CAMS = { 0: [0, 2.5, -.62, 0, 2.28, -3.55, 55], 1: [.35, 2.45, -1.15, 0, 2.12, -2.62, 44],
                  2: [0, 2.3, 6.2, 0, 2.05, -3.55, 48],
-                 3: [1.0, 9.5, 19.5, 1.0, 1.8, -10.5, 52] }; // loop17 debug wide kampung gate0: 9 atap countable dua baris
+                 3: [0, 11.5, 24.5, 0, 1.7, -11.5, 54] }; // loop18 gate0 // loop17 debug wide kampung gate0: 9 atap countable dua baris
   return { dur: 4, cuts: [{ t: 1, why: 'uji xray -> uji kacamata' }, { t: 2, why: 'uji kacamata -> turnaround' }, { t: 3, why: 'turnaround -> debug wide kampung' }],
     update(ts, tc) {
       const shot = ts < 1 ? 0 : ts < 2 ? 1 : ts < 3 ? 2 : 3;
