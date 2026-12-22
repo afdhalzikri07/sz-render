@@ -1504,8 +1504,8 @@ export async function build(ctx) {
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
-      fgTwist.visible = t >= 30.66 && t < 37.22; // loop18 jala rendah tepi bawah Kal11/twist saja
-      if (fgTwist.visible) { fgTwist.position.set(0, .72, -1.72); fgTwist.scale.setScalar(.82); animHaul12(fgTwist, ts, 0); }
+      fgTwist.visible = t >= 27.40 && t < 37.22; // loop18 jala haul bawah Kal10-12 tekstur dunia
+      if (fgTwist.visible) { fgTwist.position.set(0, 1.02, -1.92); fgTwist.scale.setScalar(.92); animHaul12(fgTwist, ts, 0); }
       fgBoat.visible = false; // loop18 slab jala oval OFF frame0+payoff: bawah diisi cadik/aka/air dunia
       if (fgBoat.visible) { fgBoat.position.set(-.1, -.30, 2.55); fgBoat.rotation.x = -.16; animHaul12(fgBoat, ts, 2.1); }
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
