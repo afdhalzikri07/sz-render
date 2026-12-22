@@ -91,7 +91,7 @@ export function buildReef(ctx) {
     g.add(tipInst); }
 
   // ── meja Acropora hyacinthus x3 ──
-  for (const [x, z, r, ry] of [[-3.35, .35, .92, .4], [3.45, .15, .98, 1.2], [-.95, -1.55, .62, 2.1]]) { // loop13 meja kecil, tengah tidak mendominasi
+  for (const [x, z, r, ry] of [[-3.35, .35, .88, .4], [3.45, .15, .90, 1.2], [-.95, -1.55, .60, 2.1]]) { // loop21 meja r<=0.95
     const stem = mesh(new THREE.CylinderGeometry(.13, .2, .62, 10), matte('#6e5a3e'), x, -2.9, z);
     const topGeo = new THREE.CylinderGeometry(r, r * .78, .09, 23);
     { const pp = topGeo.attributes.position;
@@ -119,7 +119,7 @@ export function buildReef(ctx) {
   brainTex.repeat.set(2.3, 1.45); // loop17 meander rapat
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainHero = mesh(new THREE.SphereGeometry(.50, 26, 18), brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(.92, .44, .78); brainHero.position.y = -2.40; // loop18 brain hero tidak menelan frame // loop14 brain tidak menelan bawah frame // loop9 brain scaleY<=0.72 anti kubah
+  brainHero.scale.set(1.28, .62, .92); brainHero.position.y = -2.50; // loop21 brain hero skala spec, puncak kontak
   for (const [x, y, z, r] of [[2.85, -3.02, 2.5, .36], [-2.85, -3.04, 2.35, .32]]) { // loop18 brain non-hero tepi saja
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-4.1, -2.92, 1.9, .62], [4.2, -2.95, 1.75, .56], [-5.6, -2.85, -.8, .85], [5.8, -2.88, -1.0, .8]]) { // loop18 domes tengah dihapus, tepi pipih
@@ -127,7 +127,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < p.count; i++) { const n = 1 + Math.sin(p.getX(i) * 14 + p.getY(i) * 11) * .035;
       p.setXYZ(i, p.getX(i) * n, p.getY(i) * n, p.getZ(i) * n); }
     geo.computeVertexNormals();
-    const b = mesh(geo, matte(['#9a8558','#8a7a52','#a08a5e','#7d6e4a'][Math.abs(Math.round(x * 3)) % 4], .95), x, y, z); b.scale.y = .36 + (Math.abs(Math.round(x * 7)) % 3) * .07; } // loop17 domes Porites pipih, bukan bantal seragam
+    const b = mesh(geo, matte(['#9a8558','#8a7a52','#a08a5e','#7d6e4a'][Math.abs(Math.round(x * 3)) % 4], .95), x, y, z); b.scale.y = .58 + (Math.abs(Math.round(x * 7)) % 3) * .08; } // loop21 domes bervolume bukan pancake
 
   // ── soft coral Sarcophyton ──
   for (const [x, z, s] of [[-2.95, 2.15, 1], [3.1, 2.3, .85], [-4.6, .6, 1.2]]) {
@@ -136,7 +136,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(3.05, -3.10, .85); anemone.scale.setScalar(.78); g.add(anemone); // loop18 anemone tepi belakang
+  const anemone = new THREE.Group(); anemone.position.set(2.55, -3.10, 1.15); anemone.scale.setScalar(.92); g.add(anemone); // loop21 anemon masuk frame utuh
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -168,7 +168,7 @@ export function buildReef(ctx) {
     sh.scale.set(1.25, .75, .62); sh.position.z = sg * .09; sh.rotation.x = sg * .55;
     sh.castShadow = false; sh.receiveShadow = true; clam.add(sh); clamShells.push(sh); }
   { const mantle = new THREE.Mesh(new THREE.SphereGeometry(.24, 18, 12),
-      new THREE.MeshStandardMaterial({ color: '#1595a8', roughness: .55, emissive: '#0d5a6e', emissiveIntensity: .7 }));
+      new THREE.MeshStandardMaterial({ color: '#4a8a94', roughness: .55, emissive: '#2a5a64', emissiveIntensity: .35 }));
     mantle.scale.set(1.3, .38, .72); mantle.position.y = .1; clam.add(mantle); }
 
   // ── lamun Enhalus (pita lebar tepi) + Thalassia (petak rapat), instanced ──
@@ -228,7 +228,7 @@ export function buildReef(ctx) {
     const o = new THREE.Object3D();
     for (let i = 0; i < 85; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3; // loop19fix3 fgRub penuh 85/85, bawah Kal6 bertekstur
       o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set(.7 + rnd() * 2.1, .45 + rnd() * .8, .7 + rnd() * 1.5); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
+      o.scale.set(.6 + rnd() * 1.0, .4 + rnd() * .6, .6 + rnd() * .9); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(42, '#557a5e', .8, .16, .30, // loop19
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
@@ -242,13 +242,13 @@ export function buildReef(ctx) {
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
   grass(30, '#4f7260', .9, .18, .32, // loop19fix3 rumput foreground bawah Kal6
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
-  grass(38, '#3f5f4a', 1.05, .24, .42, // loop19fix6 siluet rumput laut foreground bawah Kal6, bukan pasir polos
+  grass(16, '#4a6a54', .9, .18, .30, // loop21 lamun total <=180, siluet fg menyusut
     [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 6.35, 3.6, .7], [-1.5, 5.8, 1.9, .6], [1.6, 5.8, 1.9, .6]]);
   for (const [x, z, ry] of [[-2.7, 5.95, .4], [-1.35, 6.25, 1.8], [.1, 6.05, 2.9], [1.45, 6.3, .9], [2.75, 5.95, 2.2]]) { // loop19fix7 karang mati tebal foreground bawah Kal6
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#6a5138', .92);
-    for (let i = 0; i < 9; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.030, .055, .85, 7), dm2);
-      br.position.set((rnd() - .5) * .55, .34, (rnd() - .5) * .35);
+    for (let i = 0; i < 5; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.024, .042, .52, 7), dm2);
+      br.position.set((rnd() - .5) * .55, .20, (rnd() - .5) * .35);
       br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
     const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));
     rock2.position.set(.18, .02, .10); rock2.scale.set(1.25, .55, .9); dead2.add(rock2); }
@@ -356,14 +356,14 @@ export function buildReef(ctx) {
         c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 16, y - 6, x + 36, y + 2); c.stroke(); } });
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(36, 7.5), new THREE.MeshBasicMaterial({ map: bdTex, fog: false }));
     bd.position.set(0, .7, -7.5); g.add(bd); }
-  const brainTop = V(-1.28, -1.82, 2.72);
+  const brainTop = V(-1.30, -1.90, 2.72);
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;
-    anemone.scale.setScalar(1 + Math.sin(t * 1.6) * .035);
+    anemone.scale.setScalar(.92 * (1 + Math.sin(t * 1.6) * .035));
     const clamClose = .55 - .3 * (ss(seg(t, 15.9, 16.5)) - ss(seg(t, 17.2, 17.9)));
     clamShells[0].rotation.x = -clamClose; clamShells[1].rotation.x = clamClose;
     for (const s of shafts) s.m.opacity = .075 + .045 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph));
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(3.05, -2.82, .85) }; // loop18
+  return { group: g, update, brainTop, anemonePos: V(2.55, -2.78, 1.15) }; // loop21
 }

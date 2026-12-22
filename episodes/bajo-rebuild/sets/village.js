@@ -321,7 +321,7 @@ export function buildVillage(ctx) {
       h.add(wg); };
     win(-w * .31, RV() > .35, sign === 'glasses' || sign === 'dome');
     win(w * .33, RV() > .5, sign === 'cup');
-    if (w > 3.55) win(0, false, false);
+    // loop21 H3 tanpa jendela tengah wallpaper; recess jadi bukaan warung
     { const side = name === 'rumah perahu' ? 1 : -1; // jendela samping menghadap kamera
       const wg = new THREE.Group(); wg.position.set(side * (w / 2 + .03), floor + wallH * .58, 0); wg.rotation.y = side * Math.PI / 2; wg.scale.setScalar(.85);
       wg.add(put(bx(.66, .82, .05, trimM), 0, 0, 0)); wg.add(put(bx(.52, .68, .055, winM), 0, 0, .01));
@@ -425,10 +425,10 @@ export function buildVillage(ctx) {
   { // H3 warung: counter, toples berderet, bangku, strip nama warna, gelas
     at(H3, put(bx(3.0, .78, .62, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.3, H3.floor + .4, H3.tz + .34); // loop14 bukaan H3 counter maju terbaca
     const jarCols = ['#c86a4a', '#c9a13b', '#6a8a72', '#8a6a9a', '#b4654a', '#5e7a8a'];
-    jarCols.forEach((col, i) => { const jar = mesh(new THREE.CylinderGeometry(.075, .085, .24, 14),
+    jarCols.slice(0, 4).forEach((col, i) => { const jar = mesh(new THREE.CylinderGeometry(.075, .085, .24, 14),
       new THREE.MeshPhysicalMaterial({ color: col, roughness: .15, transparent: true, opacity: .82, envMapIntensity: 1.4 }));
-      put(jar, -1.15 + i * .34, H3.floor + .93, H3.tz + .1); H3.g.add(jar);
-      const lid = cyl(.082, .082, .03, darkWood, 14); put(lid, -1.15 + i * .34, H3.floor + 1.07, H3.tz + .1); H3.g.add(lid); });
+      put(jar, [-1.18, -.80, -.38, .10][i], H3.floor + .93, H3.tz + .1); H3.g.add(jar);
+      const lid = cyl(.082, .082, .03, darkWood, 14); put(lid, [-1.18, -.80, -.38, .10][i], H3.floor + 1.07, H3.tz + .1); H3.g.add(lid); });
     for (let i = 0; i < 3; i++) { const glass = mesh(new THREE.CylinderGeometry(.04, .032, .1, 12),
       new THREE.MeshPhysicalMaterial({ color: '#d8e6e2', roughness: .08, transparent: true, opacity: .5, envMapIntensity: 1.8 }), false);
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
@@ -439,9 +439,10 @@ export function buildVillage(ctx) {
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(1.50, .38), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
       put(wf, -1.10, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
-    { const recess = bx(2.65, 1.30, .06, M.matte('#26343a', .95)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .06); H3.g.add(recess); // loop16 bukaan H3 lebar gelap terbaca
+    { const recess = bx(2.65, 1.30, .06, M.matte('#1c282e', .98)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .22); H3.g.add(recess); // loop21 recess mundur bukaan dalam
+      for (const dx of [-1.66, .96]) { const jamb = bx(.10, 1.34, .30, darkWood); put(jamb, dx, H3.floor + 1.04, H3.d / 2 - .08); H3.g.add(jamb); } const lintel = bx(2.72, .12, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 - .08); H3.g.add(lintel); // loop21 kusen bukaan H3
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
-    const strip2 = bx(1.7, .09, .045, M.matte('#e8dcc0', .7)); put(strip2, -.1, H3.floor + 1.76, H3.d / 2 + .065); H3.g.add(strip2); // loop13 strip krem di bawah papan, tidak memotong teks
+    // loop21 strip2 krem H3 dihapus wallpaper
     for (let i = 0; i < 2; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
       put(jar2, -1.5 + i * .34, H3.floor + 1.66, H3.d / 2 + .16); H3.g.add(jar2); }

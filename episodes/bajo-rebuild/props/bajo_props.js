@@ -283,7 +283,7 @@ export function leaderLine(ctx) {
   tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
   return { set(a, b, op) { const d = b.clone().sub(a), full = Math.max(.001, d.length());
-      const len = full;                                            // tick tepi-ke-tepi utuh (loop6)
+      const len = Math.min(full, .18); // loop21 leader klem pendek, tidak melintasi wajah chip t38.40
       tubeM.position.copy(a).addScaledVector(d.clone().normalize(), len / 2);
       tubeM.scale.set(1, len, 1);
       tubeM.quaternion.setFromUnitVectors(up, d.normalize());

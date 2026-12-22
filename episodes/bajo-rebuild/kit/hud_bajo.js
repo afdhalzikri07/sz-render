@@ -4,12 +4,13 @@
 // Jangkar fisik diatur pemanggil (tali jangkar / tombak); tick pendek ke benda.
 import * as THREE from 'three';
 
-export function makeHudChip(ctx) {
-  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 144;
+export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
+  const CW = kind === 'depth' ? 384 : 512, CH = 160;
+  const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.50, .170), mat); // loop19 pelat HUD glyph utuh, tidak menelan frame
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(kind === 'depth' ? .42 : .50, kind === 'depth' ? .175 : .156), mat); // loop21 pelat per tag
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
   const tick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6), // loop17 tick klem ramping
@@ -21,20 +22,20 @@ export function makeHudChip(ctx) {
   // anchor = Vector3 titik benda yang disentuh tick (tali/tombak/bahu).
   function set(text, sub, x, y, z, opacity, anchor) {
     if (text !== cur) { cur = text; const c = cv.getContext('2d');
-      c.clearRect(0, 0, 512, 144);
-      c.beginPath(); c.roundRect(4, 8, 504, 128, 10);           // loop16 pelat isi canvas, padding kecil
+      c.clearRect(0, 0, CW, CH);
+      c.beginPath(); c.roundRect(4, 8, CW - 8, CH - 16, 10); // loop21
       c.fillStyle = 'rgba(255,244,214,.96)'; c.fill(); // loop9 HUD krem terbaca, bukan slate dek
       c.lineWidth = 3; c.strokeStyle = 'rgba(232,224,204,.45)'; c.stroke();
       c.fillStyle = 'rgba(232,224,204,.16)';                     // aus garam di tepi
-      for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % 492, 20 + (i * 37) % 100, 5, 2);
+      for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % (CW - 20), 20 + (i * 37) % (CH - 44), 5, 2);
       c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; // loop9 HUD teks gelap
-      c.font = '800 126px CapFont, "Noto Sans", sans-serif'; const tw = c.measureText(text).width; if (tw > 470) c.font = `800 ${Math.floor(126 * 470 / tw)}px CapFont, "Noto Sans", sans-serif`; // loop18 glyph dominan canvas
-      c.fillText(text, 256, 74);
+      c.font = '800 126px CapFont, "Noto Sans", sans-serif'; const tw = c.measureText(text).width; if (tw > CW - 42) c.font = `800 ${Math.floor(126 * (CW - 42) / tw)}px CapFont, "Noto Sans", sans-serif`; // loop21 glyph per canvas
+      c.fillText(text, CW / 2, CH / 2 + 2);
       tex.needsUpdate = true; }
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(1, Math.min(1.30, dist / 3.9)); spr.scale.set(k, k, 1); } // loop19 kompensasi jarak glyph terbaca wide
+      const k = Math.max(1, Math.min(1.15, dist / 3.9)); spr.scale.set(k, k, 1); } // loop21 rem skala HUD
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;
@@ -44,8 +45,8 @@ export function makeHudChip(ctx) {
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const full = _d.length(), len = Math.min(.14, Math.max(.02, full - .27 * spr.scale.x)); // loop19 tick sentuh tepi pelat
-      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), .27 * spr.scale.x + len / 2); // loop19
+      const halfW = (kind === 'depth' ? .21 : .25) * spr.scale.x; const full = _d.length(), len = Math.min(.12, Math.max(.02, full - halfW)); // loop21 tick mulai tepi pelat
+      tick.position.copy(_a).addScaledVector(_d.clone().normalize(), halfW + len / 2); // loop21
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());
       tick.material.opacity = mat.opacity * .95; tick.visible = true;
