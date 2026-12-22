@@ -13,6 +13,10 @@ export const sst = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t *
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 export const easeOut = (t, p = 3) => 1 - Math.pow(1 - clamp(t), p);
+// loop21 metode GitHub skevy/wobble + dmnsgn/ressort (MIT): pegas teredam bentuk tertutup,
+// murni fungsi dt (deterministik seek, tanpa integrasi state). zeta<1 overshoot lalu settle ke 1.
+export function springSettle(dt, zeta = .35, omega = 14) { if (dt <= 0) return 0; const wd = omega * Math.sqrt(1 - zeta * zeta);
+  return 1 - Math.exp(-zeta * omega * dt) * (Math.cos(wd * dt) + zeta / Math.sqrt(1 - zeta * zeta) * Math.sin(wd * dt)); }
 
 // height field fn(u, v) over [0, 1)² → { map (grey colour texture, sRGB), normalMap }; n = texture size in px, strength = normal-map strength, rep = [x, y] texture repeat; seamless if fn is periodic (see per())
 export function heightTex(n, fn, strength = 2.2, rep = [1, 1]) {
