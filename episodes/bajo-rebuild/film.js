@@ -499,7 +499,7 @@ export async function build(ctx) {
                 [11.70, -.55, -.62, 7.60, -.20, -1.55, 2.90, 52],
                 [12.80, .55, -.70, 8.60, -.18, -1.60, 2.90, 52],
                 [13.64, .75, -.85, 9.00, -.10, -1.58, 2.95, 52],
-                [14.38, -.05, -.60, 8.85, -.24, -1.50, 2.85, 52], // loop20 arc Kal5 anti locked-off
+                [14.38, -.35, -.55, 8.20, -.24, -1.50, 2.85, 52], // loop20 arc Kal5 anti locked-off
                 [15.54, -1.42, -.42, 8.35, -.20, -1.46, 2.85, 52],
                 [16.40, -1.70, -.50, 8.75, -.06, -1.44, 2.85, 52], // loop9 Kal5 dekat: subjek+ikan besar, kontras naik
                 [16.86, -1.45, -.82, 8.60, -.02, -1.20, 2.95, 52],
@@ -525,20 +525,20 @@ export async function build(ctx) {
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.14, 2.80, .30, 1.98, -3.80, 54],
                 [32.30, -.14, 2.08, 1.08, .10, 1.94, -3.82, 54], // loop18 Kal11 dek bawah keluar, scanner hero
-                [33.46, -.06, 2.12, 1.18, .14, 1.94, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
-                [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
-    [34.34, segCam([[34.34, -.41, 2.10, .28, -.02, 2.14, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
-                [35.68, -.50, 2.06, .20, .0, 2.12, -3.57, 53], // loop20 push Kal12 anti locked-off
-                [37.22, -.58, 2.04, .10, .04, 2.10, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
+                [33.46, -.06, 2.12, 1.18, .14, 1.98, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
+                [34.34, -.38, 2.12, .42, -.02, 2.04, -3.60, 53]])], // loop16 sambung twist
+    [34.34, segCam([[34.34, -.41, 2.10, .42, -.02, 2.08, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
+                [35.68, -.52, 2.06, .18, .0, 2.10, -3.57, 53], // loop20 push Kal12 anti locked-off
+                [37.22, -.62, 2.04, -.08, .04, 2.08, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
     [37.22, segCam([[37.22, -6.05, 2.66, -2.15, -8.60, 1.42, -4.55, 50],
                 [38.40, -5.82, 2.66, -2.02, -8.60, 1.40, -4.55, 50], // loop20 arc Kal13
-                [39.54, -5.58, 2.62, -1.84, -8.60, 1.44, -4.55, 50]])], // loop20 // loop11 Kal13 dekat: chip+limpa skala terbaca
+                [39.54, -4.90, 2.58, -1.45, -8.60, 1.44, -4.55, 50]])], // loop20 // loop11 Kal13 dekat: chip+limpa skala terbaca
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
-    [42.32, segCam([[42.32, -.46, 2.00, -.18, -.72, 1.86, -3.52, 50], // loop19fix3 makro Kal15 limpa dominan, kepala warga <18%
+    [42.32, segCam([[42.32, -.20, 2.02, -.35, -.72, 1.86, -3.52, 50], // loop19fix3 makro Kal15 limpa dominan, kepala warga <18%
                 [43.74, -.72, 1.96, .10, -.72, 1.86, -3.52, 49], // loop20 push-arc makro Kal15
-                [45.06, -.90, 1.94, .28, -.74, 1.86, -3.52, 49]])], // loop20 makro limpa dominan
+                [45.06, -1.25, 1.92, .65, -.74, 1.86, -3.52, 49]])], // loop20 makro limpa dominan
     [45.06, segCam([[45.06, 3.02, 1.52, 2.42, .84, .62, -.77, 50],
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
