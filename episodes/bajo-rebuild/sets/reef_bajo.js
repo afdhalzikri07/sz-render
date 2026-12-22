@@ -7,7 +7,7 @@
 // shaft cahaya skala karang, marine snow. Murni fungsi t, hash deterministik.
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
-import { canvasTex } from '../core/util.js';
+import { canvasTex, poisson2D, fbm, rng } from '../core/util.js'; // loop22 poisson+noise github_world
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -28,12 +28,12 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 7) { c.fillStyle = `rgba(120,125,105,${.16 + .14 * Math.sin(y * .4)})`;
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.5)' : 'rgba(105,110,92,.45)';
+    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.20)' : 'rgba(105,110,92,.18)'; // loop22 crowding pasir speckle lembut
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.38)' : rnd() > .3 ? 'rgba(122,102,58,.40)' : 'rgba(245,232,190,.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.20)' : rnd() > .3 ? 'rgba(122,102,58,.21)' : 'rgba(245,232,190,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
     c.strokeStyle = 'rgba(250,246,220,.28)'; c.lineWidth = 2;
     for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h;
@@ -48,11 +48,14 @@ export function buildReef(ctx) {
       p.setZ(i, Math.sin(x * .55 + y * .3) * .07 + Math.sin(x * 1.7 - y * 1.1) * .03 - Math.max(0, -y - 4) * .06); }
     sand.geometry.computeVertexNormals(); }
   // rubble pecahan karang/cangkang (instanced)
-  { const rub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.055, 0), matte('#c2a878', .95), 90); // loop19 rubble dikurangi ruang napas
+  { const rubPts = poisson2D(rng(22022), 46, 14, 8, (x, y) => .55 + Math.abs(x - 7) * .07, // loop22 poisson variable-density, tepi jarang
+      (x, y) => Math.abs(x - 7) < 1.7 && y > 3.7); // exclusion lane hero x-1,7..1,7 z>1,2
+    const rub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.055, 0), matte('#c2a878', .95), rubPts.length);
     const o = new THREE.Object3D();
-    for (let i = 0; i < 90; i++) { const x = -7 + rnd() * 14, z = -2.5 + rnd() * 8;
-      o.position.set(x, -3.16 + rnd() * .05, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set(.6 + rnd() * 1.6, .4 + rnd() * .7, .6 + rnd() * 1.2); o.updateMatrix(); rub.setMatrixAt(i, o.matrix); }
+    rubPts.forEach(([px, pz], i) => { o.position.set(-7 + px, -3.16 + rnd() * .05, -2.5 + pz);
+      o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
+      o.scale.set(.6 + rnd() * 1.2, .4 + rnd() * .6, .6 + rnd() * .9); o.updateMatrix(); rub.setMatrixAt(i, o.matrix); });
+    for (let i = 0; i < 308; i++) rnd(); // jaga urutan rnd reef sesudah rubble
     rub.receiveShadow = true; g.add(rub); }
 
   // ── staghorn Acropora formosa: cabang rekursif instanced + ujung terang ──
@@ -114,7 +117,7 @@ export function buildReef(ctx) {
         c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath();
         pts.forEach(([px, py], j) => j ? c.lineTo(px + off, py + off) : c.moveTo(px + off, py + off));
         c.stroke(); } }
-    for (let i = 0; i < 500; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,230,190,.25)' : 'rgba(60,64,40,.3)';
+    for (let i = 0; i < 500; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,230,190,.12)' : 'rgba(60,64,40,.14)'; // loop22 crowding brain speckle lembut
       c.fillRect(rnd() * w, rnd() * h, 2, 2); } }, { repeat: true });
   brainTex.repeat.set(2.3, 1.45); // loop17 meander rapat
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
@@ -124,7 +127,7 @@ export function buildReef(ctx) {
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-4.1, -2.92, 1.9, .62], [4.2, -2.95, 1.75, .56], [-5.6, -2.85, -.8, .85], [5.8, -2.88, -1.0, .8]]) { // loop18 domes tengah dihapus, tepi pipih
     const geo = new THREE.SphereGeometry(r, 24, 17), p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) { const n = 1 + Math.sin(p.getX(i) * 14 + p.getY(i) * 11) * .035;
+    for (let i = 0; i < p.count; i++) { const n = 1 + (fbm(p.getX(i) * 3.1 + 9.2, p.getY(i) * 3.1 + p.getZ(i) * 2.2, 3) - .5) * .24; // loop22 noise-displace dome github_world, bukan sphere mulus
       p.setXYZ(i, p.getX(i) * n, p.getY(i) * n, p.getZ(i) * n); }
     geo.computeVertexNormals();
     const b = mesh(geo, matte(['#9a8558','#8a7a52','#a08a5e','#7d6e4a'][Math.abs(Math.round(x * 3)) % 4], .95), x, y, z); b.scale.y = .58 + (Math.abs(Math.round(x * 7)) % 3) * .08; } // loop21 domes bervolume bukan pancake
@@ -150,7 +153,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < 95; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
       o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);
       o.rotation.set(Math.sin(a) * r * 1.4, 0, -Math.cos(a) * r * 1.4);
-      o.scale.setScalar(.80 + rnd() * .35); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); } // loop13 efektif <=0,35
+      o.scale.setScalar((.80 + rnd() * .35) * (i < 62 ? 1 : .002)); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); } // loop22 tentakel 95->62 crowding, rnd sequence jaga
     anemone.add(tent); }
 
   // ── spons tong Xestospongia x2 background ──
@@ -185,7 +188,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < n; i++) { const [cx, cz, rx, rz] = area[i % area.length];
       o.position.set(cx + (rnd() - .5) * rx, -3.19, cz + (rnd() - .5) * rz);
       o.rotation.set((rnd() - .5) * .22, rnd() * Math.PI, (rnd() - .5) * .3);
-      o.scale.set(wScale, hMin + rnd() * (hMax - hMin), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); }
+      o.scale.set(wScale, (hMin + rnd() * (hMax - hMin)) * (i < n * .66 ? 1 : .002), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } // loop22 lamun tampil 66% crowding, rnd jaga
     inst.receiveShadow = true; g.add(inst); return inst; };
   const enhalus = grass(18, '#5a7a62', 1.5, .80, 1.20,
     [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]]);
@@ -197,7 +200,7 @@ export function buildReef(ctx) {
     for (const [x, y, z] of centers) mesh(new THREE.SphereGeometry(.085, 13, 10), matte('#26202e', .7), x, y, z);
     const spines = new THREE.InstancedMesh(new THREE.ConeGeometry(.006, .3, 5), matte('#332b3e', .65), centers.length * 42);
     const o = new THREE.Object3D(), up = V(0, 1, 0); let idx = 0;
-    for (const [x, y, z] of centers) for (let i = 0; i < 42; i++) {
+    for (const [x, y, z] of centers) for (let i = 0; i < 42; i++) { if (i >= 24) { rnd(); rnd(); rnd(); o.scale.setScalar(.001); o.position.set(x, y, z); o.updateMatrix(); spines.setMatrixAt(idx++, o.matrix); continue; } // loop22 spine 42->24 crowding
       const th = rnd() * Math.PI * 2, ph = Math.acos(1 - rnd() * 1.55);
       const d = V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
       o.position.set(x + d.x * .17, y + d.y * .17, z + d.z * .17);
@@ -228,7 +231,7 @@ export function buildReef(ctx) {
     const o = new THREE.Object3D();
     for (let i = 0; i < 85; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3; // loop19fix3 fgRub penuh 85/85, bawah Kal6 bertekstur
       o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set(.6 + rnd() * 1.0, .4 + rnd() * .6, .6 + rnd() * .9); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
+      o.scale.set((.6 + rnd() * 1.0) * (i < 42 ? 1 : .002), .4 + rnd() * .6, .6 + rnd() * .9); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); } // loop22 fgRub 85->42 crowding foreground
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(42, '#557a5e', .8, .16, .30, // loop19
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
@@ -333,7 +336,7 @@ export function buildReef(ctx) {
 
   // ── marine snow ±220 partikel ──
   let snow;
-  { const n = 220, pos = new Float32Array(n * 3);
+  { const n = 130, pos = new Float32Array(n * 3); // loop22 marine snow crowding turun
     for (let i = 0; i < n; i++) { pos[i * 3] = -6 + rnd() * 12; pos[i * 3 + 1] = -3.1 + rnd() * 3.1; pos[i * 3 + 2] = -1.5 + rnd() * 6.5; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#e8f2ec', size: .022, transparent: true, opacity: .55, depthWrite: false }));

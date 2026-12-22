@@ -434,11 +434,11 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(1.56, .40, .04, M.matte('#274b52', .7)); put(strip, -1.10, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
-    for (const dx of [-1.80, -0.40]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
+    const strip = bx(1.34, .38, .04, M.matte('#274b52', .7)); put(strip, -0.92, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
+    for (const dx of [-1.52, -0.32]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
-      const wf = mesh(new THREE.PlaneGeometry(1.50, .38), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
-      put(wf, -1.10, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
+      const wf = mesh(new THREE.PlaneGeometry(1.28, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
+      put(wf, -0.92, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
     { const recess = bx(2.65, 1.30, .06, M.matte('#1c282e', .98)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .22); H3.g.add(recess); // loop21 recess mundur bukaan dalam
       for (const dx of [-1.66, .96]) { const jamb = bx(.10, 1.34, .30, darkWood); put(jamb, dx, H3.floor + 1.04, H3.d / 2 - .08); H3.g.add(jamb); } const lintel = bx(2.72, .12, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 - .08); H3.g.add(lintel); // loop21 kusen bukaan H3
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
@@ -572,7 +572,7 @@ export function buildVillage(ctx) {
   laundry(V(-6.9, 3.7, -11.7), V(-4.3, 3.65, -11.8), ['#8a9ab8', '#e0d0b8']);
   // loop5: foreground jetty rendah (peti/keranjang/jala/tali) isi sepertiga bawah Kal12/14
   { const fgCols = ['#8a6a42', '#6e5638', '#7a5a3a', '#5e6a5a'];
-    for (let i = 0; i < 9; i++) { const x = -4.6 + i * 1.15, z = -2.95 - (i % 2) * .35;
+    for (let i = 0; i < 9; i++) { if (i % 3 === 2) continue; const x = -4.6 + i * 1.15, z = -2.95 - (i % 2) * .35; // loop22 peti fg 9->6 crowding poisson kasar
       const crate = bx(.55, .30 + (i % 3) * .07, .42, M.timber(fgCols[i % 4], { tile: .35 }));
       put(crate, x, 1.35 + .17 + (i % 3) * .035, z, 0, (i % 3 - 1) * .22, 0); g.add(crate);
       const coil = mesh(new THREE.TorusGeometry(.13, .04, 8, 20), M.rope());
@@ -856,7 +856,7 @@ export function buildVillage(ctx) {
             put(blob, tx + (R() - .5) * 1.25, 2.1 + R() * .65, tz + (R() - .5) * .85); g.add(blob); }
         foamRing(tx, tz, 1.5, .45); }
       const RR2 = rng(sgn > 0 ? 41 : 43);
-      for (let i = 0; i < 46; i++) { const px = cx + (RR2() - .5) * 3.4, pz = cz + .9 + (RR2() - .5) * 2.4;
+      for (let i = 0; i < 46; i++) { if (i % 2) continue; const px = cx + (RR2() - .5) * 3.4, pz = cz + .9 + (RR2() - .5) * 2.4; // loop22 pneumatophora 46->23 crowding tepi
         const spike = cyl(.012, .022, .3 + RR2() * .22, M.timber('#5a4a36', { tile: .3 }), 6);
         put(spike, px, .12, pz, (RR2() - .5) * .16, 0, (RR2() - .5) * .16); g.add(spike); } }
     named.push('bakau dekat berakar tunjang ×2 rumpun', 'pneumatophora ±92 pasak');

@@ -17,6 +17,26 @@ export const easeOut = (t, p = 3) => 1 - Math.pow(1 - clamp(t), p);
 // murni fungsi dt (deterministik seek, tanpa integrasi state). zeta<1 overshoot lalu settle ke 1.
 export function springSettle(dt, zeta = .35, omega = 14) { if (dt <= 0) return 0; const wd = omega * Math.sqrt(1 - zeta * zeta);
   return 1 - Math.exp(-zeta * omega * dt) * (Math.cos(wd * dt) + zeta / Math.sqrt(1 - zeta * zeta) * Math.sin(wd * dt)); }
+// loop22 REA 5 fase (skill expressions-and-acting 3b): antisipasi mundur
+// 0,25 dtk -> aksi ease-in kubik 0,17 dtk (5 frame) -> impact hold 0,13 dtk
+// -> rebound -> settle. Murni fungsi t, puncak 1,08 di impact.
+export function phase5(t, t0) { const a = t - t0;
+  if (a < -.25 || a > .62) return 0;
+  if (a < 0) return -.22 * ease((a + .25) / .25);
+  if (a < .17) { const u = a / .17; return -.22 + 1.30 * u * u * u; }
+  if (a < .30) return 1.08;
+  if (a < .45) return 1.08 - .55 * easeOut((a - .30) / .15);
+  return .53 * (1 - ease((a - .45) / .17)); }
+// loop22 github_world kchapelier/poisson-disk-sampling (MIT, teknik ditulis
+// ulang): titik jarak-minimum variabel, exclusion zone hero/papan/wajah.
+// rnd = generator deterministik pemanggil; minD boleh fungsi (x,y)->jarak.
+export function poisson2D(rnd, n, w, h, minD, reject = null) { const pts = [];
+  for (let tries = 0; pts.length < n && tries < n * 60; tries++) {
+    const x = rnd() * w, y = rnd() * h;
+    if (reject && reject(x, y)) continue;
+    const d = typeof minD === 'function' ? minD(x, y) : minD;
+    if (pts.every(([px, py]) => (px - x) ** 2 + (py - y) ** 2 >= d * d)) pts.push([x, y]); }
+  return pts; }
 
 // height field fn(u, v) over [0, 1)² → { map (grey colour texture, sRGB), normalMap }; n = texture size in px, strength = normal-map strength, rep = [x, y] texture repeat; seamless if fn is periodic (see per())
 export function heightTex(n, fn, strength = 2.2, rep = [1, 1]) {
