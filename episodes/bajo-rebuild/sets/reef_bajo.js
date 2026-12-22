@@ -48,9 +48,9 @@ export function buildReef(ctx) {
       p.setZ(i, Math.sin(x * .55 + y * .3) * .07 + Math.sin(x * 1.7 - y * 1.1) * .03 - Math.max(0, -y - 4) * .06); }
     sand.geometry.computeVertexNormals(); }
   // rubble pecahan karang/cangkang (instanced)
-  { const rub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.055, 0), matte('#c2a878', .95), 170);
+  { const rub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.055, 0), matte('#c2a878', .95), 90); // loop19 rubble dikurangi ruang napas
     const o = new THREE.Object3D();
-    for (let i = 0; i < 170; i++) { const x = -7 + rnd() * 14, z = -2.5 + rnd() * 8;
+    for (let i = 0; i < 90; i++) { const x = -7 + rnd() * 14, z = -2.5 + rnd() * 8;
       o.position.set(x, -3.16 + rnd() * .05, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       o.scale.set(.6 + rnd() * 1.6, .4 + rnd() * .7, .6 + rnd() * 1.2); o.updateMatrix(); rub.setMatrixAt(i, o.matrix); }
     rub.receiveShadow = true; g.add(rub); }
@@ -224,13 +224,13 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#c8ae7e', .95), 130);
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#c8ae7e', .95), 55); // loop19 foreground reef bersih
     const o = new THREE.Object3D();
-    for (let i = 0; i < 130; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3;
+    for (let i = 0; i < 55; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3;
       o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       o.scale.set(.7 + rnd() * 2.1, .45 + rnd() * .8, .7 + rnd() * 1.5); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
     fgRub.receiveShadow = true; g.add(fgRub); }
-  grass(55, '#557a5e', .8, .16, .30,
+  grass(30, '#557a5e', .8, .16, .30, // loop19
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
@@ -240,7 +240,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
-  grass(36, '#4f7260', .9, .18, .32,
+  grass(20, '#4f7260', .9, .18, .32, // loop19
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
   for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
@@ -260,9 +260,9 @@ export function buildReef(ctx) {
       const b = mesh(geo, matte(col, .97), x, y + rnd() * .22, z + (rnd() - .5) * .8);
       b.scale.set(1.35, .24, .8); b.rotation.y = rnd() * 3; }
   { // siluet kepala karang horizon 1 InstancedMesh (bukan 40 cone terpisah)
-    const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 7), matte('#ffffff', .97), 44); // loop10 kepala karang membulat, bukan piramida
+    const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 7), matte('#ffffff', .97), 28); // loop19 horizon karang jarang
     const o = new THREE.Object3D(), hc = new THREE.Color();
-    for (let i = 0; i < 44; i++) { const hgt = (.55 + rnd() * .80) * (1 - Math.abs(i - 21.5) / 38); // loop9 kepala karang horizon rendah, bukan piramida gunung
+    for (let i = 0; i < 28; i++) { const hgt = (.55 + rnd() * .80) * (1 - Math.abs(i - 13.5) / 24); // loop19
       o.position.set(-11.5 + i * .53 + (rnd() - .5) * .72, -1.78 + hgt / 2 + (rnd() - .5) * .30, -5.2 - rnd() * 2.4); // loop13 kubah horizon celah tak rata
       o.scale.set(.55 + rnd() * 1.1, hgt * (.20 + rnd() * .24), .45 + rnd() * .45); // loop13 kubah bervariasi kuat, bukan bantal seragam
       o.rotation.set((rnd() - .5) * .25, rnd() * 3, (rnd() - .5) * .25);

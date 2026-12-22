@@ -134,7 +134,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   for (let i = 0; i < 7; i++) { const ck = mesh(new THREE.SphereGeometry(.032, 11, 8),
       M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
     ck.scale.set(1.55, .58, .8); ck.rotation.z = (i % 3 - 1) * .3;
-    ck.position.set(-1.15 + i * .36, .50 - Math.sin(i / 6 * Math.PI) * .10, 2.32); ck.scale.multiplyScalar(.72); cadikNear.add(ck); } // loop18 gabus kecil bukan oval hero
+    ck.position.set(-1.15 + i * .36, .42 - Math.sin(i / 6 * Math.PI) * .08, 2.32); ck.scale.multiplyScalar(.55); cadikNear.add(ck); } // loop19 gabus kecil di tali, bukan oval
   for (const [fx, fy] of [[-1.35, .38], [1.45, .42]]) { // loop18 ikan jemur tepi rendah, bukan oval tengah
     const ik = mesh(new THREE.SphereGeometry(.06, 12, 9), M.matte('#c8a878', .8));
     ik.scale.set(.45, 1.5, .22); ik.rotation.z = .12; ik.position.set(fx, fy, 2.34); cadikNear.add(ik);
@@ -439,7 +439,7 @@ export function buildPerahu(ctx, { sea } = {}) {
         c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 - h, h); c.stroke(); } }, { repeat: true });
     netTex2.repeat.set(3, 2);
     const netM2 = new THREE.MeshBasicMaterial({ map: netTex2, transparent: true, opacity: .82, alphaTest: .2, depthWrite: false, side: THREE.DoubleSide });
-    for (const [x, z, rz] of [[-2.15, 3.05, .45], [2.35, 3.25, -.4], [-.55, 3.55, .18], [1.05, 3.7, -.22]]) {
+    for (const [x, z, rz] of [[-2.55, 3.05, .45], [2.65, 3.25, -.4]]) { // loop19 jala air tengah OFF, sudut saja
       const np = mesh(new THREE.PlaneGeometry(1.7, 1.0), netM2, false);
       np.rotation.set(-Math.PI / 2, 0, rz); np.position.set(x, .03, z); np.renderOrder = 4; fgAir.add(np); }
     // gelembung foreground dekat titik selam
