@@ -528,8 +528,8 @@ export async function build(ctx) {
                 [33.46, -.06, 2.12, 1.18, .14, 1.94, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
     [34.34, segCam([[34.34, -.41, 2.14, .28, -.02, 1.98, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
-                [35.68, -.14, 2.10, -.34, .0, 1.96, -3.57, 53], // loop20 push Kal12 anti locked-off
-                [37.22, -.02, 2.08, -.42, .04, 1.94, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
+                [35.68, -.56, 2.10, .16, .0, 1.96, -3.57, 53], // loop20 push Kal12 anti locked-off
+                [37.22, -.70, 2.08, .02, .04, 1.94, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
     [37.22, segCam([[37.22, -6.05, 2.66, -2.15, -8.60, 1.42, -4.55, 50],
                 [38.40, -5.82, 2.66, -2.02, -8.60, 1.40, -4.55, 50], // loop20 arc Kal13
                 [39.54, -5.58, 2.62, -1.84, -8.60, 1.44, -4.55, 50]])], // loop20 // loop11 Kal13 dekat: chip+limpa skala terbaca
