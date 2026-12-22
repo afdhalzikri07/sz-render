@@ -731,13 +731,13 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [.14, .12, -.10], 1.27, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
+      Sf = seat(ayah, [.17, .12, -.07], 1.29, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
       Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
-      lookF = V(.68, 1.03, 2.80); lookC = t < 8.22 ? V(-.28, 1.09, 2.80) : V(-.7, 1.2, 5.2); // loop19fix4 mata ayah-anak, bahu tidak memutar tangan cup
+      lookF = V(.73, 1.04, 4.00); lookC = t < 8.22 ? V(-.38, 1.10, 4.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
-      const hold = dp(.29, .95 + Math.sin(t * 2.1) * .012, .40); // loop19fix3 kacamata dipegang dekat ayah, lalu dibawa ke anak
+      const hold = dp(.32, .96 + Math.sin(t * 2.1) * .012, .41); // loop19fix5 kacamata dipegang ayah, lalu dibawa ke anak
       const u = ss(seg(t, 6.38, 6.72)); // loop13 cup mendarat di mata anak lebih awal, tidak menumpang dua wajah
       gogPos = hold.clone().lerp(poseC.pos, u);
       gogQuat = holdQuat.clone().slerp(poseC.quat, u);
