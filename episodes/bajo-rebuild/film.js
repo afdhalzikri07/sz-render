@@ -1534,7 +1534,7 @@ export async function build(ctx) {
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
-      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .38 * env(t, -.5, 0, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .30 * env(t, 16.86, 17.3, 19.1, 19.42) + .48 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19fix8 tepi bawah Kal6/Kal12 tajam dunia, bukan oval
+      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .38 * env(t, -.5, 0, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .30 * env(t, 16.86, 17.3, 19.1, 19.42) + .68 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19fix8 tepi bawah Kal6/Kal12 tajam dunia, bukan oval
       P.expo += 1.30 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .20 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19fix8 Kal12 delta bright + tepi bawah margin
       P.contrast += .26 * env(t, 39.54, 39.9, 42.0, 42.32); P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
@@ -1545,7 +1545,7 @@ export async function build(ctx) {
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
       fgTwist.visible = false; // loop19 jala/ikan oval OFF total Kal10-12: bawah dek dunia, bukan template
-      fgDeck.visible = t >= 27.40 && t < 37.22; // loop19 balok+tiang dermaga sudut bawah, tengah napas
+      fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = t >= 34.34 ? .14 : 0; // loop20 papan dermaga naik ke tepi bawah Kal12, dunia bukan oval
       fgBoat.visible = false; // loop18 slab jala oval OFF frame0+payoff: bawah diisi cadik/aka/air dunia
       if (fgBoat.visible) { fgBoat.position.set(-.1, -.30, 2.55); fgBoat.rotation.x = -.16; animHaul12(fgBoat, ts, 2.1); }
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
