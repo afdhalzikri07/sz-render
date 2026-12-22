@@ -562,7 +562,7 @@ export async function build(ctx) {
   // jendela locked-off loop21 (dd 7,8%/1,5dtk > ambang 5%), drift sinus
   // global mati di jendela itu (sumber locked di titik ekstrem sinus),
   // taper masuk/keluar 0,95 dtk, nol di tengah jendela (jangkar pairs).
-  const RIG22 = [[9.6, 11.4, -.052], [12.6, 14.65, -.052], [34.35, 36.15, .052], [42.35, 44.4, .052]];
+  const RIG22 = [[9.6, 11.4, .052], [12.6, 14.65, -.052], [34.35, 36.15, .052], [42.35, 44.4, .052]]; // loop22fix slope jendela1 + (dolly-out) ayah x11,03 tidak keluar frame
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     let driftK = 1, logR = 0;
     for (const [ra, rb, slope] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);
@@ -884,12 +884,13 @@ export async function build(ctx) {
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
-      let handR = mixH(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R,
+      const stripDir22 = h => { if (!h || typeof h !== 'object') return h; const { dirB, palmB, ...r } = h; if (r.mix) r.mix = r.mix.map(stripDir22); return r; }; // loop22fix dirB/palmB give/take menggeser palm dari titik grip
+      let handR = mixH(stripDir22(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R),
         gripH(dp(.05, .95, .48), 'open'), ss(seg(t, 54.96, 55.30))); // loop22 A.give: kontak grip >=3 sel, lepas pass 54,59
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
-      Sc.hands = { R: mixH(mixH(gripH(railC), A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .59 }).hands.R, ss(seg(t, 53.34, 53.60))),
+      Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .59 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.75, 55.04))), // loop22 A.take: tangan terbuka capai cup, tutup pass 54,52, kontak >=3 sel
         L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 55.04, 55.38))) }; // loop16 dua tangan penerima utuh di cup
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1002,8 +1003,8 @@ export async function build(ctx) {
     // 2 frame rebound settle; blend masuk/keluar dari pose authored.
     if (t >= 20.15 && t < 22.28) { const st = A.strike(t,
         { a: 20.15, top: 20.62, act: 20.95, hit: 21.15, reb: 21.45, set: 21.95 },
-        { pos: V(fPos.x, -2.58, fPos.z), yaw: fYaw, C: V(.87, -1.53, 3.03), thHit: 100, head: .95, half: .05, lo: .12, side: 'R', bounce: .15 });
-      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.95, 22.28)));
+        { pos: V(-.55, -2.58, 2.80), yaw: .05, C: V(.87, -1.53, 3.03), thHit: 96, head: 1.18, half: .05, lo: .12, side: 'R', bounce: .15 }); // loop22fix yaw/head strike = sumbu tombak authored, grip hit = grip authored terjangkau
+      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.18, 21.46))); // loop22fix blend keluar sesudah impact ke recoil authored (settle strike tak terjangkau perenang)
       spearGrip.lerp(st.grips[0], kIn); guidePt.lerp(st.grips[1], kIn); spearDir.lerp(st.dir, kIn).normalize();
       Sf.hands = { R: mixH(Sf.hands.R, st.S.hands.L, kIn), L: mixH(Sf.hands.L, st.S.hands.R, kIn) };
       Sf.lean += (st.S.lean - .30) * kIn * .55; Sf.sq = 1 + ((st.S.sq || 1) - 1) * kIn;
@@ -1198,7 +1199,7 @@ export async function build(ctx) {
       S = { ...S, hands: { L: { mix: [{ a: [.08, .2, -.98] }, { chest: [.3, .22, -.32], kind: 'grip' }, liftK] },
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
-        S = { ...S, lean: (S.lean || 0) + p11w * .06, bob: (S.bob || 0) - p11w * .025,
+        S = { ...S, lean: (S.lean || 0) + p11w * .02, bob: (S.bob || 0) + p11w * .008, // loop22fix belly tidak menjauh dari gelTip
           head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .12 } }; } // loop22 warga reaksi tap probe 5 fase
       if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .065 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
@@ -1209,7 +1210,7 @@ export async function build(ctx) {
       warga.draw(S, t, t < 34.34 ? [.15, 2.1, -3.05] : t < 37.22 ? [-.85, 2.2, -3.3] : [.4, 2.4, 2]);
       wargaBellyHand = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .24).addScaledVector(warga.p.J.Lc, -.10).addScaledVector(warga.p.J.Tup, -.09) : V(0, -9, 0);
       bellyPt = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .255).addScaledVector(warga.p.J.Lc, .045 + Math.sin((t - 32.76) * 2.6) * .10 * ss(seg(t, 32.76, 33.1))).addScaledVector(warga.p.J.Tup, -.04) : V(-.75, 2.15, -3.25);
-      if (t >= 30.66 && t < 34.34) bellyPt.x += (phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04)) * .055; } // loop22 belly ikut tap probe, kontak gelTip jaga
+      if (t >= 30.66 && t < 34.34) { const p11b = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); bellyPt.x += p11b * .04; bellyPt.y += p11b * .004; } } // loop22fix belly ikut tap probe persis, kontak gelTip jaga
     // ── TETANGGA DARAT ──
     { let S;
       if (t >= 34.34 && t < 37.22) { S = R6.stand(tetangga.p.G, V(-.55, DECKS, -3.55), 1.42, t, { seed: 15 });
@@ -1259,9 +1260,9 @@ export async function build(ctx) {
         // konstanta dituning dari staging warga (-.75,DECKS,-3.55) yaw 1.32
         const sweep = Math.sin((t - 32.76) * 2.6) * ss(seg(t, 32.76, 33.1));
         const p11 = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); // loop22 tap probe tiap 0,52 dtk ev>=1,58
-        const gripPath = V(-.503 + .097 * sweep + p11 * .055, 2.206 + p11 * .02, -3.227 - .025 * sweep);
+        const gripPath = V(-.503 + .097 * sweep + p11 * .04, 2.206 + p11 * .012, -3.227 - .025 * sweep); // loop22fix tap 40mm dalam jangkauan palm
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
-        S = { ...S, lean: .34 + p11 * .09, bob: (S.bob || 0) + p11 * .02, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)) + p11 * .14, pitch: .10 + p11 * .06 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop22 verb pindai tap 5 fase, kontak probe >=3 sel
+        S = { ...S, lean: .34 - p11 * .04, bob: (S.bob || 0) + p11 * .01, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)) + p11 * .14, pitch: .10 + p11 * .06 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop22 verb pindai tap 5 fase, kontak probe >=3 sel
       else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-0.05, DECKS, -4.15), 1.25, t, { seed: 11 }); S = { ...S, lean: .18 + .22 * env(t, 35.68, 35.95, 36.8, 37.22), hands: { R: { mix: [{ a: [.1, .2, -.95], kind: 'open' }, { aim: [.30, 1.86, -2.60], kind: 'point' }, env(t, 35.68, 35.92, 36.9, 37.22)] }, L: { a: [.1, .2, -.95], kind: 'open' } } }; // loop19 hold twist: peneliti tunjuk chip BAJO, badan condong
         S = A.over(S, A.point([.55, 2.18, -3.4], { side: 'R', k: env(t, 35.55, 35.72, 36.95, 37.22) }));
         if (t > 36.58) S = A.over(S, A.nod(seg(t, 36.58, 37.15), { n: 2, amp: .12 }));
