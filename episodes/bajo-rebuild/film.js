@@ -734,10 +734,10 @@ export async function build(ctx) {
       Sf = seat(ayah, [.18, .12, -.06], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
       Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
-      lookF = V(.73, 1.04, 4.00); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
+      lookF = V(.74, 1.04, 4.30); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
-      const hold = dp(.32, .96 + Math.sin(t * 2.1) * .012, .41); // loop19fix5 kacamata dipegang ayah, lalu dibawa ke anak
+      const hold = dp(.34, .97 + Math.sin(t * 2.1) * .012, .41); // loop19fix5 kacamata dipegang ayah, lalu dibawa ke anak
       const u = ss(seg(t, 6.38, 6.72)); // loop13 cup mendarat di mata anak lebih awal, tidak menumpang dua wajah
       gogPos = hold.clone().lerp(poseC.pos, u);
       gogQuat = holdQuat.clone().slerp(poseC.quat, u);
