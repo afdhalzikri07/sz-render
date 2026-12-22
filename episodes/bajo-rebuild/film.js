@@ -880,7 +880,7 @@ export async function build(ctx) {
       const u = ss(seg(t, 54.32, 55.04));
       const handPt = A.handoff(dp(-.15, .12, 0), dp(.55, .12, .06), { k: .55, h: 1.02 }); // loop22 titik temu handoff engine
       gogPos = dp(.04, 1.27 + Math.sin(t * 2.0) * .016, .55).lerp(dp(.20, 1.23, .55), ss(seg(t, 53.34, 54.32)))
-        .lerp(handPt, ss(seg(t, 54.32, 54.68))).lerp(chestPt, ss(seg(t, 54.68, 54.96))); gogPos.y += Math.sin(u * Math.PI) * .16; // loop22fix handoff lewat titik temu, dada tercapai 54,96 dalam jangkauan cup anak
+        .lerp(handPt, ss(seg(t, 54.32, 54.68))).lerp(chestPt, ss(seg(t, 54.66, 54.88))); gogPos.y += Math.sin(u * Math.PI) * .16; // loop22fix handoff lewat titik temu, dada tercapai 54,88 dalam jangkauan cup anak
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -891,7 +891,7 @@ export async function build(ctx) {
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
-          { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.70, 54.92))), // loop22fix blend cup tuntas 54,92 // loop22 A.take: tangan terbuka capai cup, tutup pass 54,74, palm di cup sejak 54,52, kontak >=3 sel
+          { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.68, 54.86))), // loop22fix blend cup tuntas 54,86 // loop22 A.take: tangan terbuka capai cup, tutup pass 54,74, palm di cup sejak 54,52, kontak >=3 sel
         L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 55.04, 55.38))) }; // loop16 dua tangan penerima utuh di cup
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 54.70) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
@@ -1004,7 +1004,7 @@ export async function build(ctx) {
     if (t >= 20.15 && t < 22.28) { const st = A.strike(t,
         { a: 20.15, top: 20.62, act: 20.95, hit: 21.15, reb: 21.45, set: 21.95 },
         { pos: V(-.55, -2.58, 2.80), yaw: .05, C: V(.87, -1.53, 3.03), thHit: 96, head: 1.18, half: .05, lo: .12, side: 'R', bounce: .15 }); // loop22fix yaw/head strike = sumbu tombak authored, grip hit = grip authored terjangkau
-      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.17, 21.24))); // loop22fix blend keluar 2 frame sesudah impact ke recoil authored (sampel 21,25 murni authored, settle strike tak terjangkau perenang)
+      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.17, 21.21))); // loop22fix blend keluar 2 frame sesudah impact ke recoil authored (sampel 21,20 nyaris authored, settle strike tak terjangkau perenang)
       spearGrip.lerp(st.grips[0], kIn); guidePt.lerp(st.grips[1], kIn); spearDir.lerp(st.dir, kIn).normalize();
       Sf.hands = { R: mixH(Sf.hands.R, st.S.hands.L, kIn), L: mixH(Sf.hands.L, st.S.hands.R, kIn) };
       Sf.lean += (st.S.lean - .30) * kIn * .55; Sf.sq = 1 + ((st.S.sq || 1) - 1) * kIn;
