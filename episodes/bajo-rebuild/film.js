@@ -997,11 +997,6 @@ export async function build(ctx) {
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
     Sf.hands = { R: barH(spearGrip, spearDir), L: handFL };
-    // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
-    // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
-    if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51);
-      Sf.bob = (Sf.bob || 0) + p4 * .045; Sf.lean += p4 * .10; Sf.twist = (Sf.twist || 0) + p4 * .08;
-      Sc.bob = (Sc.bob || 0) - p4 * .035; Sc.lean += p4 * .07; Sc.twist = (Sc.twist || 0) - p4 * .06; }
     // loop22 A.strike verb inti kal7: jalur tombak dulu, tangan grip shaft,
     // antisipasi 20,15 windup 20,62 aksi kubik 20,95-21,15 impact hold
     // 2 frame rebound settle; blend masuk/keluar dari pose authored.
@@ -1022,6 +1017,11 @@ export async function build(ctx) {
       A.hold({ side: 'R', at: [.24, .24, -.05] }).hands.R, env(t, 12.00, 12.15, 13.10, 13.45)); // loop22 A.hold cek anak ditahan
     if (t >= 16.86 && t < 19.42) handCR = mixH(gripH(stroke(cPos, 2.2, .30), 'open'), { head: [.3, .9, .3], kind: 'open' }, ss(seg(t, 18.55, 18.85)));
     Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.66, 18.90))), R: handCR }; // loop14fix2
+    // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
+    // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
+    if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51);
+      Sf.bob = (Sf.bob || 0) + p4 * .045; Sf.lean += p4 * .10; Sf.twist = (Sf.twist || 0) + p4 * .08;
+      Sc.bob = (Sc.bob || 0) - p4 * .035; Sc.lean += p4 * .07; Sc.twist = (Sc.twist || 0) - p4 * .06; }
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
