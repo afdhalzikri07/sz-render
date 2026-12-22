@@ -527,9 +527,9 @@ export async function build(ctx) {
                 [32.30, -.14, 2.08, 1.08, .10, 1.94, -3.82, 54], // loop18 Kal11 dek bawah keluar, scanner hero
                 [33.46, -.06, 2.12, 1.18, .14, 1.94, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
-    [34.34, segCam([[34.34, -.41, 2.10, .28, -.02, 2.04, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
-                [35.68, -.50, 2.06, .20, .0, 2.02, -3.57, 53], // loop20 push Kal12 anti locked-off
-                [37.22, -.58, 2.04, .10, .04, 2.00, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
+    [34.34, segCam([[34.34, -.41, 2.10, .28, -.02, 1.94, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
+                [35.68, -.50, 2.06, .20, .0, 1.92, -3.57, 53], // loop20 push Kal12 anti locked-off
+                [37.22, -.58, 2.04, .10, .04, 1.90, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
     [37.22, segCam([[37.22, -6.05, 2.66, -2.15, -8.60, 1.42, -4.55, 50],
                 [38.40, -5.82, 2.66, -2.02, -8.60, 1.40, -4.55, 50], // loop20 arc Kal13
                 [39.54, -5.58, 2.62, -1.84, -8.60, 1.44, -4.55, 50]])], // loop20 // loop11 Kal13 dekat: chip+limpa skala terbaca
@@ -1545,7 +1545,7 @@ export async function build(ctx) {
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
       fgTwist.visible = false; // loop19 jala/ikan oval OFF total Kal10-12: bawah dek dunia, bukan template
-      fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = t >= 34.34 ? .14 : 0; // loop20 papan dermaga naik ke tepi bawah Kal12, dunia bukan oval
+      fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = t >= 34.34 ? -.06 : 0; // loop20 papan dermaga naik ke tepi bawah Kal12, dunia bukan oval
       fgBoat.visible = false; // loop18 slab jala oval OFF frame0+payoff: bawah diisi cadik/aka/air dunia
       if (fgBoat.visible) { fgBoat.position.set(-.1, -.30, 2.55); fgBoat.rotation.x = -.16; animHaul12(fgBoat, ts, 2.1); }
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,

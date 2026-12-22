@@ -434,11 +434,11 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(1.72, .40, .04, M.matte('#274b52', .7)); put(strip, -1.52, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
-    for (const dx of [-2.30, -0.74]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
+    const strip = bx(1.72, .40, .04, M.matte('#274b52', .7)); put(strip, -1.20, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
+    for (const dx of [-1.98, -0.42]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(1.65, .38), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
-      put(wf, -1.52, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
+      put(wf, -1.20, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
     { const recess = bx(2.65, 1.30, .06, M.matte('#26343a', .95)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .06); H3.g.add(recess); // loop16 bukaan H3 lebar gelap terbaca
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
     const strip2 = bx(1.7, .09, .045, M.matte('#e8dcc0', .7)); put(strip2, -.1, H3.floor + 1.76, H3.d / 2 + .065); H3.g.add(strip2); // loop13 strip krem di bawah papan, tidak memotong teks
