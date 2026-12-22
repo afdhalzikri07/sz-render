@@ -491,7 +491,7 @@ export async function build(ctx) {
                 [30.66, .05, 2.52, 3.85, .42, 1.98, -3.80, 56]])], // loop11 Kal10 insert makro scanner frontal, turn menyebar
     [30.66, segCam([[30.66, -.02, 2.14, 2.80, .30, 1.98, -3.80, 54],
                 [32.30, -.14, 2.08, 1.08, .10, 1.94, -3.82, 54], // loop18 Kal11 dek bawah keluar, scanner hero
-                [33.46, -.06, 2.10, .82, .14, 1.94, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
+                [33.46, -.06, 2.12, 1.18, .14, 1.94, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
     [34.34, segCam([[34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53],
                 [35.68, -.14, 2.10, -.20, .0, 1.88, -3.57, 53],
