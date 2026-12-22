@@ -180,6 +180,11 @@ export async function build(ctx) {
       for (let i = 0; i < 9; i++) { const barn = new THREE.Mesh(new THREE.SphereGeometry(.032, 8, 6),
           new THREE.MeshStandardMaterial({ color: i % 2 ? '#d8cbb2' : '#9a8a72', roughness: .9 }));
         barn.position.set(sg * (2.48 + (i % 3) * .07), DECK - 1.30 + Math.floor(i / 3) * .22, -1.44); barn.scale.y = .6; fgDeck.add(barn); } }
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { // loop19fix7 papan dermaga dekat kamera bawah Kal11/12, celah gelap antar papan
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(.78, .09, .34), (i + r) % 2 ? beamM : beamM2);
+      plank.position.set(-2.05 + i * .82 + (r % 2) * .20, DECK - 1.02 - r * .17, -0.92 + r * .10);
+      plank.rotation.set(.06, (i % 3 - 1) * .05, (i % 2 ? 1 : -1) * .025);
+      plank.castShadow = true; plank.receiveShadow = true; fgDeck.add(plank); }
     fgDeck.visible = false; ctx.scene.add(fgDeck); }
 
   // ── loop12 foreground BERAKSI: jala haul (ikan menggelepar, gabus bob) ──
@@ -1531,7 +1536,7 @@ export async function build(ctx) {
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
       P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
       P.expo += 1.30 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19 Kal12 delta bright margin
-      P.contrast += .08 * env(t, 39.54, 39.9, 42.0, 42.32); // loop19fix6 Kal14 delta kontras margin nyata P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal14 kontras + Kal18 wajah terang
+      P.contrast += .26 * env(t, 39.54, 39.9, 42.0, 42.32); // loop19fix7 Kal14 kontras naik ke pasangan, delta margin nyata P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik

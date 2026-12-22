@@ -244,6 +244,14 @@ export function buildReef(ctx) {
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
   grass(38, '#3f5f4a', 1.05, .24, .42, // loop19fix6 siluet rumput laut foreground bawah Kal6, bukan pasir polos
     [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 6.35, 3.6, .7], [-1.5, 5.8, 1.9, .6], [1.6, 5.8, 1.9, .6]]);
+  for (const [x, z, ry] of [[-2.7, 5.95, .4], [-1.35, 6.25, 1.8], [.1, 6.05, 2.9], [1.45, 6.3, .9], [2.75, 5.95, 2.2]]) { // loop19fix7 karang mati tebal foreground bawah Kal6
+    const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
+    const dm2 = matte('#6a5138', .92);
+    for (let i = 0; i < 9; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.030, .055, .85, 7), dm2);
+      br.position.set((rnd() - .5) * .55, .34, (rnd() - .5) * .35);
+      br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
+    const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));
+    rock2.position.set(.18, .02, .10); rock2.scale.set(1.25, .55, .9); dead2.add(rock2); }
   for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
     const dm = matte('#e0d2a8', .94);
