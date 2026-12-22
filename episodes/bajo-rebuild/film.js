@@ -451,7 +451,7 @@ export async function build(ctx) {
                 [5.66, -3.4, 2.9, 11.4, .15, .55, 1.75, 54]])],
     [5.66, segCam([[5.66, -1.38, 1.62, 5.62, .30, .78, 1.80, 50], // loop18 Kal2 samping: dua kepala terpisah celah langit
                 [6.52, -1.44, 1.56, 5.50, .34, .82, 1.80, 50],
-                [8.22, -1.36, 1.56, 5.58, .36, .88, 1.78, 50],
+                [8.22, -1.42, 1.58, 5.54, .36, .88, 1.78, 50],
                 [8.50, -.18, 1.45, 5.52, .38, .52, 1.76, 51],
                 [8.72, .30, 1.32, 5.25, .46, .12, 1.74, 52]])], // loop16 transisi landai turn turun
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
