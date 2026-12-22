@@ -436,7 +436,7 @@ export function buildVillage(ctx) {
     const strip = bx(2.30, .44, .04, M.matte('#274b52', .7)); put(strip, -0.10, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop18 WARUNG maju lepas canopy utuh
     for (const dx of [-1.38, 1.18]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
-      const wf = mesh(new THREE.PlaneGeometry(2.22, .42), new THREE.MeshStandardMaterial({ map: wt, roughness: .75 }), false); // loop18
+      const wf = mesh(new THREE.PlaneGeometry(2.22, .42), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
       put(wf, -0.10, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
     { const recess = bx(2.65, 1.30, .06, M.matte('#26343a', .95)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .06); H3.g.add(recess); // loop16 bukaan H3 lebar gelap terbaca
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
