@@ -49,29 +49,29 @@ export async function build(ctx) {
   const seaDay = L.STATES.sea_day;
   L.STATES.bajo_village = { ...seaDay, I: 8.4, env: .46, sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
     post: { ...seaDay.post, sat: .98, contrast: .60, expo: 1.0, vig: .14, bloom: .18, rays: .10,
-      fogMax: .36, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .48, sharp: .30 } }; // loop19 kampung haze: latar mundur, hero dominan
+      fogMax: .44, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .38, sharp: .18 } }; // loop19 kampung haze: latar mundur, hero dominan
   // state cahaya perahu (cahaya.md): pagi pastel + sore emas, bukan sea_day/dawn mentah
   L.STATES.bajo_boat_am = { ...seaDay, I: 8.6, env: .42, sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
     post: { ...seaDay.post, sat: .97, contrast: .64, expo: 1.01, vig: .16, bloom: .18, rays: .14,
-      fogMax: .32, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .52, sharp: .32 } }; // loop19 perahu pagi ruang napas
+      fogMax: .40, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .42, sharp: .20 } }; // loop19 perahu pagi ruang napas
   L.STATES.bajo_boat_pm = { ...seaDay, sun: new THREE.Vector3(.90, .20, -.30).normalize(),
     col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.00045, '#ffd2a0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
     post: { ...seaDay.post, sat: 1.22, contrast: .65, expo: 1.32, vig: .20, bloom: .22, rays: .18,
-      fogMax: .34, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .52, sharp: .32 } }; // loop19 sore lembut, wajah tidak gelap
+      fogMax: .42, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .42, sharp: .20 } }; // loop19 sore lembut, wajah tidak gelap
   const boatAm = L.STATES.bajo_boat_am;
   L.STATES.bajo_air = { ...boatAm, I: 8.4, env: .40,
     post: { ...boatAm.post, sat: 1.06, contrast: .65, expo: .88, vig: .18, bloom: .16, rays: .08,
-      fogMax: .26, split: .45, shTint: [.90, .99, 1.06], hiTint: [1.04, 1.0, .94],
-      aoRad: .5, aoStr: .50, sharp: .30, uwDen: .006, uwY: 0, uwCol: [.04, .26, .30], caust: .5 } }; // loop19 air permukaan sat jaga
+      fogMax: .34, split: .45, shTint: [.90, .99, 1.06], hiTint: [1.04, 1.0, .94],
+      aoRad: .5, aoStr: .42, sharp: .18, uwDen: .006, uwY: 0, uwCol: [.04, .26, .30], caust: .5 } }; // loop19 air permukaan sat jaga
   const seaUnder = L.STATES.sea_under || seaDay;
   L.STATES.bajo_under = { ...seaUnder, I: 4.6, env: .66, col: [.76, .94, 1.0],
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
     post: { ...(seaUnder.post || seaDay.post), sat: 1.00, contrast: .68, expo: .92, vig: .20,
-      bloom: .20, rays: .10, fogMax: .36, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
-      aoRad: .5, aoStr: .45, sharp: .28, uwDen: .008, uwY: 0, uwCol: [.10, .30, .32], caust: .9 } }; // loop19 bawah air: sat/kontras margin, latar haze
+      bloom: .20, rays: .10, fogMax: .44, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
+      aoRad: .5, aoStr: .36, sharp: .16, uwDen: .008, uwY: 0, uwCol: [.10, .30, .32], caust: .9 } }; // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
@@ -123,9 +123,9 @@ export async function build(ctx) {
     post.position.set(-5.94, DECK + .46, -3.68); post.castShadow = true; ctx.scene.add(post); // loop19 tiang tepi belakang papan
     const post2 = post.clone(); post2.position.set(-4.42, DECK + .46, -3.42); ctx.scene.add(post2); // loop19
     const board = new THREE.Mesh(new THREE.BoxGeometry(1.55, .48, .05), new THREE.MeshStandardMaterial({ color: '#274b52', roughness: .8 }));
-    board.position.set(-5.18, DECK + .92, -3.55); board.rotation.y = .22; board.scale.set(.98, .98, 1); board.castShadow = true; ctx.scene.add(board); // loop19 papan utuh dalam frame Kal9
+    board.position.set(-5.42, DECK + .92, -3.55); board.rotation.y = .22; board.scale.set(.90, .90, 1); board.castShadow = true; ctx.scene.add(board); // loop19 papan utuh dalam frame Kal9
     const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .44), new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }));
-    face.position.set(-5.18 - Math.sin(.22) * .04, DECK + .92, -3.55 + Math.cos(.22) * .04); face.rotation.y = .22; face.scale.set(.98, .98, 1); ctx.scene.add(face); } // loop19
+    face.position.set(-5.42 - Math.sin(.22) * .04, DECK + .92, -3.55 + Math.cos(.22) * .04); face.rotation.y = .22; face.scale.set(.90, .90, 1); ctx.scene.add(face); } // loop19
 
   // ── meja pindai: peti + scanner + tas alat ──
   const meja = peti(ctx, .56); meja.position.set(.72, DECK + .04, -3.86); meja.rotation.y = .12; ctx.scene.add(meja);
@@ -157,9 +157,11 @@ export async function build(ctx) {
   { const beamM = new THREE.MeshStandardMaterial({ color: '#6a5138', roughness: .92 });
     const beamM2 = new THREE.MeshStandardMaterial({ color: '#7d6244', roughness: .92 });
     for (const sg of [-1, 1]) {
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(2.3, .20, .34), sg < 0 ? beamM : beamM2);
-      beam.position.set(sg * 1.95, DECK - .78, -1.30); beam.rotation.set(0, sg * -.28, sg * .05);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(2.6, .26, .40), sg < 0 ? beamM : beamM2);
+      beam.position.set(sg * 1.85, DECK - .92, -1.22); beam.rotation.set(0, sg * -.28, sg * .05);
       beam.castShadow = true; beam.receiveShadow = true; fgDeck.add(beam);
+      const beam2 = new THREE.Mesh(new THREE.BoxGeometry(2.2, .16, .30), beamM2);
+      beam2.position.set(sg * 1.70, DECK - 1.22, -1.05); beam2.rotation.set(0, sg * .22, sg * -.04); fgDeck.add(beam2);
       const post = new THREE.Mesh(new THREE.CylinderGeometry(.085, .10, 1.55, 10), beamM);
       post.position.set(sg * 2.55, DECK - 1.05, -1.55); post.castShadow = true; fgDeck.add(post);
       const post2 = new THREE.Mesh(new THREE.CylinderGeometry(.07, .085, 1.30, 10), beamM2);
@@ -464,8 +466,8 @@ export async function build(ctx) {
     [3.90, segCam([[3.90, -4.6, 3.9, 12.8, .2, .75, 1.55, 54],
                 [5.06, -3.9, 3.4, 12.2, .2, .70, 1.60, 54],
                 [5.66, -3.4, 2.9, 11.4, .15, .55, 1.75, 54]])],
-    [5.66, segCam([[5.66, -1.78, 1.60, 5.30, .16, .80, 1.80, 50], // loop19 Kal2 samping penuh: kepala ayah lepas anak celah langit
-                [6.52, -1.84, 1.54, 5.20, .20, .84, 1.80, 50],
+    [5.66, segCam([[5.66, -1.62, 1.60, 5.38, .26, .80, 1.80, 50], // loop19 Kal2 samping penuh: kepala ayah lepas anak celah langit
+                [6.52, -1.68, 1.54, 5.28, .30, .84, 1.80, 50],
                 [7.40, -.92, 1.58, 5.54, .35, .86, 1.79, 50],
                 [8.22, -.48, 1.54, 5.54, .37, .74, 1.77, 51],
                 [8.50, -.18, 1.45, 5.52, .38, .52, 1.76, 51],
@@ -518,9 +520,9 @@ export async function build(ctx) {
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
-    [42.32, segCam([[42.32, -.52, 1.98, -.48, -.72, 1.84, -3.52, 50], // loop19 makro Kal15: limpa+tangan warga dominan, dek menyusut
-                [43.74, -.60, 1.96, -.34, -.72, 1.84, -3.52, 49],
-                [45.06, -.64, 1.98, -.42, -.74, 1.84, -3.52, 49]])],
+    [42.32, segCam([[42.32, -.46, 2.00, -.30, -.72, 1.86, -3.52, 50], // loop19 makro Kal15: limpa+tangan warga dominan, dek menyusut
+                [43.74, -.54, 1.98, -.16, -.72, 1.86, -3.52, 49],
+                [45.06, -.58, 2.00, -.24, -.74, 1.86, -3.52, 49]])],
     [45.06, segCam([[45.06, 3.02, 1.52, 2.42, .84, .62, -.77, 50],
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
@@ -531,8 +533,8 @@ export async function build(ctx) {
                 [49.88, -1.16, 1.46, 5.64, .04, .89, 1.82, 52],
                 [50.40, -.98, 1.26, 5.68, .14, .76, 1.80, 52],
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
-    [51.06, segCam([[51.06, -.70, 1.40, 5.08, .20, .84, 1.78, 52], // loop19 hero ayah+grin+kacamata dominan dekat
-                [52.14, -.88, 1.34, 5.04, .12, .78, 1.82, 50],
+    [51.06, segCam([[51.06, -.72, 1.40, 5.30, .20, .82, 1.78, 52], // loop19 hero ayah+grin+kacamata dominan dekat
+                [52.14, -.90, 1.34, 5.26, .12, .74, 1.82, 50],
                 [53.34, -.50, 1.44, 5.05, .20, .84, 1.80, 52]])], // loop8 dekat: berat+tangan+ikan Kal17/18 terbaca, lower-third sore isi
     [53.34, segCam([[53.34, -.50, 1.44, 5.05, .20, .84, 1.80, 52],
                 [54.56, -.45, 1.45, 5.15, .22, 1.06, 1.79, 51], // loop10 sambungan payoff mulus: turn turun
@@ -541,9 +543,9 @@ export async function build(ctx) {
                 [58.31, -.60, 1.53, 5.46, .22, 1.05, 1.78, 50]])],
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
-    C[0] += Math.sin(t * .47) * .085 + Math.sin(t * .23 + .6) * .11; C[1] += Math.sin(t * .53 + 1.3) * .065; C[3] += Math.sin(t * .39 + .7) * .090; C[4] += Math.sin(t * .53 + 2.1) * .070; // loop19 arc+drift anti locked-off, turunan kecepatan sama turn<60
-    const push = 1 - .10 * Math.sin(t * 1.35 + 1.0); // loop19 push napas amplitudo naik frekuensi turun
-    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .17; // loop19 arc lateral staging
+    C[0] += Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .085; C[1] += Math.sin(t * .53 + 1.3) * .055; C[3] += Math.sin(t * .39 + .7) * .080; C[4] += Math.sin(t * .53 + 2.1) * .062; // loop19 arc+drift anti locked-off, turunan kecepatan sama turn<60
+    const push = 1 - .085 * Math.sin(t * 1.35 + 4.76); // fase: push-out di beat kepala besar, push-in antar beat // loop19 push napas amplitudo naik frekuensi turun
+    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .145; // loop19 arc lateral staging
     C[1] = C[4] + (C[1] - C[4]) * push + Math.sin(t * .67 + 2.0) * .035; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .59) * .06; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -717,9 +719,9 @@ export async function build(ctx) {
       feetContacts(ayah, Sf, 'ayah', .1, 5.56); feetContacts(anak, Sc, 'anak', .1, 5.56);
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
-      Sf = seat(ayah, [-.02, .12, -.20], 1.08, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19 ayah kiri-belakang, kepala pisah
+      Sf = seat(ayah, [.06, .12, -.14], 1.18, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19 ayah kiri-belakang, kepala pisah
       Sf.bob = (Sf.bob || 0) - pullEnv * .015 + Math.max(0, Math.sin((t - 8.12) * 9)) * env(t, 8.12, 8.2, 8.45, 8.72) * .02;
-      Sc = seat(anak, [.62, .12, .18], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
+      Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
       lookF = V(.62, 1.02, 1.95); lookC = t < 8.22 ? V(-.10, 1.08, 1.90) : V(-.7, 1.2, 5.2); // loop19 kontak mata ayah-anak, bukan kamera
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -911,7 +913,7 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
-      [18.60, V(.58, -.72, 2.66)], [18.85, V(.62, -.74, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // loop19 Kal6 anak condong di frame, kepala tidak keluar, anti-tabung
+      [18.60, V(.62, -.58, 2.66)], [18.85, V(.66, -.60, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // loop19 Kal6 anak condong di frame, kepala tidak keluar, anti-tabung
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.60], [19.42, .72], [22.28, .62]], t); // loop17 yaw miring tembus permukaan anti-tabung
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
@@ -1503,21 +1505,21 @@ export async function build(ctx) {
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
-      P.sat += .24 * env(t, 30.66, 31.1, 34.0, 34.34) + .50 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
-        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .02 * env(t, 14.38, 14.8, 16.5, 16.86) // loop19 Kal5 sat 0,283 -> margin
+      P.sat += .32 * env(t, 30.66, 31.1, 34.0, 34.34) + .44 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
+        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .02 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 42.32, 42.7, 44.7, 45.06) // loop19 Kal5/Kal15 sat margin
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
-         + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .14 * env(t, 11.7, 12.1, 14.0, 14.38) // loop19 Kal4 sat lantai 0,280 -> margin
+         + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .10 * env(t, 5.66, 6.0, 8.4, 8.72) // loop19 Kal4/Kal2 sat margin dua arah
         - .04 * env(t, 16.86, 17.3, 19.1, 19.42) + .06 * env(t, 19.42, 19.9, 21.9, 22.28) // loop19 Kal6 sat jaga
         - .06 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal18 sat turun, grin terbaca
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
-      P.expo -= .22 * env(t, 8.72, 9.2, 11.4, 11.7) + .32 * env(t, 16.86, 17.3, 19.1, 19.42) + .05 * env(t, 30.66, 31.1, 34.0, 34.34); // loop19 Kal3/Kal6 delta bright margin, Kal11 lembut
+      P.expo -= .22 * env(t, 8.72, 9.2, 11.4, 11.7) + .32 * env(t, 16.86, 17.3, 19.1, 19.42) + .12 * env(t, 30.66, 31.1, 34.0, 34.34); // loop19 Kal3/Kal6 delta bright margin, Kal11 lembut
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
-      P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .88 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras 0,083 -> margin nyata
-        + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .10 * env(t, 42.32, 42.7, 44.7, 45.06); // loop19 Kal9/Kal15 kontras margin
+      P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
+        + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
       P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
-      P.expo += 1.20 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19 Kal12 delta bright margin
-      P.contrast += .14 * env(t, 39.54, 39.9, 42.0, 42.32); P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal14 kontras + Kal18 wajah terang
+      P.expo += 1.30 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19 Kal12 delta bright margin
+      P.contrast += .20 * env(t, 39.54, 39.9, 42.0, 42.32); P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik
