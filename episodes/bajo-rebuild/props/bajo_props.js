@@ -35,7 +35,7 @@ export function kacamata(ctx, { red = true } = {}) {
       d.position.set(Math.sin(a) * R * .92, -Math.cos(a) * R * .95, .04); d.scale.y = 1.35; c.add(d); }                    // tetes air bibir bawah
     c.position.x = sg * .115; if (sg > 0) { const notch = mesh(G.rbox(.012, .01, .02, .003), woodDark); notch.position.set(.02, R * .98, .01); c.add(notch); }
     return c; };
-  const cupL = cup(-1, .114), cupR = cup(1, .111); g.add(cupL, cupR); // loop17 cup hero besar 2-3x terbaca audit buta
+  const cupL = cup(-1, .114), cupR = cup(1, .111); cupL.scale.setScalar(1.20); cupR.scale.setScalar(1.20); g.add(cupL, cupR); // loop20 cup hero terbaca frame0, anchor flange tetap // loop17 cup hero besar 2-3x terbaca audit buta
   // jembatan: 2 lilit senar gelap sag tipis + benang merah 3 putaran sisi kiri
   for (const dy of [-.008, .008]) { const pts = [[-.034, dy, .018], [0, dy - .006, .03], [.034, dy, .018]];
     g.add(mesh(G.tube(pts, .0032, 6), M.matte('#2e2a26', .7))); }

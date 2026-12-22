@@ -379,7 +379,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   const fgAir = new THREE.Group(); g.add(fgAir);
   const crests = [], streakMats = [], corks = [], fgMats = [], splash = new THREE.Group();
   { let sd = 4211; const rnd = () => (sd = (sd * 1103515245 + 12345) % 2147483648) / 2147483648;
-    const crestM = new THREE.MeshBasicMaterial({ map: laceTex, color: '#eefaf4', transparent: true, opacity: .55, depthWrite: false });
+    const crestM = new THREE.MeshBasicMaterial({ map: laceTex, color: '#eefaf4', transparent: true, opacity: .72, depthWrite: false }); // loop20 busa bawah frame0 terbaca
     const crestM2 = new THREE.MeshBasicMaterial({ map: laceTex, color: '#cfe8de', transparent: true, opacity: .42, depthWrite: false });
     fgMats.push({ m: crestM, o: .55, pagi: [.93, .98, .96], sore: [1, .95, .85] }, { m: crestM2, o: .42, pagi: [.81, .91, .87], sore: [.95, .88, .72] });
     for (let row = 0; row < 7; row++) { const z = 1.15 + row * .42, n = 7 + row;
@@ -404,7 +404,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     const patchM = new THREE.MeshBasicMaterial({ color: '#0e3540', transparent: true, opacity: .70, depthWrite: false });
     const patchM2 = new THREE.MeshBasicMaterial({ color: '#17503e', transparent: true, opacity: .62, depthWrite: false });
     fgMats.push({ m: patchM, o: .70, soreO: .92 }, { m: patchM2, o: .62, soreO: .88 });
-    for (let i = 0; i < 16; i++) { const p = mesh(new THREE.CircleGeometry(.34 + rnd() * .4, 18), i % 2 ? patchM : patchM2, false);
+    for (let i = 0; i < 16; i++) { const p = mesh(new THREE.PlaneGeometry(.9 + rnd() * .8, .5 + rnd() * .4), i % 2 ? patchM : patchM2, false); // loop20 petak karang persegi bertekstur, bukan oval
       p.rotation.x = -Math.PI / 2; p.scale.set(1.5 + rnd(), .55 + rnd() * .5, 1);
       p.position.set(-2.9 + rnd() * 5.8, .018, 1.3 + rnd() * 2.1); p.renderOrder = 2; fgAir.add(p); }
     for (let i = 0; i < 14; i++) { const side = i % 2 ? 1 : -1;
@@ -451,7 +451,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       arc.rotation.set(-Math.PI / 2, 0, rnd() * 6.28);
       arc.position.set(-2.6 + i * .65 + (rnd() - .5) * .3, .032, 3.75 + (rnd() - .5) * .35); arc.renderOrder = 4; fgAir.add(arc);
       crests.push({ o: arc, ph: rnd() * 6.28, x: arc.position.x }); }
-    for (let i = 0; i < 8; i++) { const p = mesh(new THREE.CircleGeometry(.42 + rnd() * .35, 18), i % 2 ? patchM : patchM2, false);
+    for (let i = 0; i < 8; i++) { const p = mesh(new THREE.PlaneGeometry(1.0 + rnd() * .7, .55 + rnd() * .35), i % 2 ? patchM : patchM2, false); // loop20 bukan oval
       p.rotation.x = -Math.PI / 2; p.scale.set(1.6, .6, 1);
       p.position.set(-2.7 + i * .75 + (rnd() - .5) * .3, .02, 3.55 + (rnd() - .5) * .4); p.renderOrder = 2; fgAir.add(p); } }
   { // loop5: strip foreground terdekat (z 4,0-4,9) isi tepi bawah frame
