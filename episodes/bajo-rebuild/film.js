@@ -504,8 +504,8 @@ export async function build(ctx) {
                 [16.40, -1.70, -.50, 8.75, -.06, -1.44, 2.85, 52], // loop9 Kal5 dekat: subjek+ikan besar, kontras naik
                 [16.86, -1.45, -.82, 8.60, -.02, -1.20, 2.95, 52],
                 [17.90, .05, -.50, 6.90, .16, -.98, 2.90, 52], // loop9 rendah-dekat: berat naik + foreground karang Kal6
-                [18.60, -.45, -.58, 7.35, .10, -1.02, 2.90, 52], // loop17 anti-tabung: anak diagonal lepas tengah
-                [19.42, -.72, -.72, 7.35, .08, -1.12, 2.88, 52], // loop17
+                [18.60, -.45, -.58, 7.35, .10, -0.90, 2.90, 52], // loop19fix8 Kal6 look naik: bawah karang tengah, bukan pasir polos
+                [19.42, -.72, -.72, 7.35, .08, -1.00, 2.88, 52], // loop19fix8
                 [19.92, -1.45, -.92, 7.45, .06, -1.45, 2.92, 54],
                 [20.98, -1.42, -1.02, 7.35, .06, -1.20, 2.95, 54], // loop18fix ayah lepas tepi kiri
                 [22.28, -1.38, -1.08, 7.40, .06, -1.20, 2.95, 54]])], // loop9 Kal7 recoil terbaca, ayah dalam frame
@@ -527,9 +527,9 @@ export async function build(ctx) {
                 [32.30, -.14, 2.08, 1.08, .10, 1.94, -3.82, 54], // loop18 Kal11 dek bawah keluar, scanner hero
                 [33.46, -.06, 2.12, 1.18, .14, 1.94, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
                 [34.34, -.34, 2.14, .28, -.02, 1.90, -3.60, 53]])], // loop16 sambung twist
-    [34.34, segCam([[34.34, -.41, 2.14, .28, -.02, 1.90, -3.60, 53], // loop19fix3 tetangga lepas tepi kiri
-                [35.68, -.21, 2.10, -.20, .0, 1.88, -3.57, 53],
-                [37.22, -.01, 2.08, -.28, .04, 1.86, -3.57, 53]])], // loop9 sambungan mulus + slab bawah terpotong, chip utuh
+    [34.34, segCam([[34.34, -.41, 2.14, .28, -.02, 1.98, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
+                [35.68, -.21, 2.10, -.20, .0, 1.96, -3.57, 53],
+                [37.22, -.01, 2.08, -.28, .04, 1.94, -3.57, 53]])], // loop9 sambungan mulus + slab bawah terpotong, chip utuh
     [37.22, segCam([[37.22, -6.05, 2.66, -2.15, -8.60, 1.42, -4.55, 50],
                 [38.40, -6.15, 2.70, -2.30, -8.60, 1.40, -4.55, 50],
                 [39.54, -6.05, 2.68, -2.10, -8.60, 1.44, -4.55, 50]])], // loop11 Kal13 dekat: chip+limpa skala terbaca
@@ -1534,9 +1534,9 @@ export async function build(ctx) {
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
-      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .10 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop10 Kal5 kontras jaga, Kal1 mepet naik
-      P.expo += 1.30 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19 Kal12 delta bright margin
-      P.contrast += .26 * env(t, 39.54, 39.9, 42.0, 42.32); // loop19fix7 Kal14 kontras naik ke pasangan, delta margin nyata P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal14 kontras + Kal18 wajah terang
+      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .10 * env(t, 0, .3, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .30 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19fix8 tepi bawah Kal6/Kal12 tajam dunia, bukan oval
+      P.expo += 1.30 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .20 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19fix8 Kal12 delta bright + tepi bawah margin
+      P.contrast += .26 * env(t, 39.54, 39.9, 42.0, 42.32); P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik
