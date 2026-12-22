@@ -562,11 +562,11 @@ export async function build(ctx) {
   // jendela locked-off loop21 (dd 7,8%/1,5dtk > ambang 5%), drift sinus
   // global mati di jendela itu (sumber locked di titik ekstrem sinus),
   // taper masuk/keluar 0,95 dtk, nol di tengah jendela (jangkar pairs).
-  const RIG22 = [[9.6, 11.4, .052], [12.6, 14.65, -.052], [34.35, 36.15, .052], [42.35, 44.4, .052]]; // loop22fix slope jendela1 + (dolly-out) ayah x11,03 tidak keluar frame
+  const RIG22 = [[9.6, 11.4, .08, 10.5], [12.6, 14.65, -.052], [34.35, 36.15, .052], [42.35, 44.4, .052]]; // loop22fix jendela1 pivot: diam s/d 10,5 (kepala anak 9,37 tidak membesar) lalu dolly-out 8%/dtk (ayah x11,03 masuk, dd 6%/1,5dtk)
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     let driftK = 1, logR = 0;
-    for (const [ra, rb, slope] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);
-      logR += slope * (Math.max(ra, Math.min(rb, t)) - (ra + rb) / 2) * env(t, ra - 1.7, ra - .75, rb + .75, rb + 1.7); }
+    for (const [ra, rb, slope, pv] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);
+      logR += slope * (pv ? Math.max(0, Math.min(rb, t) - pv) : Math.max(ra, Math.min(rb, t)) - (ra + rb) / 2) * env(t, ra - 1.7, ra - .75, rb + .75, rb + 1.7); }
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.08, 8.16, 8.34, 8.48), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.34, 51.44, 51.64, 51.78))) * driftK; // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
     const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
@@ -890,8 +890,8 @@ export async function build(ctx) {
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
-      Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .59 }).hands.R), ss(seg(t, 53.34, 53.60))),
-          { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.75, 55.04))), // loop22 A.take: tangan terbuka capai cup, tutup pass 54,52, kontak >=3 sel
+      Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
+          { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.75, 55.04))), // loop22 A.take: tangan terbuka capai cup, tutup pass 54,74, palm di cup sejak 54,52, kontak >=3 sel
         L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 55.04, 55.38))) }; // loop16 dua tangan penerima utuh di cup
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 54.70) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
@@ -1004,7 +1004,7 @@ export async function build(ctx) {
     if (t >= 20.15 && t < 22.28) { const st = A.strike(t,
         { a: 20.15, top: 20.62, act: 20.95, hit: 21.15, reb: 21.45, set: 21.95 },
         { pos: V(-.55, -2.58, 2.80), yaw: .05, C: V(.87, -1.53, 3.03), thHit: 96, head: 1.18, half: .05, lo: .12, side: 'R', bounce: .15 }); // loop22fix yaw/head strike = sumbu tombak authored, grip hit = grip authored terjangkau
-      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.18, 21.46))); // loop22fix blend keluar sesudah impact ke recoil authored (settle strike tak terjangkau perenang)
+      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.17, 21.30))); // loop22fix blend keluar cepat sesudah impact ke recoil authored (sampel 21,30 murni authored, settle strike tak terjangkau perenang)
       spearGrip.lerp(st.grips[0], kIn); guidePt.lerp(st.grips[1], kIn); spearDir.lerp(st.dir, kIn).normalize();
       Sf.hands = { R: mixH(Sf.hands.R, st.S.hands.L, kIn), L: mixH(Sf.hands.L, st.S.hands.R, kIn) };
       Sf.lean += (st.S.lean - .30) * kIn * .55; Sf.sq = 1 + ((st.S.sq || 1) - 1) * kIn;
@@ -1199,7 +1199,7 @@ export async function build(ctx) {
       S = { ...S, hands: { L: { mix: [{ a: [.08, .2, -.98] }, { chest: [.3, .22, -.32], kind: 'grip' }, liftK] },
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
-        S = { ...S, lean: (S.lean || 0) + p11w * .02, bob: (S.bob || 0) + p11w * .008, // loop22fix belly tidak menjauh dari gelTip
+        S = { ...S, lean: (S.lean || 0) + p11w * .01, bob: (S.bob || 0) + p11w * .008, // loop22fix belly tidak menjauh dari gelTip
           head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .12 } }; } // loop22 warga reaksi tap probe 5 fase
       if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .065 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
@@ -1210,7 +1210,7 @@ export async function build(ctx) {
       warga.draw(S, t, t < 34.34 ? [.15, 2.1, -3.05] : t < 37.22 ? [-.85, 2.2, -3.3] : [.4, 2.4, 2]);
       wargaBellyHand = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .24).addScaledVector(warga.p.J.Lc, -.10).addScaledVector(warga.p.J.Tup, -.09) : V(0, -9, 0);
       bellyPt = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .255).addScaledVector(warga.p.J.Lc, .045 + Math.sin((t - 32.76) * 2.6) * .10 * ss(seg(t, 32.76, 33.1))).addScaledVector(warga.p.J.Tup, -.04) : V(-.75, 2.15, -3.25);
-      if (t >= 30.66 && t < 34.34) { const p11b = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); bellyPt.x += p11b * .04; bellyPt.y += p11b * .004; } } // loop22fix belly ikut tap probe persis, kontak gelTip jaga
+      if (t >= 30.66 && t < 34.34) { const p11b = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); bellyPt.x -= p11b * .05; bellyPt.y += p11b * .002; } } // loop22fix belly ikut tap probe persis, kontak gelTip jaga
     // ── TETANGGA DARAT ──
     { let S;
       if (t >= 34.34 && t < 37.22) { S = R6.stand(tetangga.p.G, V(-.55, DECKS, -3.55), 1.42, t, { seed: 15 });
@@ -1260,7 +1260,7 @@ export async function build(ctx) {
         // konstanta dituning dari staging warga (-.75,DECKS,-3.55) yaw 1.32
         const sweep = Math.sin((t - 32.76) * 2.6) * ss(seg(t, 32.76, 33.1));
         const p11 = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); // loop22 tap probe tiap 0,52 dtk ev>=1,58
-        const gripPath = V(-.503 + .097 * sweep + p11 * .04, 2.206 + p11 * .012, -3.227 - .025 * sweep); // loop22fix tap 40mm dalam jangkauan palm
+        const gripPath = V(-.503 + .097 * sweep - p11 * .05, 2.206 + p11 * .01, -3.227 - .025 * sweep); // loop22fix tap tekan -x 50mm (pulse +x flip siku IK, palm meleset 87mm terbukti lokal)
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
         S = { ...S, lean: .34 - p11 * .04, bob: (S.bob || 0) + p11 * .01, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)) + p11 * .14, pitch: .10 + p11 * .06 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop22 verb pindai tap 5 fase, kontak probe >=3 sel
       else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-0.05, DECKS, -4.15), 1.25, t, { seed: 11 }); S = { ...S, lean: .18 + .22 * env(t, 35.68, 35.95, 36.8, 37.22), hands: { R: { mix: [{ a: [.1, .2, -.95], kind: 'open' }, { aim: [.30, 1.86, -2.60], kind: 'point' }, env(t, 35.68, 35.92, 36.9, 37.22)] }, L: { a: [.1, .2, -.95], kind: 'open' } } }; // loop19 hold twist: peneliti tunjuk chip BAJO, badan condong
