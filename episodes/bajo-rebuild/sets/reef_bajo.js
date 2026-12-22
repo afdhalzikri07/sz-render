@@ -242,6 +242,8 @@ export function buildReef(ctx) {
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
   grass(30, '#4f7260', .9, .18, .32, // loop19fix3 rumput foreground bawah Kal6
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
+  grass(38, '#3f5f4a', 1.05, .24, .42, // loop19fix6 siluet rumput laut foreground bawah Kal6, bukan pasir polos
+    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 6.35, 3.6, .7], [-1.5, 5.8, 1.9, .6], [1.6, 5.8, 1.9, .6]]);
   for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
     const dm = matte('#e0d2a8', .94);
