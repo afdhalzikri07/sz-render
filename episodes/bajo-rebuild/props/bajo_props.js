@@ -90,7 +90,7 @@ export function scanner(ctx) {
     c.fillStyle='#a83a44'; c.fill(); c.lineWidth=3; c.strokeStyle='#c8d4d8'; c.stroke(); c.restore(); // limpa kacang di layar
     c.strokeStyle = 'rgba(159,216,200,.75)'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + 120, cy + 275); c.stroke(); // sweep line, tanpa teks
     c.fillStyle = 'rgba(200,220,230,.75)'; for (let i = 0; i < 6; i++) c.fillRect(w - 34, 60 + i * 52, 16, 3); });
-  const scr = mesh(new THREE.PlaneGeometry(.38, .28), new THREE.MeshStandardMaterial({ map: screenTex, emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: .55, roughness: .35 }), false);
+  const scr = mesh(new THREE.PlaneGeometry(.38, .28), new THREE.MeshStandardMaterial({ map: screenTex, emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: .34, roughness: .35 }), false);
   scr.position.set(-.02, .24, .068); g.add(scr);
   // bezel BINGKAI berlubang (4 batang), layar terlihat penuh recessed di belakangnya
   for (const [bw, bh, bx, by] of [[.44, .028, -.02, .24 + .155], [.44, .028, -.02, .24 - .155],
