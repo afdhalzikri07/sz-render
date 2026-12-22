@@ -226,7 +226,7 @@ export function buildReef(ctx) {
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
   { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#c8ae7e', .95), 85); // loop19 foreground reef bawah Kal6 tekstur cukup
     const o = new THREE.Object3D();
-    for (let i = 0; i < 55; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3;
+    for (let i = 0; i < 85; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3; // loop19fix3 fgRub penuh 85/85, bawah Kal6 bertekstur
       o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       o.scale.set(.7 + rnd() * 2.1, .45 + rnd() * .8, .7 + rnd() * 1.5); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); }
     fgRub.receiveShadow = true; g.add(fgRub); }
@@ -240,7 +240,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
-  grass(20, '#4f7260', .9, .18, .32, // loop19
+  grass(30, '#4f7260', .9, .18, .32, // loop19fix3 rumput foreground bawah Kal6
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
   for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
