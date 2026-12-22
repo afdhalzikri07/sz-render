@@ -559,10 +559,11 @@ export async function build(ctx) {
                 [58.31, -.60, 1.53, 5.46, .22, 1.05, 1.78, 50]])],
   ];
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
-    C[0] += Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078; C[1] += Math.sin(t * .53 + 1.3) * .055; C[3] += Math.sin(t * .39 + .7) * .080; C[4] += Math.sin(t * .53 + 2.1) * .062; // loop19 arc+drift anti locked-off, turunan kecepatan sama turn<60
-    const push = 1 - .078 * Math.sin(t * 1.35 + 4.76); // loop19fix3 push head margin, tetap anti locked-off // fase: push-out di beat kepala besar, push-in antar beat // loop19 push napas amplitudo naik frekuensi turun
-    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .138; // loop19fix3 arc lateral head/tepi margin
-    C[1] = C[4] + (C[1] - C[4]) * push + Math.sin(t * .67 + 2.0) * .035; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .59) * .06; return C; };
+    const holdK = 1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.08, 8.16, 8.34, 8.48), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.34, 51.44, 51.64, 51.78)); // loop21 REA: drift mati di jendela impact/hold, hold sejati SZ
+    C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
+    const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
+    C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .138 * holdK; // loop19fix3 arc lateral
+    C[1] = C[4] + (C[1] - C[4]) * push + Math.sin(t * .67 + 2.0) * .035 * holdK; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .59) * .06 * holdK; return C; };
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
     [0, fpt('gog'), { look: 'full', pull: .1 }], [1.74, fpt('gog'), { look: 'close', pull: .5 }],
@@ -970,7 +971,7 @@ export async function build(ctx) {
     const spearTip = spearGrip.clone().addScaledVector(spearDir, 1.06);
     const railC = dp(...perahu.railPoint(.55, 1).toArray());
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
-    const recoil = Math.min(1.18, springSettle(t - 21.15, .32, 16)) * (1 - ss(seg(t, 21.95, 22.28))); // loop21 recoil pegas tertutup wobble/ressort MIT: overshoot ~1,35x lalu settle, plateau ditahan
+    const recoil = (t < 21.32 ? Math.pow(seg(t, 21.15, 21.32), 3) * 1.08 : 1.08 - .08 * ss(seg(t, 21.32, 21.62))) * (1 - ss(seg(t, 21.95, 22.28))); // loop21 REA 5 fase: aksi ease-in kubik 5 frame, impact hold, rebound settle
     spearGrip.x -= recoil * .27; spearGrip.y += recoil * .12; guidePt.x -= recoil * .27; guidePt.y += recoil * .12; // loop20 recoil besar ditahan // loop17 recoil tombak+torso ditahan 2-3 sel
     const Sf = swim(fPos.clone().add(V(-recoil * .17, recoil * .12, 0)), fYaw, fLean - recoil * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
       t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
