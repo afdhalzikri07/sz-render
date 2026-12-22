@@ -875,7 +875,7 @@ export async function build(ctx) {
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
-      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .22).addScaledVector(Jc.Tup, -.16);
+      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .15).addScaledVector(Jc.Tup, -.13); // loop22fix kacamata rapat dada, cupR terjangkau palm anak
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
       const handPt = A.handoff(dp(-.15, .12, 0), dp(.55, .12, .06), { k: .55, h: 1.02 }); // loop22 titik temu handoff engine
@@ -987,7 +987,8 @@ export async function build(ctx) {
     const stroke = (pos, ph, amp) => pos.clone().add(V(Math.sin(t * 7.0 + ph) * .28, .74 + Math.cos(t * 7.0 + ph) * amp, .40)); // siklus ~27f
     const recoil = (t < 21.32 ? Math.pow(seg(t, 21.15, 21.32), 3) * 1.08 : 1.08 - .08 * ss(seg(t, 21.32, 21.62))) * (1 - ss(seg(t, 21.95, 22.28))); // loop21 REA 5 fase: aksi ease-in kubik 5 frame, impact hold, rebound settle
     spearGrip.x -= recoil * .27; spearGrip.y += recoil * .12; guidePt.x -= recoil * .27; guidePt.y += recoil * .12; // loop20 recoil besar ditahan // loop17 recoil tombak+torso ditahan 2-3 sel
-    const Sf = swim(fPos.clone().add(V(-recoil * .17, recoil * .12, 0)), fYaw, fLean - recoil * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
+    const recoilBody = recoil * ss(seg(t, 21.42, 21.72)); // loop22fix recoil badan sesudah rebound strike, bahu tidak meninggalkan grip
+    const Sf = swim(fPos.clone().add(V(-recoilBody * .17, recoilBody * .12, 0)), fYaw, fLean - recoilBody * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
       t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
@@ -1004,9 +1005,9 @@ export async function build(ctx) {
     if (t >= 20.15 && t < 22.28) { const st = A.strike(t,
         { a: 20.15, top: 20.62, act: 20.95, hit: 21.15, reb: 21.45, set: 21.95 },
         { pos: V(-.55, -2.58, 2.80), yaw: .05, C: V(.87, -1.53, 3.03), thHit: 96, head: 1.18, half: .05, lo: .12, side: 'R', bounce: .15 }); // loop22fix yaw/head strike = sumbu tombak authored, grip hit = grip authored terjangkau
-      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.17, 21.21))); // loop22fix blend keluar 2 frame sesudah impact ke recoil authored (sampel 21,20 nyaris authored, settle strike tak terjangkau perenang)
+      const kIn = ss(seg(t, 20.15, 20.62)) * (1 - ss(seg(t, 21.45, 21.62))); // loop22fix blend keluar 2 frame sesudah impact ke recoil authored (rebound strike tuntas, recoil badan menyusul, settle strike tak terjangkau perenang)
       spearGrip.lerp(st.grips[0], kIn); guidePt.lerp(st.grips[1], kIn); spearDir.lerp(st.dir, kIn).normalize();
-      Sf.hands = { R: mixH(Sf.hands.R, st.S.hands.L, kIn), L: mixH(Sf.hands.L, st.S.hands.R, kIn) };
+      Sf.hands = { R: barH(spearGrip, spearDir), L: mixH(Sf.hands.L, barH(guidePt, spearDir), kIn) }; // loop22fix tangan bar di shaft jalur strike (mix tangan strike meleset palm 12-20mm di blend, terbukti lokal)
       Sf.lean += (st.S.lean - .30) * kIn * .55; Sf.sq = 1 + ((st.S.sq || 1) - 1) * kIn;
       Sf.head = { pitch: Sf.head.pitch * (1 - kIn) + st.S.head.pitch * kIn }; }
     const anakRail = t < 8.85 || (t >= 18.58 && t < 18.66); // loop16 kontak rail sebelum lepas // loop16 kontak rail sebelum tangan lepas stroke
