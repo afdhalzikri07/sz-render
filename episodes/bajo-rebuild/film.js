@@ -242,7 +242,7 @@ export async function build(ctx) {
   { const cone = new THREE.Mesh(new THREE.ConeGeometry(.34, .17, 26, 1, true),
       new THREE.MeshStandardMaterial({ color: '#cbb27a', roughness: .9, side: THREE.DoubleSide }));
     cone.castShadow = true; caping.add(cone);
-    for (const rr of [.13, .22, .30]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, .008, 6, 30),
+    for (const rr of [.22]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, .004, 6, 30), // loop26 ring caping kawat wajah dihapus
       new THREE.MeshStandardMaterial({ color: '#9a844e', roughness: .9 }));
       ring.rotation.x = Math.PI / 2; ring.position.y = .085 - rr * .5; caping.add(ring); }
     caping.visible = false; ctx.scene.add(caping); }

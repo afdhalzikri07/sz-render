@@ -341,10 +341,10 @@ export function buildReef(ctx) {
 
   // ── marine snow ±220 partikel ──
   let snow;
-  { const n = 145, pos = new Float32Array(n * 3); // loop23 marine snow pulih sebagian tekstur bawah air
+  { const n = 260, pos = new Float32Array(n * 3); // loop23 marine snow pulih sebagian tekstur bawah air
     for (let i = 0; i < n; i++) { pos[i * 3] = -6 + rnd() * 12; pos[i * 3 + 1] = -3.1 + rnd() * 3.1; pos[i * 3 + 2] = -1.5 + rnd() * 6.5; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#cfe0da', size: .016, transparent: true, opacity: .34, depthWrite: false })); // loop26 snow declutter bintik putih caption
+    snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#cfe0da', size: .020, transparent: true, opacity: .42, depthWrite: false })); // loop26 snow declutter bintik putih caption
     snow.renderOrder = 4; g.add(snow); }
 
   // loop17 penghapusan fg: siluet boulder/table/brain/anemone foreground tepi bawah dihapus (oval/bantal fg), lane bersih
