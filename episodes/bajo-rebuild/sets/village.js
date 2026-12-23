@@ -434,11 +434,11 @@ export function buildVillage(ctx) {
       put(glass, .55 + i * .3, H3.floor + .85, H3.tz + .32); H3.g.add(glass); }
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
-    const strip = bx(1.34, .38, .04, M.matte('#274b52', .7)); put(strip, -0.92, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
-    for (const dx of [-1.52, -0.32]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
+    const strip = bx(1.26, .38, .04, M.matte('#274b52', .7)); put(strip, -1.00, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
+    for (const dx of [-1.56, -0.44]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
-      const wf = mesh(new THREE.PlaneGeometry(1.28, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
-      put(wf, -0.92, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
+      const wf = mesh(new THREE.PlaneGeometry(1.20, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
+      put(wf, -1.00, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
     { const recess = bx(2.65, 1.30, .06, M.matte('#1c282e', .98)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .22); H3.g.add(recess); // loop21 recess mundur bukaan dalam
       for (const dx of [-1.66, .96]) { const jamb = bx(.10, 1.34, .30, darkWood); put(jamb, dx, H3.floor + 1.04, H3.d / 2 - .08); H3.g.add(jamb); } const lintel = bx(2.72, .12, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 - .08); H3.g.add(lintel); // loop21 kusen bukaan H3
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
