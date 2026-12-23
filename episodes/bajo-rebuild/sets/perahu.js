@@ -48,7 +48,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     const hg = new THREE.BufferGeometry();
     hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     hg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); hg.setIndex(idx); hg.computeVertexNormals();
-    const hullM = M.wood({ boards: 5, tile: 1.15, worn: .62, painted: .58, paintCol: '#3d7a72', seed: 23 }).clone();
+    const hullM = M.wood({ boards: 4, tile: 1.6, worn: .45, painted: .68, paintCol: '#3d7a72', seed: 23 }).clone(); // loop23 crowding lambung papan besar lembut
     hullM.side = THREE.DoubleSide;
     g.add(mesh(hg, hullM)); named.push('lambung lepa 5,2m papan cat hijau-biru aus');
     // garis lumut bawah garis air + stripe krem aus sisi kamera
@@ -58,6 +58,8 @@ export function buildPerahu(ctx, { sea } = {}) {
     named.push('lumut garis air + stripe krem aus');
     // nama LEPA cat tangan putih di haluan sisi kamera + motif gelombang
     const nameTex = canvasTex(512, 160, (c, w, h) => { c.clearRect(0, 0, w, h);
+      c.fillStyle = 'rgba(16,44,46,.88)'; c.beginPath(); c.roundRect(14, 16, w - 28, h - 32, 26); c.fill(); // loop23 papan nama gelap LEPA terbaca di lambung
+      c.strokeStyle = 'rgba(232,220,192,.75)'; c.lineWidth = 5; c.stroke();
       c.font = '900 128px sans-serif'; c.textAlign = 'center';
       c.save(); c.translate(w / 2, 112); c.rotate(-.025);
       c.lineWidth = 16; c.strokeStyle = 'rgba(18,52,54,.92)'; c.lineJoin = 'round'; c.strokeText('LEPA', 0, 0);
@@ -69,7 +71,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, -.64, .72, .475, -.06, .05, .02); name.scale.setScalar(.88); // loop22 LEPA naik+susut utuh payoff/frame0, fragmen EPA tutup g.add(name); // loop12 LEPA utuh Kal17 lepas badan ayah // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
+    put(name, -.66, .27, .475, -.06, .05, .02); name.scale.setScalar(.92); // loop23 LEPA di lambung bawah caption utuh frame0/payoff/Kal17, bukan melayang di rail g.add(name); // loop12 LEPA utuh Kal17 lepas badan ayah // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -124,13 +126,13 @@ export function buildPerahu(ctx, { sea } = {}) {
     const blade = bx(.16, .42, .03, woodMid); put(blade, 1.70, .02, 2.02, .5, 0, .12); cadikNear.add(blade); }
   // loop17 pancang foreground + tali sag + gabus + ikan jemur: dunia terbaca
   // mengisi bawah frame Kal17 (bukan slab), tiang di tepi lepas garis aksi
-  for (const px of [-2.05, 1.95]) { // loop18 pancang tepi jauh lepas wajah/keranjang
+  for (const px of [-2.38, 2.28]) { // loop23 pancang sisi keluar exclusion tepi frame
     const post = cyl(.045, .055, 1.30, bamboo, 10); put(post, px, .34, 2.20, .06, 0, px < 0 ? .05 : -.04); cadikNear.add(post); // loop18 pancang rendah tepi, lepas wajah
     for (let i = 0; i < 3; i++) { const ring = mesh(new THREE.TorusGeometry(.052, .009, 6, 14), M.timber('#7d6234', { tile: .3 }));
       put(ring, px, .10 + i * .34, 2.20, Math.PI / 2); cadikNear.add(ring); } // loop18
     const cap = mesh(new THREE.SphereGeometry(.06, 10, 8), woodDark); put(cap, px, 1.02, 2.20); cadikNear.add(cap); } // loop18
-  cadikNear.add(tube([[-2.05, .96, 2.20], [-.8, .50, 2.30], [-.1, .42, 2.34], [.6, .52, 2.30], [1.95, .96, 2.20]], .010, ropeM)); // loop18 tali sag rendah lepas keranjang/ikan
-  cadikNear.add(tube([[-2.05, .58, 2.24], [-.7, .26, 2.38], [.1, .20, 2.42], [.8, .28, 2.38], [1.95, .58, 2.24]], .008, ropeM)); // loop18 tali bawah margin dunia
+  cadikNear.add(tube([[-2.38, .96, 2.20], [-.8, .50, 2.30], [-.1, .42, 2.34], [.6, .52, 2.30], [2.28, .96, 2.20]], .010, ropeM)); // loop23 tali sag ikut pancang keluar tepi
+  cadikNear.add(tube([[-2.38, .58, 2.24], [-.7, .26, 2.38], [.1, .20, 2.42], [.8, .28, 2.38], [2.28, .58, 2.24]], .008, ropeM)); // loop23 tali bawah ikut pancang
   for (let i = 0; i < 7; i++) { const ck = mesh(new THREE.SphereGeometry(.032, 11, 8),
       M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
     ck.scale.set(1.55, .58, .8); ck.rotation.z = (i % 3 - 1) * .3;

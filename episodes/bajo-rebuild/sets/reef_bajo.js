@@ -26,20 +26,20 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 7) { c.fillStyle = `rgba(120,125,105,${.16 + .14 * Math.sin(y * .4)})`;
+    for (let y = 0; y < h; y += 11) { c.fillStyle = `rgba(120,125,105,${.07 + .05 * Math.sin(y * .4)})`; // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.20)' : 'rgba(105,110,92,.18)'; // loop22 crowding pasir speckle lembut
+    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.08)' : 'rgba(105,110,92,.07)'; // loop23 crowding pasir speckle sangat lembut
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.20)' : rnd() > .3 ? 'rgba(122,102,58,.21)' : 'rgba(245,232,190,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.10)' : rnd() > .3 ? 'rgba(122,102,58,.11)' : 'rgba(245,232,190,.09)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop23 bercak pasir lembut
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.28)'; c.lineWidth = 2;
+    c.strokeStyle = 'rgba(250,246,220,.11)'; c.lineWidth = 2; // loop23 caustic pasir lembut
     for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(5, 4);
+  sandTex.repeat.set(3, 2.4); // loop23 skala tekstur pasir besar crowding turun
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
@@ -227,11 +227,14 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#c8ae7e', .95), 85); // loop19 foreground reef bawah Kal6 tekstur cukup
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
     const o = new THREE.Object3D();
-    for (let i = 0; i < 85; i++) { const x = -4.6 + rnd() * 9.2, z = 3.55 + rnd() * 2.3; // loop19fix3 fgRub penuh 85/85, bawah Kal6 bertekstur
-      o.position.set(x, -3.13 + rnd() * .06, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set((.6 + rnd() * 1.0) * (i < 42 ? 1 : .002), .4 + rnd() * .6, .6 + rnd() * .9); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); } // loop22 fgRub 85->42 crowding foreground
+    const fgPts = poisson2D(rng(23023), 42, 3.6, 1.7, (x, y) => .34 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
+    const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
+    for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
+      o.position.set(-1.8 + px, -3.12 + rnd() * .07, 4.15 + pz); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
+      o.scale.set((1.1 + rnd() * 1.1) * (i < 42 ? 1 : .002), .55 + rnd() * .7, .9 + rnd() * 1.0); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix);
+      fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(42, '#557a5e', .8, .16, .30, // loop19
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.95, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
@@ -247,7 +250,7 @@ export function buildReef(ctx) {
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 5.45, 3.4, .6]]);
   grass(16, '#4a6a54', .9, .18, .30, // loop21 lamun total <=180, siluet fg menyusut
     [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 6.35, 3.6, .7], [-1.5, 5.8, 1.9, .6], [1.6, 5.8, 1.9, .6]]);
-  for (const [x, z, ry] of [[-2.7, 5.95, .4], [-1.35, 6.25, 1.8], [.1, 6.05, 2.9], [1.45, 6.3, .9], [2.75, 5.95, 2.2]]) { // loop19fix7 karang mati tebal foreground bawah Kal6
+  for (const [x, z, ry] of [[-1.25, 5.55, .4], [-.45, 5.85, 1.8], [.35, 5.60, 2.9], [1.15, 5.90, .9]]) { // loop23 karang mati tengah-bawah Kal6, sisi exclusion
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#6a5138', .92);
     for (let i = 0; i < 5; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.024, .042, .52, 7), dm2);
@@ -302,7 +305,7 @@ export function buildReef(ctx) {
       for (let i = 0; i < 70; i++) { const x = rnd() * w, bw = 18 + rnd() * 80, bh = 18 + rnd() * 66;
         c.fillStyle = `rgba(10,44,54,${.30 + rnd() * .40})`;
         c.beginPath(); c.ellipse(x, topAt(x) + bh * .18, bw, bh, 0, 0, 7); c.fill(); }
-      for (let i = 0; i < 900; i++) { c.fillStyle = rnd() > .5 ? 'rgba(220,240,238,.10)' : 'rgba(16,44,52,.14)';
+      for (let i = 0; i < 900; i++) { c.fillStyle = rnd() > .5 ? 'rgba(220,240,238,.05)' : 'rgba(16,44,52,.07)'; // loop23 crowding dinding reef lembut
         c.fillRect(rnd() * w, h * .3 + rnd() * h * .7, 2 + rnd() * 4, 2); }
       // shaft jauh pudar di dinding (bukan bidang rata)
       for (let i = 0; i < 7; i++) { const x = 60 + i * 145 + rnd() * 40;
@@ -336,10 +339,10 @@ export function buildReef(ctx) {
 
   // ── marine snow ±220 partikel ──
   let snow;
-  { const n = 130, pos = new Float32Array(n * 3); // loop22 marine snow crowding turun
+  { const n = 64, pos = new Float32Array(n * 3); // loop23 marine snow crowding turun lagi
     for (let i = 0; i < n; i++) { pos[i * 3] = -6 + rnd() * 12; pos[i * 3 + 1] = -3.1 + rnd() * 3.1; pos[i * 3 + 2] = -1.5 + rnd() * 6.5; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#e8f2ec', size: .022, transparent: true, opacity: .55, depthWrite: false }));
+    snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#e8f2ec', size: .018, transparent: true, opacity: .40, depthWrite: false })); // loop23 snow lembut
     snow.renderOrder = 4; g.add(snow); }
 
   // loop17 penghapusan fg: siluet boulder/table/brain/anemone foreground tepi bawah dihapus (oval/bantal fg), lane bersih
@@ -352,9 +355,9 @@ export function buildReef(ctx) {
       c.fillStyle = 'rgba(52,84,88,.55)';
       for (let i = 0; i < 26; i++) { const x = (i * 83) % w, bw = 40 + (i * 37) % 90, bh = 22 + (i * 29) % 48;
         c.beginPath(); c.ellipse(x, h - bh * .3, bw, bh, 0, 0, 7); c.fill(); }
-      for (let i = 0; i < 700; i++) { c.fillStyle = i % 2 ? 'rgba(235,245,240,.16)' : 'rgba(40,70,76,.14)';
+      for (let i = 0; i < 700; i++) { c.fillStyle = i % 2 ? 'rgba(235,245,240,.07)' : 'rgba(40,70,76,.06)'; // loop23 crowding backdrop lembut
         c.fillRect((i * 197) % w, (i * 89) % h, 2, 2); }
-      c.strokeStyle = 'rgba(240,248,230,.22)'; c.lineWidth = 2;
+      c.strokeStyle = 'rgba(240,248,230,.10)'; c.lineWidth = 2; // loop23 caustic backdrop lembut
       for (let i = 0; i < 46; i++) { const x = (i * 113) % w, y = (i * 61) % h;
         c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 16, y - 6, x + 36, y + 2); c.stroke(); } });
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(36, 7.5), new THREE.MeshBasicMaterial({ map: bdTex, fog: false }));
@@ -365,7 +368,7 @@ export function buildReef(ctx) {
     anemone.scale.setScalar(.92 * (1 + Math.sin(t * 1.6) * .035));
     const clamClose = .55 - .3 * (ss(seg(t, 15.9, 16.5)) - ss(seg(t, 17.2, 17.9)));
     clamShells[0].rotation.x = -clamClose; clamShells[1].rotation.x = clamClose;
-    for (const s of shafts) s.m.opacity = .075 + .045 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph));
+    for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft lembut
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
   return { group: g, update, brainTop, anemonePos: V(2.55, -2.78, 1.15) }; // loop21
