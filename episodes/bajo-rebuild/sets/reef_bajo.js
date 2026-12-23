@@ -180,7 +180,7 @@ export function buildReef(ctx) {
     const p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setZ(i, y * y * .34); p.setX(i, p.getX(i) * (1 - y * .55)); }
     geo.computeVertexNormals(); return geo; })();
-  const grass = (n, col, wScale, hMin, hMax, area) => {
+  const grass = (n, col, wScale, hMin, hMax, area, showFrac = .88) => { // loop26 fraksi tampil per petak
     const mat = new THREE.MeshStandardMaterial({ color: col, roughness: .9, side: THREE.DoubleSide, envMapIntensity: .4 });
     const inst = new THREE.InstancedMesh(bladeGeo, mat, n); const o = new THREE.Object3D();
     { const base = new THREE.Color(col), tmp = new THREE.Color();
@@ -189,7 +189,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < n; i++) { const [cx, cz, rx, rz] = area[i % area.length];
       o.position.set(cx + (rnd() - .5) * rx, -3.19, cz + (rnd() - .5) * rz);
       o.rotation.set((rnd() - .5) * .22, rnd() * Math.PI, (rnd() - .5) * .3);
-      o.scale.set(wScale, (hMin + rnd() * (hMax - hMin)) * (i < n * .88 ? 1 : .002), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } // loop22 lamun tampil 66% crowding, rnd jaga
+      o.scale.set(wScale, (hMin + rnd() * (hMax - hMin)) * (i < n * showFrac ? 1 : .002), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } // loop26 lamun declutter per petak
     inst.receiveShadow = true; g.add(inst); return inst; };
   const enhalus = grass(18, '#5a7a62', 1.5, .80, 1.20,
     [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]]);
@@ -228,17 +228,17 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.165, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 0), matte('#ffffff', .95), 85); // loop26 rubble fg besar, tampil <=42
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-1.8 + px, -3.10 + rnd() * .07, 3.05 + pz); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set((1.5 + rnd() * 1.5) * (i < 85 ? 1 : .002), .75 + rnd() * .9, 1.1 + rnd() * 1.2); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix);
+      o.scale.set((1.9 + rnd() * 1.5) * (i < 42 ? 1 : .002), (.95 + rnd() * .9) * (i < 42 ? 1 : .002), (1.4 + rnd() * 1.2) * (i < 42 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop26 fg tampil 42/85 declutter objek
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
-  grass(54, '#557a5e', .8, .16, .30, // loop19
-    [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
+  grass(54, '#557a5e', .95, .16, .30, // loop26 lamun fg declutter tampil 45%
+    [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]], .45);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
     const sm = matte('#b07a4e', .85);
@@ -247,14 +247,14 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
-  grass(40, '#4f7260', .9, .18, .32, // loop19fix3 rumput foreground bawah Kal6
-    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6]]);
-  grass(16, '#4a6a54', .9, .18, .30, // loop21 lamun total <=180, siluet fg menyusut
-    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6]]);
-  for (const [x, z, ry] of [[-1.05, 3.75, .4], [-.35, 4.05, 1.8], [.35, 3.80, 2.9], [1.05, 4.10, .9]]) { // loop23 karang mati tengah-bawah Kal6, sisi exclusion
+  grass(40, '#4f7260', 1.05, .18, .32, // loop26 lamun fg declutter tampil 40%
+    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6]], .40);
+  grass(16, '#4a6a54', 1.05, .18, .30, // loop26 lamun fg declutter tampil 35%
+    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6]], .35);
+  for (const [x, z, ry] of [[-1.05, 3.75, .4], [1.05, 4.10, .9]]) { // loop26 karang mati fg declutter 4->2 grup sisi
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#6a5138', .92);
-    for (let i = 0; i < 5; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.024, .042, .52, 7), dm2);
+    for (let i = 0; i < 3; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.032, .052, .52, 7), dm2); // loop26 cabang mati jarang gemuk
       br.position.set((rnd() - .5) * .55, .20, (rnd() - .5) * .35);
       br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
     const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));
@@ -344,7 +344,7 @@ export function buildReef(ctx) {
   { const n = 145, pos = new Float32Array(n * 3); // loop23 marine snow pulih sebagian tekstur bawah air
     for (let i = 0; i < n; i++) { pos[i * 3] = -6 + rnd() * 12; pos[i * 3 + 1] = -3.1 + rnd() * 3.1; pos[i * 3 + 2] = -1.5 + rnd() * 6.5; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#e8f2ec', size: .02, transparent: true, opacity: .48, depthWrite: false })); // loop23 snow lembut
+    snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#cfe0da', size: .016, transparent: true, opacity: .34, depthWrite: false })); // loop26 snow declutter bintik putih caption
     snow.renderOrder = 4; g.add(snow); }
 
   // loop17 penghapusan fg: siluet boulder/table/brain/anemone foreground tepi bawah dihapus (oval/bantal fg), lane bersih

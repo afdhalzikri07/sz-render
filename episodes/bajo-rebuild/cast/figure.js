@@ -270,7 +270,11 @@ export function make(ctx, def, o = {}) {
     const shoe = k => { const an = J['an' + k], fd = J['fd' + k], pit = J['fp' + k], A = pr(an), T = pr(an.clone().addScaledVector(fd, G.foot * Math.cos(pit)).addScaledVector(Y, -G.ankle * .55 - Math.sin(pit) * G.foot * .5)), w = G.wLimb * 1.08 * A.s;
       zline(A, T, w * 2.4, A.z); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(T.x, T.y); c.lineWidth = w; c.strokeStyle = def.legCol || OUT; c.stroke(); };
     const leg = k => { limb(Q['hip' + k], Q['kn' + k], Q['an' + k], G.wLimb * Q['kn' + k].s, def.legCol || OUT, .3); if (def.boot) drawBoot(ctxD, k); else shoe(k); };
-    const arm = k => { limb(Q['sh' + k], Q['el' + k], Q['ha' + k], G.wLimb * Q['el' + k].s, def.armCol || OUT, .4); drawHand(ctxD, k); };
+    const arm = k => { limb(Q['sh' + k], Q['el' + k], Q['ha' + k], G.wLimb * Q['el' + k].s, def.armCol || OUT, .4);
+      if (def.glove) { const E = Q['el' + k], H = Q['ha' + k], mx = E.x + (H.x - E.x) * .18, my = E.y + (H.y - E.y) * .18; // loop26 sleeve forearm menyambung cuff glove
+        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.05 * E.s; c.strokeStyle = def.sleeveCol || def.base || OUT; c.stroke();
+        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * .55 * E.s; c.strokeStyle = 'rgba(0,0,0,.28)'; c.stroke(); }
+      drawHand(ctxD, k); };
 
     // order: farther limbs behind the body; a palm in front of the face (salute, hat) only after the head
     const zMid = (Q.N.z + Q.P.z) / 2, armZ = k => (Q['el' + k].z + Q['ha' + k].z) / 2, back = ['L', 'R'].filter(k => armZ(k) > zMid + .03), front = ['L', 'R'].filter(k => !back.includes(k));

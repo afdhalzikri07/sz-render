@@ -148,9 +148,9 @@ export async function build(ctx) {
     const c2 = peti(ctx, .52); c2.position.set(1.68, DECK + .02, -2.02); c2.rotation.y = -.3; fgCrates.add(c2);
     const bk = keranjang(ctx, .42, 'sore'); bk.position.set(1.14, DECK + .02, -1.88); bk.rotation.y = .5; fgCrates.add(bk);
     const bk2 = keranjang(ctx, .38, 'pagi'); bk2.position.set(-1.10, DECK + .02, -1.86); bk2.rotation.y = -.4; fgCrates.add(bk2); // loop11 foreground Kal12 mundur: slab dek menyusut, chip utuh
-    for (let i = 0; i < 4; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(.052, 11, 8),
+    for (let i = 0; i < 2; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(.06, 11, 8),
         new THREE.MeshStandardMaterial({ color: i % 2 ? '#d86a3a' : '#f0e2c4', roughness: .8 }));
-      gb.scale.set(1.5, .6, .8); gb.rotation.z = (i % 3 - 1) * .25; gb.position.set(-1.45 + i * .92, DECK + .05, -1.58 + (i % 2) * .16); gb.castShadow = true; fgCrates.add(gb); } // loop13 kapsul miring
+      gb.scale.set(1.5, .6, .8); gb.rotation.z = (i % 3 - 1) * .25; gb.position.set(-1.35 + i * 1.7, DECK + .05, -1.58 + (i % 2) * .16); gb.castShadow = true; fgCrates.add(gb); } // loop13 kapsul miring
     const coil = new THREE.Mesh(new THREE.TorusGeometry(.21, .07, 8, 22), new THREE.MeshStandardMaterial({ color: '#6a6248', roughness: .95 }));
     coil.rotation.x = Math.PI / 2; coil.scale.y = .55; coil.position.set(-1.15, DECK + .06, -2.05); fgCrates.add(coil);
     fgCrates.visible = false; ctx.scene.add(fgCrates); }
@@ -377,24 +377,24 @@ export async function build(ctx) {
     const organ = (sx, sy, sz, x, y, z, colA, colB, alpha, rz = 0, order = 24) => {
       const m = new THREE.Mesh(spleenGeo, organMat(colA, colB, alpha));
       m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.z = rz; m.renderOrder = order; m.frustumCulled = false; group.add(m); return m; };
-    organ(.25, .24, .09, .088, .155, .045, '#7fa8b8', '#3d6274', .26, -1.25);   // paru kiri redup
-    organ(.25, .24, .09, -.088, .155, .045, '#7fa8b8', '#3d6274', .26, 1.25);   // paru kanan
-    organ(.12, .15, .08, .028, .115, .07, '#b86a62', '#74363c', .30, 2.6, 26); // jantung redup
+    organ(.25, .24, .09, .088, .075, .045, '#7fa8b8', '#3d6274', .20, -1.25);   // loop26 paru turun lepas wajah
+    organ(.25, .24, .09, -.088, .075, .045, '#7fa8b8', '#3d6274', .20, 1.25);   // paru kanan
+    organ(.12, .15, .08, .028, .045, .07, '#b86a62', '#74363c', .24, 2.6, 26); // loop26 jantung turun
     organ(.18, .13, .07, -.085, -.07, .04, '#96684e', '#5c362c', .24, -.18);      // hati redup
-    for (let i = 0; i < 4; i++) { const v = new THREE.Mesh(new THREE.CapsuleGeometry(.018, .05, 3, 8), organMat('#d8e2e6', '#9ab0b8', .50));
-      v.position.set(0, .21 - i * .11, -.01); v.renderOrder = 24; group.add(v); }   // tulang belakang
+    for (let i = 0; i < 4; i++) { const v = new THREE.Mesh(new THREE.CapsuleGeometry(.018, .05, 3, 8), organMat('#d8e2e6', '#9ab0b8', .38));
+      v.position.set(0, .13 - i * .11, -.01); v.renderOrder = 24; group.add(v); }   // loop26 tulang belakang turun lepas wajah
     const tubeLocal = (pts, r, colA, colB, alpha, order = 26, taper = 0) => {
       const curve = new THREE.CatmullRomCurve3(pts.map(p => V(...p)));
       const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, r, 7), organMat(colA, colB, alpha, taper));
       m.renderOrder = order; m.frustumCulled = false; group.add(m); return m; };
-    tubeLocal([[-.17, -.005, .06], [-.09, .035, .07], [0, .045, .075], [.09, .035, .07], [.17, -.005, .06]], .010, '#cfe3ea', '#8fb0bc', .75, 25); // diafragma
-    for (const yy of [.20, .135, .07]) for (const sg of [-1, 1])     // iga 3 pasang busur parsial gap sternum
-      tubeLocal([[sg * .16, yy, .05], [sg * .165, yy - .015, .085], [sg * .12, yy - .028, .11], [sg * .06, yy - .035, .12]],
-        .006, '#e6d9bd', '#b8a67e', .62, 25, 1);
-    for (const sg of [-1, 1]) for (const [ex, ey] of [[.10, .21], [.13, .13], [.10, .06]])  // bronkus gelap di paru terang
+    tubeLocal([[-.17, -.055, .06], [-.09, -.02, .07], [0, -.01, .075], [.09, -.02, .07], [.17, -.055, .06]], .008, '#cfe3ea', '#8fb0bc', .5, 25); // loop26 diafragma turun lepas wajah
+    for (const yy of [.115, .055, -.005]) for (const sg of [-1, 1])     // loop26 iga turun ke torso, tidak melintasi wajah/leher
+      tubeLocal([[sg * .15, yy, .05], [sg * .155, yy - .015, .085], [sg * .11, yy - .028, .11], [sg * .055, yy - .035, .12]],
+        .005, '#e6d9bd', '#b8a67e', .42, 25, 1);
+    for (const sg of [-1, 1]) for (const [ex, ey] of [[.10, .12], [.13, .06], [.10, .01]])  // loop26 bronkus turun lepas wajah
       tubeLocal([[sg * .035, .13, .07], [sg * ex * .7, (ey + .13) / 2, .07], [sg * ex, ey, .07]], .006, '#2c4f5e', '#1c3642', .55, 25);
-    tubeLocal([[0, .15, .09], [-.01, .185, .09], [-.045, .16, .085], [-.04, .10, .08]], .013, '#e8a06a', '#c47a4a', .95, 27); // lengkung aorta
-    tubeLocal([[.055, .19, .08], [.055, .13, .08]], .010, '#c96a5e', '#9a4a42', .85, 27); // vena kava
+    tubeLocal([[0, .07, .09], [-.01, .10, .09], [-.045, .085, .085], [-.04, .03, .08]], .011, '#e8a06a', '#c47a4a', .8, 27); // loop26 lengkung aorta turun lepas wajah
+    tubeLocal([[.055, .11, .08], [.055, .05, .08]], .009, '#c96a5e', '#9a4a42', .7, 27); // loop26 vena kava turun
     tubeLocal([[-.15, -.03, .085], [-.08, -.055, .09], [-.02, -.075, .085]], .005, '#4a2a20', '#331c14', .6, 25); // fisura hati
     tubeLocal([[-.01, .06, .05], [-.01, -.16, .05]], .011, '#d98a6a', '#a86a4a', .80, 24); // aorta turun
     // limpa shader pulp marun (bukan balon emissive)
@@ -763,7 +763,7 @@ export async function build(ctx) {
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
       const hold = dp(.35, .97 + Math.sin(t * 2.1) * .012, .41); // loop19fix5 kacamata dipegang ayah, lalu dibawa ke anak
-      const u = ss(seg(t, 6.38, 6.72)); // loop13 cup mendarat di mata anak lebih awal, tidak menumpang dua wajah
+      const u = ss(seg(t, 6.62, 6.96)); // loop26 kontak dua tangan dulu, cup bergerak sesudahnya
       gogPos = hold.clone().lerp(poseC.pos, u);
       gogQuat = holdQuat.clone().slerp(poseC.quat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -773,17 +773,17 @@ export async function build(ctx) {
       const knotLocal = V(lerp(.17, .205, pullK), lerp(.005, -.07, pullK), lerp(-.03, .02, pullK)); // loop16 simpul ikut diagonal
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
-      let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.40, 6.64)));
+      let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.14, 6.40))); // loop26 strap digenggam sebelum cup bergerak
       handR = mixH(handR, gripH(pt('cupR'), 'open'), ss(seg(t, 7.94, 8.10)));                    // ketuk rim
       handR = mixH(handR, gripH(railF), ss(seg(t, 8.22, 8.5)));
       Sf.hands = { R: handR, L: mixH({ grip: pt('cupSideL'), kind: 'wave', spread: 1 }, gripH(railF), ss(seg(t, 8.34, 8.58))) }; // loop16 jari terbuka di sisi cup, tangan utuh terbaca
-      let handCR = mixH(gripH(dp(.86, .44, .26), 'open'), { grip: pt('cupSideR'), kind: 'wave', spread: 1 }, ss(seg(t, 7.45, 7.72))); // loop16 tangan anak utuh di cup kanan
+      let handCR = mixH(gripH(dp(.86, .44, .26), 'open'), { grip: pt('cupSideR'), kind: 'wave', spread: 1 }, ss(seg(t, 7.02, 7.28))); // loop26 tangan anak sambut cup segera sesudah mendarat
       Sc.hands = { L: gripH(railC), R: handCR };
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 5.76 && t < 6.42) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
       if (t >= 5.76 && t < 8.30) boatContactList.push({ name: 'tangan ayah L ↔ cup kiri kacamata', a: ayah.p.palm('L'), b: pt('cupSideL'), max: .01 });
-      if (t >= 6.72 && t < 7.50) boatContactList.push({ name: 'tangan ayah R ↔ ujung strap kacamata', a: ayah.p.palm('R'), b: strapPt, max: .01 });
-      if (t >= 6.94 && t < 8.62) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
+      if (t >= 6.46 && t < 7.50) boatContactList.push({ name: 'tangan ayah R ↔ ujung strap kacamata', a: ayah.p.palm('R'), b: strapPt, max: .01 });
+      if (t >= 7.14 && t < 8.62) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata anak`, a: null, b: eyePt(Jc, anak.p.G.R, sg), max: .01, anchor: an });
       if (t >= 5.76 && t < 8.62) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 });
       feetContacts(ayah, Sf, 'ayah', 5.76, 8.62); feetContacts(anak, Sc, 'anak', 5.76, 8.62);
@@ -828,14 +828,14 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 48.30; gogOn = ayahOn; // loop16 dua tangan kontak bibir terlihat >=3 sel sebelum badan naik
-      fishPos = pathPt([[48.82, dp(-.42, .26, 1.05)], [49.22, dp(-.18, .52, 1.00)], [49.54, dp(.14, .72, .94)], [49.88, dp(.10, .78, .84)],
-        [50.22, dp(.08, .82, .66)], [50.58, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop13 ikan rendah-kanan: lepas wajah ayah + LEPA utuh
+      fishPos = pathPt([[48.82, dp(-.42, .26, 1.05)], [49.80, dp(-.40, .30, 1.02)], [50.14, dp(-.05, .62, .96)], [50.42, dp(.10, .78, .84)],
+        [50.66, dp(.08, .82, .66)], [50.86, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop26 ikan diam di air sampai tangan ayah kontak, baru diangkat
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
-      Sf.hands = { L: mixH(mixH(gripH(railF), gripH(fishGrip), ss(seg(t, 50.08, 50.30))), barH(spearShaftPt, spearDir), ss(seg(t, 50.76, 51.00))),
+      Sf.hands = { L: mixH(mixH(gripH(railF), gripH(fishGrip), ss(seg(t, 49.52, 49.78))), barH(spearShaftPt, spearDir), ss(seg(t, 50.68, 50.92))),
                    R: { grip: dp(...perahu.railPoint(-.05, 1).toArray()), kind: 'wave', spread: .8 } }; // loop16 tangan R utuh di bibir dekat kamera
       let handCR = mixH(gripH(railC), { head: [.3, 1.1, .55], kind: 'wave', spread: .8 }, ss(seg(t, 49.7, 49.95)));
-      handCR = mixH(handCR, gripH(fishGrip), ss(seg(t, 50.22, 50.40)));       // terima ikan: overlap dua tangan
+      handCR = mixH(handCR, gripH(fishGrip), ss(seg(t, 50.30, 50.52)));       // loop26 terima ikan overlap dua tangan bersamaan
       handCR = mixH(handCR, gripH(railC), ss(seg(t, 50.96, 51.20)));          // lepas di bibir keranjang
       Sc.hands = { L: gripH(railC), R: handCR };
       if (ayahOn) ayah.draw(Sf, t, lookF); else ayah.draw({ ...Sf, on: false }, t);
@@ -845,9 +845,9 @@ export async function build(ctx) {
         { ank: ayah.p.J.anR, kn: ayah.p.J.knR, wet: 1 - climb * .5, surfY: 0 });
       if (t >= 49.32 && t < 51.0) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata ayah`, a: null, b: eyePt(Jf, ayah.p.G.R, sg), max: .01, anchor: an });
-      if (t >= 48.40 && t < 50.02) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: railF, max: .01 }); // loop16
-      if (t >= 50.34 && t < 50.66) boatContactList.push({ name: 'tangan ayah L ↔ tali insang kerapu', a: ayah.p.palm('L'), b: fishGrip, max: .01 });
-      if (t >= 50.52 && t < 50.96) boatContactList.push({ name: 'tangan anak R ↔ tali insang kerapu', a: anak.p.palm('R'), b: fishGrip, max: .01 });
+      if (t >= 48.40 && t < 49.50) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: railF, max: .01 }); // loop16
+      if (t >= 49.84 && t < 50.62) boatContactList.push({ name: 'tangan ayah L ↔ tali insang kerapu', a: ayah.p.palm('L'), b: fishGrip, max: .01 });
+      if (t >= 50.56 && t < 50.96) boatContactList.push({ name: 'tangan anak R ↔ tali insang kerapu', a: anak.p.palm('R'), b: fishGrip, max: .01 });
       if (t >= 48.40 && t < 51.0) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu', a: ayah.p.palm('R'), b: dp(...perahu.railPoint(-.05, 1).toArray()), max: .01 }); // loop16 kontak R sejak tangan muncul
       if (t >= 48.2 && t < 51.0) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 });
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
@@ -892,24 +892,24 @@ export async function build(ctx) {
       const u = ss(seg(t, 54.32, 55.04));
       const handPt = A.handoff(dp(-.15, .12, 0), dp(.55, .12, .06), { k: .55, h: 1.02 }); // loop22 titik temu handoff engine
       gogPos = dp(.04, 1.27 + Math.sin(t * 2.0) * .016, .55).lerp(dp(.20, 1.23, .55), ss(seg(t, 53.34, 54.32)))
-        .lerp(handPt, ss(seg(t, 54.32, 54.68))).lerp(chestPt, ss(seg(t, 54.66, 54.88))); gogPos.y += Math.sin(u * Math.PI) * .16; // loop22fix handoff lewat titik temu, dada tercapai 54,88 dalam jangkauan cup anak
+        .lerp(handPt, ss(seg(t, 54.32, 54.62))).lerp(chestPt, ss(seg(t, 54.76, 54.98))); gogPos.y += Math.sin(u * Math.PI) * .16; // loop26 cup ke dada sesudah dua tangan penerima kontak
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       const stripDir22 = h => { if (!h || typeof h !== 'object') return h; const { dirB, palmB, ...r } = h; if (r.mix) r.mix = r.mix.map(stripDir22); return r; }; // loop22fix dirB/palmB give/take menggeser palm dari titik grip
       let handR = mixH(stripDir22(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R),
-        gripH(dp(.05, .95, .48), 'open'), ss(seg(t, 54.96, 55.30))); // loop22 A.give: kontak grip >=3 sel, lepas pass 54,59
+        gripH(dp(.05, .95, .48), 'open'), ss(seg(t, 54.84, 55.10))); // loop26 ayah lepas bersamaan anak sudah pegang cup
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
-          { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.68, 54.86))), // loop22fix blend cup tuntas 54,86 // loop22 A.take: tangan terbuka capai cup, tutup pass 54,74, palm di cup sejak 54,52, kontak >=3 sel
-        L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 55.04, 55.38))) }; // loop16 dua tangan penerima utuh di cup
+          { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.34, 54.56))), // loop26 tangan anak kontak cup sebelum cup bergerak ke dada
+        L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 54.78, 55.04))) }; // loop26 dua tangan penerima kontak bersamaan handoff
       Sf.bob = (Sf.bob || 0) + p19 * .038; Sc.bob = (Sc.bob || 0) + p19b * .034;
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
-      if (t >= 53.44 && t < 54.70) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
-      if (t >= 54.52 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
-      if (t >= 55.40 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 });
+      if (t >= 53.44 && t < 54.80) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
+      if (t >= 54.60 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
+      if (t >= 55.08 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 });
       if (t >= 53.44 && t < 58.20) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
       if (t >= 57.14 && t < 58.20) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu ekor', a: ayah.p.palm('R'), b: railF, max: .01 }); // loop16 jendela kontak mulai 57,14
       if (t >= 56.10 && t < 56.90) boatContactList.push({ name: 'telapak ayah ↔ dada anak', a: ayah.p.palm('R'), b: touchPt, max: .01 });
@@ -1277,7 +1277,7 @@ export async function build(ctx) {
         if (t < 31.3) S = A.stepInto(peneliti.p.G, R6.stand(peneliti.p.G, V(1.08, DECKS, -3.18), 1.92, t, { seed: 11 }),
           V(-.02, DECKS, -2.92), 2.05, ss(seg(t, 30.66, 31.3)), { to: kneelS });
         else S = kneelS;
-        const reachK = ss(seg(t, 32.3, 32.76));
+        const reachK = ss(seg(t, 31.95, 32.45)); // loop26 probe kontak perut dulu, sweep/tap sesudahnya
         // jalur grip keyframe murni t (kontak.md 3.3: tidak membaca bellyPt);
         // konstanta dituning dari staging warga (-.75,DECKS,-3.55) yaw 1.32
         const sweep = Math.sin((t - 32.76) * 2.6) * ss(seg(t, 32.76, 33.1));
@@ -1543,9 +1543,9 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.28, .28, 1); // loop24 O2 ayah skala <=.28 keluar limpa/tombak glyph utuh
-      chipO2sp.position.set(xrAyah.spleenPos.x - .30, xrAyah.spleenPos.y + .50, xrAyah.spleenPos.z + .92); // loop25 iter4 O2 ayah utuh dalam frame lepas tombak/wajah // loop25 iter3 O2 ayah kiri lepas tombak glyph utuh
+      chipO2sp.position.set(xrAyah.spleenPos.x + .58, xrAyah.spleenPos.y + .66, xrAyah.spleenPos.z + .92); // loop26 O2 ayah keluar siluet kanan-atas, lepas wajah warga/anak
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
-      leadO2.set(chipO2sp.position.clone().add(V(-.12, -.10, 0)), xrAyah.spleenPos, o2K); } // loop24 tick O2 ayah tepi pelat
+      leadO2.set(chipO2sp.position.clone().add(V(-.14, -.08, 0)), xrAyah.spleenPos, o2K); } // loop26 tick O2 ayah tepi pelat
   }
 
   const api = {
@@ -1593,11 +1593,11 @@ export async function build(ctx) {
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
-      P.sat += .68 * env(t, 30.66, 31.1, 34.0, 34.34) + .08 * env(t, 48.10, 48.6, 50.55, 51.06) + .06 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 34.34, 34.52, 37.02, 37.22) + .72 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
-        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .10 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 42.32, 42.7, 44.7, 45.06) + .05 * env(t, 22.28, 22.6, 24.4, 24.74)
+      P.sat += .68 * env(t, 30.66, 31.1, 34.0, 34.34) + .08 * env(t, 48.10, 48.6, 50.55, 51.06) - .04 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 34.34, 34.52, 37.02, 37.22) + .72 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
+        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .22 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 42.32, 42.7, 44.7, 45.06) + .05 * env(t, 22.28, 22.6, 24.4, 24.74)
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
          + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .26 * env(t, 5.66, 6.0, 8.4, 8.72) + .12 * env(t, 53.34, 53.8, 56.8, 57.17) + .10 * env(t, 37.22, 37.6, 39.2, 39.54) - .08 * env(t, 11.7, 12.1, 16.5, 16.86)
-        - .14 * env(t, 16.86, 17.3, 19.1, 19.42) + .06 * env(t, 19.42, 19.9, 21.9, 22.28)
+        - .14 * env(t, 16.86, 17.3, 19.1, 19.42) - .04 * env(t, 19.42, 19.9, 21.9, 22.28)
         - .06 * env(t, 51.06, 51.4, 53.0, 53.34);
 
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
@@ -1610,7 +1610,7 @@ export async function build(ctx) {
       P.expo += .18 * env(t, 5.66, 6.1, 8.3, 8.72) + .18 * env(t, 51.06, 51.5, 53.0, 53.34); P.sat -= .07 * env(t, 11.7, 12.1, 16.4, 16.86);
       P.contrast += 1.32 * env(t, 39.54, 39.9, 42.0, 42.32) + .48 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 8.72, 9.2, 11.4, 11.7) + .10 * env(t, 34.34, 34.7, 36.9, 37.22) + .18 * env(t, 37.22, 37.6, 39.2, 39.54) + .10 * env(t, 24.74, 25.1, 27.0, 27.4); P.sharp += 1.05 * env(t, 24.74, 25.1, 27.0, 27.4) + .24 * env(t, 22.28, 22.55, 24.45, 24.74) + .16 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat -= .30 * env(t, 39.54, 39.9, 42.0, 42.32); ;
       P.contrast -= .02 * env(t, 22.28, 22.55, 24.45, 24.74);
-      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06);
+      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .30 * env(t, -.5, 0, .85, 1.65) - .30 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06);
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
