@@ -1620,7 +1620,7 @@ export async function build(ctx) {
       P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .40 * env(t, 43.9, 44.26, 44.6, 44.9);
       // loop27iter3 flat naik: sharp-down per-beat margin bottom/side/texture besar (kal8/14/16/18/19/5), bukan fog global
       P.sharp -= .35 * env(t, 22.28, 22.6, 24.4, 24.74) + .35 * env(t, 51.06, 51.4, 53.0, 53.34) + .35 * env(t, 53.34, 53.8, 56.8, 57.17) + .30 * env(t, 45.06, 45.4, 47.8, 48.1) + .25 * env(t, 14.38, 14.8, 16.5, 16.86);
-      P.sharp -= .30 * env(t, 39.54, 39.9, 42.0, 42.32); P.contrast += .18 * env(t, 39.54, 39.9, 42.0, 42.32); P.bloom -= .08 * env(t, 39.54, 39.9, 42.0, 42.32);
+      // loop27iter4 grade Kal14 dibatalkan: caption tinggi/dropped regresi iter3
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
@@ -1715,7 +1715,7 @@ export async function build(ctx) {
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
-      P.dofMax *= t < 3.9 ? 1.3 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
+      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + .9 * env(t, 22.28, 22.6, 24.4, 24.74) + .9 * env(t, 51.06, 51.4, 53.0, 53.34) + .9 * env(t, 53.34, 53.8, 56.8, 57.17) + .7 * env(t, 45.06, 45.4, 47.8, 48.1) + .7 * env(t, 39.54, 39.9, 42.0, 42.32); // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
     },
     subjects(t) { this.update(t, t);
       const who = (act, name, key) => { const J = act.p.J, a = p => p ? [p.x, p.y, p.z] : null;
