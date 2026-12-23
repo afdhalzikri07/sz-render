@@ -49,17 +49,17 @@ export async function build(ctx) {
   const seaDay = L.STATES.sea_day;
   L.STATES.bajo_village = { ...seaDay, I: 8.4, env: .46, sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
     post: { ...seaDay.post, sat: .98, contrast: .66, expo: 1.0, vig: .14, bloom: .18, rays: .10,
-      fogMax: .62, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .15, sharp: .01 } }; // loop19 kampung haze: latar mundur, hero dominan
+      fogMax: .68, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .10, sharp: 0 } }; // loop19 kampung haze: latar mundur, hero dominan
   // state cahaya perahu (cahaya.md): pagi pastel + sore emas, bukan sea_day/dawn mentah
   L.STATES.bajo_boat_am = { ...seaDay, I: 8.6, env: .42, sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
     post: { ...seaDay.post, sat: .97, contrast: .64, expo: 1.01, vig: .16, bloom: .18, rays: .14,
-      fogMax: .60, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .24, sharp: .02 } }; // loop19 perahu pagi ruang napas
+      fogMax: .66, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .18, sharp: 0 } }; // loop19 perahu pagi ruang napas
   L.STATES.bajo_boat_pm = { ...seaDay, sun: new THREE.Vector3(.90, .20, -.30).normalize(),
     col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.00045, '#ffd2a0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
     post: { ...seaDay.post, sat: 1.22, contrast: .65, expo: 1.32, vig: .20, bloom: .22, rays: .18,
-      fogMax: .56, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .24, sharp: .02 } }; // loop19 sore lembut, wajah tidak gelap
+      fogMax: .62, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .18, sharp: 0 } }; // loop19 sore lembut, wajah tidak gelap
   const boatAm = L.STATES.bajo_boat_am;
   L.STATES.bajo_air = { ...boatAm, I: 8.4, env: .40,
     post: { ...boatAm.post, sat: 1.06, contrast: .65, expo: .88, vig: .18, bloom: .16, rays: .08,
@@ -70,8 +70,8 @@ export async function build(ctx) {
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
     post: { ...(seaUnder.post || seaDay.post), sat: 1.00, contrast: .68, expo: .92, vig: .20,
-      bloom: .20, rays: .10, fogMax: .47, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
-      aoRad: .5, aoStr: .24, sharp: .04, uwDen: .008, uwY: 0, uwCol: [.10, .30, .32], caust: .75 } }; // loop19 bawah air: sat/kontras margin, latar haze
+      bloom: .20, rays: .10, fogMax: .52, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
+      aoRad: .5, aoStr: .18, sharp: .02, uwDen: .008, uwY: 0, uwCol: [.10, .30, .32], caust: .75 } }; // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
@@ -163,26 +163,26 @@ export async function build(ctx) {
       const beam2 = new THREE.Mesh(new THREE.BoxGeometry(2.2, .16, .30), beamM2);
       beam2.position.set(sg * 1.70, DECK - 1.08, -1.05); // loop19fix6 beam2.rotation.set(0, sg * .22, sg * -.04); fgDeck.add(beam2);
       const post = new THREE.Mesh(new THREE.CylinderGeometry(.085, .10, 1.55, 10), beamM);
-      post.position.set(sg * 2.55, DECK - 1.05, -1.55); post.castShadow = true; fgDeck.add(post);
+      post.position.set(sg * 2.90, DECK - 1.05, -1.55); post.castShadow = true; fgDeck.add(post); // loop23 tiang fgDeck keluar exclusion sisi
       const post2 = new THREE.Mesh(new THREE.CylinderGeometry(.07, .085, 1.30, 10), beamM2);
       post2.position.set(sg * 1.45, DECK - 1.12, -1.18); fgDeck.add(post2);
       const bucket = new THREE.Mesh(new THREE.CylinderGeometry(.17, .13, .30, 14, 1, true),
         new THREE.MeshStandardMaterial({ color: sg < 0 ? '#3d6a72' : '#8a5a44', roughness: .75, side: THREE.DoubleSide }));
-      bucket.position.set(sg * 2.15, DECK - .52, -1.22); bucket.castShadow = true; fgDeck.add(bucket);
+      bucket.position.set(sg * 2.50, DECK - .52, -1.22); bucket.castShadow = true; fgDeck.add(bucket); // loop23 ember fgDeck keluar sisi
       const ropeM = new THREE.MeshStandardMaterial({ color: '#8a7a52', roughness: .95 }); // loop19fix3 tekstur bawah dermaga: slat+tali+kerang, bukan balok polos
       for (let i = 0; i < 7; i++) { const slat = new THREE.Mesh(new THREE.BoxGeometry(.07, .62, .05), i % 2 ? beamM : beamM2);
-        slat.position.set(sg * (1.05 + i * .30), DECK - .94, -1.02 + (i % 2) * .10); slat.rotation.z = sg * (i % 3 - 1) * .10; fgDeck.add(slat); }
+        slat.position.set(sg * (.72 + i * .22), DECK - .94, -1.02 + (i % 2) * .10); slat.rotation.z = sg * (i % 3 - 1) * .10; fgDeck.add(slat); }
       for (let i = 0; i < 6; i++) { const strand = new THREE.Mesh(new THREE.CylinderGeometry(.014, .014, .78, 6), ropeM);
-        strand.position.set(sg * (1.20 + i * .32), DECK - .96, -0.98); strand.rotation.z = sg * .55; fgDeck.add(strand);
+        strand.position.set(sg * (.82 + i * .24), DECK - .96, -0.98); strand.rotation.z = sg * .55; fgDeck.add(strand);
         const strand2 = strand.clone(); strand2.rotation.z = sg * -.55; fgDeck.add(strand2); }
       const coil2 = new THREE.Mesh(new THREE.TorusGeometry(.16, .045, 8, 20), ropeM);
-      coil2.position.set(sg * 2.42, DECK - .68, -1.38); coil2.rotation.x = .4; fgDeck.add(coil2);
+      coil2.position.set(sg * 2.78, DECK - .68, -1.38); coil2.rotation.x = .4; fgDeck.add(coil2);
       for (let i = 0; i < 9; i++) { const barn = new THREE.Mesh(new THREE.SphereGeometry(.032, 8, 6),
           new THREE.MeshStandardMaterial({ color: i % 2 ? '#d8cbb2' : '#9a8a72', roughness: .9 }));
-        barn.position.set(sg * (2.48 + (i % 3) * .07), DECK - 1.30 + Math.floor(i / 3) * .22, -1.44); barn.scale.y = .6; fgDeck.add(barn); } }
+        barn.position.set(sg * (2.84 + (i % 3) * .07), DECK - 1.30 + Math.floor(i / 3) * .22, -1.44); barn.scale.y = .6; fgDeck.add(barn); } }
     for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { // loop19fix7 papan dermaga dekat kamera bawah Kal11/12, celah gelap antar papan
       const plank = new THREE.Mesh(new THREE.BoxGeometry(.78, .09, .34), (i + r) % 2 ? beamM : beamM2);
-      plank.position.set(-2.05 + i * .82 + (r % 2) * .20, DECK - 1.02 - r * .17, -0.92 + r * .10);
+      plank.position.set(-1.65 + i * .66 + (r % 2) * .16, DECK - 1.02 - r * .17, -0.92 + r * .10); // loop23 papan fgDeck tengah-bawah, sisi exclusion
       plank.rotation.set(.06, (i % 3 - 1) * .05, (i % 2 ? 1 : -1) * .025);
       plank.castShadow = true; plank.receiveShadow = true; fgDeck.add(plank); }
     fgDeck.visible = false; ctx.scene.add(fgDeck); }
@@ -567,7 +567,7 @@ export async function build(ctx) {
   // logR = slope*(rb-ra)*smoothstep(u) integral penuh jendela, bukan taper
   // env loop22 yang derivative-nya mati di tepi. Kal4 push-in, Kal5 pull-out
   // balik, Kal6/7 net0; Kal13 push-in reset di hard cut 39,54 terdaftar.
-  const RIG23 = [[11.45, 14.30, -.070, 0], [14.50, 16.85, .055, 0], [17.00, 19.42, .015, 0], [37.05, 39.45, -.035, 39.54]]; const RIG23A = [[11.45, 14.30, -.12, 0], [14.50, 16.85, .09, 0], [17.00, 19.42, .03, 0], [37.00, 39.50, .18, 39.54]]; // loop23 arc integral locked sisa, radial Kal13 dikurangi anti <1m
+  const RIG23 = [[11.45, 14.30, -.058, 0], [14.50, 16.85, .052, 0], [17.00, 19.42, .018, 0], [37.05, 39.45, -.035, 39.54]]; const RIG23A = [[11.45, 14.30, -.11, 0], [14.50, 16.85, .09, 0], [17.00, 19.42, .02, 0], [37.00, 39.50, .18, 39.54]]; // loop23 arc+radial integral net0 locked sisa, kepala/WARUNG tidak membesar
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     let driftK = 1, logR = 0;
     for (const [ra, rb, slope, pv] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);
@@ -1030,8 +1030,8 @@ export async function build(ctx) {
     // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
     // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
     if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51);
-      Sf.bob = (Sf.bob || 0) + p4 * .045; Sf.lean += p4 * .10; Sf.twist = (Sf.twist || 0) + p4 * .08;
-      Sc.bob = (Sc.bob || 0) - p4 * .035; Sc.lean += p4 * .07; Sc.twist = (Sc.twist || 0) - p4 * .06; }
+      Sf.bob = (Sf.bob || 0) + p4 * .060; Sf.lean += p4 * .13; Sf.twist = (Sf.twist || 0) + p4 * .10; // loop23 kal4 peristiwa cek dada amplitudo naik
+      Sc.bob = (Sc.bob || 0) - p4 * .048; Sc.lean += p4 * .10; Sc.twist = (Sc.twist || 0) - p4 * .08; } // loop23 kal4 anak lawan fase
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1219,7 +1219,7 @@ export async function build(ctx) {
       warga.draw(S, t, t < 34.34 ? [.15, 2.1, -3.05] : t < 37.22 ? [-.85, 2.2, -3.3] : [.4, 2.4, 2]);
       wargaBellyHand = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .24).addScaledVector(warga.p.J.Lc, -.10).addScaledVector(warga.p.J.Tup, -.09) : V(0, -9, 0);
       bellyPt = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .255).addScaledVector(warga.p.J.Lc, .045 + Math.sin((t - 32.76) * 2.6) * .10 * ss(seg(t, 32.76, 33.1))).addScaledVector(warga.p.J.Tup, -.04) : V(-.75, 2.15, -3.25);
-      if (t >= 30.66 && t < 34.34) { const p11b = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); bellyPt.x -= p11b * .075; bellyPt.y += p11b * .004; } } // loop23 belly ikut tap probe persis, kontak gelTip jaga
+      if (t >= 30.66 && t < 34.34) { const p11b = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); bellyPt.x -= p11b * .075; bellyPt.y += p11b * .012; } } // loop23 belly ikut tap probe persis, kontak gelTip jaga
     // ── TETANGGA DARAT ──
     { let S;
       if (t >= 34.34 && t < 37.22) { S = R6.stand(tetangga.p.G, V(-.55, DECKS, -3.55), 1.42, t, { seed: 15 });
@@ -1269,7 +1269,7 @@ export async function build(ctx) {
         // konstanta dituning dari staging warga (-.75,DECKS,-3.55) yaw 1.32
         const sweep = Math.sin((t - 32.76) * 2.6) * ss(seg(t, 32.76, 33.1));
         const p11 = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); // loop22 tap probe tiap 0,52 dtk ev>=1,58
-        const gripPath = V(-.503 + .097 * sweep - p11 * .075, 2.206 + p11 * .02, -3.227 - .025 * sweep); // loop23 tap tekan -x 75mm (pulse +x flip siku IK, palm meleset 87mm terbukti lokal)
+        const gripPath = V(-.503 + .097 * sweep - p11 * .075, 2.206 + p11 * .012, -3.227 - .025 * sweep); // loop23 tap tekan -x 75mm (pulse +x flip siku IK, palm meleset 87mm terbukti lokal)
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
         S = { ...S, lean: .34 - p11 * .09, bob: (S.bob || 0) + p11 * .025, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)) + p11 * .22, pitch: .10 + p11 * .10 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop23 verb pindai tap amplitudo naik, kontak probe >=3 sel
       else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-0.05, DECKS, -4.15), 1.25, t, { seed: 11 }); S = { ...S, lean: .18 + .22 * env(t, 35.68, 35.95, 36.8, 37.22), hands: { R: { mix: [{ a: [.1, .2, -.95], kind: 'open' }, { aim: [.30, 1.86, -2.60], kind: 'point' }, env(t, 35.68, 35.92, 36.9, 37.22)] }, L: { a: [.1, .2, -.95], kind: 'open' } } }; // loop19 hold twist: peneliti tunjuk chip BAJO, badan condong
@@ -1581,7 +1581,7 @@ export async function build(ctx) {
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
       P.sat += .32 * env(t, 30.66, 31.1, 34.0, 34.34) + .44 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
-        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .02 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 42.32, 42.7, 44.7, 45.06) + .05 * env(t, 22.28, 22.6, 24.4, 24.74) // loop19fix6 Kal15/Kal8 sat margin nyata dari lantai
+        + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .10 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 42.32, 42.7, 44.7, 45.06) + .05 * env(t, 22.28, 22.6, 24.4, 24.74) // loop19fix6 Kal15/Kal8 sat margin nyata dari lantai
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
          + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .10 * env(t, 5.66, 6.0, 8.4, 8.72) // loop19 Kal4/Kal2 sat margin dua arah
         - .04 * env(t, 16.86, 17.3, 19.1, 19.42) + .06 * env(t, 19.42, 19.9, 21.9, 22.28) // loop19 Kal6 sat jaga
@@ -1592,11 +1592,11 @@ export async function build(ctx) {
       P.expo += .10 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
-      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .38 * env(t, -.5, 0, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .12 * env(t, 8.72, 9.2, 11.4, 11.7) + .14 * env(t, 14.38, 14.8, 16.5, 16.86) + .16 * env(t, 16.86, 17.3, 19.1, 19.42) + .18 * env(t, 34.34, 34.7, 36.9, 37.22); // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
+      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .42 * env(t, 14.80, 15.2, 16.5, 16.86) + .38 * env(t, -.5, 0, 3.6, 3.9) + .14 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .12 * env(t, 8.72, 9.2, 11.4, 11.7) + .14 * env(t, 14.38, 14.8, 16.5, 16.86) + .26 * env(t, 16.86, 17.3, 19.1, 19.42) + .18 * env(t, 34.34, 34.7, 36.9, 37.22); // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
       P.expo += 1.30 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .20 * env(t, 34.34, 34.7, 36.9, 37.22); // loop19fix8 Kal12 delta bright + tepi bawah margin
       P.contrast += .26 * env(t, 39.54, 39.9, 42.0, 42.32); P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .28 * env(t, 22.28, 22.55, 24.45, 24.74); // beat8 grade lembut
-      P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74) + .10 * env(t, -.5, 0, 3.6, 3.9) + .02 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .16 * env(t, -.5, 0, 3.6, 3.9) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); // loop20 frame0 sat/tepi bawah, Kal12 sat margin dari .287, Kal17 bottom jaga
+      P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74) + .06 * env(t, -.5, 0, 3.6, 3.9) + .02 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .16 * env(t, -.5, 0, 3.6, 3.9) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); // loop23 frame0 sat mean turun, Kal17 bottom tajam benda tengah
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });

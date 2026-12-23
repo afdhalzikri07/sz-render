@@ -48,7 +48,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     const hg = new THREE.BufferGeometry();
     hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     hg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); hg.setIndex(idx); hg.computeVertexNormals();
-    const hullM = M.wood({ boards: 4, tile: 2.0, worn: .35, painted: .74, paintCol: '#3d7a72', seed: 23 }).clone(); // loop23 crowding lambung papan besar lembut
+    const hullM = M.wood({ boards: 4, tile: 2.6, worn: .25, painted: .78, paintCol: '#3d7a72', seed: 23 }).clone(); // loop23 crowding lambung papan besar lembut
     hullM.side = THREE.DoubleSide;
     g.add(mesh(hg, hullM)); named.push('lambung lepa 5,2m papan cat hijau-biru aus');
     // garis lumut bawah garis air + stripe krem aus sisi kamera
@@ -71,7 +71,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, -.66, .27, .475, -.06, .05, .02); name.scale.setScalar(.92); g.add(name); named.push('nama LEPA cat tangan haluan'); // loop23 LEPA di lambung bawah caption utuh frame0/payoff/Kal17, g.add eksplisit bukan tertelan komentar g.add(name); // loop12 LEPA utuh Kal17 lepas badan ayah // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
+    put(name, -.58, .24, .475, -.06, .05, .02); name.scale.setScalar(1.0); g.add(name); named.push('nama LEPA cat tangan haluan'); // loop23 LEPA di lambung bawah caption utuh frame0/payoff/Kal17, g.add eksplisit bukan tertelan komentar g.add(name); // loop12 LEPA utuh Kal17 lepas badan ayah // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];

@@ -21,7 +21,7 @@ export function buildVillage(ctx) {
   const anim = { fish: [], laundry: [], chicken: null, farBoat: null, lanternGlow: [], signs: [], foam: [], ripples: [], surfFish: [], buoys: [], nets: [], refl: [] };
   const named = [];
   const postM = M.timber('#9a7a52', { tile: 1.1, worn: .25 }), darkWood = M.timber('#7a5c38', { tile: .9, worn: .25 }); // loop23 crowding tiang kampung lembut
-  const deckM = [M.wood({ col: '#c4a06e', boards: 3, tile: 2.6, worn: .32, gap: .025 }), M.wood({ col: '#b8945e', boards: 3, tile: 2.6, worn: .32, gap: .025, seed: 7 }), M.wood({ col: '#cfae7c', boards: 3, tile: 2.6, worn: .32, gap: .025, seed: 11 })]; // loop23 crowding dek lembut
+  const deckM = [M.wood({ col: '#c4a06e', boards: 3, tile: 3.2, worn: .22, gap: .02 }), M.wood({ col: '#b8945e', boards: 3, tile: 3.2, worn: .22, gap: .02, seed: 7 }), M.wood({ col: '#cfae7c', boards: 3, tile: 3.2, worn: .22, gap: .02, seed: 11 })]; // loop23 crowding dek lembut
   const kal13Blockers = [];
   const DECK = 1.35;
 
@@ -110,8 +110,8 @@ export function buildVillage(ctx) {
   function thatchM(hex, seed, wear) {
     const tex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h);
       const RR = rng(seed);
-      for (let i = 0; i < 450; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60; // loop23 crowding thatch jarang lagi
-        c.strokeStyle = RR() > .5 ? 'rgba(90,66,34,.13)' : 'rgba(255,240,205,.11)'; c.lineWidth = 1 + RR() * 1.2; // loop23 thatch lembut
+      for (let i = 0; i < 300; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60; // loop23 crowding thatch jarang lagi
+        c.strokeStyle = RR() > .5 ? 'rgba(90,66,34,.09)' : 'rgba(255,240,205,.08)'; c.lineWidth = 1 + RR() * 1.2; // loop23 thatch lembut
         c.beginPath(); c.moveTo(x, y); c.lineTo(x + (RR() - .5) * 6, y + len); c.stroke(); }
       for (let i = 0; i < 7; i++) { const px = RR() * w, pw = 40 + RR() * 110;
         c.fillStyle = RR() > .5 ? 'rgba(96,64,30,.30)' : 'rgba(255,238,196,.26)';
@@ -137,8 +137,8 @@ export function buildVillage(ctx) {
     return new THREE.MeshStandardMaterial({ map: tex, roughness: .96, envMapIntensity: .55 }); }
   function sengM(hex, seed) {
     const tex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h); const RR = rng(seed);
-      for (let i = 0; i < 6; i++) { const x = i * w / 6; c.fillStyle = 'rgba(60,70,72,.16)'; c.fillRect(x, 0, 7, h); // loop23 seng lembut
-        c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(x + 9, 0, 5, h); } // loop23 seng lembut
+      for (let i = 0; i < 6; i++) { const x = i * w / 6; c.fillStyle = 'rgba(60,70,72,.11)'; c.fillRect(x, 0, 7, h); // loop23 seng lembut
+        c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x + 9, 0, 5, h); } // loop23 seng lembut
       c.fillStyle = 'rgba(60,70,72,.30)'; c.fillRect(0, h * .52, w, 5);
       for (let i = 0; i < 24; i++) { c.fillStyle = 'rgba(150,90,50,.25)'; const x = RR() * w; c.fillRect(x, RR() * h * .5, 4, 30 + RR() * 80); }
       c.fillStyle = 'rgba(40,48,50,.6)'; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(20 + i * 42, h * .52 + 14, 3, 0, 7); c.fill(); } }, { repeat: true });
@@ -152,7 +152,7 @@ export function buildVillage(ctx) {
     const RV = rng(seedV);
     const h = new THREE.Group(); h.position.set(x, 0, z); h.rotation.y = rotY; h.name = name; named.push(name);
     // cat menang (rumah.md §2): painted .86 worn .22, kayu dasar pucat, papan 0,20 m
-    const wallM = M.wood({ col: '#d8c8a8', boards: 5, tile: 2.8, worn: .14, painted: .90, paintCol: wall, gap: .022, // loop23 crowding dinding papan besar lembut
+    const wallM = M.wood({ col: '#d8c8a8', boards: 4, tile: 3.4, worn: .10, painted: .92, paintCol: wall, gap: .018, // loop23 crowding dinding papan besar lembut
       rot: plank === 'h' ? Math.PI / 2 : 0, seed: Math.round(x * 10) + 40 });
     const roofM = roofKind === 'seng' ? sengM(roof, Math.round(z * 10) + 60) : thatchM(roof, Math.round(x * 13) + 61, ROOF_WEAR[seedV]);
     const R3 = rng(seedV + 3000);
