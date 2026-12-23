@@ -71,7 +71,7 @@ export async function build(ctx) {
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
     post: { ...(seaUnder.post || seaDay.post), sat: 1.07, contrast: .54, expo: .92, vig: .16, // loop23 crowding reef kontras lembut
       bloom: .17, rays: .07, fogMax: .60, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
-      aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.10, .30, .32], caust: .42 } }; // loop19 bawah air: sat/kontras margin, latar haze
+      aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.10, .30, .32], caust: .60 } }; // loop25 iter4 caust reef cakupan Kal6 // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
@@ -1543,7 +1543,7 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.28, .28, 1); // loop24 O2 ayah skala <=.28 keluar limpa/tombak glyph utuh
-      chipO2sp.position.set(xrAyah.spleenPos.x - .60, xrAyah.spleenPos.y + .36, xrAyah.spleenPos.z + .84); // loop25 iter3 O2 ayah kiri lepas tombak glyph utuh
+      chipO2sp.position.set(xrAyah.spleenPos.x - .30, xrAyah.spleenPos.y + .50, xrAyah.spleenPos.z + .92); // loop25 iter4 O2 ayah utuh dalam frame lepas tombak/wajah // loop25 iter3 O2 ayah kiri lepas tombak glyph utuh
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.12, -.10, 0)), xrAyah.spleenPos, o2K); } // loop24 tick O2 ayah tepi pelat
   }
@@ -1593,7 +1593,7 @@ export async function build(ctx) {
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
-      P.sat += .62 * env(t, 30.66, 31.1, 34.0, 34.34) + .72 * env(t, 34.34, 34.52, 37.02, 37.22) // loop25 iter2 sat Kal11 dSat-0,118 Kal12 sat0,277 + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
+      P.sat += .68 * env(t, 30.66, 31.1, 34.0, 34.34) + .08 * env(t, 48.10, 48.6, 50.55, 51.06) + .06 * env(t, 19.42, 19.9, 21.9, 22.28) // loop25 iter4 sat Kal11/Kal17/Kal7 + .72 * env(t, 34.34, 34.52, 37.02, 37.22) // loop25 iter2 sat Kal11 dSat-0,118 Kal12 sat0,277 + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
         + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .10 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 42.32, 42.7, 44.7, 45.06) + .05 * env(t, 22.28, 22.6, 24.4, 24.74) // loop19fix6 Kal15/Kal8 sat margin nyata dari lantai
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
          + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .26 * env(t, 5.66, 6.0, 8.4, 8.72) + .12 * env(t, 53.34, 53.8, 56.8, 57.17) + .10 * env(t, 37.22, 37.6, 39.2, 39.54) - .08 * env(t, 11.7, 12.1, 16.5, 16.86) // loop25 iter2 sat Kal2/Kal19/Kal13 naik Kal4/Kal5 turun
@@ -1605,12 +1605,12 @@ export async function build(ctx) {
       P.expo += -.08 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28); // loop24 Kal4 bright plafon turun
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) - .12 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
-      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .40 * env(t, 14.80, 15.2, 16.5, 16.86) + 1.24 * env(t, -.5, 0, 3.6, 3.9) // loop25 iter3 kontras frame0 dCon-0,084 + .36 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .18 * env(t, 8.72, 9.2, 11.4, 11.7) + .03 * env(t, 14.38, 14.8, 16.5, 16.86) + .58 * env(t, 16.86, 17.3, 19.1, 19.42) + .16 * env(t, 34.34, 34.7, 36.9, 37.22) + .32 * env(t, 37.22, 37.6, 39.2, 39.54); // loop25 iter3 sharp Kal6 cakupan Kal13 sisi // loop25 iter2 sharp Kal3/Kal6 cakupan Kal12 bawah Kal13 sisi // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
+      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .40 * env(t, 14.80, 15.2, 16.5, 16.86) + 1.24 * env(t, -.5, 0, 3.6, 3.9) // loop25 iter3 kontras frame0 dCon-0,084 + .52 * env(t, 19.42, 19.9, 21.9, 22.28) // loop25 iter4 kontras Kal7 dCon-0,079 + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .18 * env(t, 8.72, 9.2, 11.4, 11.7) + .03 * env(t, 14.38, 14.8, 16.5, 16.86) + .58 * env(t, 16.86, 17.3, 19.1, 19.42) + .16 * env(t, 34.34, 34.7, 36.9, 37.22) + .32 * env(t, 37.22, 37.6, 39.2, 39.54); // loop25 iter3 sharp Kal6 cakupan Kal13 sisi // loop25 iter2 sharp Kal3/Kal6 cakupan Kal12 bawah Kal13 sisi // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
       P.expo += .55 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop24 Kal12 bright plafon turun
       P.expo += .18 * env(t, 5.66, 6.1, 8.3, 8.72) + .18 * env(t, 51.06, 51.5, 53.0, 53.34); P.sat -= .07 * env(t, 11.7, 12.1, 16.4, 16.86); // loop24 Kal2/Kal18 bright lantai naik landai
-      P.contrast += 1.44 * env(t, 39.54, 39.9, 42.0, 42.32) + .32 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 8.72, 9.2, 11.4, 11.7) + .10 * env(t, 34.34, 34.7, 36.9, 37.22) + .18 * env(t, 37.22, 37.6, 39.2, 39.54) + .10 * env(t, 24.74, 25.1, 27.0, 27.4); P.sharp += .42 * env(t, 24.74, 25.1, 27.0, 27.4) + .36 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat -= .15 * env(t, 39.54, 39.9, 42.0, 42.32); // loop25 iter3 Kal14 margin Kal6/Kal13/Kal9 bawah // loop25 iter2 kontras Kal14 dCon-0,091 + Kal6/Kal3/Kal12/Kal13 // loop23 Kal14 kontras kompensasi P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
+      P.contrast += 1.44 * env(t, 39.54, 39.9, 42.0, 42.32) + .32 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 8.72, 9.2, 11.4, 11.7) + .10 * env(t, 34.34, 34.7, 36.9, 37.22) + .18 * env(t, 37.22, 37.6, 39.2, 39.54) + .10 * env(t, 24.74, 25.1, 27.0, 27.4); P.sharp += .58 * env(t, 24.74, 25.1, 27.0, 27.4) + .24 * env(t, 22.28, 22.55, 24.45, 24.74) // loop25 iter4 sharp Kal9/Kal8 bawah + .36 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat -= .15 * env(t, 39.54, 39.9, 42.0, 42.32); // loop25 iter3 Kal14 margin Kal6/Kal13/Kal9 bawah // loop25 iter2 kontras Kal14 dCon-0,091 + Kal6/Kal3/Kal12/Kal13 // loop23 Kal14 kontras kompensasi P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .02 * env(t, 22.28, 22.55, 24.45, 24.74);
-      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) + .08 * env(t, -.5, 0, 3.6, 3.9) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) // loop25 iter3 sharp frame0 + .12 * env(t, 48.10, 48.6, 50.55, 51.06); // loop23 frame0 sat mean turun, Kal17 bottom tajam benda tengah
+      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) // loop25 iter4 sat frame0 margin dSat + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) // loop25 iter3 sharp frame0 + .12 * env(t, 48.10, 48.6, 50.55, 51.06); // loop23 frame0 sat mean turun, Kal17 bottom tajam benda tengah
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
@@ -1706,7 +1706,7 @@ export async function build(ctx) {
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
-      P.dofMax *= t < 3.9 ? 1.3 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? 1.05 : t >= 30.66 && t < 39.54 ? 1.45 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 24.74 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
+      P.dofMax *= t < 3.9 ? 1.3 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? 1.05 : t >= 19.42 && t < 39.54 ? 1.45 : 2.6; P.dofFarK *= .44; P.dofRange *= .70; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
     },
     subjects(t) { this.update(t, t);
       const who = (act, name, key) => { const J = act.p.J, a = p => p ? [p.x, p.y, p.z] : null;

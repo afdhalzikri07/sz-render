@@ -28,7 +28,7 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 8) { c.fillStyle = `rgba(120,125,105,${.12 + .09 * Math.sin(y * .4)})`; // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1100; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.13)' : 'rgba(105,110,92,.11)'; // loop23 crowding pasir speckle sangat lembut
+    for (let i = 0; i < 1900; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.17)' : 'rgba(105,110,92,.15)'; // loop23 crowding pasir speckle sangat lembut
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
