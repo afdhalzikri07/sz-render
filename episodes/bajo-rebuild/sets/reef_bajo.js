@@ -251,10 +251,10 @@ export function buildReef(ctx) {
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .40);
   grass(16, '#4a6a54', 1.05, .18, .30, // loop26 lamun fg declutter tampil 35%
     [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6 ]], .35);
-  for (const [x, z, ry] of [[-1.25, 3.25, .4], [1.25, 3.45, .9], [0, 3.55, 1.7]]) { // loop26 karang mati fg declutter 4->2 grup sisi
+  for (const [x, z, ry] of [[-1.45, 2.95, .4], [1.45, 3.10, .9], [0, 3.25, 1.7], [-.7, 3.05, 2.2], [.7, 3.15, .2]]) { // loop26 karang mati fg declutter 4->2 grup sisi
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#6a5138', .92);
-    for (let i = 0; i < 5; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.040, .065, .78, 7), dm2); // loop26 cabang mati jarang gemuk
+    for (let i = 0; i < 5; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.045, .075, .95, 7), dm2); // loop26 cabang mati jarang gemuk
       br.position.set((rnd() - .5) * .55, .20, (rnd() - .5) * .35);
       br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
     const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));
