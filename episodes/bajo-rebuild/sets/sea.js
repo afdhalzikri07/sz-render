@@ -41,8 +41,8 @@ const C = (r, g, b) => new THREE.Color(r, g, b);
 // shallow = turquoise shallows (only where the build option `shallow` places them), reflSky = 1: the sky is mirrored through the reflection plane (sharper clouds), graze = brightening of the
 // mirrored horizon band, sheen = broad sun sheen, sparkle = glitter, spray = spray torn off the crests and at the bow, detBig = strength of the larger ripples, crestK = light crests / dark troughs
 export const SEA_STATES = {
-  day:   { Hs: .16, lp: 5,   bw: .8,  chop: 1.5, det: 1.0, gust: .45, body: C(.012, .125, .155), sss: C(.03, .27, .24), rough: .05, refl: .85, dist: 1.2, cap: 0,   capT: .9, foam: C(.92, .94, .95), glow: 0,   env: .82, wind: .35,
-    shallow: .65, reflSky: 1, graze: 1, sheen: 0, sparkle: .7, spray: 0, detBig: .5, crestK: .3 },
+  day:   { Hs: .16, lp: 5,   bw: .8,  chop: 1.5, det: .72, gust: .34, // loop23 crowding riak air lembut body: C(.012, .125, .155), sss: C(.03, .27, .24), rough: .05, refl: .85, dist: 1.2, cap: 0,   capT: .9, foam: C(.92, .94, .95), glow: 0,   env: .82, wind: .35,
+    shallow: .65, reflSky: 1, graze: 1, sheen: 0, sparkle: .42, spray: 0, detBig: .38, crestK: .22 }, // loop23 crowding glitter air turun
   grey:  { Hs: 1.8, lp: 90,  bw: .8,  chop: 2.0, det: 1.0, gust: .35, body: C(.034, .058, .084), sss: C(.05, .13, .17), rough: .16, refl: .5, dist: 2.5, cap: .3, capT: .5, foam: C(.88, .91, .94), glow: .2, env: .8, wind: .5,
     shallow: 0, reflSky: 0, graze: 1.3, sheen: 0, sparkle: .2, spray: .25, detBig: .8, crestK: .6 },
   storm: { Hs: 2.6, lp: 75,  bw: 1.0, chop: 2.0, det: 1.1, gust: .35, body: C(.010, .026, .052), sss: C(.02, .09, .15), rough: .2, refl: .35, dist: 4, cap: .6, capT: .45, foam: C(.88, .91, .96), glow: .4, env: .6, wind: .5,
@@ -53,7 +53,7 @@ export const SEA_STATES = {
 SEA_STATES.under = { ...SEA_STATES.storm, Hs: 1.1, lp: 28, bw: .8, cap: .35, spray: 0 };   // waterline view: smaller waves near the camera, so the surface line reads
 // dusk (perahu sore Bajo): geometri tenang 'day', warna sore — bukan dawn badai Hs .9
 SEA_STATES.dusk = { ...SEA_STATES.day, Hs: .13, body: C(.006, .070, .110), sss: C(.30, .16, .06), rough: .09,
-  refl: .75, foam: C(.98, .92, .85), env: .62, shallow: .35, sheen: .70, sparkle: .80, crestK: .38 }; // acting/air: sore anti-mint (air_perahu ronde 1-3)
+  refl: .75, foam: C(.98, .92, .85), env: .62, shallow: .35, sheen: .55, sparkle: .50, crestK: .28 }; // loop23 crowding glitter sore turun // acting/air: sore anti-mint (air_perahu ronde 1-3)
 const NUMK = Object.keys(SEA_STATES.day);
 const gammaMean = c => { let s = 0; const n = 720; for (let i = 0; i < n; i++) s += Math.pow(.5 + .5 * Math.sin(TAU * (i + .5) / n), c); return s / n; };   // mean value of p^c
 

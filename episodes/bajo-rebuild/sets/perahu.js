@@ -23,8 +23,8 @@ export function buildPerahu(ctx, { sea } = {}) {
   const g = new THREE.Group(); g.name = 'lepa_hero';
   g.position.set(...BOAT_ANCHOR); g.rotation.y = BOAT_YAW;
   const named = [];
-  const woodDark = M.timber('#5e4226', { tile: .5, worn: .5 }), woodMid = M.timber('#8a6a42', { tile: .5, worn: .55 });
-  const bamboo = M.timber('#a8894e', { tile: .35, worn: .4 }), ropeM = M.rope(), ropeDark = M.matte('#4a3a28', .9);
+  const woodDark = M.timber('#5e4226', { tile: .8, worn: .35 }), woodMid = M.timber('#8a6a42', { tile: .8, worn: .4 }); // loop23 crowding kayu perahu lembut
+  const bamboo = M.timber('#a8894e', { tile: .6, worn: .3 }), ropeM = M.rope(), ropeDark = M.matte('#4a3a28', .9);
 
   // ── LAMBUNG papan 5,2 m: haluan runcing naik, buritan lebih rendah ──
   const sheerAt = u => .40 + .34 * Math.pow(Math.max(0, u - .55) / .45, 2.2) + .16 * Math.pow(Math.max(0, .45 - u) / .45, 2);
@@ -48,7 +48,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     const hg = new THREE.BufferGeometry();
     hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     hg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); hg.setIndex(idx); hg.computeVertexNormals();
-    const hullM = M.wood({ boards: 4, tile: 1.6, worn: .45, painted: .68, paintCol: '#3d7a72', seed: 23 }).clone(); // loop23 crowding lambung papan besar lembut
+    const hullM = M.wood({ boards: 4, tile: 2.0, worn: .35, painted: .74, paintCol: '#3d7a72', seed: 23 }).clone(); // loop23 crowding lambung papan besar lembut
     hullM.side = THREE.DoubleSide;
     g.add(mesh(hg, hullM)); named.push('lambung lepa 5,2m papan cat hijau-biru aus');
     // garis lumut bawah garis air + stripe krem aus sisi kamera
@@ -71,7 +71,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(rnd() * w, rnd() * h, 1 + rnd() * 4, 0, 7); c.fill(); } });
     const name = mesh(new THREE.PlaneGeometry(.62, .19),
       new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 }), false);
-    put(name, -.66, .27, .475, -.06, .05, .02); name.scale.setScalar(.92); // loop23 LEPA di lambung bawah caption utuh frame0/payoff/Kal17, bukan melayang di rail g.add(name); // loop12 LEPA utuh Kal17 lepas badan ayah // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
+    put(name, -.66, .27, .475, -.06, .05, .02); name.scale.setScalar(.92); g.add(name); named.push('nama LEPA cat tangan haluan'); // loop23 LEPA di lambung bawah caption utuh frame0/payoff/Kal17, g.add eksplisit bukan tertelan komentar g.add(name); // loop12 LEPA utuh Kal17 lepas badan ayah // loop10 LEPA utuh di atas keranjang frame0/Kal17 named.push('nama LEPA cat tangan haluan'); // loop7: dulu g.add tertelan komentar
   }
   // bibiran kayu aus mengikuti sheer + 6 pasak + lilitan rotan sisi kamera
   for (const sg of [-1, 1]) { const pts = [];
@@ -85,7 +85,7 @@ export function buildPerahu(ctx, { sea } = {}) {
   named.push('pasak bibiran x6 + lilitan rotan');
   // dek plank 9 + bangku ayah/anak
   for (let i = 0; i < 9; i++) { const z = -.30 + i * .075;
-    g.add(put(bx(4.35 - Math.abs(i - 4) * .16, .035, .068, i % 2 ? woodMid : M.timber('#9a7a52', { tile: .6, worn: .6, seed: i + 3 })), -.05, .105, z)); }
+    g.add(put(bx(4.35 - Math.abs(i - 4) * .16, .035, .068, i % 2 ? woodMid : M.timber('#9a7a52', { tile: .9, worn: .4, seed: i + 3 })), -.05, .105, z)); }
   named.push('dek plank 9');
   for (const sx of [-.15, .55]) { g.add(put(bx(.36, .055, .64, woodDark), sx, .395, 0));
     for (const dz of [-.24, .24]) g.add(put(bx(.30, .28, .05, woodMid), sx, .24, dz)); }
@@ -181,7 +181,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.fillStyle = (x + y) % 2 ? '#c2a06c' : '#d6ba84'; c.fillRect(x * 16, y * 16, 16, 16);
       c.fillStyle = 'rgba(120,88,44,.35)'; if ((x + y) % 2) c.fillRect(x * 16, y * 16 + 12, 16, 3); else c.fillRect(x * 16 + 12, y * 16, 3, 16); }
     c.strokeStyle = 'rgba(96,68,34,.28)'; for (let i = 0; i <= 16; i++) { c.beginPath(); c.moveTo(i * 16, 0); c.lineTo(i * 16, h); c.stroke(); } }, { repeat: true });
-  weaveTex.repeat.set(3, 3);
+  weaveTex.repeat.set(2.2, 2.2); // loop23 crowding anyaman perahu skala besar
   const weaveM = new THREE.MeshStandardMaterial({ map: weaveTex, roughness: .92, side: THREE.DoubleSide });
   g.add(put(bx(.78, .16, .62, M.matte('#241a12', .95)), -.58, .10, -.02));                    // rongga gelap
   for (const [fx, fz, fw, fd] of [[-.58, .30, .82, .05], [-.58, -.34, .82, .05], [-.99, -.02, .05, .66], [-.17, -.02, .05, .66]])
@@ -216,7 +216,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.strokeStyle = 'rgba(60,70,62,.95)'; c.lineWidth = 3;
       for (let i = -8; i < 16; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 + h, h); c.stroke();
         c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 - h, h); c.stroke(); } }, { repeat: true });
-    netTex.repeat.set(2.2, 1.6);
+    netTex.repeat.set(1.7, 1.25); // loop23 crowding jala perahu skala besar
     const netM = new THREE.MeshStandardMaterial({ map: netTex, transparent: true, alphaTest: .25, side: THREE.DoubleSide, roughness: .9 });
     const drape = mesh(new THREE.PlaneGeometry(.95, .62, 12, 6), netM);
     const dp = drape.geometry.attributes.position;
@@ -439,7 +439,7 @@ export function buildPerahu(ctx, { sea } = {}) {
       c.strokeStyle = 'rgba(38,52,46,.95)'; c.lineWidth = 4;
       for (let i = -8; i < 16; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 + h, h); c.stroke();
         c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 - h, h); c.stroke(); } }, { repeat: true });
-    netTex2.repeat.set(3, 2);
+    netTex2.repeat.set(2.2, 1.5); // loop23 crowding jala2 perahu skala besar
     const netM2 = new THREE.MeshBasicMaterial({ map: netTex2, transparent: true, opacity: .82, alphaTest: .2, depthWrite: false, side: THREE.DoubleSide });
     for (const [x, z, rz] of [[-2.55, 3.05, .45], [2.65, 3.25, -.4]]) { // loop19 jala air tengah OFF, sudut saja
       const np = mesh(new THREE.PlaneGeometry(1.7, 1.0), netM2, false);

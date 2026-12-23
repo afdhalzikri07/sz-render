@@ -20,8 +20,8 @@ export function buildVillage(ctx) {
   const R = rng(1912);
   const anim = { fish: [], laundry: [], chicken: null, farBoat: null, lanternGlow: [], signs: [], foam: [], ripples: [], surfFish: [], buoys: [], nets: [], refl: [] };
   const named = [];
-  const postM = M.timber('#9a7a52', { tile: .8, worn: .35 }), darkWood = M.timber('#7a5c38', { tile: .6, worn: .35 });
-  const deckM = [M.wood({ col: '#c4a06e', boards: 3, tile: 2.0, worn: .45, gap: .035 }), M.wood({ col: '#b8945e', boards: 3, tile: 2.0, worn: .45, gap: .035, seed: 7 }), M.wood({ col: '#cfae7c', boards: 3, tile: 2.0, worn: .45, gap: .035, seed: 11 })]; // loop23 crowding dek lembut
+  const postM = M.timber('#9a7a52', { tile: 1.1, worn: .25 }), darkWood = M.timber('#7a5c38', { tile: .9, worn: .25 }); // loop23 crowding tiang kampung lembut
+  const deckM = [M.wood({ col: '#c4a06e', boards: 3, tile: 2.6, worn: .32, gap: .025 }), M.wood({ col: '#b8945e', boards: 3, tile: 2.6, worn: .32, gap: .025, seed: 7 }), M.wood({ col: '#cfae7c', boards: 3, tile: 2.6, worn: .32, gap: .025, seed: 11 })]; // loop23 crowding dek lembut
   const kal13Blockers = [];
   const DECK = 1.35;
 
@@ -110,8 +110,8 @@ export function buildVillage(ctx) {
   function thatchM(hex, seed, wear) {
     const tex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h);
       const RR = rng(seed);
-      for (let i = 0; i < 700; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60; // loop23 crowding thatch jarang
-        c.strokeStyle = RR() > .5 ? 'rgba(90,66,34,.18)' : 'rgba(255,240,205,.15)'; c.lineWidth = 1 + RR() * 1.2; // loop23 thatch lembut
+      for (let i = 0; i < 450; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60; // loop23 crowding thatch jarang lagi
+        c.strokeStyle = RR() > .5 ? 'rgba(90,66,34,.13)' : 'rgba(255,240,205,.11)'; c.lineWidth = 1 + RR() * 1.2; // loop23 thatch lembut
         c.beginPath(); c.moveTo(x, y); c.lineTo(x + (RR() - .5) * 6, y + len); c.stroke(); }
       for (let i = 0; i < 7; i++) { const px = RR() * w, pw = 40 + RR() * 110;
         c.fillStyle = RR() > .5 ? 'rgba(96,64,30,.30)' : 'rgba(255,238,196,.26)';
@@ -133,16 +133,16 @@ export function buildVillage(ctx) {
       const gr = c.createLinearGradient(0, h * .78, 0, h);
       gr.addColorStop(0, 'rgba(70,50,26,0)'); gr.addColorStop(1, 'rgba(70,50,26,.45)');
       c.fillStyle = gr; c.fillRect(0, h * .78, w, h * .22); }, { repeat: true });
-    tex.repeat.set(.35, 1.6); // loop23 skala thatch besar
+    tex.repeat.set(.3, 1.35); // loop23 skala thatch besar lagi
     return new THREE.MeshStandardMaterial({ map: tex, roughness: .96, envMapIntensity: .55 }); }
   function sengM(hex, seed) {
     const tex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h); const RR = rng(seed);
-      for (let i = 0; i < 6; i++) { const x = i * w / 6; c.fillStyle = 'rgba(60,70,72,.22)'; c.fillRect(x, 0, 7, h); // loop23 seng lembut
-        c.fillStyle = 'rgba(255,255,255,.17)'; c.fillRect(x + 9, 0, 5, h); } // loop23 seng lembut
+      for (let i = 0; i < 6; i++) { const x = i * w / 6; c.fillStyle = 'rgba(60,70,72,.16)'; c.fillRect(x, 0, 7, h); // loop23 seng lembut
+        c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(x + 9, 0, 5, h); } // loop23 seng lembut
       c.fillStyle = 'rgba(60,70,72,.30)'; c.fillRect(0, h * .52, w, 5);
       for (let i = 0; i < 24; i++) { c.fillStyle = 'rgba(150,90,50,.25)'; const x = RR() * w; c.fillRect(x, RR() * h * .5, 4, 30 + RR() * 80); }
       c.fillStyle = 'rgba(40,48,50,.6)'; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(20 + i * 42, h * .52 + 14, 3, 0, 7); c.fill(); } }, { repeat: true });
-    tex.repeat.set(1.6, .9); // loop23 skala seng besar
+    tex.repeat.set(1.35, .8); // loop23 skala seng besar lagi
     return new THREE.MeshStandardMaterial({ map: tex, roughness: .5, metalness: .25, envMapIntensity: 1.1 }); }
   function house({ x, z, w = 3.2, d = 2.6, floor = 1.55, wallH = 1.9, wall = '#bfe3da', roof = '#d8bd8f', pitch = .6,
                    rotY = 0, trim = '#f3e9c8', accent = '#7fa89c', plank = 'v', roofKind = 'rumbia', sign = 'fish',
@@ -152,7 +152,7 @@ export function buildVillage(ctx) {
     const RV = rng(seedV);
     const h = new THREE.Group(); h.position.set(x, 0, z); h.rotation.y = rotY; h.name = name; named.push(name);
     // cat menang (rumah.md §2): painted .86 worn .22, kayu dasar pucat, papan 0,20 m
-    const wallM = M.wood({ col: '#d8c8a8', boards: 6, tile: 2.2, worn: .18, painted: .88, paintCol: wall, gap: .03, // loop23 crowding dinding papan besar lembut
+    const wallM = M.wood({ col: '#d8c8a8', boards: 5, tile: 2.8, worn: .14, painted: .90, paintCol: wall, gap: .022, // loop23 crowding dinding papan besar lembut
       rot: plank === 'h' ? Math.PI / 2 : 0, seed: Math.round(x * 10) + 40 });
     const roofM = roofKind === 'seng' ? sengM(roof, Math.round(z * 10) + 60) : thatchM(roof, Math.round(x * 13) + 61, ROOF_WEAR[seedV]);
     const R3 = rng(seedV + 3000);
@@ -468,7 +468,7 @@ export function buildVillage(ctx) {
   { // H6 jala: jala terbentang + pelampung gabus berderet
     const netTex = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(60,58,48,.85)'; c.lineWidth = 2;
       for (let i = -8; i < 16; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 + h, h); c.stroke(); c.beginPath(); c.moveTo(i * 32 + h, 0); c.lineTo(i * 32, h); c.stroke(); } }, { repeat: true });
-    netTex.repeat.set(2.4, 1.6);
+    netTex.repeat.set(1.8, 1.25); // loop23 crowding jala kampung skala besar
     const net = mesh(new THREE.PlaneGeometry(2.5, 1.55, 12, 8), new THREE.MeshStandardMaterial({ map: netTex, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 }), false);
     put(net, 0, H6.floor + 1.0, H6.tz + .62); H6.g.add(net); anim.net = net;
     { const RC = rng(606); let cx2 = -1.18;
@@ -505,7 +505,7 @@ export function buildVillage(ctx) {
   { // H9 gudang: dinding anyaman, karung berderet, gerobak dorong
     const weave = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#dec49a'; c.fillRect(0, 0, w, h);
       for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { c.fillStyle = (x + y) % 2 ? '#c8aa76' : '#ecd6ac'; c.fillRect(x * 32, y * 32, 32, 32); } }, { repeat: true });
-    weave.repeat.set(4, 2);
+    weave.repeat.set(3, 1.6); // loop23 crowding anyaman kampung skala besar
     const panel = mesh(new THREE.PlaneGeometry(2.9, 1.7), new THREE.MeshStandardMaterial({ map: weave, roughness: .95 }));
     put(panel, 0, H9.floor + .95, H9.d / 2 + .03); H9.g.add(panel);
     for (let i = 0; i < 4; i++) at(H9, karung(ctx, i % 2 ? '#9a8662' : '#b09a72'), -1.15 + i * .62, H9.floor + .02, H9.tz + .3, i * .7);
@@ -601,12 +601,12 @@ export function buildVillage(ctx) {
   { const land = new THREE.Group(); land.position.set(-9.6, 0, -5.2); g.add(land);
     const garden = new THREE.Group(); garden.position.set(9.6, 0, 5.2); land.add(garden); // anak = koordinat dunia
     const soilTex = canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#9a7a52'; c.fillRect(0, 0, w, h); const RR = rng(515);
-      for (let i = 0; i < 1200; i++) { c.fillStyle = ['#7a5c3a', '#b08c5c', '#c2a06e', '#6e7a4a'][i % 4]; // loop23 crowding tanah jarang
+      for (let i = 0; i < 800; i++) { c.fillStyle = ['#7a5c3a', '#b08c5c', '#c2a06e', '#6e7a4a'][i % 4]; // loop23 crowding tanah jarang
         c.beginPath(); c.ellipse(RR() * w, RR() * h, 2 + RR() * 3, 1.5 + RR() * 2, RR() * 3, 0, 7); c.fill(); }
       c.fillStyle = '#8d8578'; for (let i = 0; i < 90; i++) { c.beginPath(); c.ellipse(RR() * w, RR() * h, 3 + RR() * 5, 2 + RR() * 3, RR() * 3, 0, 7); c.fill(); }
       c.strokeStyle = '#5e7a4a'; c.lineWidth = 2; for (let i = 0; i < 140; i++) { const x = RR() * w, y = RR() * h;
         c.beginPath(); c.moveTo(x, y); c.lineTo(x + (RR() - .5) * 8, y - 6 - RR() * 8); c.stroke(); } }, { repeat: true });
-    soilTex.repeat.set(3, 2.4); // loop23 skala tanah besar
+    soilTex.repeat.set(2.6, 2.1); // loop23 skala tanah besar lagi
     const soilMat = new THREE.MeshStandardMaterial({ map: soilTex, bumpMap: soilTex, bumpScale: .035, roughness: 1 });
     const soilDark = soilMat.clone(); soilDark.color = new THREE.Color('#8a6a48');
     const mound = mesh(new THREE.SphereGeometry(2.6, 24, 14), soilMat); mound.scale.set(1.25, .34, 1); mound.position.y = .1; land.add(mound);
@@ -669,7 +669,7 @@ export function buildVillage(ctx) {
     garden.add(tube([[-7.62, 1.44, -3.02], [-8.58, 1.44, -4.04]], .02, postM));
     const anyamanTex = canvasTex(256, 256, (c, w, h) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
       c.fillStyle = (x + y) % 2 ? '#a8845a' : '#c8a76a'; c.fillRect(x * 32, y * 32, 32, 32); } }, { repeat: true });
-    anyamanTex.repeat.set(3, 2);
+    anyamanTex.repeat.set(2.3, 1.6); // loop23 crowding anyaman2 skala besar
     const anyamanMat = new THREE.MeshStandardMaterial({ map: anyamanTex, roughness: .95 });
     for (let i = 0; i < 13; i++) { const post = cyl(.032, .038, 1.18, bamM, 7);
       put(post, -11.64 + i * .34, 1.18, -6.35, 0, 0, (R() - .5) * .07); garden.add(post); }
@@ -745,8 +745,8 @@ export function buildVillage(ctx) {
   // bayangan/refleksi/bakau dekat — sepertiga bawah tidak lagi cyan polos ──
   {
     const foamTex = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h);
-      const RR = rng(77); for (let i = 0; i < 500; i++) { const a = RR() * Math.PI * 2, r = 52 + RR() * 68; // loop23 crowding busa jarang
-        c.fillStyle = `rgba(238,243,238,${.18 + RR() * .42})`; // loop23 busa lembut
+      const RR = rng(77); for (let i = 0; i < 350; i++) { const a = RR() * Math.PI * 2, r = 52 + RR() * 68; // loop23 crowding busa jarang lagi
+        c.fillStyle = `rgba(238,243,238,${.14 + RR() * .34})`; // loop23 busa lembut
         c.beginPath(); c.ellipse(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r, 3 + RR() * 9, 2 + RR() * 4, a, 0, 7); c.fill(); } });
     const foamMat = new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: .8, depthWrite: false });
     const foamRing = (x, z, sc = 1, op = .8) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.95 * sc, .95 * sc),
@@ -804,7 +804,7 @@ export function buildVillage(ctx) {
       const netTex2 = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(52,56,44,.9)'; c.lineWidth = 2;
         for (let i = -8; i < 16; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 + h, h); c.stroke();
           c.beginPath(); c.moveTo(i * 32 + h, 0); c.lineTo(i * 32, h); c.stroke(); } }, { repeat: true });
-      netTex2.repeat.set(3, 1);
+      netTex2.repeat.set(2.3, .85); // loop23 crowding jala2 kampung skala besar
       const netM = new THREE.MeshStandardMaterial({ map: netTex2, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 });
       for (const dz of [-.95, .95]) { const side = mesh(new THREE.PlaneGeometry(2.6, .85), netM, false); put(side, 0, .16, dz); ker.add(side); }
       for (const dx of [-1.3, 1.3]) { const side = mesh(new THREE.PlaneGeometry(1.9, .85), netM, false); put(side, dx, .16, 0, 0, Math.PI / 2, 0); ker.add(side); }
@@ -816,7 +816,7 @@ export function buildVillage(ctx) {
     const netTex3 = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(60,58,48,.88)'; c.lineWidth = 2;
       for (let i = -8; i < 16; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32 + h, h); c.stroke();
         c.beginPath(); c.moveTo(i * 32 + h, 0); c.lineTo(i * 32, h); c.stroke(); } }, { repeat: true });
-    netTex3.repeat.set(2.2, 1.2);
+    netTex3.repeat.set(1.8, 1); // loop23 crowding jala3 kampung skala besar
     const netM3 = new THREE.MeshStandardMaterial({ map: netTex3, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 });
     { const fr = new THREE.Group(); fr.position.set(-6.3, 0, -.8); fr.rotation.y = .35; g.add(fr);
       for (const dx of [-1.1, 1.1]) fr.add(put(cyl(.04, .05, 1.55, M.timber('#a88a58', { tile: .5 }), 8), dx, .35, 0));
@@ -879,7 +879,7 @@ export function buildVillage(ctx) {
       for (const dx of [-.85, .85]) { const fl = cyl(.065, .065, 1.3, bam, 9); put(fl, dx, .02, 0, Math.PI / 2, 0, 0); ker2.add(fl); }
       for (const dx of [-.85, .85]) for (const dz of [-.62, .62]) ker2.add(put(cyl(.04, .045, .44, bam, 8), dx, .22, dz));
       for (const dz of [-.62, .62]) { const rail = cyl(.03, .03, 1.75, bam, 8); put(rail, 0, .42, dz, 0, 0, Math.PI / 2); ker2.add(rail); }
-      const netTex4 = netTex3.clone(); netTex4.needsUpdate = true; netTex4.repeat.set(4, 1);
+      const netTex4 = netTex3.clone(); netTex4.needsUpdate = true; netTex4.repeat.set(3, .85); // loop23 crowding jala4 kampung skala besar
       const netM4 = new THREE.MeshStandardMaterial({ map: netTex4, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 });
       for (const dz of [-.62, .62]) { const side = mesh(new THREE.PlaneGeometry(1.7, .72), netM4, false); put(side, 0, .06, dz); ker2.add(side); }
       for (const dx of [-.85, .85]) { const side = mesh(new THREE.PlaneGeometry(1.24, .72), netM4, false); put(side, dx, .06, 0, 0, Math.PI / 2, 0); ker2.add(side); }
@@ -889,7 +889,7 @@ export function buildVillage(ctx) {
       const grp = new THREE.Group(); g.add(grp);
       for (const px of [.30, .75, 1.20, 1.70]) grp.add(put(cyl(.035, .04, 1.0, M.timber('#a88a58', { tile: .5 }), 8), px, .35, -1.98));
       grp.add(tube([[.30, .84, -1.98], [1.0, .86, -1.98], [1.70, .84, -1.98]], .025, M.timber('#a88a58', { tile: .5 })));
-      const netTex5 = netTex3.clone(); netTex5.needsUpdate = true; netTex5.repeat.set(4.5, 1.4);
+      const netTex5 = netTex3.clone(); netTex5.needsUpdate = true; netTex5.repeat.set(3.4, 1.1); // loop23 crowding jala5 kampung skala besar
       const net = mesh(new THREE.PlaneGeometry(1.40, .95, 10, 6),
         new THREE.MeshStandardMaterial({ map: netTex5, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 }), false);
       put(net, 1.0, .38, -1.98); grp.add(net); anim.nets.push({ g: net, ph: 5.1 });
