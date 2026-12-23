@@ -536,9 +536,9 @@ export async function build(ctx) {
     [39.54, segCam([[39.54, 4.65, 2.60, 3.00, 3.55, 2.08, -4.10, 51],
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
-    [42.32, segCam([[42.32, -.20, 2.02, -.35, -.72, 1.86, -3.52, 50], // loop19fix3 makro Kal15 limpa dominan, kepala warga <18%
-                [43.20, -.48, 2.00, -.12, -.72, 1.88, -3.52, 49], [43.74, -.72, 1.96, .10, -.72, 1.86, -3.52, 49], [44.40, -1.02, 1.94, .38, -.73, 1.85, -3.52, 49], // loop21 arc Kal15 anti locked
-                [45.06, -1.25, 1.92, .65, -.74, 1.86, -3.52, 49]])], // loop20 makro limpa dominan
+    [42.32, segCam([[42.32, -.32, 2.02, -.35, -.84, 1.86, -3.52, 48.5], // loop19fix3 makro Kal15 limpa dominan, kepala warga <18%
+                [43.20, -.60, 2.00, -.12, -.84, 1.88, -3.52, 48], [43.74, -.84, 1.96, .10, -.84, 1.86, -3.52, 48], [44.40, -1.14, 1.94, .38, -.85, 1.85, -3.52, 48], // loop21 arc Kal15 anti locked
+                [45.06, -1.37, 1.92, .65, -.86, 1.86, -3.52, 48]])], // loop20 makro limpa dominan
     [45.06, segCam([[45.06, 3.02, 1.52, 2.42, .84, .62, -.77, 50],
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
@@ -567,7 +567,7 @@ export async function build(ctx) {
   // logR = slope*(rb-ra)*smoothstep(u) integral penuh jendela, bukan taper
   // env loop22 yang derivative-nya mati di tepi. Kal4 push-in, Kal5 pull-out
   // balik, Kal6/7 net0; Kal13 push-in reset di hard cut 39,54 terdaftar.
-  const RIG23 = [[11.45, 14.30, -.075, 0], [14.50, 16.85, .065, 0], [17.00, 19.42, .025, 0], [37.05, 39.45, -.035, 39.54]]; const RIG23A = [[11.45, 14.30, -.14, 0], [14.50, 16.85, .11, 0], [17.00, 19.42, .03, 0], [37.00, 39.50, .18, 39.54]]; // loop23 arc+radial integral net0 locked sisa, kepala/WARUNG tidak membesar
+  const RIG23 = [[11.45, 14.30, -.075, 0], [14.50, 16.85, .065, 0], [17.00, 19.42, .025, 0], [37.05, 39.45, -.058, 39.54]]; const RIG23A = [[11.45, 14.30, -.14, 0], [14.50, 16.85, .11, 0], [17.00, 19.42, .03, 0], [37.00, 39.50, .27, 39.54]]; // loop23 arc+radial integral net0 locked sisa, kepala/WARUNG tidak membesar
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     let driftK = 1, logR = 0;
     for (const [ra, rb, slope, pv] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);

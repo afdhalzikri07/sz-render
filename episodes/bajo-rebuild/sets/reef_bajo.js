@@ -28,14 +28,14 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 8) { c.fillStyle = `rgba(120,125,105,${.12 + .09 * Math.sin(y * .4)})`; // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.17)' : 'rgba(105,110,92,.15)'; // loop23 crowding pasir speckle sangat lembut
+    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.23)' : 'rgba(105,110,92,.20)'; // loop23 crowding pasir speckle sangat lembut
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.16)' : rnd() > .3 ? 'rgba(122,102,58,.17)' : 'rgba(245,232,190,.15)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop23 bercak pasir lembut
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.23)'; c.lineWidth = 2; // loop23 caustic pasir Kal6 coverage pulih
+    c.strokeStyle = 'rgba(250,246,220,.30)'; c.lineWidth = 2; // loop23 caustic pasir Kal6 coverage pulih
     for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
@@ -339,7 +339,7 @@ export function buildReef(ctx) {
 
   // ── marine snow ±220 partikel ──
   let snow;
-  { const n = 110, pos = new Float32Array(n * 3); // loop23 marine snow pulih sebagian tekstur bawah air
+  { const n = 145, pos = new Float32Array(n * 3); // loop23 marine snow pulih sebagian tekstur bawah air
     for (let i = 0; i < n; i++) { pos[i * 3] = -6 + rnd() * 12; pos[i * 3 + 1] = -3.1 + rnd() * 3.1; pos[i * 3 + 2] = -1.5 + rnd() * 6.5; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#e8f2ec', size: .02, transparent: true, opacity: .48, depthWrite: false })); // loop23 snow lembut
