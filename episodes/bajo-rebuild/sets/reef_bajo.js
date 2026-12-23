@@ -154,7 +154,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < 95; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
       o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);
       o.rotation.set(Math.sin(a) * r * 1.4, 0, -Math.cos(a) * r * 1.4);
-      o.scale.setScalar((.80 + rnd() * .35) * (i < 62 ? 1 : .002)); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); } // loop22 tentakel 95->62 crowding, rnd sequence jaga
+      o.scale.setScalar((.80 + rnd() * .35) * (i < 82 ? 1 : .002)); o.updateMatrix(); tent.setMatrixAt(i, o.matrix); } // loop22 tentakel 95->62 crowding, rnd sequence jaga
     anemone.add(tent); }
 
   // ── spons tong Xestospongia x2 background ──
@@ -201,7 +201,7 @@ export function buildReef(ctx) {
     for (const [x, y, z] of centers) mesh(new THREE.SphereGeometry(.085, 13, 10), matte('#26202e', .7), x, y, z);
     const spines = new THREE.InstancedMesh(new THREE.ConeGeometry(.006, .3, 5), matte('#332b3e', .65), centers.length * 42);
     const o = new THREE.Object3D(), up = V(0, 1, 0); let idx = 0;
-    for (const [x, y, z] of centers) for (let i = 0; i < 42; i++) { if (i >= 24) { rnd(); rnd(); rnd(); o.scale.setScalar(.001); o.position.set(x, y, z); o.updateMatrix(); spines.setMatrixAt(idx++, o.matrix); continue; } // loop22 spine 42->24 crowding
+    for (const [x, y, z] of centers) for (let i = 0; i < 42; i++) { if (i >= 34) { rnd(); rnd(); rnd(); o.scale.setScalar(.001); o.position.set(x, y, z); o.updateMatrix(); spines.setMatrixAt(idx++, o.matrix); continue; } // loop22 spine 42->24 crowding
       const th = rnd() * Math.PI * 2, ph = Math.acos(1 - rnd() * 1.55);
       const d = V(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
       o.position.set(x + d.x * .17, y + d.y * .17, z + d.z * .17);
@@ -228,7 +228,7 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.135, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.165, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
@@ -237,7 +237,7 @@ export function buildReef(ctx) {
       o.scale.set((1.5 + rnd() * 1.5) * (i < 85 ? 1 : .002), .75 + rnd() * .9, 1.1 + rnd() * 1.2); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix);
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
-  grass(42, '#557a5e', .8, .16, .30, // loop19
+  grass(54, '#557a5e', .8, .16, .30, // loop19
     [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]]);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
@@ -247,7 +247,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.022, .045, .27, 8), sm);
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
-  grass(30, '#4f7260', .9, .18, .32, // loop19fix3 rumput foreground bawah Kal6
+  grass(40, '#4f7260', .9, .18, .32, // loop19fix3 rumput foreground bawah Kal6
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6]]);
   grass(16, '#4a6a54', .9, .18, .30, // loop21 lamun total <=180, siluet fg menyusut
     [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6]]);
