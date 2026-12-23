@@ -354,7 +354,7 @@ export async function build(ctx) {
     const prof = [[.155, -.20], [.175, -.10], [.175, .04], [.165, .15], [.135, .21], [.085, .24]]
       .map(([r, y]) => new THREE.Vector2(r, y));
     const torso = new THREE.Mesh(new THREE.LatheGeometry(prof, 36), torsoMat);
-    torso.scale.set(1, 1, .45); torso.position.set(0, 0, 0); torso.renderOrder = 23; torso.frustumCulled = false; group.add(torso);
+    torso.scale.set(1, .76, .45); torso.position.set(0, -.06, 0); // loop26 proxy torso pendek lepas wajah/hat torso.renderOrder = 23; torso.frustumCulled = false; group.add(torso);
     // material organ v2: gradasi + diffuse normal + tepi gelap (+ taper iga via uv)
     const organMat = (colA, colB, alpha, taper = 0) => new THREE.ShaderMaterial({
       uniforms: { ...U, uColA: { value: new THREE.Color(colA) }, uColB: { value: new THREE.Color(colB || colA) },

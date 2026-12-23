@@ -39,7 +39,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(2.5, 2.0); // loop23 tekstur pasir pulih Kal3/Kal5/Kal6 pairs, tetap di bawah loop22
+  sandTex.repeat.set(3.4, 2.7); // loop23 tekstur pasir pulih Kal3/Kal5/Kal6 pairs, tetap di bawah loop22
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
@@ -228,10 +228,10 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 0), matte('#ffffff', .95), 85); // loop26 rubble fg besar, tampil <=42
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true, envMapIntensity: .45 }), 85); // loop26 rubble fg besar, tampil <=42
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
+    const fgCols = ['#6e5638', '#d8c8a4', '#4e3e2c', '#9a7c52'].map(hx => new THREE.Color(hx));
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-1.8 + px, -3.10 + rnd() * .07, 3.05 + pz); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       o.scale.set((2.4 + rnd() * 1.7) * (i < 42 ? 1 : .002), (.95 + rnd() * .9) * (i < 42 ? 1 : .002), (1.4 + rnd() * 1.2) * (i < 42 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop26 fg tampil 42/85 declutter objek
