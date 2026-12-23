@@ -234,11 +234,11 @@ export function buildReef(ctx) {
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-1.8 + px, -3.10 + rnd() * .07, 3.05 + pz); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set((1.9 + rnd() * 1.5) * (i < 42 ? 1 : .002), (.95 + rnd() * .9) * (i < 42 ? 1 : .002), (1.4 + rnd() * 1.2) * (i < 42 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop26 fg tampil 42/85 declutter objek
+      o.scale.set((2.4 + rnd() * 1.7) * (i < 42 ? 1 : .002), (.95 + rnd() * .9) * (i < 42 ? 1 : .002), (1.4 + rnd() * 1.2) * (i < 42 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop26 fg tampil 42/85 declutter objek
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(54, '#557a5e', .95, .16, .30, // loop26 lamun fg declutter tampil 45%
-    [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7]], .45);
+    [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7 ]], .68);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
     const sm = matte('#b07a4e', .85);
@@ -248,9 +248,9 @@ export function buildReef(ctx) {
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
   grass(40, '#4f7260', 1.05, .18, .32, // loop26 lamun fg declutter tampil 40%
-    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6]], .40);
+    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .60);
   grass(16, '#4a6a54', 1.05, .18, .30, // loop26 lamun fg declutter tampil 35%
-    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6]], .35);
+    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6 ]], .55);
   for (const [x, z, ry] of [[-1.05, 3.75, .4], [1.05, 4.10, .9]]) { // loop26 karang mati fg declutter 4->2 grup sisi
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#6a5138', .92);
