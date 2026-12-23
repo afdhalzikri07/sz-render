@@ -99,7 +99,7 @@ export function buildPerahu(ctx, { sea } = {}) {
         g.add(tube([[lx + .09, ly + .05, lz - .05], [lx - .09, ly - .05, lz + .05]], .011, ropeM)); }
   { const float = mesh(G.lathe([[.001, -1.8], [.055, -1.45], [.082, -.6], [.082, .6], [.055, 1.45], [.001, 1.8]], 16), bamboo);
     float.rotation.z = Math.PI / 2; float.position.set(.05, .02, -1.75); g.add(float);
-    for (let i = 0; i < 7; i++) { const ring = mesh(new THREE.TorusGeometry(.084, .008, 6, 16), M.timber('#7d6234', { tile: .3 }));
+    for (let i = 0; i < 3; i++) { const ring = mesh(new THREE.TorusGeometry(.084, .008, 6, 16), M.timber('#7d6234', { tile: .3 })); // loop24 lashing cadik jarang
       ring.rotation.y = Math.PI / 2; ring.position.set(-1.5 + i * .5, .02, -1.75); g.add(ring); } }
   named.push('cadik pelampung bambu 3,6m 7 ruas', 'aka x2 + lashing rotan silang');
   // loop17 cadik sisi kamera: aka diagonal + pelampung bambu beruas + lashing +
@@ -113,11 +113,11 @@ export function buildPerahu(ctx, { sea } = {}) {
         cadikNear.add(tube([[lx + .10, ly + .06, lz - .05], [lx - .10, ly - .06, lz + .05]], .013, ropeM)); }
   { const floatN = mesh(G.lathe([[.001, -2.05], [.06, -1.65], [.095, -.7], [.095, .7], [.06, 1.65], [.001, 2.05]], 16), bamboo);
     floatN.rotation.z = Math.PI / 2; floatN.position.set(.05, .03, 1.82); cadikNear.add(floatN);
-    for (let i = 0; i < 8; i++) { const ring = mesh(new THREE.TorusGeometry(.097, .010, 6, 16), M.timber('#7d6234', { tile: .3 }));
+    for (let i = 0; i < 3; i++) { const ring = mesh(new THREE.TorusGeometry(.097, .010, 6, 16), M.timber('#7d6234', { tile: .3 })); // loop24 lashing cadik dekat jarang
       ring.rotation.y = Math.PI / 2; ring.position.set(-1.75 + i * .5, .03, 1.82); cadikNear.add(ring); }
     // tali dari aka ke pelampung + gabus miring di tali (benda, bukan bidang)
     cadikNear.add(tube([[-1.55, .30, 1.55], [-.7, .10, 1.86], [.2, .16, 1.78], [1.1, .09, 1.88], [1.65, .28, 1.58]], .016, ropeM));
-    for (let i = 0; i < 6; i++) { const ck = mesh(new THREE.SphereGeometry(.045, 11, 8),
+    for (let i = 0; i < 3; i++) { const ck = mesh(new THREE.SphereGeometry(.058, 11, 8), // loop24 gabus besar jarang
         M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
       ck.scale.set(1.55, .58, .8); ck.rotation.z = (i % 3 - 1) * .28;
       ck.position.set(-1.25 + i * .52, .10 + (i % 2) * .05, 1.86 + (i % 2) * .07); cadikNear.add(ck); }
@@ -133,7 +133,7 @@ export function buildPerahu(ctx, { sea } = {}) {
     const cap = mesh(new THREE.SphereGeometry(.06, 10, 8), woodDark); put(cap, px, 1.02, 2.20); cadikNear.add(cap); } // loop18
   cadikNear.add(tube([[-2.38, .96, 2.20], [-.8, .50, 2.30], [-.1, .42, 2.34], [.6, .52, 2.30], [2.28, .96, 2.20]], .010, ropeM)); // loop23 tali sag ikut pancang keluar tepi
   cadikNear.add(tube([[-2.38, .58, 2.24], [-.7, .26, 2.38], [.1, .20, 2.42], [.8, .28, 2.38], [2.28, .58, 2.24]], .008, ropeM)); // loop23 tali bawah ikut pancang
-  for (let i = 0; i < 7; i++) { const ck = mesh(new THREE.SphereGeometry(.032, 11, 8),
+  for (let i = 0; i < 3; i++) { const ck = mesh(new THREE.SphereGeometry(.045, 11, 8), // loop24 gabus pancang besar jarang
       M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
     ck.scale.set(1.55, .58, .8); ck.rotation.z = (i % 3 - 1) * .3;
     ck.position.set(-1.15 + i * .36, .42 - Math.sin(i / 6 * Math.PI) * .08, 2.32); ck.scale.multiplyScalar(.55); cadikNear.add(ck); } // loop19 gabus kecil di tali, bukan oval
@@ -225,9 +225,9 @@ export function buildPerahu(ctx, { sea } = {}) {
     drape.geometry.computeVertexNormals();
     put(drape, 0, -.16, .06, .22, .12); netGroup.add(drape);
     const fold = mesh(new THREE.TorusGeometry(.20, .075, 8, 20), netM); put(fold, -.18, .03, -.02, Math.PI / 2.3); netGroup.add(fold);
-    for (let i = 0; i < 12; i++) { const wgt = mesh(new THREE.SphereGeometry(.024, 8, 6), M.iron(.45));
+    for (let i = 0; i < 5; i++) { const wgt = mesh(new THREE.SphereGeometry(.034, 8, 6), M.iron(.45)); // loop24 pemberat jala besar jarang
       wgt.scale.y = 1.5; put(wgt, -.44 + i * .08, -.50 - Math.sin(i * 1.3) * .03, .13); netGroup.add(wgt); }
-    for (let i = 0; i < 5; i++) { const cork = mesh(new THREE.CapsuleGeometry(.032, .07, 3, 8), M.matte('#c97a4a', .8));
+    for (let i = 0; i < 3; i++) { const cork = mesh(new THREE.CapsuleGeometry(.042, .09, 3, 8), M.matte('#c97a4a', .8)); // loop24 gabus jala besar jarang
       put(cork, -.40 + i * .20, .10, .02, 0, 0, Math.PI / 2 + (i % 2 ? .25 : -.2)); netGroup.add(cork); }
     netGroup.add(tube([[.42, -.30, .10], [.52, -.62, .22], [.48, -.95, .30]], .012, netM)); } // ujung menjuntai ke air
   named.push('jala bibiran 12 pemberat timah 5 pelampung gabus');

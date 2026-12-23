@@ -47,12 +47,12 @@ function fish(spec) {
   ped.position.x = -len * .46; g.add(ped);
   const finM = new THREE.MeshStandardMaterial({ color: new THREE.Color(col).multiplyScalar(.62), roughness: .8, side: THREE.DoubleSide });
   const dorsal = new THREE.Mesh(GEO.tailFan, finM);
-  dorsal.scale.set(len * (longFin ? .8 : .45), hgt * (longFin ? 1.6 : .55), 1);
-  dorsal.position.set(-len * .05, hgt * (longFin ? .85 : .52), 0);
+  dorsal.scale.set(len * (longFin ? .8 : .45), hgt * (longFin ? 1.0 : .55), 1); // loop24 kardinal sirip dorsal <=1,0x
+  dorsal.position.set(-len * .05, hgt * (longFin ? .62 : .52), 0);
   dorsal.rotation.z = longFin ? -.5 : -.25; g.add(dorsal);
   const pecs = [];
   for (const sg of [-1, 1]) { const p = new THREE.Mesh(GEO.tailFan, finM);
-    p.scale.set(len * (longFin ? .6 : .34), hgt * (longFin ? 1.3 : .42), 1);
+    p.scale.set(len * (longFin ? .6 : .34), hgt * (longFin ? .9 : .42), 1); // loop24 kardinal sirip dada <=0,9x
     p.position.set(len * .14, -hgt * .18, sg * hgt * .24);
     p.rotation.set(sg * .9, 0, longFin ? 2.5 : 2.2); g.add(p); pecs.push(p); }
   for (const sg of [-1, 1]) { const e = new THREE.Mesh(GEO.eye, EYE);
@@ -89,7 +89,7 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .22, hgt: .092, col: '#c47a4a', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true });
+    const f = fish({ len: .27, hgt: .11, col: '#c47a4a', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop24 badut anemon terbaca
     add(f, t => [2.55 + Math.sin(t * 1.1 + i * 3.1) * .22, -2.62 + Math.sin(t * 2.3 + i) * .07,
       1.15 + Math.cos(t * .9 + i * 3.1) * .16], 9);
   }

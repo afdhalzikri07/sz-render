@@ -5,12 +5,12 @@
 import * as THREE from 'three';
 
 export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
-  const CW = kind === 'depth' ? 384 : 512, CH = 160;
+  const CW = kind === 'depth' ? 384 : 512, CH = 192; // loop24 canvas depth/time
   const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(kind === 'depth' ? .42 : .50, kind === 'depth' ? .175 : .156), mat); // loop21 pelat per tag
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.37, .14), mat); // loop24 pelat depth/time .37x.14 rem px
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
   const tick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6), // loop17 tick klem ramping
@@ -29,13 +29,13 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
       c.fillStyle = 'rgba(232,224,204,.16)';                     // aus garam di tepi
       for (let i = 0; i < 26; i++) c.fillRect(10 + (i * 67) % (CW - 20), 20 + (i * 37) % (CH - 44), 5, 2);
       c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; // loop9 HUD teks gelap
-      c.font = '800 126px CapFont, "Noto Sans", sans-serif'; const tw = c.measureText(text).width; if (tw > CW - 42) c.font = `800 ${Math.floor(126 * (CW - 42) / tw)}px CapFont, "Noto Sans", sans-serif`; // loop21 glyph per canvas
+      c.font = '800 140px CapFont, "Noto Sans", sans-serif'; const tw = c.measureText(text).width; if (tw > CW - 42) c.font = `800 ${Math.floor(140 * (CW - 42) / tw)}px CapFont, "Noto Sans", sans-serif`; // loop24 glyph depth/time besar
       c.fillText(text, CW / 2, CH / 2 + 2);
       tex.needsUpdate = true; }
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(1, Math.min(1.15, dist / 3.9)); spr.scale.set(k, k, 1); } // loop21 rem skala HUD
+      const k = Math.max(.72, Math.min(1, 3.9 / dist)); spr.scale.set(k, k, 1); } // loop24 rem px layar: jauh menyusut, dekat tidak membesar
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;
@@ -45,7 +45,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const halfW = (kind === 'depth' ? .21 : .25) * spr.scale.x; const full = _d.length(), len = Math.min(.12, Math.max(.02, full - halfW)); // loop21 tick mulai tepi pelat
+      const halfW = .185 * spr.scale.x; const full = _d.length(), len = Math.min(.09, Math.max(.02, full - halfW)); // loop24 tick mulai tepi pelat pendek
       tick.position.copy(_a).addScaledVector(_d.clone().normalize(), halfW + len / 2); // loop21
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());

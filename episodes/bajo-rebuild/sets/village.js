@@ -32,18 +32,18 @@ export function buildVillage(ctx) {
   for (const zz of [-2.32, -4.48]) jetty.add(put(bx(15.6, .16, .14, darkWood), 0, DECK - .12, zz));            // balok tepi
   for (let i = 0; i < 9; i++) { const x = -7.4 + i * 1.85;
     for (const zz of [-2.5, -4.3]) jetty.add(put(cyl(.085, .1, 2.1, postM), x, .42, zz));
-    if (i < 8 && i % 2 === 0) for (const zz of [-2.5, -4.3]) { const br = bx(2.15, .07, .07, postM);                             // loop23 bracing separuh crowding sisi/bawah
+    if (i === 4) for (const zz of [-4.3]) { const br = bx(2.15, .07, .07, postM); // loop24 bracing jetty exclusion sisi/bawah                             // loop23 bracing separuh crowding sisi/bawah
       put(br, x + .92, .55, zz, 0, 0, (i % 2 ? 1 : -1) * .62); jetty.add(br); } }
   for (const x of [-6.8, -3.1, .9, 4.4, 7.1]) { const bol = cyl(.11, .13, .62, darkWood); put(bol, x, DECK + .28, -2.42); jetty.add(bol);
     const coil = mesh(new THREE.TorusGeometry(.15, .04, 8, 20), M.rope()); put(coil, x + .34, DECK + .06, -2.5, Math.PI / 2); jetty.add(coil);
-    for (let wi = 0; wi < 3; wi++) { const wrap = mesh(new THREE.TorusGeometry(.125, .018, 6, 18), M.rope());
+    for (let wi = 0; wi < 1; wi++) { const wrap = mesh(new THREE.TorusGeometry(.125, .018, 6, 18), M.rope()); // loop24 wrap bollard satu
       put(wrap, x, DECK + .42 + wi * .07, -2.42, Math.PI / 2); jetty.add(wrap); if (x === -6.8) kal13Blockers.push(wrap); }
     if (x === -6.8) kal13Blockers.push(bol, coil); }
   for (const x of [-4.8, 5.6]) for (let s = 0; s < 5; s++)                                                     // tangga air turun ke +z
     jetty.add(put(bx(.78, .06, .3, deckM[s % 3]), x, DECK - .24 - s * .27, -2.05 + s * .3));
   // jembatan cabang ke baris rumah belakang
   for (let i = 0; i < 12; i++) jetty.add(put(bx(1.2, .06, .34, deckM[i % 3], .008), 3.2, DECK + .02 + (R() - .5) * .02, -4.75 - i * .38));
-  for (let i = 0; i < 4; i++) for (const dx of [-.5, .5]) jetty.add(put(cyl(.07, .085, 2.0, postM), 3.2 + dx, .4, -5.2 - i * 1.35));
+  for (let i = 0; i < 4; i += 2) for (const dx of [-.5, .5]) jetty.add(put(cyl(.07, .085, 2.0, postM), 3.2 + dx, .4, -5.2 - i * 1.35)); // loop24 tiang jembatan jarang
   // dressing lantai jetty (tepi jalur, fungsi jelas)
   const dress = [[-6.2, -4.25, () => tempayan(ctx, .95)], [-2.6, -4.3, () => karung(ctx)], [-2.15, -4.35, () => karung(ctx, '#9a8662')],
     [6.3, -4.3, () => peti(ctx, .58)], [6.3, -4.3, () => put(peti(ctx, .46), 0, .46, 0)], [-7.15, -2.6, () => keranjang(ctx, .3)],
@@ -162,13 +162,13 @@ export function buildVillage(ctx) {
     h.add(put(bx(w, wallH, d, wallM, .02), 0, floor + wallH / 2, 0));
     // skirting + batten vertikal + 2 rel: fasad terpotong sel <=0,5 m
     h.add(put(bx(w + .04, skirtH, d + .04, accentM), 0, floor + skirtH / 2, 0));
-    for (let bxX = -w / 2 + .22; bxX < w / 2 - .08; bxX += battenGap)
+    for (let bxX = -w / 2 + .22; bxX < w / 2 - .08; bxX += battenGap * 2.1) // loop24 batten exclusion crowding
       h.add(put(bx(.07, wallH - .3, .05, battenM), bxX + (RV() - .5) * .025, floor + wallH / 2 + .12, d / 2 + .03));
-    for (const ry of (railYs || [.48, wallH - .34])) h.add(put(bx(w, .07, .05, battenM), 0, floor + ry, d / 2 + .03));
-    for (const sx of [-1, 1]) { for (let bz = -d / 2 + .24; bz < d / 2 - .08; bz += .46)
+    for (const ry of [(railYs || [.48, wallH - .34])[0]]) h.add(put(bx(w, .07, .05, battenM), 0, floor + ry, d / 2 + .03)); // loop24 rel fasad satu
+    for (const sx of [-1, 1]) { for (let bz = -d / 2 + .24; bz < d / 2 - .08; bz += .92) // loop24 batten samping jarang
         h.add(put(bx(.05, wallH - .3, .07, battenM), sx * (w / 2 + .03), floor + wallH / 2 + .12, bz));
-      for (const ry of [.48, wallH - .34]) h.add(put(bx(.05, .07, d, battenM), sx * (w / 2 + .03), floor + ry, 0)); }
-    for (let sx2 = -w / 2 + .18; sx2 < w / 2; sx2 += .32) h.add(put(bx(.05, .3, .03, trimM), sx2, floor + .15, d / 2 + .035));
+      for (const ry of [.48]) h.add(put(bx(.05, .07, d, battenM), sx * (w / 2 + .03), floor + ry, 0)); } // loop24 rel samping satu
+    for (let sx2 = -w / 2 + .18; sx2 < w / 2; sx2 += .64) h.add(put(bx(.05, .3, .03, trimM), sx2, floor + .15, d / 2 + .035));
     // atap: rumbia serat berlapis / seng berusuk; ridge z = gable menghadap kamera
     const ridgeZ = ridge === 'z';
     const slope = ((ridgeZ ? w : d) / 2 + .46) / Math.cos(pitch), rise = Math.tan(pitch) * ((ridgeZ ? w : d) / 2 + .12);
@@ -181,7 +181,7 @@ export function buildVillage(ctx) {
         h.add(slab);
         const ribM = M.matte(name.includes('perahu') ? '#8fa3a4' : '#9a8a6e', .45);
         const ribLen = ridgeZ ? d + .5 : w + .5;
-        for (let rx = -ribLen / 2; rx <= ribLen / 2; rx += .15) {
+        for (let rx = -ribLen / 2; rx <= ribLen / 2; rx += .36) { // loop24 rusuk seng jarang
           const rib = ridgeZ ? bx(slope * .96, .05, .04, ribM) : bx(.04, .05, slope * .96, ribM);
           rib.castShadow = false;
           if (ridgeZ) put(rib, s * (w / 4 + .13), top + rise / 2 + .065, rx, 0, 0, -s * pitch);
@@ -191,17 +191,17 @@ export function buildVillage(ctx) {
         if (ridgeZ) put(rust, s * (w / 2 + .42), top + .02, 0, 0, 0, -s * pitch); else put(rust, 0, top + .02, s * (d / 2 + .42), s * pitch, 0, 0);
         h.add(rust);
       } else {
-        const NL = 5;
+        const NL = 3; // loop24 lapis rumbia 3 crowding
         for (let li = 0; li < NL; li++) { const u = li / (NL - 1);
           const strip = bx(w + .58, .07, slope / NL + .16, roofM, .012); strip.castShadow = false;
           const zz = s * ((d / 2 + .44) - u * (d / 2 + .32)), yy = top + .02 + u * rise;
           put(strip, (R() - .5) * .03, yy, zz, s * pitch, 0, 0); h.add(strip); }
         if (s > 0) { let gapRun = 0;
-          for (let fx = -w / 2 - .2; fx < w / 2 + .25; fx += .09) {
+          for (let fx = -w / 2 - .2; fx < w / 2 + .25; fx += .21) { // loop24 fringe eave jarang lebar
             const frH = seedV === 707 ? .20 : .13 + RV() * .19; const rotJ = (RV() - .5) * .16;
             const gapP = { 202:.14, 606:.16, 505:.10, 303:.08, 808:.07, 101:.06 }[seedV] || 0;
             if (gapRun < 3 && R3() < gapP) { gapRun++; continue; } gapRun = 0;  // eave ompong
-            const fr = bx(.024, frH, .018, roofM); fr.castShadow = false;
+            const fr = bx(.055, frH, .018, roofM); fr.castShadow = false;
             put(fr, fx, top - .08 - (frH - .20) / 2, d / 2 + .47, .12, 0, rotJ); h.add(fr); } }
       } }
     if (roofKind === 'seng') { // tambalan + talang eave depan/samping + pipa turun
@@ -224,7 +224,7 @@ export function buildVillage(ctx) {
     const ridgeBar = cyl(.06, .06, ridgeLen, darkWood);
     if (ridgeZ) put(ridgeBar, 0, top + rise + .05, 0, Math.PI / 2, 0, 0); else put(ridgeBar, 0, top + rise + .05, 0, 0, 0, Math.PI / 2);
     h.add(ridgeBar);
-    for (let lx = -ridgeLen / 2 + .3; lx < ridgeLen / 2; lx += .55) {
+    for (let lx = -ridgeLen / 2 + .3; lx < ridgeLen / 2; lx += 1.15) { // loop24 lash ridge jarang
       const lash = mesh(new THREE.TorusGeometry(.075, .02, 6, 14), M.rope());
       if (ridgeZ) put(lash, 0, top + rise + .05, lx); else put(lash, lx, top + rise + .05, 0, 0, Math.PI / 2, 0);
       h.add(lash); }
@@ -269,32 +269,32 @@ export function buildVillage(ctx) {
       } else for (let li = 0; li < 3; li++) { const strip = bx(pw, .05, .48, roofM, .01); strip.castShadow = false;
         put(strip, px, top + .20 + li * .11, tz + .38 - li * .34, .16, 0, 0); h.add(strip); }
       const under = bx(pw, .02, pd, M.matte('#c9b48c', .95)); under.castShadow = false;
-      for (const bxOff of [-pw / 3, 0, pw / 3]) { const beam = bx(.06, .06, pd, darkWood); beam.castShadow = false; put(beam, px + bxOff, top + .12, tz + .04, .14, 0, 0); h.add(beam); }
+      for (const bxOff of [0]) { const beam = bx(.06, .06, pd, darkWood); beam.castShadow = false; put(beam, px + bxOff, top + .12, tz + .04, .14, 0, 0); h.add(beam); }
       put(under, px, top + .16, tz + .04, .14, 0, 0); h.add(under);
       if (porchKind === 'canopy') { let ti = 0;
-        for (let fx = -pw / 2; fx < pw / 2; fx += .17 + (ti % 3) * .025, ti++) {
+        for (let fx = -pw / 2; fx < pw / 2; fx += .34 + (ti % 3) * .05, ti++) { // loop24 fringe canopy jarang
           if (ti === 4 || ti === 11) continue;   // segitiga hilang
-          const tri = bx(.09, .13, .015, porchM); tri.castShadow = false;
+          const tri = bx(.16, .13, .015, porchM); tri.castShadow = false;
           put(tri, px + fx, top + .12, tz + .58, .1, 0, .05 + (ti % 5) * .07); h.add(tri); } }
     }
     // pagar teras beda pola per rumah
     const railY = floor + .54, railZ = tz + .54;
     if (fence !== 'none') {
       h.add(put(bx(w * .9, .05, .05, trimM), 0, railY, railZ));
-      if (fence === 'baluster' || fence === 'baluster11') { const n = fence === 'baluster11' ? 11 : 8;
+      if (fence === 'baluster' || fence === 'baluster11') { const n = fence === 'baluster11' ? 6 : 5; // loop24 baluster jarang
         for (let i = 0; i < n; i++) h.add(put(bx(.04, .54, .04, trimM), -w * .42 + i * (w * .84 / (n - 1)), floor + .27, railZ)); }
       else if (fence === 'rails') for (const dy of [.18, .36]) h.add(put(bx(w * .9, .04, .04, trimM), 0, floor + dy, railZ));
-      else if (fence === 'xcross') for (let i = 0; i < 4; i++) for (const sgn of [-1, 1]) {
+      else if (fence === 'xcross') for (let i = 0; i < 2; i++) for (const sgn of [-1, 1]) {
         const xb = bx(w * .26, .04, .04, trimM); put(xb, -w * .34 + i * w * .23, floor + .27, railZ, 0, 0, sgn * .62); h.add(xb); }
     }
     const stX = stairX === null ? w * .28 : stairX * w;
     if (stairX !== 99) { for (let s = 0; s < 4; s++) h.add(put(bx(.62, .055, .27, deckM[s % 3]), stX, floor - .28 - s * .3, tz + .74 + s * .26));
     const hand = tube([[stX - .36, floor + .62, tz + .6], [stX - .36, floor - .72, tz + 1.72]], .028, trimM); h.add(hand); }
     // tiang panggung terang + pita basah garis air + bracing
-    for (const dx of [-w / 2 + .3, 0, w / 2 - .3]) for (const dz of [-d / 2 + .3, d / 2 + .78]) {
+    for (const dx of [-w / 2 + .3, w / 2 - .3]) for (const dz of [-d / 2 + .3, d / 2 + .78]) { // loop24 tiang tengah exclusion
       h.add(put(cyl(.075, .09, floor + .5, postM), dx, (floor - .4) / 2, dz));
       h.add(put(cyl(.088, .095, .38, M.matte('#5e4a34', .6), 10), dx, .12, dz)); }
-    for (const s of [-1, 1]) { const br = bx(w * .95, .06, .06, postM); put(br, 0, floor * .48, d / 2 + .78, 0, 0, s * .5); h.add(br); }
+    for (const s of [1]) { const br = bx(w * .95, .06, .06, postM); put(br, 0, floor * .48, d / 2 + .78, 0, 0, s * .5); h.add(br); } // loop24 bracing kolong satu diagonal
     // jendela: kaca pucat (bukan lubang) + tirai + daun aksen/louver + kotak bunga
     const winM = new THREE.MeshStandardMaterial({ color: '#5d7d84', roughness: .18, envMapIntensity: 1.2 });
     const curtainM = M.matte('#f2e6cc', .95);
@@ -306,16 +306,16 @@ export function buildVillage(ctx) {
       wg.add(put(bx(.26, .68, .06, curtainM), curtainSide * .13, 0, .014));      // tirai sisi per rumah
       wg.add(put(bx(.035, .68, .06, trimM), .02, 0, .016));
       const sh = new THREE.Group(); sh.position.set(-.36, 0, .04); sh.rotation.y = open ? -.8 : -.06;
-      if (louver) for (let i = 0; i < 5; i++) { const lv = bx(.3, .09, .025, accentM); put(lv, -.15, -.28 + i * .14, 0, .5, 0, 0); sh.add(lv); }
+      if (louver) for (let i = 0; i < 3; i++) { const lv = bx(.3, .13, .025, accentM); put(lv, -.15, -.24 + i * .24, 0, .5, 0, 0); sh.add(lv); } // loop24 louver 3 lebar
       else { const panel = bx(.3, .76, .03, accentM); panel.position.x = -.15; sh.add(panel);
         const rail2 = bx(.3, .06, .04, trimM); rail2.position.set(-.15, .2, .01); sh.add(rail2); }
       wg.add(sh);
       const sill = bx(.78, .05, .14, trimM); put(sill, 0, -.45, .05); wg.add(sill);
       if (flowerBox) { const box2 = bx(.6, .14, .16, accentM); put(box2, 0, -.56, .08); wg.add(box2);
         const flCols = seedV === 808 ? ['#f2eee2', '#e8dcc0', '#d8c8a8'] : ['#c97e6a', '#e0b8a0', '#a9bfa0'];
-        for (let i = 0; i < 5; i++) { const fl = mesh(new THREE.SphereGeometry(.035 + RV() * .02, 8, 6),
+        for (let i = 0; i < 3; i++) { const fl = mesh(new THREE.SphereGeometry(.045 + RV() * .02, 8, 6), // loop24 bunga 3 besar
           M.matte(flCols[Math.floor(RV() * 3)], .9), false);
-          put(fl, -.22 + i * .11 + (RV() - .5) * .04, -.46 + (RV() - .5) * .03, .1); wg.add(fl); } }
+          put(fl, -.20 + i * .20 + (RV() - .5) * .04, -.46 + (RV() - .5) * .03, .1); wg.add(fl); } }
       else if (seedV % 2 === 0) { const pot = mesh(new THREE.CylinderGeometry(.07, .055, .12, 10), M.matte('#a86a4a', .9));
         put(pot, .24, -.50, .08); wg.add(pot); }   // pot kecil pengganti kotak bunga
       h.add(wg); };
@@ -360,7 +360,7 @@ export function buildVillage(ctx) {
       else if (ls === 'moss') { const mo = bx(w * .92, .25, .012, new THREE.MeshStandardMaterial(
           { color: '#6e8452', roughness: 1, transparent: true, opacity: .45 }));
         mo.castShadow = false; put(mo, 0, top - .16, fz); h.add(mo); }
-      else if (ls === 'chalk') { const cb = bx(.6, .45, .03, M.matte('#3a3f3a', .95));
+      else if (ls === 'chalk') { const cb = bx(.52, .40, .03, M.matte('#454a44', .95)); // loop24 chalk pucat kecil bingkai
         put(cb, -w / 2 + .45, floor + 1.05, fz + .02, 0, 0, -.02); h.add(cb);
         for (let i = 0; i < 4; i++) { const ln = bx(.34 - (i % 2) * .1, .018, .01, M.matte('#e8e4da', .9));
           ln.castShadow = false; put(ln, -w / 2 + .42, floor + 1.2 - i * .1, fz + .045); h.add(ln); } }
@@ -424,7 +424,7 @@ export function buildVillage(ctx) {
     named.push('keranjang garam', 'timbangan gantung kuningan'); }
   { // H3 warung: counter, toples berderet, bangku, strip nama warna, gelas
     at(H3, put(bx(3.0, .78, .62, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.3, H3.floor + .4, H3.tz + .34); // loop14 bukaan H3 counter maju terbaca
-    const jarCols = ['#c86a4a', '#c9a13b', '#6a8a72', '#8a6a9a', '#b4654a', '#5e7a8a'];
+    const jarCols = ['#b08a72', '#b8a888', '#8a9a8a', '#9a8a9a', '#a88a7a', '#7a8a92']; // loop24 jar H3 desaturasi
     jarCols.slice(0, 4).forEach((col, i) => { const jar = mesh(new THREE.CylinderGeometry(.075, .085, .24, 14),
       new THREE.MeshPhysicalMaterial({ color: col, roughness: .15, transparent: true, opacity: .82, envMapIntensity: 1.4 }));
       put(jar, [-1.18, -.80, -.38, .10][i], H3.floor + .93, H3.tz + .1); H3.g.add(jar);
@@ -439,14 +439,15 @@ export function buildVillage(ctx) {
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(1.20, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
       put(wf, -1.00, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
-    { const recess = bx(2.65, 1.30, .06, M.matte('#1c282e', .98)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .22); H3.g.add(recess); // loop21 recess mundur bukaan dalam
+    { const recess = bx(2.65, 1.30, .06, M.matte('#4a3a2c', .98)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .22); H3.g.add(recess); // loop24 recess interior cokelat bukaan hero
+      for (const sy of [1.28, 1.58]) { const sh24 = bx(2.30, .045, .20, darkWood); put(sh24, -.35, H3.floor + sy, H3.d / 2 - .10); H3.g.add(sh24); } // loop24 rak 2 tingkat di dalam recess
       for (const dx of [-1.66, .96]) { const jamb = bx(.10, 1.34, .30, darkWood); put(jamb, dx, H3.floor + 1.04, H3.d / 2 - .08); H3.g.add(jamb); } const lintel = bx(2.72, .12, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 - .08); H3.g.add(lintel); // loop21 kusen bukaan H3
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
     // loop21 strip2 krem H3 dihapus wallpaper
     for (let i = 0; i < 2; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
-      put(jar2, -1.5 + i * .34, H3.floor + 1.66, H3.d / 2 + .16); H3.g.add(jar2); }
-    H3.g.add(put(bx(1.5, .05, .2, darkWood), -.99, H3.floor + 1.53, H3.d / 2 + .16));
+      put(jar2, -1.15 + i * .62, H3.floor + 1.70, H3.d / 2 - .10, 0, 0, i ? .5 : 0); H3.g.add(jar2); } // loop24 jar rak dalam recess, satu rebah
+    // loop24 rak depan dinding H3 dihapus (rak kini di dalam recess)
     const lampM3 = new THREE.MeshStandardMaterial({ color: '#3a3226', emissive: '#ffb45e', emissiveIntensity: 0, roughness: .6 });
     const lamp3 = mesh(G.rbox(.15, .2, .15, .02), lampM3); put(lamp3, 1.75, H3.floor + 1.75, H3.tz + .45); H3.g.add(lamp3);
     anim.lanternGlow.push(lampM3);
@@ -536,7 +537,7 @@ export function buildVillage(ctx) {
       rack.add(hang); anim.fish.push({ g: hang, ph: k * 1.37 + x }); }
     g.add(rack); named.push(`rak jemur ikan (${nFish} ikan)`); return rack;
   }
-  fishRack(-2.55, -4.55, .06, 9, 3); fishRack(4.6, -4.55, -.05, 8, -1);
+  fishRack(-2.55, -4.55, .06, 5, 3); fishRack(4.6, -4.55, -.05, 4, -1); // loop24 ikan jemur exclusion
 
   // ── JEMURAN PAKAIAN antar rumah ──
   function laundry(a, b, cols) {
@@ -577,7 +578,7 @@ export function buildVillage(ctx) {
       put(crate, x, 1.35 + .17 + (i % 3) * .035, z, 0, (i % 3 - 1) * .22, 0); g.add(crate);
       const coil = mesh(new THREE.TorusGeometry(.13, .04, 8, 20), M.rope());
       coil.rotation.x = Math.PI / 2; coil.position.set(x + .48, 1.42, z + .3); g.add(coil); }
-    for (const [x, z] of [[-3.4, -2.7], [0.2, -2.65], [3.6, -2.75]]) { // loop11 slab jala -> tumpukan jala torus+gabus
+    for (const [x, z] of [[0.2, -2.65]]) { // loop24 foreground exclusion sisi: satu tumpukan tengah saja
       [[.28, 1.42, 0], [.22, 1.50, .7], [.17, 1.57, 1.4]].forEach(([rr, yy, ry], ii) => {
         const coil2 = mesh(new THREE.TorusGeometry(rr, .038, 8, 22), M.matte(ii % 2 ? '#46584c' : '#3a4a42', .95));
         coil2.rotation.set(Math.PI / 2, 0, ry); coil2.scale.y = .45; coil2.position.set(x + (ii - 1) * .07, yy, z + (ii % 2) * .08); g.add(coil2); });

@@ -249,29 +249,29 @@ function hudPlate(tex) {
   sp.renderOrder = 12; sp.frustumCulled = false; return sp;
 }
 export function chipRasio(ctx, label, angka, col, big) {
-  const tex = canvasTex(640, 218, (c, w, h) => { c.clearRect(0, 0, w, h);
-    c.beginPath(); c.roundRect(6, 22, w - 12, h - 44, 12);
+  const tex = canvasTex(768, 192, (c, w, h) => { c.clearRect(0, 0, w, h); // loop24 canvas rasio 768x192
+    c.beginPath(); c.roundRect(6, 10, w - 12, h - 20, 12);
     c.fillStyle = 'rgba(255,244,214,.97)'; c.fill(); // loop9 pelat krem: bukan slate dek
     c.lineWidth = 10; c.strokeStyle = col; c.stroke();
-    c.fillStyle = col; c.fillRect(6, 22, 26, h - 44);
+    c.fillStyle = col; c.fillRect(6, 10, 26, h - 20);
     c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 92px CapFont, sans-serif';
+    c.font = '700 118px CapFont, sans-serif'; // loop24 glyph rasio >=65% canvas
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
 }
 // tag O2 beat 15-16: teks O₂ + garis level tipis (bukan health bar beruas)
 export function chipO2(ctx) {
-  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 218;
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 192; // loop24 canvas O2 320x192
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   let lastK = -1; const draw = k => { if (Math.abs(k - lastK) < .01) return; lastK = k; const c = cv.getContext('2d');
-    c.clearRect(0, 0, 640, 218);
-    c.beginPath(); c.roundRect(6, 22, 628, 174, 12);
+    c.clearRect(0, 0, 320, 192);
+    c.beginPath(); c.roundRect(6, 10, 308, 172, 12);
     c.fillStyle = 'rgba(255,244,214,.95)'; c.fill(); // loop9 O2 krem terbaca
     c.lineWidth = 8; c.strokeStyle = '#a8544a'; c.stroke();
     c.fillStyle = '#7e1a28'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 118px CapFont, sans-serif'; c.fillText('O₂', 320, 92);
-    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(120, 158, 400, 7);
-    c.fillStyle = '#a8544a'; c.fillRect(120, 158, 400 * Math.min(1, Math.max(0, k)), 7);
+    c.font = '700 112px CapFont, sans-serif'; c.fillText('O₂', 160, 84); // loop24 glyph O2 >=55%
+    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(40, 152, 240, 7);
+    c.fillStyle = '#a8544a'; c.fillRect(40, 152, 240 * Math.min(1, Math.max(0, k)), 7);
     tex.needsUpdate = true; };
   draw(0);
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); sp.userData.redraw = draw; return sp;
@@ -283,7 +283,7 @@ export function leaderLine(ctx) {
   tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
   return { set(a, b, op) { const d = b.clone().sub(a), full = Math.max(.001, d.length());
-      const len = Math.min(full, .18); // loop21 leader klem pendek, tidak melintasi wajah chip t38.40
+      const len = Math.min(full, .12); // loop24 tick tepi pelat pendek tidak melintasi wajah
       tubeM.position.copy(a).addScaledVector(d.clone().normalize(), len / 2);
       tubeM.scale.set(1, len, 1);
       tubeM.quaternion.setFromUnitVectors(up, d.normalize());
