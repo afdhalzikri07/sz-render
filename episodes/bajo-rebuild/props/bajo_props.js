@@ -242,8 +242,8 @@ export function ikanJemur(ctx, col = '#c8b490', accent = false) {
 // siluet limpa kacang, pop di kata "lima" 35,68 (diatur film.js).
 // loop2 HUD in-world (hud.md §3-4): pelat ukur plane di ruang dunia, satu
 // baris, sudut siku, slate kusam; bukan sprite pil, tanpa ikon limpa/bar ruas.
-function hudPlate(tex) {
-  const sp = new THREE.Mesh(new THREE.PlaneGeometry(1, .34),
+function hudPlate(tex, aspect = 2.94) { // loop27 aspek pelat = aspek canvas
+  const sp = new THREE.Mesh(new THREE.PlaneGeometry(1, 1 / aspect),
     new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthTest: true,
       depthWrite: false, roughness: .92, side: THREE.DoubleSide, opacity: 0 }));
   sp.renderOrder = 12; sp.frustumCulled = false; return sp;
@@ -257,24 +257,24 @@ export function chipRasio(ctx, label, angka, col, big) {
     c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '700 118px CapFont, sans-serif'; // loop24 glyph rasio >=65% canvas
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
-  const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); return sp;
+  const sp = hudPlate(tex, 4); sp.scale.set(.56, .56, 1); return sp; // loop27 rasio plane 1x.25 glyph tidak melar
 }
 // tag O2 beat 15-16: teks O₂ + garis level tipis (bukan health bar beruas)
 export function chipO2(ctx) {
-  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 192; // loop24 canvas O2 320x192
+  const cv = document.createElement('canvas'); cv.width = 384; cv.height = 160; // loop27 canvas O2 384x160 aspek 2,4
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   let lastK = -1; const draw = k => { if (Math.abs(k - lastK) < .01) return; lastK = k; const c = cv.getContext('2d');
-    c.clearRect(0, 0, 320, 192);
-    c.beginPath(); c.roundRect(6, 10, 308, 172, 12);
+    c.clearRect(0, 0, 384, 160);
+    c.beginPath(); c.roundRect(6, 8, 372, 144, 12); // loop27 pelat O2 aspek jujur
     c.fillStyle = 'rgba(255,244,214,.95)'; c.fill(); // loop9 O2 krem terbaca
     c.lineWidth = 8; c.strokeStyle = '#a8544a'; c.stroke();
     c.fillStyle = '#7e1a28'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 136px CapFont, sans-serif'; c.fillText('O₂', 160, 80); // loop24 glyph O2 >=55%
-    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(52, 158, 216, 6);
-    c.fillStyle = '#a8544a'; c.fillRect(52, 158, 216 * Math.min(1, Math.max(0, k)), 6);
+    c.font = '700 118px CapFont, sans-serif'; c.fillText('O₂', 192, 68); // loop27 glyph O2 utuh aspek jujur
+    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(72, 132, 240, 6);
+    c.fillStyle = '#a8544a'; c.fillRect(72, 132, 240 * Math.min(1, Math.max(0, k)), 6);
     tex.needsUpdate = true; };
   draw(0);
-  const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); sp.userData.redraw = draw; return sp;
+  const sp = hudPlate(tex, 2.4); sp.scale.set(.54, .54, 1); sp.userData.redraw = draw; return sp; // loop27 O2 plane 1x.417
 }
 // tick ukur pendek pelat -> tepi organ; tanpa bola/ring reticle (hud.md §3.3)
 export function leaderLine(ctx) {

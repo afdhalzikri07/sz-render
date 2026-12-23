@@ -199,8 +199,8 @@ export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eye
   hair: hairSidesSoft('#241a14', '#54402c', -.7, .4, .16), hairTop: headBand('#c9a13b', '#a8842e', -1),
   face(c) { c.beginPath(); c.arc(-.97, -.28, .045, 0, TAU); // loop10 anting kiri emas saja
       c.fillStyle = '#c9a13b'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke();
-    c.beginPath(); c.arc(.34, -.62, .034, 0, TAU); c.fillStyle = 'rgba(70,40,25,.85)'; c.fill(); // loop18 mole ibu terbaca grayscale
-    c.beginPath(); c.arc(.97, -.28, .045, 0, TAU); c.fillStyle = '#c9a13b'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke(); }, // loop18 anting ibu dua sisi
+    c.beginPath(); c.arc(.34, -.62, .044, 0, TAU); c.fillStyle = 'rgba(70,40,25,.9)'; c.fill(); // loop27 mole ibu terbaca grayscale
+    c.beginPath(); c.arc(.94, -.36, .072, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .028; c.strokeStyle = OUT; c.stroke(); }, // loop27 anting ibu besar di telinga terbaca
   costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
     ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');

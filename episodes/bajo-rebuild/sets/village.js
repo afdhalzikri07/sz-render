@@ -570,7 +570,7 @@ export function buildVillage(ctx) {
   }
   laundry(V(-3.1, 3.35, -6.2), V(-.6, 3.4, -6.3), ['#c86a5a', '#6a8a9a']); // loop26 laundry declutter, kain putih caption band hilang
   laundry(V(3.9, 3.35, -11.6), V(6.0, 3.3, -11.7), ['#c9a13b']); // loop26 laundry declutter
-  laundry(V(-6.9, 3.7, -11.7), V(-4.3, 3.65, -11.8), ['#8a9ab8']);
+  laundry(V(-6.9, 3.7, -11.7), V(-4.3, 3.65, -11.8), []); // loop27 laundry jauh declutter flat
   // loop5: foreground jetty rendah (peti/keranjang/jala/tali) isi sepertiga bawah Kal12/14
   { const fgCols = ['#8a6a42', '#6e5638', '#7a5a3a', '#5e6a5a'];
     for (const [px23, pz23] of poisson2D(rng(23012), 3, 5.2, .7, (x, y) => .75 + Math.abs(x - 2.6) * .55, null)) { const i = Math.round(px23 * 2); const x = -2.6 + px23, z = -3.15 + pz23; // loop26 peti fg declutter 6->3 besar
@@ -593,7 +593,7 @@ export function buildVillage(ctx) {
         new THREE.MeshStandardMaterial({ map: netTex23, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 }), false);
       put(net23, 0, .58, -2.42); g.add(net23); anim.nets.push({ g: net23, ph: 4.3 });
       g.add(tube([[-.92, 1.02, -2.42], [0, .94, -2.40], [.92, 1.02, -2.42]], .014, M.rope()));
-      for (let i = 0; i < 4; i++) { const cork = mesh(new THREE.SphereGeometry(.062, 10, 8), M.matte(i % 2 ? '#cbb98e' : '#c86a4a', .85)); // loop26 gabus jala declutter+desaturasi caption
+      for (let i = 0; i < 4; i++) { const cork = mesh(new THREE.SphereGeometry(.062, 10, 8), M.matte(i % 2 ? '#b39a72' : '#c86a4a', .85)); // loop27 gabus jala gelap caption dropped
         cork.scale.y = .75; put(cork, -.72 + i * .48, .97 - Math.sin(i / 3 * Math.PI) * .07, -2.40); g.add(cork); }
       for (const dx of [-.55, .55]) { const kr = keranjang(ctx, .24); kr.position.set(dx, .10, -2.30); g.add(kr); } } }
 
@@ -749,7 +749,7 @@ export function buildVillage(ctx) {
       const RR = rng(77); for (let i = 0; i < 350; i++) { const a = RR() * Math.PI * 2, r = 52 + RR() * 68; // loop23 crowding busa jarang lagi
         c.fillStyle = `rgba(238,243,238,${.14 + RR() * .34})`; // loop23 busa lembut
         c.beginPath(); c.ellipse(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r, 3 + RR() * 9, 2 + RR() * 4, a, 0, 7); c.fill(); } });
-    const foamMat = new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: .38, depthWrite: false }); // loop26 busa declutter bintik putih caption
+    const foamMat = new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: .28, depthWrite: false }); // loop27 busa declutter bintik putih caption dropped
     const foamRing = (x, z, sc = 1, op = .8) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.95 * sc, .95 * sc),
         foamMat.clone()); m.material.opacity = op; m.rotation.x = -Math.PI / 2; m.position.set(x, .045, z);
         m.renderOrder = 3; g.add(m); anim.foam.push({ g: m, ph: x * 2.1 + z, op }); return m; };
@@ -793,7 +793,7 @@ export function buildVillage(ctx) {
       g.add(tube([[px, ph2 - .2, pz], [(px + bx2) / 2, .62, (pz - 2.42) / 2], [bx2, DECK + .42, -2.42]], .015, M.rope())); });
     named.push('pancang tambat foreground ×9 + tali tambat', 'cincin busa kaki tiang', 'bayangan kolong jetty', 'refleksi dinding pastel ×4', 'petak pasir + lamun');
     // busa kaki tiang jetty depan
-    for (let i = 0; i < 9; i += 2) foamRing(-7.4 + i * 1.85, -2.5, 1.05, .5); // loop26 cincin busa declutter objek
+    for (let i = 0; i < 9; i += 3) foamRing(-7.4 + i * 1.85, -2.5, 1.15, .42); // loop27 cincin busa declutter objek
     // keramba jaring apung
     { const ker = new THREE.Group(); ker.position.set(1.6, 0, -.35); ker.rotation.y = .18; g.add(ker);
       const bam = M.timber('#a88a58', { tile: .5 });

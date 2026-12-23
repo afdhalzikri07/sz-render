@@ -171,14 +171,14 @@ export async function build(ctx) {
         new THREE.MeshStandardMaterial({ color: sg < 0 ? '#3d6a72' : '#8a5a44', roughness: .75, side: THREE.DoubleSide }));
       bucket.position.set(sg * 2.50, DECK - .52, -1.22); bucket.castShadow = true; fgDeck.add(bucket); // loop23 ember fgDeck keluar sisi
       const ropeM = new THREE.MeshStandardMaterial({ color: '#8a7a52', roughness: .95 }); // loop19fix3 tekstur bawah dermaga: slat+tali+kerang, bukan balok polos
-      for (let i = 0; i < 3; i++) { const slat = new THREE.Mesh(new THREE.BoxGeometry(.12, .62, .05), i % 2 ? beamM : beamM2);
+      for (let i = 0; i < 2; i++) { const slat = new THREE.Mesh(new THREE.BoxGeometry(.14, .62, .05), i % 2 ? beamM : beamM2); // loop27 slat fgDeck declutter
         slat.position.set(sg * (.78 + i * .50), DECK - .94, -1.02 + (i % 2) * .10); slat.rotation.z = sg * (i % 3 - 1) * .10; fgDeck.add(slat); }
-      for (let i = 0; i < 2; i++) { const strand = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .78, 6), ropeM);
+      for (let i = 0; i < 1; i++) { const strand = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, .78, 6), ropeM); // loop27 strand fgDeck declutter
         strand.position.set(sg * (.95 + i * .72), DECK - .96, -0.98); strand.rotation.z = sg * .55; fgDeck.add(strand);
         const strand2 = strand.clone(); strand2.rotation.z = sg * -.55; fgDeck.add(strand2); }
       const coil2 = new THREE.Mesh(new THREE.TorusGeometry(.16, .045, 8, 20), ropeM);
       coil2.position.set(sg * 2.78, DECK - .68, -1.38); coil2.rotation.x = .4; fgDeck.add(coil2);
-      for (let i = 0; i < 3; i++) { const barn = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6),
+      for (let i = 0; i < 2; i++) { const barn = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), // loop27 barnacle fgDeck declutter
           new THREE.MeshStandardMaterial({ color: i % 2 ? '#d8cbb2' : '#9a8a72', roughness: .9 }));
         barn.position.set(sg * (2.84 + (i % 3) * .07), DECK - 1.30 + Math.floor(i / 3) * .22, -1.44); barn.scale.y = .6; fgDeck.add(barn); } }
     for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) {
@@ -607,7 +607,7 @@ export async function build(ctx) {
   const wm = document.createElement('canvas'); wm.width = ctx.W; wm.height = ctx.H;
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const alphaState = t => ({ t, // loop24 alpha per elemen endcard+watermark
-    ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shade: ss(seg(t, 56.96, 57.30)) * .96, ring: ss(seg(t, 56.96, 57.30)), bar: t < 57.14 ? 0 : ss(seg(t, 56.96, 57.30)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : 1 - seg(t, 57.32, 57.66), ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '',
+    ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96, shade: ss(seg(t, 56.96, 57.30)) * .96 * .46, ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: t < 57.14 ? 0 : ss(seg(t, 56.96, 57.30)), bar: t < 57.14 ? 0 : ss(seg(t, 56.96, 57.30)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
     wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1) });
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H); if (typeof window !== 'undefined') window.__bajoAlpha = alphaState(t);
     wm.style.display = (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : ''; if (t < 3) return; const a = // loop17 display:none alpha0 twist+payoff, fade 53.15-53.60 tetap
@@ -1108,7 +1108,7 @@ export async function build(ctx) {
     const hudK = ss(seg(t, 8.9, 9.3)) * (1 - ss(seg(t, 21.9, 22.28)));
     const ropePt = V(-.58, Math.max(-2.35, Math.min(-.75, Jf.Hc.y + .18)), 1.27);
     hudDepth.set(t < 14.38 ? '2 m' : '3 m', null,
-      Jf.Hc.x + .34, Jf.Hc.y + .82, Jf.Hc.z + 1.50, hudK, ropePt); // loop21 depth maju kamera lepas lambung/cadik t10.84/t18.60
+      Jf.Hc.x + .52, Jf.Hc.y + .68, Jf.Hc.z + 1.50, hudK, ropePt); // loop27 depth kanan-bawah lepas watermark/wajah cap px
     if (t >= 11.7 && t < 14.38) hudInfo.set('', null, 0, -9, 0, 0);   // negasi alat = benda, bukan chip
     else if (t >= 14.38 && t < 16.86)
       hudInfo.set('45 dtk', null, spearGrip.x + .52, spearGrip.y + .34, spearGrip.z + .55, hudK, spearGrip); // loop19 tag waktu utuh dalam frame
@@ -1284,7 +1284,7 @@ export async function build(ctx) {
         const p11 = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04); // loop22 tap probe tiap 0,52 dtk ev>=1,58
         const gripPath = V(-.503 + .097 * sweep - p11 * .075, 2.206 + p11 * .012, -3.227 - .025 * sweep); // loop23 tap tekan -x 75mm (pulse +x flip siku IK, palm meleset 87mm terbukti lokal)
         probeGrip.copy(V(-.30, DECK + .62, -3.08)).lerp(gripPath, reachK);
-        S = { ...S, lean: .34 - p11 * .09, bob: (S.bob || 0) + p11 * .025, head: { yaw: Math.sin((t - 32.76) * 2.6) * .22 * ss(seg(t, 32.76, 33.1)) + p11 * .22, pitch: .10 + p11 * .10 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop23 verb pindai tap amplitudo naik, kontak probe >=3 sel
+        S = { ...S, lean: .36 - p11 * .13, bob: (S.bob || 0) + p11 * .04, head: { yaw: Math.sin((t - 32.76) * 2.6) * .26 * ss(seg(t, 32.76, 33.1)) + p11 * .26, pitch: .10 + p11 * .14 }, hands: { R: { grip: probeGrip, kind: 'grip' }, L: { aim: [.72, DECK + .8, -3.86], kind: 'point' } } }; } // loop27 verb pindai badan tap terbaca, gripPath kontak tidak diubah
       else if (t < 37.22) { S = R6.stand(peneliti.p.G, V(-0.05, DECKS, -4.15), 1.25, t, { seed: 11 }); S = { ...S, lean: .18 + .22 * env(t, 35.68, 35.95, 36.8, 37.22), hands: { R: { mix: [{ a: [.1, .2, -.95], kind: 'open' }, { aim: [.30, 1.86, -2.60], kind: 'point' }, env(t, 35.68, 35.92, 36.9, 37.22)] }, L: { a: [.1, .2, -.95], kind: 'open' } } }; // loop19 hold twist: peneliti tunjuk chip BAJO, badan condong
         S = A.over(S, A.point([.55, 2.18, -3.4], { side: 'R', k: env(t, 35.55, 35.72, 36.95, 37.22) }));
         if (t > 36.58) S = A.over(S, A.nod(seg(t, 36.58, 37.15), { n: 2, amp: .12 }));
@@ -1542,8 +1542,8 @@ export async function build(ctx) {
       chipO2sp.position.set(xrWarga.spleenPos.x + .38, xrWarga.spleenPos.y - .02, xrWarga.spleenPos.z + .42);
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
-    else { chipO2sp.scale.set(.28, .28, 1); // loop24 O2 ayah skala <=.28 keluar limpa/tombak glyph utuh
-      chipO2sp.position.set(xrAyah.spleenPos.x + .82, xrAyah.spleenPos.y + .95, xrAyah.spleenPos.z + .92); // loop26 O2 ayah keluar siluet kanan-atas, lepas wajah warga/anak
+    else { chipO2sp.scale.set(.30, .30, 1); // loop27 O2 ayah skala .30 aspek 2,4 glyph utuh
+      chipO2sp.position.set(xrAyah.spleenPos.x + .70, xrAyah.spleenPos.y + 1.02, xrAyah.spleenPos.z + 1.08); // loop27 O2 ayah maju kamera lepas tiang/wajah glyph utuh t45.68
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.14, -.08, 0)), xrAyah.spleenPos, o2K); } // loop26 tick O2 ayah tepi pelat
   }
@@ -1612,6 +1612,12 @@ export async function build(ctx) {
       P.contrast -= .02 * env(t, 22.28, 22.55, 24.45, 24.74);
       P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .055 * env(t, -.5, 0, .85, 1.65) - .055 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06);
+      // loop27 grade per-beat (bukan global): frame0 sat margin+specks caption, bright kal3/6/12/18, dsat kal12, sat kal15, pulsa peristiwa p90 kal11/12/15
+      P.sat -= .025 * env(t, -.5, 0, .85, 1.65); P.bloom -= .07 * env(t, -.5, 0, .85, 1.65); P.sharp -= .25 * env(t, -.5, 0, .85, 1.65);
+      P.expo += .07 * env(t, 8.72, 9.2, 11.4, 11.7) + .13 * env(t, 16.86, 17.3, 19.1, 19.42) + .05 * env(t, 51.06, 51.4, 53.0, 53.34);
+      P.expo -= .11 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat -= .07 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat += .06 * env(t, 42.32, 42.7, 44.7, 45.06);
+      P.contrast += .20 * env(t, 32.76, 33.0, 33.5, 33.9) + .28 * env(t, 35.5, 35.68, 36.0, 36.4) + .22 * env(t, 43.9, 44.26, 44.6, 44.9);
+      P.sharp += .40 * env(t, 32.76, 33.0, 33.5, 33.9) + .45 * env(t, 35.5, 35.68, 36.0, 36.4) + .40 * env(t, 43.9, 44.26, 44.6, 44.9);
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
@@ -1695,9 +1701,9 @@ export async function build(ctx) {
       scan.group.visible = !boat; probe.group.visible = !boat;
       meja.visible = !boat; tas.visible = !boat; cable.mesh.visible = !boat;
       // dip-to-dark kal.15→16 + dip biru pendek akhir hook beat 1
-      const dipK = t > 44.7 && t < 45.45 ? Math.sin(Math.PI * seg(t, 44.7, 45.45)) : 0;
+      const dipK = t > 44.55 && t < 45.60 ? Math.sin(Math.PI * seg(t, 44.55, 45.60)) : 0; // loop27 dip lebar lunak spike kal15
       const dipBoat = t >= 5.42 && t < 5.66 ? Math.sin(Math.PI * seg(t, 5.42, 5.66)) * .38 : 0;
-      dip.set({ col: dipBoat > dipK ? '#0a2e3e' : '#04141c', a: Math.max(dipK * .92, dipBoat) });
+      dip.set({ col: dipBoat > dipK ? '#0a2e3e' : '#04141c', a: Math.max(dipK * .72, dipBoat) }); // loop27 dip amplitudo turun spike
       // glint lensa kata "kayu" beat 1 & 18 + glint jembatan perahu->kampung
       const glintK = Math.max(
         t >= 2.16 && t < 2.66 ? Math.sin(Math.PI * seg(t, 2.16, 2.66)) * .06 : 0,

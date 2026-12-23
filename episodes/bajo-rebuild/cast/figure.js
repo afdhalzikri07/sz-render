@@ -271,9 +271,10 @@ export function make(ctx, def, o = {}) {
       zline(A, T, w * 2.4, A.z); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(T.x, T.y); c.lineWidth = w; c.strokeStyle = def.legCol || OUT; c.stroke(); };
     const leg = k => { limb(Q['hip' + k], Q['kn' + k], Q['an' + k], G.wLimb * Q['kn' + k].s, def.legCol || OUT, .3); if (def.boot) drawBoot(ctxD, k); else shoe(k); };
     const arm = k => { limb(Q['sh' + k], Q['el' + k], Q['ha' + k], G.wLimb * Q['el' + k].s, def.armCol || OUT, .4);
-      if (def.glove) { const E = Q['el' + k], H = Q['ha' + k], mx = E.x + (H.x - E.x) * .18, my = E.y + (H.y - E.y) * .18; // loop26 sleeve forearm menyambung cuff glove
-        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.05 * E.s; c.strokeStyle = def.sleeveCol || def.base || OUT; c.stroke();
-        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * .55 * E.s; c.strokeStyle = 'rgba(0,0,0,.28)'; c.stroke(); }
+      if (def.glove) { const E = Q['el' + k], H = Q['ha' + k], mx = E.x + (H.x - E.x) * .10, my = E.y + (H.y - E.y) * .10; // loop27 sleeve forearm lebar menyambung cuff glove terbaca
+        c.beginPath(); c.moveTo(E.x, E.y); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.9 * E.s; c.strokeStyle = OUT; c.stroke();
+        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.45 * E.s; c.strokeStyle = def.sleeveCol || def.base || OUT; c.stroke();
+        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * .5 * E.s; c.strokeStyle = 'rgba(255,255,255,.20)'; c.stroke(); }
       drawHand(ctxD, k); };
 
     // order: farther limbs behind the body; a palm in front of the face (salute, hat) only after the head
