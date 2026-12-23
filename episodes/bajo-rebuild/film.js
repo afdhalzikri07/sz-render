@@ -567,7 +567,7 @@ export async function build(ctx) {
   // logR = slope*(rb-ra)*smoothstep(u) integral penuh jendela, bukan taper
   // env loop22 yang derivative-nya mati di tepi. Kal4 push-in, Kal5 pull-out
   // balik, Kal6/7 net0; Kal13 push-in reset di hard cut 39,54 terdaftar.
-  const RIG23 = [[11.45, 14.30, -.075, 0], [14.50, 16.85, .065, 0], [17.00, 19.42, .025, 0], [37.05, 39.45, -.105, 39.54]]; const RIG23A = [[11.45, 14.30, -.14, 0], [14.50, 16.85, .11, 0], [17.00, 19.42, .03, 0], [37.00, 39.50, .42, 39.54]]; // loop23 arc+radial integral net0 locked sisa, kepala/WARUNG tidak membesar
+  const RIG23 = [[11.45, 14.30, -.075, 0], [14.50, 16.85, .065, 0], [17.00, 19.42, .025, 0], [37.05, 40.30, -.105, 39.54]]; const RIG23A = [[11.45, 14.30, -.14, 0], [14.50, 16.85, .11, 0], [17.00, 19.42, .03, 0], [37.00, 40.30, .42, 39.54]]; // loop23 arc+radial integral net0 locked sisa, kepala/WARUNG tidak membesar
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     let driftK = 1, logR = 0;
     for (const [ra, rb, slope, pv] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);
