@@ -152,11 +152,11 @@ export function buildVillage(ctx) {
     const RV = rng(seedV);
     const h = new THREE.Group(); h.position.set(x, 0, z); h.rotation.y = rotY; h.name = name; named.push(name);
     // cat menang (rumah.md §2): painted .86 worn .22, kayu dasar pucat, papan 0,20 m
-    const wallM = M.wood({ col: '#d8c8a8', boards: 4, tile: 3.4, worn: .10, painted: .92, paintCol: wall, gap: .018, // loop23 crowding dinding papan besar lembut
+    const wallM = M.wood({ col: '#d8c8a8', boards: 2, tile: 5.0, worn: .04, painted: .96, paintCol: wall, gap: .008, // loop23 crowding dinding papan besar lembut
       rot: plank === 'h' ? Math.PI / 2 : 0, seed: Math.round(x * 10) + 40 });
     const roofM = roofKind === 'seng' ? sengM(roof, Math.round(z * 10) + 60) : thatchM(roof, Math.round(x * 13) + 61, ROOF_WEAR[seedV]);
     const R3 = rng(seedV + 3000);
-    const trimM = M.timber(trim, { tile: .5, worn: .25 }), accentM = M.matte(accent, .8), battenM = batten ? M.timber(batten, { tile: .5, worn: .25 }) : trimM;
+    const trimM = M.timber(trim, { tile: 1.2, worn: .08 }), accentM = M.matte(accent, .8), battenM = batten ? M.timber(batten, { tile: 1.2, worn: .08 }) : trimM;
     wallM.envMapIntensity = 1.05;
     const top = floor + wallH;
     h.add(put(bx(w, wallH, d, wallM, .02), 0, floor + wallH / 2, 0));

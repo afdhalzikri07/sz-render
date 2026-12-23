@@ -47,15 +47,15 @@ export async function build(ctx) {
     shallow: { box: [-12, -17, 12, 7], fall: 22, shore: null, col: [.010, .105, .135] } });
   // state kampung terang pastel (fix3/cahaya.md §2): bukan override di atas sea_day mentah
   const seaDay = L.STATES.sea_day;
-  L.STATES.bajo_village = { ...seaDay, I: 8.4, env: .46, sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
+  L.STATES.bajo_village = { ...seaDay, I: 8.4, env: .46, fog: ['#c8dde8', 0.020, '#ffe8c6'], sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
     post: { ...seaDay.post, sat: .98, contrast: .60, expo: 1.0, vig: .14, bloom: .24, rays: .10, // loop23 crowding kampung kontras/bloom lembut
       fogMax: .82, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .20, sharp: 0 } }; // loop19 kampung haze: latar mundur, hero dominan
   // state cahaya perahu (cahaya.md): pagi pastel + sore emas, bukan sea_day/dawn mentah
-  L.STATES.bajo_boat_am = { ...seaDay, I: 8.6, env: .42, sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
+  L.STATES.bajo_boat_am = { ...seaDay, I: 8.6, env: .42, fog: ['#c8dde8', 0.016, '#ffe8c6'], sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
     post: { ...seaDay.post, sat: .97, contrast: .58, expo: 1.01, vig: .16, bloom: .24, rays: .14, // loop23 crowding perahu kontras/bloom lembut
       fogMax: .80, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .28, sharp: 0 } }; // loop19 perahu pagi ruang napas
   L.STATES.bajo_boat_pm = { ...seaDay, sun: new THREE.Vector3(.90, .20, -.30).normalize(),
-    col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.00045, '#ffd2a0'],
+    col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.014, '#ffd2a0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
     post: { ...seaDay.post, sat: 1.22, contrast: .59, expo: 1.32, vig: .20, bloom: .28, rays: .18, // loop23 crowding sore kontras/bloom lembut
@@ -816,7 +816,7 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .13; // loop10 overshoot duduk+settle Kal17
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .26, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .46 - env(t, 50.22, 50.58, 50.9, 51.06) * .30, // loop24 berat kal17 dip+roll perahu membayar // loop13 dip dalam + roll perahu membayar berat // loop14
+      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .21, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .40 - env(t, 50.22, 50.58, 50.9, 51.06) * .26, // loop24 berat kal17 dip+roll perahu membayar // loop13 dip dalam + roll perahu membayar berat // loop14
         hipY: lerp(.56, .40, Math.min(1, climb)), lean: lerp(.62, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
@@ -1599,8 +1599,8 @@ export async function build(ctx) {
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) + .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
       P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .48 * env(t, 14.80, 15.2, 16.5, 16.86) + .38 * env(t, -.5, 0, 3.6, 3.9) + .20 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .12 * env(t, 8.72, 9.2, 11.4, 11.7) + .08 * env(t, 14.38, 14.8, 16.5, 16.86) + .34 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 34.34, 34.7, 36.9, 37.22); // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
-      P.expo += .98 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .30 * env(t, 34.34, 34.7, 36.9, 37.22); // loop24 Kal12 bright plafon turun
-      P.expo += .24 * env(t, 5.66, 6.1, 8.3, 8.72) + .22 * env(t, 51.06, 51.5, 53.0, 53.34); // loop24 Kal2/Kal18 bright lantai naik landai
+      P.expo += .78 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop24 Kal12 bright plafon turun
+      P.expo += .18 * env(t, 5.66, 6.1, 8.3, 8.72) + .18 * env(t, 51.06, 51.5, 53.0, 53.34); P.sat -= .07 * env(t, 11.7, 12.1, 16.4, 16.86); // loop24 Kal2/Kal18 bright lantai naik landai
       P.contrast += .32 * env(t, 39.54, 39.9, 42.0, 42.32); // loop23 Kal14 kontras kompensasi P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
       P.contrast -= .22 * env(t, 22.28, 22.55, 24.45, 24.74); // loop23 Kal8 kontras kompensasi state lembut
       P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74) + .06 * env(t, -.5, 0, 3.6, 3.9) + .02 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .16 * env(t, -.5, 0, 3.6, 3.9) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); // loop23 frame0 sat mean turun, Kal17 bottom tajam benda tengah
