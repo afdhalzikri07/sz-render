@@ -228,7 +228,7 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 0), matte('#ffffff', .95), 85); // loop26 rubble fg besar, tampil <=42
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 1), matte('#ffffff', .95), 85); // loop26 rubble fg besar, tampil <=42
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));

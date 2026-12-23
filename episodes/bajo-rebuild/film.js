@@ -393,8 +393,8 @@ export async function build(ctx) {
         .005, '#e6d9bd', '#b8a67e', .42, 25, 1);
     for (const sg of [-1, 1]) for (const [ex, ey] of [[.10, .12], [.13, .06], [.10, .01]])  // loop26 bronkus turun lepas wajah
       tubeLocal([[sg * .035, .13, .07], [sg * ex * .7, (ey + .13) / 2, .07], [sg * ex, ey, .07]], .006, '#2c4f5e', '#1c3642', .55, 25);
-    tubeLocal([[0, .07, .09], [-.01, .10, .09], [-.045, .085, .085], [-.04, .03, .08]], .011, '#e8a06a', '#c47a4a', .8, 27); // loop26 lengkung aorta turun lepas wajah
-    tubeLocal([[.055, .11, .08], [.055, .05, .08]], .009, '#c96a5e', '#9a4a42', .7, 27); // loop26 vena kava turun
+    tubeLocal([[0, .07, .09], [-.01, .10, .09], [-.045, .085, .085], [-.04, .03, .08]], .006, '#e8a06a', '#c47a4a', .30, 27); // loop26 lengkung aorta turun lepas wajah
+    tubeLocal([[.055, .11, .08], [.055, .05, .08]], .006, '#c96a5e', '#9a4a42', .30, 27); // loop26 vena kava turun
     tubeLocal([[-.15, -.03, .085], [-.08, -.055, .09], [-.02, -.075, .085]], .005, '#4a2a20', '#331c14', .6, 25); // fisura hati
     tubeLocal([[-.01, .06, .05], [-.01, -.16, .05]], .011, '#d98a6a', '#a86a4a', .80, 24); // aorta turun
     // limpa shader pulp marun (bukan balon emissive)
@@ -828,8 +828,8 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R); gogPos = pose.pos; gogQuat = pose.quat;
       ayahOn = t >= 48.30; gogOn = ayahOn; // loop16 dua tangan kontak bibir terlihat >=3 sel sebelum badan naik
-      fishPos = pathPt([[48.82, dp(-.42, .26, 1.05)], [49.80, dp(-.40, .30, 1.02)], [50.14, dp(-.05, .62, .96)], [50.42, dp(.10, .78, .84)],
-        [50.66, dp(.08, .82, .66)], [50.86, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop26 ikan diam di air sampai tangan ayah kontak, baru diangkat
+      fishPos = pathPt([[48.82, dp(-.42, .26, 1.05)], [49.80, dp(-.40, .30, 1.02)], [50.14, dp(-.05, .62, .96)], [50.42, dp(.28, .76, .62)],
+        [50.66, dp(.26, .80, .54)], [50.86, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop26 ikan diam di air sampai tangan ayah kontak, baru diangkat
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
       Sf.hands = { L: mixH(mixH(gripH(railF), gripH(fishGrip), ss(seg(t, 49.52, 49.78))), barH(spearShaftPt, spearDir), ss(seg(t, 50.68, 50.92))),
@@ -892,7 +892,7 @@ export async function build(ctx) {
       const u = ss(seg(t, 54.32, 55.04));
       const handPt = A.handoff(dp(-.15, .12, 0), dp(.55, .12, .06), { k: .55, h: 1.02 }); // loop22 titik temu handoff engine
       gogPos = dp(.04, 1.27 + Math.sin(t * 2.0) * .016, .55).lerp(dp(.20, 1.23, .55), ss(seg(t, 53.34, 54.32)))
-        .lerp(handPt, ss(seg(t, 54.32, 54.62))).lerp(chestPt, ss(seg(t, 54.86, 55.06))); gogPos.y += Math.sin(u * Math.PI) * .16; // loop26 cup ke dada sesudah dua tangan penerima kontak
+        .lerp(handPt, ss(seg(t, 54.32, 54.62))).lerp(chestPt, ss(seg(t, 54.86, 55.06))); gogPos.y += Math.sin(u * Math.PI) * .07; // loop26 cup ke dada sesudah dua tangan penerima kontak
       gogQuat = holdQuat.clone().slerp(
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
@@ -1543,7 +1543,7 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.28, .28, 1); // loop24 O2 ayah skala <=.28 keluar limpa/tombak glyph utuh
-      chipO2sp.position.set(xrAyah.spleenPos.x + 1.30, xrAyah.spleenPos.y + .80, xrAyah.spleenPos.z + .92); // loop26 O2 ayah keluar siluet kanan-atas, lepas wajah warga/anak
+      chipO2sp.position.set(xrAyah.spleenPos.x + .95, xrAyah.spleenPos.y + .95, xrAyah.spleenPos.z + .92); // loop26 O2 ayah keluar siluet kanan-atas, lepas wajah warga/anak
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.14, -.08, 0)), xrAyah.spleenPos, o2K); } // loop26 tick O2 ayah tepi pelat
   }
@@ -1610,7 +1610,7 @@ export async function build(ctx) {
       P.expo += .18 * env(t, 5.66, 6.1, 8.3, 8.72) + .18 * env(t, 51.06, 51.5, 53.0, 53.34); P.sat -= .07 * env(t, 11.7, 12.1, 16.4, 16.86);
       P.contrast += 1.32 * env(t, 39.54, 39.9, 42.0, 42.32) + .48 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 8.72, 9.2, 11.4, 11.7) + .10 * env(t, 34.34, 34.7, 36.9, 37.22) + .18 * env(t, 37.22, 37.6, 39.2, 39.54) + .10 * env(t, 24.74, 25.1, 27.0, 27.4); P.sharp += 1.05 * env(t, 24.74, 25.1, 27.0, 27.4) + .24 * env(t, 22.28, 22.55, 24.45, 24.74) + .16 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat -= .30 * env(t, 39.54, 39.9, 42.0, 42.32); ;
       P.contrast -= .02 * env(t, 22.28, 22.55, 24.45, 24.74);
-      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .045 * env(t, -.5, 0, .85, 1.65) - .045 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06);
+      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .055 * env(t, -.5, 0, .85, 1.65) - .055 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06);
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
