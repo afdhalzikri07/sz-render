@@ -28,18 +28,18 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 8) { c.fillStyle = `rgba(120,125,105,${.12 + .09 * Math.sin(y * .4)})`; // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 2600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.23)' : 'rgba(105,110,92,.20)'; // loop23 crowding pasir speckle sangat lembut
+    for (let i = 0; i < 1100; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.13)' : 'rgba(105,110,92,.11)'; // loop23 crowding pasir speckle sangat lembut
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.16)' : rnd() > .3 ? 'rgba(122,102,58,.17)' : 'rgba(245,232,190,.15)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop23 bercak pasir lembut
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.30)'; c.lineWidth = 2; // loop23 caustic pasir Kal6 coverage pulih
-    for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h;
+    c.strokeStyle = 'rgba(250,246,220,.16)'; c.lineWidth = 2; // loop23 caustic pasir Kal6 coverage pulih
+    for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(4, 3.2); // loop23 tekstur pasir pulih Kal3/Kal5/Kal6 pairs, tetap di bawah loop22
+  sandTex.repeat.set(2.5, 2.0); // loop23 tekstur pasir pulih Kal3/Kal5/Kal6 pairs, tetap di bawah loop22
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
@@ -149,7 +149,7 @@ export function buildReef(ctx) {
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
     const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
     disc2.position.y = .20; anemone.add(disc2);
-    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .046, .34, 7), matte('#b08aa4', .85), 95); // loop24 tentakel cone ujung runcing // loop18 tentakel terbaca // loop16 anemone tentakel pendek gemuk ujung terbaca, bukan silinder datar
+    const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.021, .058, .36, 7), matte('#b08aa4', .85), 95); // loop24 tentakel cone ujung runcing // loop18 tentakel terbaca // loop16 anemone tentakel pendek gemuk ujung terbaca, bukan silinder datar
     const o = new THREE.Object3D();
     for (let i = 0; i < 95; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * .32;
       o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);
@@ -228,7 +228,7 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.135, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));

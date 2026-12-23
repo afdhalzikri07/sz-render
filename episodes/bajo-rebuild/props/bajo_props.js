@@ -269,9 +269,9 @@ export function chipO2(ctx) {
     c.fillStyle = 'rgba(255,244,214,.95)'; c.fill(); // loop9 O2 krem terbaca
     c.lineWidth = 8; c.strokeStyle = '#a8544a'; c.stroke();
     c.fillStyle = '#7e1a28'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 112px CapFont, sans-serif'; c.fillText('O₂', 160, 84); // loop24 glyph O2 >=55%
-    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(40, 152, 240, 7);
-    c.fillStyle = '#a8544a'; c.fillRect(40, 152, 240 * Math.min(1, Math.max(0, k)), 7);
+    c.font = '700 136px CapFont, sans-serif'; c.fillText('O₂', 160, 80); // loop24 glyph O2 >=55%
+    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(52, 158, 216, 6);
+    c.fillStyle = '#a8544a'; c.fillRect(52, 158, 216 * Math.min(1, Math.max(0, k)), 6);
     tex.needsUpdate = true; };
   draw(0);
   const sp = hudPlate(tex); sp.scale.set(.54, .54, 1); sp.userData.redraw = draw; return sp;

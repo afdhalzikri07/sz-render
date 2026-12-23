@@ -47,31 +47,31 @@ export async function build(ctx) {
     shallow: { box: [-12, -17, 12, 7], fall: 22, shore: null, col: [.010, .105, .135] } });
   // state kampung terang pastel (fix3/cahaya.md §2): bukan override di atas sea_day mentah
   const seaDay = L.STATES.sea_day;
-  L.STATES.bajo_village = { ...seaDay, I: 8.4, env: .46, fog: ['#c8dde8', 0.010, '#ffe8c6'], sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
-    post: { ...seaDay.post, sat: 1.10, contrast: .64, expo: 1.0, vig: .14, bloom: .24, rays: .10, // loop23 crowding kampung kontras/bloom lembut
-      fogMax: .82, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .20, sharp: 0 } }; // loop19 kampung haze: latar mundur, hero dominan
+  L.STATES.bajo_village = { ...seaDay, I: 8.4, env: .46, fog: ['#c8dde8', 0.019, '#ffe8c6'], sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
+    post: { ...seaDay.post, sat: 1.17, contrast: .55, expo: .99, vig: .11, bloom: .16, rays: .08, // loop23 crowding kampung kontras/bloom lembut
+      fogMax: .84, split: .50, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .09, sharp: 0 } }; // loop19 kampung haze: latar mundur, hero dominan
   // state cahaya perahu (cahaya.md): pagi pastel + sore emas, bukan sea_day/dawn mentah
-  L.STATES.bajo_boat_am = { ...seaDay, I: 8.6, env: .42, fog: ['#c8dde8', 0.008, '#ffe8c6'], sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
-    post: { ...seaDay.post, sat: 1.04, contrast: .60, expo: 1.01, vig: .16, bloom: .24, rays: .14, // loop23 crowding perahu kontras/bloom lembut
-      fogMax: .80, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .28, sharp: 0 } }; // loop19 perahu pagi ruang napas
+  L.STATES.bajo_boat_am = { ...seaDay, I: 8.6, env: .42, fog: ['#c8dde8', 0.015, '#ffe8c6'], sky: ['#2f72c8', '#c6e3f6', '#e8ecd8'],
+    post: { ...seaDay.post, sat: 1.11, contrast: .52, expo: 1.0, vig: .13, bloom: .16, rays: .11, // loop23 crowding perahu kontras/bloom lembut
+      fogMax: .82, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .13, sharp: 0 } }; // loop19 perahu pagi ruang napas
   L.STATES.bajo_boat_pm = { ...seaDay, sun: new THREE.Vector3(.90, .20, -.30).normalize(),
-    col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.007, '#ffd2a0'],
+    col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.013, '#ffd2a0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
-    post: { ...seaDay.post, sat: 1.30, contrast: .61, expo: 1.32, vig: .20, bloom: .28, rays: .18, // loop23 crowding sore kontras/bloom lembut
-      fogMax: .76, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .28, sharp: 0 } }; // loop19 sore lembut, wajah tidak gelap
+    post: { ...seaDay.post, sat: 1.36, contrast: .54, expo: 1.30, vig: .16, bloom: .19, rays: .14, // loop23 crowding sore kontras/bloom lembut
+      fogMax: .78, split: .62, shTint: [.90, .95, 1.12], hiTint: [1.08, 1.0, .88], aoRad: .5, aoStr: .13, sharp: 0 } }; // loop19 sore lembut, wajah tidak gelap
   const boatAm = L.STATES.bajo_boat_am;
   L.STATES.bajo_air = { ...boatAm, I: 8.4, env: .40,
-    post: { ...boatAm.post, sat: 1.06, contrast: .65, expo: .88, vig: .18, bloom: .16, rays: .08,
+    post: { ...boatAm.post, sat: 1.10, contrast: .57, expo: .88, vig: .15, bloom: .13, rays: .06,
       fogMax: .34, split: .45, shTint: [.90, .99, 1.06], hiTint: [1.04, 1.0, .94],
-      aoRad: .5, aoStr: .30, sharp: .08, uwDen: .006, uwY: 0, uwCol: [.04, .26, .30], caust: .5 } }; // loop19 air permukaan sat jaga
+      aoRad: .5, aoStr: .15, sharp: .04, uwDen: .008, uwY: 0, uwCol: [.04, .26, .30], caust: .28 } }; // loop19 air permukaan sat jaga
   const seaUnder = L.STATES.sea_under || seaDay;
   L.STATES.bajo_under = { ...seaUnder, I: 4.6, env: .66, col: [.76, .94, 1.0],
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
-    post: { ...(seaUnder.post || seaDay.post), sat: 1.00, contrast: .62, expo: .92, vig: .20, // loop23 crowding reef kontras lembut
-      bloom: .26, rays: .10, fogMax: .56, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
-      aoRad: .5, aoStr: .26, sharp: .02, uwDen: .008, uwY: 0, uwCol: [.10, .30, .32], caust: .75 } }; // loop19 bawah air: sat/kontras margin, latar haze
+    post: { ...(seaUnder.post || seaDay.post), sat: 1.07, contrast: .54, expo: .92, vig: .16, // loop23 crowding reef kontras lembut
+      bloom: .17, rays: .07, fogMax: .60, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
+      aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.10, .30, .32], caust: .42 } }; // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea
@@ -89,6 +89,7 @@ export async function build(ctx) {
   const birdPathBoat = circling({ center: [-1, 0, -4], radius: 10, height: 8.6, speed: .34, spread: 3 });
   const birdPathSore = circling({ center: [-1, 0, -4], radius: 9.5, height: 7.4, speed: .30, spread: 2.6 });
   const dip = fade(ctx); const glint = flash(ctx);
+  try { const ff = new FontFace('CapFont', 'url(core/Montserrat.ttf)', { weight: '700' }); await ff.load(); document.fonts.add(ff); } catch (e) { /* loop25 font endcard nocap: strip tanpa caption tetap CapFont */ }
 
   // ── perahu: lepa ayah kiri (bob gelombang asli), kano foreground kanan, kano jauh ──
   const lepa = kano(ctx, { col: '#2e6a72', len: 5.0 }); lepa.group.position.set(-5.7, 0, -1.55); lepa.group.rotation.y = .5; ctx.scene.add(lepa.group);
@@ -147,9 +148,9 @@ export async function build(ctx) {
     const c2 = peti(ctx, .52); c2.position.set(1.68, DECK + .02, -2.02); c2.rotation.y = -.3; fgCrates.add(c2);
     const bk = keranjang(ctx, .42, 'sore'); bk.position.set(1.14, DECK + .02, -1.88); bk.rotation.y = .5; fgCrates.add(bk);
     const bk2 = keranjang(ctx, .38, 'pagi'); bk2.position.set(-1.10, DECK + .02, -1.86); bk2.rotation.y = -.4; fgCrates.add(bk2); // loop11 foreground Kal12 mundur: slab dek menyusut, chip utuh
-    for (let i = 0; i < 8; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(.036, 11, 8), // loop13 gabus dermaga kecil
+    for (let i = 0; i < 4; i++) { const gb = new THREE.Mesh(new THREE.SphereGeometry(.052, 11, 8),
         new THREE.MeshStandardMaterial({ color: i % 2 ? '#d86a3a' : '#f0e2c4', roughness: .8 }));
-      gb.scale.set(1.5, .6, .8); gb.rotation.z = (i % 3 - 1) * .25; gb.position.set(-1.55 + i * .44, DECK + .05, -1.58 + (i % 2) * .16); gb.castShadow = true; fgCrates.add(gb); } // loop13 kapsul miring
+      gb.scale.set(1.5, .6, .8); gb.rotation.z = (i % 3 - 1) * .25; gb.position.set(-1.45 + i * .92, DECK + .05, -1.58 + (i % 2) * .16); gb.castShadow = true; fgCrates.add(gb); } // loop13 kapsul miring
     const coil = new THREE.Mesh(new THREE.TorusGeometry(.21, .07, 8, 22), new THREE.MeshStandardMaterial({ color: '#6a6248', roughness: .95 }));
     coil.rotation.x = Math.PI / 2; coil.scale.y = .55; coil.position.set(-1.15, DECK + .06, -2.05); fgCrates.add(coil);
     fgCrates.visible = false; ctx.scene.add(fgCrates); }
@@ -170,19 +171,19 @@ export async function build(ctx) {
         new THREE.MeshStandardMaterial({ color: sg < 0 ? '#3d6a72' : '#8a5a44', roughness: .75, side: THREE.DoubleSide }));
       bucket.position.set(sg * 2.50, DECK - .52, -1.22); bucket.castShadow = true; fgDeck.add(bucket); // loop23 ember fgDeck keluar sisi
       const ropeM = new THREE.MeshStandardMaterial({ color: '#8a7a52', roughness: .95 }); // loop19fix3 tekstur bawah dermaga: slat+tali+kerang, bukan balok polos
-      for (let i = 0; i < 7; i++) { const slat = new THREE.Mesh(new THREE.BoxGeometry(.07, .62, .05), i % 2 ? beamM : beamM2);
-        slat.position.set(sg * (.72 + i * .22), DECK - .94, -1.02 + (i % 2) * .10); slat.rotation.z = sg * (i % 3 - 1) * .10; fgDeck.add(slat); }
-      for (let i = 0; i < 6; i++) { const strand = new THREE.Mesh(new THREE.CylinderGeometry(.014, .014, .78, 6), ropeM);
-        strand.position.set(sg * (.82 + i * .24), DECK - .96, -0.98); strand.rotation.z = sg * .55; fgDeck.add(strand);
+      for (let i = 0; i < 3; i++) { const slat = new THREE.Mesh(new THREE.BoxGeometry(.12, .62, .05), i % 2 ? beamM : beamM2);
+        slat.position.set(sg * (.78 + i * .50), DECK - .94, -1.02 + (i % 2) * .10); slat.rotation.z = sg * (i % 3 - 1) * .10; fgDeck.add(slat); }
+      for (let i = 0; i < 2; i++) { const strand = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .78, 6), ropeM);
+        strand.position.set(sg * (.95 + i * .72), DECK - .96, -0.98); strand.rotation.z = sg * .55; fgDeck.add(strand);
         const strand2 = strand.clone(); strand2.rotation.z = sg * -.55; fgDeck.add(strand2); }
       const coil2 = new THREE.Mesh(new THREE.TorusGeometry(.16, .045, 8, 20), ropeM);
       coil2.position.set(sg * 2.78, DECK - .68, -1.38); coil2.rotation.x = .4; fgDeck.add(coil2);
-      for (let i = 0; i < 9; i++) { const barn = new THREE.Mesh(new THREE.SphereGeometry(.032, 8, 6),
+      for (let i = 0; i < 3; i++) { const barn = new THREE.Mesh(new THREE.SphereGeometry(.05, 8, 6),
           new THREE.MeshStandardMaterial({ color: i % 2 ? '#d8cbb2' : '#9a8a72', roughness: .9 }));
         barn.position.set(sg * (2.84 + (i % 3) * .07), DECK - 1.30 + Math.floor(i / 3) * .22, -1.44); barn.scale.y = .6; fgDeck.add(barn); } }
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { // loop19fix7 papan dermaga dekat kamera bawah Kal11/12, celah gelap antar papan
-      const plank = new THREE.Mesh(new THREE.BoxGeometry(.78, .09, .34), (i + r) % 2 ? beamM : beamM2);
-      plank.position.set(-1.65 + i * .66 + (r % 2) * .16, DECK - 1.02 - r * .17, -0.92 + r * .10); // loop23 papan fgDeck tengah-bawah, sisi exclusion
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) {
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(.94, .09, .40), (i + r) % 2 ? beamM : beamM2);
+      plank.position.set(-1.60 + i * .80 + (r % 2) * .20, DECK - 1.02 - r * .20, -0.92 + r * .12); // loop23 papan fgDeck tengah-bawah, sisi exclusion
       plank.rotation.set(.06, (i % 3 - 1) * .05, (i % 2 ? 1 : -1) * .025);
       plank.castShadow = true; plank.receiveShadow = true; fgDeck.add(plank); }
     fgDeck.visible = false; ctx.scene.add(fgDeck); }
@@ -692,11 +693,11 @@ export async function build(ctx) {
     const seat = (act, local, yaw, lean, head = {}, who = 'ayah') => {
       const rk = who === 'ayah' ? rollK : Math.sin(t * .88 - 12 / 30 * 2.2);
       const S = R6.sit(act.p.G, dp(local[0], local[1], local[2]), yaw, .30);
-      S.lean = lean - rk * (who === 'ayah' ? .070 : .055) + Math.sin(t * 1.31 + (who === 'ayah' ? 0 : 2.0)) * .035; // loop24 hold hidup lean napas
-      S.twist = (S.twist || 0) + Math.sin(t * 1.13 + (who === 'ayah' ? 1.0 : 3.1)) * .045;
+      S.lean = lean - rk * (who === 'ayah' ? .070 : .055) + Math.sin(t * 1.31 + (who === 'ayah' ? 0 : 2.0)) * .052;
+      S.twist = (S.twist || 0) + Math.sin(t * 1.13 + (who === 'ayah' ? 1.0 : 3.1)) * .062;
       S.roll = (S.roll || 0) - rk * .02;
       S.head = { ...head, tilt: (head.tilt || 0) + rk * .018 };
-      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .016; // napas/bob mikro hidup
+      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .024;
       S.hipOff = [0, -rk * .03];                                     // pindah berat sisi brace
       const fd = V(Math.cos(yaw), 0, Math.sin(yaw));
       const soleL = dp(local[0] - .09, .1225, .13), soleR = dp(local[0] + .10, .1225, .13);
@@ -813,15 +814,15 @@ export async function build(ctx) {
     } else if (t < 51.06) { // ── BEAT 17 sore: ayah naik, handoff ikan sungguhan ──
       const climbRaw = seg(t, 50.35, 51.06);
       const climb = ss(climbRaw) + Math.sin(Math.min(1, climbRaw) * Math.PI) * .17 * (climbRaw > .7 ? 1 : 0); // overshoot duduk loop7
-      const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .13; // loop10 overshoot duduk+settle Kal17
+      const settle17 = Math.sin(Math.max(0, t - 50.95) * 10) * Math.exp(-Math.max(0, t - 50.95) * 3.2) * .17; // loop10 overshoot duduk+settle Kal17
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .185, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .36 - env(t, 50.22, 50.58, 50.9, 51.06) * .26, // loop24 berat kal17 dip+roll perahu membayar // loop13 dip dalam + roll perahu membayar berat // loop14
+      Sf = { pos: dp(-.10, -.44, .76).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .185, roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .42 - env(t, 50.22, 50.58, 50.9, 51.06) * .31, // loop13 dip dalam + roll perahu membayar berat // loop14
         hipY: lerp(.56, .40, Math.min(1, climb)), lean: lerp(.62, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.32, -.25, .95).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 },
                 R: { p: soleR, ank: dp(.02, -.30, .92).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
         _sole: { L: soleL, R: soleR } };
-      Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .24, { pitch: .12 }, 'anak'); // loop12 anak condong terima ikan // loop14
+      Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); // loop12 anak condong terima ikan // loop14
       lookF = t < 49.88 ? V(.55, .85, 1.9) : V(.58, .95, 1.85); // loop18 mata ayah ke anak/ikan
       lookC = t < 49.22 ? V(-.45, .8, 5.0) : V(-.8, 1.0, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
@@ -877,10 +878,12 @@ export async function build(ctx) {
       fishPos = dp(.170, .807, .413);
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, 0));
     } else { // ── BEAT 19 payoff: serah ke dada anak, overlap ganda ──
+      const p19 = phase5(t, 53.70) + phase5(t, 54.22) + phase5(t, 54.74) + phase5(t, 55.26) + phase5(t, 55.78) + phase5(t, 56.30) + phase5(t, 56.82);
+      const p19b = phase5(t, 53.96) + phase5(t, 54.48) + phase5(t, 55.00) + phase5(t, 55.52) + phase5(t, 56.04) + phase5(t, 56.56);
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
       const shakeC = env(t, 54.28, 54.36, 54.58, 54.76); // rantai +6f sesudah ayah
-      Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
-      Sc = seat(anak, [.55, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
+      Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
+      Sc = seat(anak, [.55, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
@@ -902,6 +905,7 @@ export async function build(ctx) {
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.68, 54.86))), // loop22fix blend cup tuntas 54,86 // loop22 A.take: tangan terbuka capai cup, tutup pass 54,74, palm di cup sejak 54,52, kontak >=3 sel
         L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 55.04, 55.38))) }; // loop16 dua tangan penerima utuh di cup
+      Sf.bob = (Sf.bob || 0) + p19 * .038; Sc.bob = (Sc.bob || 0) + p19b * .034;
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 54.70) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
       if (t >= 54.52 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
@@ -979,8 +983,8 @@ export async function build(ctx) {
         kerapuPos = V(lerp(-2.2, 1.15, u), lerp(-1.70, -1.55, u), lerp(2.30, 3.05, u)); kerapuDir = V(1, .05, .22).normalize(); }
       else if (t < 21.54) { kerapuPos = V(1.15 + Math.sin(t * 22) * .008, -1.55 + Math.sin(t * 17) * .006, 3.05);
         kerapuDir = V(-1, 0, -.05).normalize(); }
-      else { const u = ss(seg(t, 21.54, 22.05)); const flinch = phase5(t, 21.54); // loop24 ikan recoil reaksi snap sesudah strike
-        kerapuPos = V(lerp(1.15, 1.70, u) + flinch * .04, lerp(-1.55, -1.22, u) + flinch * .03, lerp(3.05, 3.22, u)); kerapuDir = V(1, .55, .3).normalize(); } }
+      else { const u = ss(seg(t, 21.38, 21.95)); const flinch = phase5(t, 21.38);
+        kerapuPos = V(lerp(1.15, 1.80, u) + flinch * .06, lerp(-1.55, -1.18, u) + flinch * .05, lerp(3.05, 3.26, u)); kerapuDir = V(1, .55, .3).normalize(); } }
     // tombak: grip/diagona per beat, anticipation beat 7
     const thrustK = t >= 19.42 ? env(t, 20.95, 21.15, 21.45, 21.85) : 0;
     let spearGrip = fPos.clone().add(V(.58, .82, .18));
@@ -1031,13 +1035,16 @@ export async function build(ctx) {
     // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
     // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
     if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 8.94) + phase5(t, 9.34) + phase5(t, 9.74) + phase5(t, 10.14) + phase5(t, 10.54) + phase5(t, 10.94) + phase5(t, 11.34); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
-      Sc.bob = (Sc.bob || 0) - p3 * .085; Sc.lean += p3 * .19; Sc.twist = (Sc.twist || 0) + p3 * .14;
+      Sc.bob = (Sc.bob || 0) - p3 * .105; Sc.lean += p3 * .23; Sc.twist = (Sc.twist || 0) + p3 * .17;
       Sf.bob = (Sf.bob || 0) + p3 * .05; Sf.lean += p3 * .10; Sf.twist = (Sf.twist || 0) - p3 * .09; }
     if (t >= 16.86 && t < 19.42) { const p6 = phase5(t, 17.12) + phase5(t, 17.64) + phase5(t, 18.16) + phase5(t, 18.68); // loop24 kal6 anti-tabung condong peristiwa
-      Sc.bob = (Sc.bob || 0) + p6 * .06; Sc.lean += p6 * .14; Sc.twist = (Sc.twist || 0) + p6 * .10; }
+      Sc.bob = (Sc.bob || 0) + p6 * .08; Sc.lean += p6 * .18; Sc.twist = (Sc.twist || 0) + p6 * .14; }
     if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51);
       Sf.bob = (Sf.bob || 0) + p4 * .060; Sf.lean += p4 * .13; Sf.twist = (Sf.twist || 0) + p4 * .10; // loop23 kal4 peristiwa cek dada amplitudo naik
       Sc.bob = (Sc.bob || 0) - p4 * .048; Sc.lean += p4 * .10; Sc.twist = (Sc.twist || 0) - p4 * .08; } // loop23 kal4 anak lawan fase
+    if (t >= 19.42 && t < 22.28) { const p7 = phase5(t, 19.66) + phase5(t, 20.18) + phase5(t, 21.70) + phase5(t, 22.02);
+      Sf.lean += p7 * .10; Sf.bob = (Sf.bob || 0) + p7 * .04; Sf.twist = (Sf.twist || 0) + p7 * .08;
+      Sc.lean += p7 * .09; Sc.bob = (Sc.bob || 0) - p7 * .035; Sc.twist = (Sc.twist || 0) - p7 * .07; }
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1536,7 +1543,7 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.28, .28, 1); // loop24 O2 ayah skala <=.28 keluar limpa/tombak glyph utuh
-      chipO2sp.position.set(xrAyah.spleenPos.x + .62, xrAyah.spleenPos.y + .34, xrAyah.spleenPos.z + .55);
+      chipO2sp.position.set(xrAyah.spleenPos.x + .72, xrAyah.spleenPos.y + .42, xrAyah.spleenPos.z + .72);
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.12, -.10, 0)), xrAyah.spleenPos, o2K); } // loop24 tick O2 ayah tepi pelat
   }
@@ -1586,24 +1593,24 @@ export async function build(ctx) {
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
       const P = ctx.post.P;
-      P.sat += .42 * env(t, 30.66, 31.1, 34.0, 34.34) + .44 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
+      P.sat += .52 * env(t, 30.66, 31.1, 34.0, 34.34) + .52 * env(t, 34.34, 34.52, 37.02, 37.22) + .08 * env(t, 44.90, 45.45, 47.85, 48.10)
         + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .44 * env(t, 39.54, 39.9, 42.0, 42.32) - .10 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 42.32, 42.7, 44.7, 45.06) + .05 * env(t, 22.28, 22.6, 24.4, 24.74) // loop19fix6 Kal15/Kal8 sat margin nyata dari lantai
         + .12 * env(t, 42.32, 42.7, 44.7, 45.06) + .18 * env(t, 27.4, 27.8, 30.3, 30.66)
-         + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .10 * env(t, 5.66, 6.0, 8.4, 8.72) // loop19 Kal4/Kal2 sat margin dua arah
+         + .06 * env(t, 8.72, 9.2, 11.4, 11.7) + .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .18 * env(t, 5.66, 6.0, 8.4, 8.72)
         - .04 * env(t, 16.86, 17.3, 19.1, 19.42) + .06 * env(t, 19.42, 19.9, 21.9, 22.28) // loop19 Kal6 sat jaga
         - .06 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19 Kal18 sat turun, grin terbaca
       // loop6 trim pairs: Kal3 gelap+kontras turun, Kal5 kontras naik, Kal6 gelap,
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
-      P.expo -= .22 * env(t, 8.72, 9.2, 11.4, 11.7) + .32 * env(t, 16.86, 17.3, 19.1, 19.42) + .12 * env(t, 30.66, 31.1, 34.0, 34.34); // loop19 Kal3/Kal6 delta bright margin, Kal11 lembut
+      P.expo -= .30 * env(t, 8.72, 9.2, 11.4, 11.7) + .36 * env(t, 16.86, 17.3, 19.1, 19.42) + .22 * env(t, 30.66, 31.1, 34.0, 34.34) + .08 * env(t, 24.74, 25.1, 27.0, 27.4); // loop19 Kal3/Kal6 delta bright margin, Kal11 lembut
       P.expo += -.08 * env(t, 11.7, 12.1, 14.0, 14.38) + .20 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28); // loop24 Kal4 bright plafon turun
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34) // loop19 Kal11 delta kontras margin nyata
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) - .12 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28); // loop19 Kal9/Kal15 turun, Kal5/Kal7 kontras naik
-      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .48 * env(t, 14.80, 15.2, 16.5, 16.86) + .76 * env(t, -.5, 0, 3.6, 3.9) + .20 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .10 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .12 * env(t, 8.72, 9.2, 11.4, 11.7) + .08 * env(t, 14.38, 14.8, 16.5, 16.86) + .34 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 34.34, 34.7, 36.9, 37.22); // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
+      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .40 * env(t, 14.80, 15.2, 16.5, 16.86) + .95 * env(t, -.5, 0, 3.6, 3.9) + .36 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .05 * env(t, 8.72, 9.2, 11.4, 11.7) + .03 * env(t, 14.38, 14.8, 16.5, 16.86) + .16 * env(t, 16.86, 17.3, 19.1, 19.42) + .04 * env(t, 34.34, 34.7, 36.9, 37.22); // loop23 sharp bawah air pulih Kal3/Kal5/Kal6, Kal12 benda tengah
       P.expo += .55 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22); // loop24 Kal12 bright plafon turun
       P.expo += .18 * env(t, 5.66, 6.1, 8.3, 8.72) + .18 * env(t, 51.06, 51.5, 53.0, 53.34); P.sat -= .07 * env(t, 11.7, 12.1, 16.4, 16.86); // loop24 Kal2/Kal18 bright lantai naik landai
-      P.contrast += .70 * env(t, 39.54, 39.9, 42.0, 42.32); P.sharp += .30 * env(t, 24.74, 25.1, 27.0, 27.4) + .22 * env(t, 39.54, 39.9, 42.0, 42.32); // loop23 Kal14 kontras kompensasi P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
-      P.contrast -= .22 * env(t, 22.28, 22.55, 24.45, 24.74); // loop23 Kal8 kontras kompensasi state lembut
-      P.sat += .05 * env(t, 22.28, 22.55, 24.45, 24.74) + .06 * env(t, -.5, 0, 3.6, 3.9) + .02 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .28 * env(t, -.5, 0, 3.6, 3.9) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); // loop23 frame0 sat mean turun, Kal17 bottom tajam benda tengah
+      P.contrast += .92 * env(t, 39.54, 39.9, 42.0, 42.32); P.sharp += .14 * env(t, 24.74, 25.1, 27.0, 27.4) + .22 * env(t, 39.54, 39.9, 42.0, 42.32); // loop23 Kal14 kontras kompensasi P.expo += .08 * env(t, 51.06, 51.4, 53.0, 53.34); // loop19fix8 Kal14 kontras + Kal18 wajah terang
+      P.contrast -= .02 * env(t, 22.28, 22.55, 24.45, 24.74);
+      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) + .08 * env(t, -.5, 0, 3.6, 3.9) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .34 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06); // loop23 frame0 sat mean turun, Kal17 bottom tajam benda tengah
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); // loop10 sore bright mepet naik
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
@@ -1699,6 +1706,7 @@ export async function build(ctx) {
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
+      P.dofMax *= t < 3.9 ? 1.3 : 1.7; P.dofFarK *= .66; P.dofRange *= .82; P.dofNearK *= .78; P.dofSky = .5;
     },
     subjects(t) { this.update(t, t);
       const who = (act, name, key) => { const J = act.p.J, a = p => p ? [p.x, p.y, p.z] : null;

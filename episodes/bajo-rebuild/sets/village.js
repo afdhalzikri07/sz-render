@@ -21,14 +21,14 @@ export function buildVillage(ctx) {
   const anim = { fish: [], laundry: [], chicken: null, farBoat: null, lanternGlow: [], signs: [], foam: [], ripples: [], surfFish: [], buoys: [], nets: [], refl: [] };
   const named = [];
   const postM = M.timber('#9a7a52', { tile: 1.1, worn: .25 }), darkWood = M.timber('#7a5c38', { tile: .9, worn: .25 }); // loop23 crowding tiang kampung lembut
-  const deckM = [M.wood({ col: '#c4a06e', boards: 3, tile: 3.2, worn: .22, gap: .02 }), M.wood({ col: '#b8945e', boards: 3, tile: 3.2, worn: .22, gap: .02, seed: 7 }), M.wood({ col: '#cfae7c', boards: 3, tile: 3.2, worn: .22, gap: .02, seed: 11 })]; // loop23 crowding dek lembut
+  const deckM = [M.wood({ col: '#c4a06e', boards: 2, tile: 4.6, worn: .11, gap: .01 }), M.wood({ col: '#b8945e', boards: 2, tile: 4.6, worn: .11, gap: .01, seed: 7 }), M.wood({ col: '#cfae7c', boards: 2, tile: 4.6, worn: .11, gap: .01, seed: 11 })]; // loop23 crowding dek lembut
   const kal13Blockers = [];
   const DECK = 1.35;
 
   // ── JETTY per-bilah ──
   const jetty = new THREE.Group(); g.add(jetty); named.push('jetty per-bilah ±40 bilah', 'tiang pancang 2 baris + bracing silang', 'bollard + tali tambat', 'tangga air ×2', 'jembatan cabang');
-  for (let i = 0; i < 40; i++) { const x = -7.6 + i * .39;
-    jetty.add(put(bx(.378, .07, 2.4, deckM[i % 3], .008), x, DECK + (R() - .5) * .024, -3.4)); } // loop23 celah bilah jetty sempit crowding turun
+  for (let i = 0; i < 20; i++) { const x = -7.6 + i * .80;
+    jetty.add(put(bx(.786, .07, 2.4, deckM[i % 3], .008), x, DECK + (R() - .5) * .014, -3.4)); } // loop23 celah bilah jetty sempit crowding turun
   for (const zz of [-2.32, -4.48]) jetty.add(put(bx(15.6, .16, .14, darkWood), 0, DECK - .12, zz));            // balok tepi
   for (let i = 0; i < 9; i++) { const x = -7.4 + i * 1.85;
     for (const zz of [-2.5, -4.3]) jetty.add(put(cyl(.085, .1, 2.1, postM), x, .42, zz));
@@ -110,7 +110,7 @@ export function buildVillage(ctx) {
   function thatchM(hex, seed, wear) {
     const tex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = hex; c.fillRect(0, 0, w, h);
       const RR = rng(seed);
-      for (let i = 0; i < 300; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60; // loop23 crowding thatch jarang lagi
+      for (let i = 0; i < 140; i++) { const x = RR() * w, y = RR() * h, len = 26 + RR() * 60; // loop23 crowding thatch jarang lagi
         c.strokeStyle = RR() > .5 ? 'rgba(90,66,34,.09)' : 'rgba(255,240,205,.08)'; c.lineWidth = 1 + RR() * 1.2; // loop23 thatch lembut
         c.beginPath(); c.moveTo(x, y); c.lineTo(x + (RR() - .5) * 6, y + len); c.stroke(); }
       for (let i = 0; i < 7; i++) { const px = RR() * w, pw = 40 + RR() * 110;
@@ -162,13 +162,13 @@ export function buildVillage(ctx) {
     h.add(put(bx(w, wallH, d, wallM, .02), 0, floor + wallH / 2, 0));
     // skirting + batten vertikal + 2 rel: fasad terpotong sel <=0,5 m
     h.add(put(bx(w + .04, skirtH, d + .04, accentM), 0, floor + skirtH / 2, 0));
-    for (let bxX = -w / 2 + .22; bxX < w / 2 - .08; bxX += battenGap * 2.1) // loop24 batten exclusion crowding
+    for (let bxX = -w / 2 + .22; bxX < w / 2 - .08; bxX += battenGap * 3.4) // loop24 batten exclusion crowding
       h.add(put(bx(.07, wallH - .3, .05, battenM), bxX + (RV() - .5) * .025, floor + wallH / 2 + .12, d / 2 + .03));
     for (const ry of [(railYs || [.48, wallH - .34])[0]]) h.add(put(bx(w, .07, .05, battenM), 0, floor + ry, d / 2 + .03)); // loop24 rel fasad satu
-    for (const sx of [-1, 1]) { for (let bz = -d / 2 + .24; bz < d / 2 - .08; bz += .92) // loop24 batten samping jarang
+    for (const sx of [-1, 1]) { for (let bz = -d / 2 + .24; bz < d / 2 - .08; bz += 1.5) // loop24 batten samping jarang
         h.add(put(bx(.05, wallH - .3, .07, battenM), sx * (w / 2 + .03), floor + wallH / 2 + .12, bz));
       for (const ry of [.48]) h.add(put(bx(.05, .07, d, battenM), sx * (w / 2 + .03), floor + ry, 0)); } // loop24 rel samping satu
-    for (let sx2 = -w / 2 + .18; sx2 < w / 2; sx2 += .64) h.add(put(bx(.05, .3, .03, trimM), sx2, floor + .15, d / 2 + .035));
+    for (let sx2 = -w / 2 + .18; sx2 < w / 2; sx2 += 1.15) h.add(put(bx(.05, .3, .03, trimM), sx2, floor + .15, d / 2 + .035));
     // atap: rumbia serat berlapis / seng berusuk; ridge z = gable menghadap kamera
     const ridgeZ = ridge === 'z';
     const slope = ((ridgeZ ? w : d) / 2 + .46) / Math.cos(pitch), rise = Math.tan(pitch) * ((ridgeZ ? w : d) / 2 + .12);
@@ -181,7 +181,7 @@ export function buildVillage(ctx) {
         h.add(slab);
         const ribM = M.matte(name.includes('perahu') ? '#8fa3a4' : '#9a8a6e', .45);
         const ribLen = ridgeZ ? d + .5 : w + .5;
-        for (let rx = -ribLen / 2; rx <= ribLen / 2; rx += .36) { // loop24 rusuk seng jarang
+        for (let rx = -ribLen / 2; rx <= ribLen / 2; rx += .58) { // loop24 rusuk seng jarang
           const rib = ridgeZ ? bx(slope * .96, .05, .04, ribM) : bx(.04, .05, slope * .96, ribM);
           rib.castShadow = false;
           if (ridgeZ) put(rib, s * (w / 4 + .13), top + rise / 2 + .065, rx, 0, 0, -s * pitch);
@@ -197,11 +197,11 @@ export function buildVillage(ctx) {
           const zz = s * ((d / 2 + .44) - u * (d / 2 + .32)), yy = top + .02 + u * rise;
           put(strip, (R() - .5) * .03, yy, zz, s * pitch, 0, 0); h.add(strip); }
         if (s > 0) { let gapRun = 0;
-          for (let fx = -w / 2 - .2; fx < w / 2 + .25; fx += .21) { // loop24 fringe eave jarang lebar
+          for (let fx = -w / 2 - .2; fx < w / 2 + .25; fx += .35) { // loop24 fringe eave jarang lebar
             const frH = seedV === 707 ? .20 : .13 + RV() * .19; const rotJ = (RV() - .5) * .16;
             const gapP = { 202:.14, 606:.16, 505:.10, 303:.08, 808:.07, 101:.06 }[seedV] || 0;
             if (gapRun < 3 && R3() < gapP) { gapRun++; continue; } gapRun = 0;  // eave ompong
-            const fr = bx(.055, frH, .018, roofM); fr.castShadow = false;
+            const fr = bx(.09, frH, .018, roofM); fr.castShadow = false;
             put(fr, fx, top - .08 - (frH - .20) / 2, d / 2 + .47, .12, 0, rotJ); h.add(fr); } }
       } }
     if (roofKind === 'seng') { // tambalan + talang eave depan/samping + pipa turun
@@ -224,7 +224,7 @@ export function buildVillage(ctx) {
     const ridgeBar = cyl(.06, .06, ridgeLen, darkWood);
     if (ridgeZ) put(ridgeBar, 0, top + rise + .05, 0, Math.PI / 2, 0, 0); else put(ridgeBar, 0, top + rise + .05, 0, 0, 0, Math.PI / 2);
     h.add(ridgeBar);
-    for (let lx = -ridgeLen / 2 + .3; lx < ridgeLen / 2; lx += 1.15) { // loop24 lash ridge jarang
+    for (let lx = -ridgeLen / 2 + .3; lx < ridgeLen / 2; lx += 1.9) { // loop24 lash ridge jarang
       const lash = mesh(new THREE.TorusGeometry(.075, .02, 6, 14), M.rope());
       if (ridgeZ) put(lash, 0, top + rise + .05, lx); else put(lash, lx, top + rise + .05, 0, 0, Math.PI / 2, 0);
       h.add(lash); }
@@ -401,7 +401,7 @@ export function buildVillage(ctx) {
   const H5 = house({ x: -6.35, z: -13.4, w: 3.2, d: 2.6, floor: 2.65, wallH: 1.90, rotY: -.05, wall: '#c3d9ec', trim: '#eef0e2', accent: '#7a9ab8', plank: 'h', roof: '#a87e52', pitch: .64, sign: 'pot', fence: 'baluster', doorX: -.7, porchKind: 'narrow', signX: .32, stairX: -.28, accentGelap: '#5e7a94', seedV: 505, battenGap: .38, railYs: [.52, 1.48], skirtH: .32, curtainSide: 1, flowerBox: false, doorOpen: .75, signTilt: -.08, lifeSigns: ['soot'], name: 'rumah dapur berasap' });
   const H6 = house({ x: -3.15, z: -13.3, w: 3.5, d: 2.5, floor: 2.52, wallH: 1.78, rotY: .02, wall: '#ead9b0', trim: '#b09a6e', accent: '#8a7a52', roof: '#8a9a72', pitch: .56, sign: 'net', fence: 'none', doorX: .9, porchKind: 'none', signX: -.34, stairX: 99, batten: '#a08a5e', accentGelap: '#6e5e3e', seedV: 606, battenGap: .50, railYs: [.42, 1.36], skirtH: .26, curtainSide: -1, flowerBox: false, doorOpen: .45, signTilt: .06, lifeSigns: ['salt', 'moss'], name: 'rumah jala' });
   const H7 = house({ x: .85, z: -13.4, w: 3.0, d: 2.9, floor: 2.88, wallH: 2.05, rotY: 0, wall: '#f4efdd', trim: '#a9bfa0', accent: '#a9bfa0', roof: '#8fae94', pitch: .72, sign: 'dome', fence: 'baluster11', doorX: 0, porchKind: 'full', signX: .30, stairX: 0, batten: '#8aa884', accentGelap: '#7a9474', seedV: 707, battenGap: .36, skirtH: .30, curtainSide: -1, flowerBox: false, doorOpen: .35, lifeSigns: ['sandals', 'schedule'], name: 'surau kecil' });
-  const H8 = house({ x: 4.55, z: -13.3, w: 3.6, d: 2.8, floor: 2.48, wallH: 1.92, rotY: -.03, wall: '#f2c9bb', trim: '#f7ecd8', accent: '#c98a7a', plank: 'h', roof: '#c49a72', pitch: .58, sign: 'shirt', fence: 'xcross', doorX: 1.0, porchKind: 'full', signX: -.32, stairX: .30, accentGelap: '#a87a6a', seedV: 808, battenGap: .42, railYs: [.50, 1.54], skirtH: .34, curtainSide: 1, flowerBox: true, doorOpen: .65, signTilt: -.03, lifeSigns: ['patch', 'height'], name: 'rumah keluarga' });
+  const H8 = house({ x: 4.95, z: -13.3, w: 3.6, d: 2.8, floor: 2.82, wallH: 1.92, rotY: -.03, wall: '#f2c9bb', trim: '#f7ecd8', accent: '#c98a7a', plank: 'h', roof: '#c49a72', pitch: .58, sign: 'shirt', fence: 'xcross', doorX: 1.0, porchKind: 'full', signX: -.32, stairX: .30, accentGelap: '#a87a6a', seedV: 808, battenGap: .42, railYs: [.50, 1.54], skirtH: .34, curtainSide: 1, flowerBox: true, doorOpen: .65, signTilt: -.03, lifeSigns: ['patch', 'height'], name: 'rumah keluarga' });
   const H9 = house({ x: 7.85, z: -13.2, w: 3.3, d: 3.0, floor: 2.42, wallH: 2.00, rotY: .06, wall: '#dec49a', trim: '#8a6f4c', accent: '#8a6f4c', roof: '#b7a586', roofKind: 'seng', pitch: .62, sign: 'coconut', fence: 'rails', doorX: -.8, porchKind: 'none', ridge: 'z', signX: 0, stairX: 99, accentGelap: '#6e5638', seedV: 909, battenGap: .48, skirtH: .22, curtainSide: -1, flowerBox: false, doorOpen: .9, signTilt: .09, lifeSigns: ['kelapa', 'rust'], name: 'gudang kopra' });
 
   // dressing per fungsi rumah
@@ -439,9 +439,9 @@ export function buildVillage(ctx) {
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(1.20, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
       put(wf, -1.00, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
-    { const recess = bx(2.65, 1.30, .06, M.matte('#4a3a2c', .98)); put(recess, -.35, H3.floor + 1.04, H3.d / 2 - .22); H3.g.add(recess); // loop24 recess interior cokelat bukaan hero
+    { const recess = bx(3.05, 1.42, .06, M.matte('#40301f', .98)); put(recess, -.35, H3.floor + 1.06, H3.d / 2 - .22); H3.g.add(recess); // loop24 recess interior cokelat bukaan hero
       for (const sy of [1.28, 1.58]) { const sh24 = bx(2.30, .045, .20, darkWood); put(sh24, -.35, H3.floor + sy, H3.d / 2 - .10); H3.g.add(sh24); } // loop24 rak 2 tingkat di dalam recess
-      for (const dx of [-1.66, .96]) { const jamb = bx(.10, 1.34, .30, darkWood); put(jamb, dx, H3.floor + 1.04, H3.d / 2 - .08); H3.g.add(jamb); } const lintel = bx(2.72, .12, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 - .08); H3.g.add(lintel); // loop21 kusen bukaan H3
+      for (const dx of [-1.86, 1.16]) { const jamb = bx(.12, 1.46, .30, darkWood); put(jamb, dx, H3.floor + 1.06, H3.d / 2 - .08); H3.g.add(jamb); } const lintel = bx(3.14, .14, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 - .08); H3.g.add(lintel); // loop21 kusen bukaan H3
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .06); H3.g.add(shelf); }
     // loop21 strip2 krem H3 dihapus wallpaper
     for (let i = 0; i < 2; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
@@ -537,7 +537,7 @@ export function buildVillage(ctx) {
       rack.add(hang); anim.fish.push({ g: hang, ph: k * 1.37 + x }); }
     g.add(rack); named.push(`rak jemur ikan (${nFish} ikan)`); return rack;
   }
-  fishRack(-2.55, -4.55, .06, 5, 3); fishRack(4.6, -4.55, -.05, 4, -1); // loop24 ikan jemur exclusion
+  fishRack(-2.55, -4.55, .06, 3, 1); fishRack(4.6, -4.55, -.05, 3, -1); // loop24 ikan jemur exclusion
 
   // ── JEMURAN PAKAIAN antar rumah ──
   function laundry(a, b, cols) {
@@ -568,9 +568,9 @@ export function buildVillage(ctx) {
       g.add(cloth); anim.laundry.push({ g: cloth, ph: i * 1.9 + a.x }); });
     named.push('jemuran pakaian berkibar');
   }
-  laundry(V(-3.1, 3.35, -6.2), V(-.6, 3.4, -6.3), ['#c86a5a', '#e8dcc0', '#6a8a9a', '#c9a13b']);
-  laundry(V(3.9, 3.35, -11.6), V(6.0, 3.3, -11.7), ['#c9a13b', '#e8e2d2', '#7a9a8a', '#b4654a']);
-  laundry(V(-6.9, 3.7, -11.7), V(-4.3, 3.65, -11.8), ['#8a9ab8', '#e0d0b8']);
+  laundry(V(-3.1, 3.35, -6.2), V(-.6, 3.4, -6.3), ['#c86a5a', '#e8dcc0', '#6a8a9a']);
+  laundry(V(3.9, 3.35, -11.6), V(6.0, 3.3, -11.7), ['#c9a13b', '#e8e2d2']);
+  laundry(V(-6.9, 3.7, -11.7), V(-4.3, 3.65, -11.8), ['#8a9ab8']);
   // loop5: foreground jetty rendah (peti/keranjang/jala/tali) isi sepertiga bawah Kal12/14
   { const fgCols = ['#8a6a42', '#6e5638', '#7a5a3a', '#5e6a5a'];
     for (const [px23, pz23] of poisson2D(rng(23012), 6, 5.2, .7, (x, y) => .75 + Math.abs(x - 2.6) * .55, null)) { const i = Math.round(px23 * 2); const x = -2.6 + px23, z = -3.15 + pz23; // loop23 peti fg poisson tengah rapat sisi exclusion

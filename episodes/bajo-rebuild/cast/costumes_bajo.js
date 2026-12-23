@@ -43,7 +43,7 @@ export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13
     ribs(B, .32, .95, .07, 'rgba(255,255,255,.07)'); B.band(.28, .34, '#4a3a26');              // ikat pinggang tali
     B.spot(0, .31, c => { c.fillStyle = '#c9a13b'; c.fillRect(-.03, -.022, .06, .044); c.lineWidth = .006; c.strokeStyle = OUT; c.strokeRect(-.03, -.022, .06, .044); });
     B.hline(.9, .012, '#22463f'); pocket(B, -.48, .62, .11, .09, '#35665e', '#22463f'); },
-  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#a04a38', flare: .18 }, G: { ...CV.worker_big.G, handW: .100 }, boot: { col: '#5a4630', sole: '#2a1e12', lace: null },
+  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#8c3a2a', flare: .36 }, G: { ...CV.worker_big.G, handW: .116, cuffL: .080 }, boot: { col: '#5a4630', sole: '#2a1e12', lace: null },
   EX: { calm: { open:.55, browA:1, browY:.02, smile:.45, mw:.17, mouthX:.35, wide:0, sweat:0, teeth:0 },
     proud: { open:.50, browA:1, browY:.06, smile:.55, mw:.16, mouthX:.45, wide:0, sweat:0, teeth:0 },
     smile: { open:.48, browA:1, smile:.65, mw:.17, mouthX:.45, wide:0, sweat:0, teeth:0 },
@@ -57,7 +57,7 @@ export const ANAK = { ...CV.kid, name: 'anak_bajo', eyeX: .31, eyeY: -.06, eyeS:
   costume(B) { B.band(0, .24, '#33506e'); B.vline(0, 0, .22, .008, '#22364e'); B.hline(.23, .008, '#22364e');
     B.band(.23, 1, '#e8dcc0'); for (let v = .3; v < .92; v += .13) B.band(v, v + .065, '#c9a13b');
     B.band(.92, 1, '#e8dcc0'); B.hline(.92, .007, 'rgba(120,100,80,.45)'); },
-  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#c9a13b', flare: .08 }, G: { ...CV.kid.G, handW: .096 }, boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
+  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#a86a1e', flare: .34 }, G: { ...CV.kid.G, handW: .110, cuffL: .070 }, boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
   EX: { calm: { open:.85, browA:1, smile:.60, mw:.18, mouthX:0, wide:0, sweat:0, teeth:0 },
     smile: { open:.80, browA:1, smile:.80, mw:.20, wide:0, sweat:0, teeth:0 },
     grin: { open:.78, browA:1, smile:1, mopen:.50, teeth:1, mw:.27, squint:0, tongue:0, sweat:0 },
@@ -69,7 +69,7 @@ export const ANAK = { ...CV.kid, name: 'anak_bajo', eyeX: .31, eyeY: -.06, eyeS:
 
 // ── BALITA: kid diskala turun, kaos krem + celana merah bata ──
 export const BALITA = { ...ANAK, name: 'balita_bajo', eyeX: .33, eyeY: -.03, eyeS: 1.22, mouthY: -.42, faceS: 1.08, browW: .6, browLen: .8, cheek: { x: .50, y: -.30, rx: .13, ry: .10, a: .38 }, sweatSide: 1, browMin: 1, base: '#f0e6d2', hair: hairSidesSoft('#241a14', '#54402c', -.25, .42, .12),
-  G: { ...CV.kid.G, R: .27, TL: .34, BW: .16, th: .19, sh: .19, ua: .2, fa: .19, shW: .11, hipW: .06 },
+  G: { ...CV.kid.G, R: .27, TL: .34, BW: .16, th: .19, sh: .19, ua: .2, fa: .19, shW: .11, hipW: .06, handW: .092, cuffL: .055 },
   hairTop: Hd => { hairCap('#241a14', '#4a3626')(Hd); if (Hd.back > .6) return; Hd.frame(c => { c.beginPath(); c.moveTo(-.08, 1.02); c.quadraticCurveTo(.05, 1.42, .3, 1.34); c.quadraticCurveTo(.12, 1.16, .14, 1.0); c.closePath(); c.fillStyle = '#241a14'; c.fill(); c.lineWidth = Hd.wOut * .7; c.strokeStyle = OUT; c.stroke(); }); },
   face(c) { c.beginPath(); c.arc(-.44, -.34, .022, 0, TAU); c.fillStyle = 'rgba(90,55,35,.7)'; c.fill(); },
   costume(B) { B.band(0, .26, '#a04a38'); B.band(.25, 1, '#f0e6d2'); B.band(.52, .6, '#c9a13b'); B.hline(.88, .01, 'rgba(120,100,80,.4)'); },
@@ -98,7 +98,7 @@ export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY:
     pocket(B, -.64, .44, .14, .12, '#757c50', '#474c2e'); pocket(B, .64, .44, .14, .12, '#757c50', '#474c2e');
     buttons(B, 0, [.82, .68, .54, .4]); B.band(.26, .31, '#4a4636');
     B.spot(.3, .86, c => { c.fillStyle = '#eef2f4'; c.fillRect(-.035, -.05, .07, .1); c.lineWidth = .006; c.strokeStyle = OUT; c.strokeRect(-.035, -.05, .07, .1); c.fillStyle = '#3a6a8a'; c.fillRect(-.035, -.05, .07, .03); }); }, // badge ID kecil
-  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#6a7048', flare: .16 }, boot: { col: '#4d4034', sole: '#1b140e', lace: '#d9c09a' },
+  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#4c5432', flare: .34 }, G: { ...CV.photographer.G, handW: .110, cuffL: .072 }, boot: { col: '#4d4034', sole: '#1b140e', lace: '#d9c09a' },
   EX: { calm: { open:.70, browA:1, browAsym:.35, smile:.40, mw:.16, mouthX:-.35, wide:0, sweat:0, teeth:0 },
     smile: { open:.65, browA:1, browAsym:.35, smile:.55, mw:.15, mouthX:-.35, wide:0, sweat:0, teeth:0 },
     grin: { open:.68, browA:1, browAsym:.35, smile:.85, mopen:.38, teeth:1, mw:.22, mouthX:-.18, squint:0, tongue:0, sweat:0 }, // loop16 grin peneliti utuh lepas cup/kabel
@@ -113,7 +113,7 @@ export const WARGA = { ...CV.shopper, name: 'warga_bajo', eyeX: .29, eyeY: -.09,
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#b4654a'); ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');
     B.poly([[-.1, 1], [.1, 1], [0, .8]], '#e8dcc0', null); B.hline(.94, .01, '#8a4a34');
     B.panel(Math.PI - .8, Math.PI + .8, .45, .95, '#a85a40', 6); },
-  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#b4654a', flare: .2 }, boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
+  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#8c4a34', flare: .32 }, G: { ...CV.shopper.G, handW: .106, cuffL: .068 }, boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
   EX: { calm: { open:.72, browA:1, smile:.55, mw:.17, mouthX:.15, wide:0, sweat:0, teeth:0 },
     smile: { open:.68, browA:1, smile:.80, mw:.20, squint:.4, wide:0, sweat:0, teeth:0 },
     grin: { open:.70, browA:1, smile:.95, mopen:.45, teeth:1, mw:.25, squint:.3, tongue:0, sweat:0 },
@@ -131,7 +131,7 @@ export const TETANGGA = { ...CV.worker_small, name: 'tetangga_darat', base: '#4a
     B.band(.29, 1, '#4a5e42'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU, .3, .98, .012, 'rgba(232,220,192,.35)');
     ribs(B, .36, .96, .11, 'rgba(232,220,192,.3)'); buttons(B, 0, [.8, .64, .48]); pocket(B, -.5, .68, .11, .09, '#54684a', '#36452e');
     B.band(.29, .34, '#3a2c1c'); },
-  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#4a5e42', flare: .16 }, boot: { col: '#22201e', sole: '#0c0b0a', lace: null },
+  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#36482e', flare: .32 }, G: { ...CV.worker_small.G, handW: .106, cuffL: .068 }, boot: { col: '#22201e', sole: '#0c0b0a', lace: null },
   EX: { calm: { open:.55, browA:1, browY:.05, smile:.55, mw:.16, mouthX:.30, wide:0, sweat:0, teeth:0 },
     proud: { open:.52, browA:1, browY:.05, smile:.60, mw:.17, mouthX:.35, wide:0, sweat:0, teeth:0 },
     surprise: { wide:.55, open:.70, browA:1, browY:.08, browTilt:-.4, smile:-.25, mopen:.25, mw:.11, sweat:0, teeth:0 },
