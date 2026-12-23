@@ -189,7 +189,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < n; i++) { const [cx, cz, rx, rz] = area[i % area.length];
       o.position.set(cx + (rnd() - .5) * rx, -3.19, cz + (rnd() - .5) * rz);
       o.rotation.set((rnd() - .5) * .22, rnd() * Math.PI, (rnd() - .5) * .3);
-      o.scale.set(wScale, (hMin + rnd() * (hMax - hMin)) * (i < n * .66 ? 1 : .002), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } // loop22 lamun tampil 66% crowding, rnd jaga
+      o.scale.set(wScale, (hMin + rnd() * (hMax - hMin)) * (i < n * .88 ? 1 : .002), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } // loop22 lamun tampil 66% crowding, rnd jaga
     inst.receiveShadow = true; g.add(inst); return inst; };
   const enhalus = grass(18, '#5a7a62', 1.5, .80, 1.20,
     [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]]);
