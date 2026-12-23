@@ -124,7 +124,7 @@ export const WARGA = { ...CV.shopper, name: 'warga_bajo', eyeX: .29, eyeY: -.09,
 // ── TETANGGA DARAT: caping lebar + kemeja kotak hijau (basis worker_small, topi diganti caping) ──
 export const TETANGGA = { ...CV.worker_small, name: 'tetangga_darat', base: '#4a5e42', hairCol: '#241a14', brow: '#241a14', eyeX: .26, eyeY: -.14, eyeS: .92, mouthY: -.56, faceS: .96, browW: 1.15, browLen: .90, sweatSide: 1, bodyW: 1.08,
   hat: { e0: .66, h: .22, r0: .92, r1: .78, dome: .4, brim: 1.28, col: '#cbb27a', colD: '#9a844e', colL: '#e6d2a0', tilt: .05, k: .18,
-    deco(c, { C, mj, R }) { c.strokeStyle = 'rgba(120,96,48,.55)'; c.lineWidth = R * .03; for (const q of [.6, .88, 1.14]) { const [x, y] = C(.6); c.beginPath(); c.ellipse(x, y, R * q, R * q * .3, Math.atan2(mj[1], mj[0]) + Math.PI / 2, 0, TAU); c.stroke(); } } },
+    deco(c, { C, mj, R }) { c.strokeStyle = 'rgba(120,96,48,.35)'; c.lineWidth = R * .025; for (const q of [.62, .92]) { const [x, y] = C(.66); c.beginPath(); c.ellipse(x, y, R * q, R * q * .18, Math.atan2(mj[1], mj[0]), 0, TAU); c.stroke(); } } }, // loop26 anyaman caping horizontal
   hair: hairSidesSoft('#241a14', '#54402c', -.2, .4, .11),
   face(c, E, o) { const dy = ((E?.smile || 0) * .035) - (o || 0) * .05; c.beginPath(); c.moveTo(-.2, -.42 + dy); c.quadraticCurveTo(0, -.31 + dy * 1.6, .2, -.42 + dy); c.lineWidth = .09; c.strokeStyle = '#241a14'; c.stroke(); },
   costume(B) { B.band(0, .3, '#5a4632'); B.vline(0, 0, .28, .01, 'rgba(0,0,0,.35)');
