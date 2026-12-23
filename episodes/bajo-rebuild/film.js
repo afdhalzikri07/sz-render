@@ -567,7 +567,7 @@ export async function build(ctx) {
   // logR = slope*(rb-ra)*smoothstep(u) integral penuh jendela, bukan taper
   // env loop22 yang derivative-nya mati di tepi. Kal4 push-in, Kal5 pull-out
   // balik, Kal6/7 net0; Kal13 push-in reset di hard cut 39,54 terdaftar.
-  const RIG23 = [[11.45, 14.30, -.045, 0], [14.50, 16.85, .040, 0], [17.00, 19.42, .014, 0], [37.05, 39.45, -.050, 39.54]];
+  const RIG23 = [[11.45, 14.30, -.070, 0], [14.50, 16.85, .055, 0], [17.00, 19.42, .015, 0], [37.05, 39.45, -.035, 39.54]]; const RIG23A = [[11.45, 14.30, -.12, 0], [14.50, 16.85, .09, 0], [17.00, 19.42, .03, 0], [37.00, 39.50, .18, 39.54]]; // loop23 arc integral locked sisa, radial Kal13 dikurangi anti <1m
   const camAt = t => { let c = CAMS[0][1]; for (const [t0, s] of CAMS) if (t >= t0) c = s; const C = c(t);
     let driftK = 1, logR = 0;
     for (const [ra, rb, slope, pv] of RIG22) { driftK *= 1 - env(t, ra - .75, ra - .15, rb + .15, rb + .75);
@@ -580,7 +580,7 @@ export async function build(ctx) {
     const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
     C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .138 * holdK; // loop19fix3 arc lateral
     C[1] = C[4] + (C[1] - C[4]) * push + Math.sin(t * .67 + 2.0) * .035 * holdK; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .59) * .06 * holdK;
-    const kR = Math.exp(logR); C[0] = C[3] + (C[0] - C[3]) * kR; C[1] = C[4] + (C[1] - C[4]) * kR; C[2] = C[5] + (C[2] - C[5]) * kR; return C; }; // loop22 radius parametrik
+    let arcA = 0; for (const [ra, rb, ang, resetAt] of RIG23A) if (!resetAt || t < resetAt) arcA += ang * ss(seg(t, ra, rb)); const ca = Math.cos(arcA), sa = Math.sin(arcA), ox = C[0] - C[3], oz = C[2] - C[5]; C[0] = C[3] + ox * ca - oz * sa; C[2] = C[5] + ox * sa + oz * ca; const kR = Math.exp(logR); C[0] = C[3] + (C[0] - C[3]) * kR; C[1] = C[4] + (C[1] - C[4]) * kR; C[2] = C[5] + (C[2] - C[5]) * kR; return C; }; // loop23 arc+radius parametrik locked0
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
     [0, fpt('gog'), { look: 'full', pull: .1 }], [1.74, fpt('gog'), { look: 'close', pull: .5 }],
