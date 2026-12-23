@@ -749,7 +749,7 @@ export function buildVillage(ctx) {
       const RR = rng(77); for (let i = 0; i < 350; i++) { const a = RR() * Math.PI * 2, r = 52 + RR() * 68; // loop23 crowding busa jarang lagi
         c.fillStyle = `rgba(238,243,238,${.14 + RR() * .34})`; // loop23 busa lembut
         c.beginPath(); c.ellipse(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r, 3 + RR() * 9, 2 + RR() * 4, a, 0, 7); c.fill(); } });
-    const foamMat = new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: .28, depthWrite: false }); // loop27 busa declutter bintik putih caption dropped
+    const foamMat = new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: .22, depthWrite: false }); // loop27iter3 busa declutter bintik putih caption dropped
     const foamRing = (x, z, sc = 1, op = .8) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.95 * sc, .95 * sc),
         foamMat.clone()); m.material.opacity = op; m.rotation.x = -Math.PI / 2; m.position.set(x, .045, z);
         m.renderOrder = 3; g.add(m); anim.foam.push({ g: m, ph: x * 2.1 + z, op }); return m; };
