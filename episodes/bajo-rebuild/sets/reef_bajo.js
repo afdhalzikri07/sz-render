@@ -229,11 +229,11 @@ export function buildReef(ctx) {
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
   { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), matte('#ffffff', .95), 85); // loop23 poisson tengah-bawah Kal6, sisi exclusion
     const o = new THREE.Object3D();
-    const fgPts = poisson2D(rng(23023), 42, 3.6, 1.7, (x, y) => .34 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
+    const fgPts = poisson2D(rng(23023), 68, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-1.8 + px, -3.10 + rnd() * .07, 3.05 + pz); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      o.scale.set((1.3 + rnd() * 1.3) * (i < 42 ? 1 : .002), .65 + rnd() * .8, 1.0 + rnd() * 1.1); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix);
+      o.scale.set((1.5 + rnd() * 1.5) * (i < 68 ? 1 : .002), .75 + rnd() * .9, 1.1 + rnd() * 1.2); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix);
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(42, '#557a5e', .8, .16, .30, // loop19
