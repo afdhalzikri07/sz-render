@@ -228,7 +228,7 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 1), matte('#ffffff', .95), 85); // loop26 rubble fg besar, tampil <=42
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 0), matte('#ffffff', .95), 85); // loop26 rubble fg besar, tampil <=42
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a6f4a', '#e6dcc2', '#6e5a44', '#b49a6e'].map(hx => new THREE.Color(hx));
@@ -238,7 +238,7 @@ export function buildReef(ctx) {
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(54, '#557a5e', .95, .16, .30, // loop26 lamun fg declutter tampil 45%
-    [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7 ]], .68);
+    [[-2.9, 4.55, 2.6, 1.1], [2.9, 4.5, 2.6, 1.1], [0, 4.15, 3.2, .8], [-1.4, 3.95, 1.8, .7], [1.5, 3.9, 1.8, .7 ]], .45);
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
     const sm = matte('#b07a4e', .85);
@@ -248,13 +248,13 @@ export function buildReef(ctx) {
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .15, 0, Math.sin(a) * .15); star.add(arm); } }
   grass(40, '#4f7260', 1.05, .18, .32, // loop26 lamun fg declutter tampil 40%
-    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .60);
+    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .40);
   grass(16, '#4a6a54', 1.05, .18, .30, // loop26 lamun fg declutter tampil 35%
-    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6 ]], .55);
-  for (const [x, z, ry] of [[-1.05, 3.75, .4], [1.05, 4.10, .9]]) { // loop26 karang mati fg declutter 4->2 grup sisi
+    [[-2.9, 6.05, 2.9, .8], [2.9, 6.05, 2.9, .8], [0, 4.75, 3.6, .7], [-1.2, 4.5, 1.9, .6], [1.25, 4.5, 1.9, .6 ]], .35);
+  for (const [x, z, ry] of [[-1.05, 3.75, .4], [1.05, 4.10, .9], [0, 3.90, 1.7]]) { // loop26 karang mati fg declutter 4->2 grup sisi
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#6a5138', .92);
-    for (let i = 0; i < 3; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.032, .052, .52, 7), dm2); // loop26 cabang mati jarang gemuk
+    for (let i = 0; i < 5; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.032, .052, .52, 7), dm2); // loop26 cabang mati jarang gemuk
       br.position.set((rnd() - .5) * .55, .20, (rnd() - .5) * .35);
       br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
     const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));

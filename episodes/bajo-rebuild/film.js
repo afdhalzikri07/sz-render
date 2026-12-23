@@ -444,7 +444,7 @@ export async function build(ctx) {
     xr.center.copy(center);
     const m = new THREE.Matrix4().makeBasis(J.Lc, J.Tup, J.Fc);
     xr.group.quaternion.setFromRotationMatrix(m);
-    xr.group.position.copy(center);
+    xr.group.position.copy(center).addScaledVector(J.Tup, -.14); // loop26 organ xray turun ke torso lepas wajah
     xr.group.visible = k > .01;
     xr.U.uK.value = k; xr.U.uSweep.value = sweepX; xr.U.uSweepOn.value = gateK > .01 ? 1 : 0;
     const press = Math.min(1, Math.max(0, 1 - squeeze));
@@ -887,7 +887,7 @@ export async function build(ctx) {
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
-      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .15).addScaledVector(Jc.Tup, -.13); // loop22fix kacamata rapat dada, cupR terjangkau palm anak
+      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .10).addScaledVector(Jc.Tup, -.10); // loop22fix kacamata rapat dada, cupR terjangkau palm anak
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const u = ss(seg(t, 54.32, 55.04));
       const handPt = A.handoff(dp(-.15, .12, 0), dp(.55, .12, .06), { k: .55, h: 1.02 }); // loop22 titik temu handoff engine
@@ -908,7 +908,7 @@ export async function build(ctx) {
       Sf.bob = (Sf.bob || 0) + p19 * .038; Sc.bob = (Sc.bob || 0) + p19b * .034;
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 54.80) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
-      if (t >= 54.60 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
+      if (t >= 55.10 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
       if (t >= 55.14 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 });
       if (t >= 53.44 && t < 58.20) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
       if (t >= 57.14 && t < 58.20) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu ekor', a: ayah.p.palm('R'), b: railF, max: .01 }); // loop16 jendela kontak mulai 57,14
@@ -1543,7 +1543,7 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.28, .28, 1); // loop24 O2 ayah skala <=.28 keluar limpa/tombak glyph utuh
-      chipO2sp.position.set(xrAyah.spleenPos.x + .95, xrAyah.spleenPos.y + .95, xrAyah.spleenPos.z + .92); // loop26 O2 ayah keluar siluet kanan-atas, lepas wajah warga/anak
+      chipO2sp.position.set(xrAyah.spleenPos.x + .82, xrAyah.spleenPos.y + .95, xrAyah.spleenPos.z + .92); // loop26 O2 ayah keluar siluet kanan-atas, lepas wajah warga/anak
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.14, -.08, 0)), xrAyah.spleenPos, o2K); } // loop26 tick O2 ayah tepi pelat
   }
