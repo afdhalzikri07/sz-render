@@ -979,7 +979,7 @@ export async function build(ctx) {
         kerapuPos = V(lerp(-2.2, 1.15, u), lerp(-1.70, -1.55, u), lerp(2.30, 3.05, u)); kerapuDir = V(1, .05, .22).normalize(); }
       else if (t < 21.54) { kerapuPos = V(1.15 + Math.sin(t * 22) * .008, -1.55 + Math.sin(t * 17) * .006, 3.05);
         kerapuDir = V(-1, 0, -.05).normalize(); }
-      else { const u = ss(seg(t, 21.32, 21.95)); const flinch = phase5(t, 21.32); // loop24 ikan recoil reaksi snap sesudah strike
+      else { const u = ss(seg(t, 21.54, 22.05)); const flinch = phase5(t, 21.54); // loop24 ikan recoil reaksi snap sesudah strike
         kerapuPos = V(lerp(1.15, 1.78, u) + flinch * .10, lerp(-1.55, -1.18, u) + flinch * .07, lerp(3.05, 3.26, u)); kerapuDir = V(1, .55, .3).normalize(); } }
     // tombak: grip/diagona per beat, anticipation beat 7
     const thrustK = t >= 19.42 ? env(t, 20.95, 21.15, 21.45, 21.85) : 0;
@@ -1030,9 +1030,9 @@ export async function build(ctx) {
     Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 18.66, 18.90))), R: handCR }; // loop14fix2
     // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
     // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
-    if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 9.02) + phase5(t, 9.54) + phase5(t, 10.06) + phase5(t, 10.58) + phase5(t, 11.10); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
-      Sc.bob = (Sc.bob || 0) + p3 * .075; Sc.lean += p3 * .16; Sc.twist = (Sc.twist || 0) + p3 * .12;
-      Sf.bob = (Sf.bob || 0) - p3 * .045; Sf.lean += p3 * .09; Sf.twist = (Sf.twist || 0) - p3 * .08; }
+    if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 8.94) + phase5(t, 9.34) + phase5(t, 9.74) + phase5(t, 10.14) + phase5(t, 10.54) + phase5(t, 10.94) + phase5(t, 11.34); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
+      Sc.bob = (Sc.bob || 0) - p3 * .085; Sc.lean += p3 * .19; Sc.twist = (Sc.twist || 0) + p3 * .14;
+      Sf.bob = (Sf.bob || 0) + p3 * .05; Sf.lean += p3 * .10; Sf.twist = (Sf.twist || 0) - p3 * .09; }
     if (t >= 16.86 && t < 19.42) { const p6 = phase5(t, 17.12) + phase5(t, 17.64) + phase5(t, 18.16) + phase5(t, 18.68); // loop24 kal6 anti-tabung condong peristiwa
       Sc.bob = (Sc.bob || 0) + p6 * .06; Sc.lean += p6 * .14; Sc.twist = (Sc.twist || 0) + p6 * .10; }
     if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51);

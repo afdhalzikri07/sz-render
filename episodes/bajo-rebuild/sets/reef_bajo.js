@@ -123,7 +123,7 @@ export function buildReef(ctx) {
   const brainMat = new THREE.MeshStandardMaterial({ map: brainTex, roughness: .92, envMapIntensity: .4 });
   const brainGeo = new THREE.SphereGeometry(.50, 26, 18); { const bp = brainGeo.attributes.position; for (let vi = 0; vi < bp.count; vi++) { const n = 1 + (fbm(bp.getX(vi) * 5.2 + 8.3, bp.getY(vi) * 5.2 + bp.getZ(vi) * 4.0, 3) - .5) * .10; bp.setXYZ(vi, bp.getX(vi) * n, bp.getY(vi) * n, bp.getZ(vi) * n); } brainGeo.computeVertexNormals(); } // loop24 brain displace tipis
   const brainHero = mesh(brainGeo, brainMat, -1.32, -2.32, 2.72);
-  brainHero.scale.set(1.28, .62, .92); brainHero.position.y = -2.50; // loop21 brain hero skala spec, puncak kontak
+  brainHero.scale.set(1.28, 1.0, .92); brainHero.position.y = -2.40; // loop21 brain hero skala spec, puncak kontak
   for (const [x, y, z, r] of [[2.85, -3.02, 2.5, .36], [-2.85, -3.04, 2.35, .32]]) { // loop18 brain non-hero tepi saja
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-4.1, -2.92, 1.9, .62], [4.2, -2.95, 1.75, .56], [-5.6, -2.85, -.8, .85], [5.8, -2.88, -1.0, .8]]) { // loop18 domes tengah dihapus, tepi pipih

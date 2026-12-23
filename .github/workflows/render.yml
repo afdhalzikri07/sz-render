@@ -70,7 +70,7 @@ jobs:
             time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=1" --stills "$TIMES" --dir "$OUTDIR" 2>&1 | tee render.log
             if [ "$CAMCHECK" != "true" ]; then
               mkdir -p "$OUTDIR/debug"
-              time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5&m=uji" --stills "3.5" --dir "$OUTDIR/debug" 2>&1 | tee -a render.log || echo "DEBUGWIDE_EXIT=$?" | tee -a render.log
+              time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5&m=uji" --stills "3.5,4.5,5.5,6.5,7.5,8.5,9.5,10.5,11.5,12.5" --dir "$OUTDIR/debug" 2>&1 | tee -a render.log || echo "DEBUGWIDE_EXIT=$?" | tee -a render.log
             fi
             ls -la "$OUTDIR" | tee -a render.log
             if [ "$CAMCHECK" = "true" ]; then

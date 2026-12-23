@@ -86,10 +86,15 @@ export async function build(ctx) {
   const cast = [ayah, anak, peneliti, warga, tetangga];
   const CAMS = { 0: [0, 2.5, -.62, 0, 2.28, -3.55, 55], 1: [.35, 2.45, -1.15, 0, 2.12, -2.62, 44],
                  2: [0, 2.3, 6.2, 0, 2.05, -3.55, 48],
-                 3: [0, 9.8, 21.5, 0, 1.9, -10.8, 52] }; // loop19 debug wide kampung: 9 atap countable dua baris terpisah
-  return { dur: 4, cuts: [{ t: 1, why: 'uji xray -> uji kacamata' }, { t: 2, why: 'uji kacamata -> turnaround' }, { t: 3, why: 'turnaround -> debug wide kampung' }],
+                 3: [0, 9.8, 21.5, 0, 1.9, -10.8, 52],
+                 4: [-4.88, 5.2, 1.5, -4.88, 2.5, -7.5, 50], 5: [-1.55, 5.2, 1.5, -1.55, 2.5, -7.5, 50],
+                 6: [2.15, 5.2, 1.5, 2.15, 2.5, -7.5, 50], 7: [5.72, 5.2, 1.5, 5.72, 2.5, -7.5, 50],
+                 8: [-6.35, 8, -1, -6.35, 2.4, -12.5, 50], 9: [-3.15, 8, -1, -3.15, 2.4, -12.5, 50],
+                 10: [.85, 8, -1, .85, 2.4, -12.5, 50], 11: [4.55, 8, -1, 4.55, 2.4, -12.5, 50],
+                 12: [7.85, 8, -1, 7.85, 2.4, -12.5, 50] };
+  return { dur: 13, cuts: [{ t: 1, why: 'uji xray -> uji kacamata' }, { t: 2, why: 'uji kacamata -> turnaround' }, { t: 3, why: 'turnaround -> debug wide kampung' }],
     update(ts, tc) {
-      const shot = ts < 1 ? 0 : ts < 2 ? 1 : ts < 3 ? 2 : 3;
+      const shot = Math.min(12, Math.floor(ts));
       place(ctx, CAMS[shot]);
       const P = ctx.post.P; P.sat = 1.02; P.contrast = .70; P.expo = .97; P.bloom = .18; P.vig = .14;
       sea.set({ state: 'day', t: ts }); village.update(ts);
@@ -106,7 +111,7 @@ export async function build(ctx) {
         hideXr(xrW); hideXr(xrT);
         idle(warga, -1.9, 1.3, 'smile'); idle(anak, 1.8, 1.8, 'grin');
         [ayah, peneliti, tetangga].forEach(a => a.p.draw({ pos: new THREE.Vector3(-9, -9, -9), yaw: 0 }, { t: ts }));
-      } else if (shot === 3) { // debug wide: 9 rumah, tanpa aktor/HUD/caption
+      } else if (shot >= 3) {
         chipDarat.visible = chipBajo.visible = false; glasses.group.visible = crate.visible = false;
         hideXr(xrW); hideXr(xrT);
         cast.forEach(a => a.p.draw({ pos: new THREE.Vector3(-9, -9, -9), yaw: 0 }, { t: ts }));
