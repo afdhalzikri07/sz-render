@@ -757,7 +757,7 @@ export async function build(ctx) {
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.18, .12, -.06], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
-      Sf.bob = (Sf.bob || 0) - pullEnv * .015 + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .03; // loop27iter3 settle ikat pegas spike kal2
+      Sf.bob = (Sf.bob || 0) - pullEnv * .015 + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; // loop28 settle ikat lunak spike kal2
       Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
       lookF = V(.74, 1.04, 4.45); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
@@ -775,8 +775,8 @@ export async function build(ctx) {
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
       let handR = mixH(gripH(pt('grip')), gripH(strapPt), ss(seg(t, 6.14, 6.40))); // loop26 strap digenggam sebelum cup bergerak
       handR = mixH(handR, gripH(pt('cupR'), 'open'), ss(seg(t, 7.94, 8.10)));                    // ketuk rim
-      handR = mixH(handR, gripH(railF), ss(seg(t, 8.22, 8.5)));
-      Sf.hands = { R: handR, L: mixH({ grip: pt('cupSideL'), kind: 'wave', spread: 1 }, gripH(railF), ss(seg(t, 8.34, 8.58))) }; // loop16 jari terbuka di sisi cup, tangan utuh terbaca
+      handR = mixH(handR, gripH(railF), ss(seg(t, 8.22, 8.64))); // loop28 lepas tangan lebar spike kal2
+      Sf.hands = { R: handR, L: mixH({ grip: pt('cupSideL'), kind: 'wave', spread: 1 }, gripH(railF), ss(seg(t, 8.34, 8.70))) }; // loop28 lepas cup lebar spike kal2 kontak sblmnya tetap
       let handCR = mixH(gripH(dp(.86, .44, .26), 'open'), { grip: pt('cupSideR'), kind: 'wave', spread: 1 }, ss(seg(t, 7.02, 7.28))); // loop26 tangan anak sambut cup segera sesudah mendarat
       Sc.hands = { L: gripH(railC), R: handCR };
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1613,10 +1613,10 @@ export async function build(ctx) {
       P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .055 * env(t, -.5, 0, .85, 1.65) - .055 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .12 * env(t, 48.10, 48.6, 50.55, 51.06);
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06);
       // loop27 grade per-beat (bukan global): frame0 sat margin+specks caption, bright kal3/6/12/18, dsat kal12, sat kal15, pulsa peristiwa p90 kal11/12/15
-      P.sat -= .05 * env(t, -.5, 0, .85, 1.65); P.bloom -= .26 * env(t, -.5, 0, .85, 1.65); P.expo -= .05 * env(t, -.5, 0, .85, 1.65); P.sharp -= .70 * env(t, -.5, 0, .85, 1.65); P.bloom -= .06 * env(t, 39.54, 39.9, 42.0, 42.32); P.rays -= .08 * env(t, -.5, 0, .85, 1.65); // loop27iter3 specks caption frame0
+      P.sat -= .05 * env(t, -.5, 0, .85, 1.65); P.bloom -= .34 * env(t, -.5, 0, .85, 1.65); P.expo -= .05 * env(t, -.5, 0, .85, 1.65); P.sharp -= .85 * env(t, -.5, 0, .85, 1.65); // loop28 specks caption frame0 dropped0 P.bloom -= .06 * env(t, 39.54, 39.9, 42.0, 42.32); P.rays -= .08 * env(t, -.5, 0, .85, 1.65); // loop27iter3 specks caption frame0
       P.expo += .07 * env(t, 8.72, 9.2, 11.4, 11.7) + .13 * env(t, 16.86, 17.3, 19.1, 19.42) + .05 * env(t, 51.06, 51.4, 53.0, 53.34);
       P.expo -= .15 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat -= .24 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop27iter3 Kal12 dsat+bright margin
-      P.contrast += .30 * env(t, 32.76, 33.0, 33.5, 33.9) + .10 * env(t, 35.5, 35.68, 36.0, 36.4) + .22 * env(t, 43.9, 44.26, 44.6, 44.9); P.expo += .06 * env(t, 32.76, 33.0, 33.5, 33.9); // loop27iter3 pulsa p90 kal11, kal12 sat jaga
+      P.contrast += .30 * env(t, 32.76, 33.0, 33.5, 33.9) + .10 * env(t, 35.5, 35.68, 36.0, 36.4) + .22 * env(t, 43.9, 44.26, 44.6, 44.9); P.expo += .06 * env(t, 32.76, 33.0, 33.5, 33.9); P.contrast += .34 * env(t, 33.55, 33.85, 34.05, 34.34) + .30 * env(t, 36.25, 36.55, 36.85, 37.22); P.sharp += .50 * env(t, 33.55, 33.85, 34.05, 34.34) + .45 * env(t, 36.25, 36.55, 36.85, 37.22); P.bloom -= .10 * env(t, 41.55, 41.8, 42.05, 42.32) + .12 * env(t, 53.65, 53.9, 54.15, 54.45); P.sharp -= .30 * env(t, 41.55, 41.8, 42.05, 42.32) + .35 * env(t, 53.65, 53.9, 54.15, 54.45); // loop28 pulsa p90 kal11/12 sesudah still + caption dropped Kal14/t54
       P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .40 * env(t, 43.9, 44.26, 44.6, 44.9);
       // loop27iter3 flat naik: sharp-down per-beat margin bottom/side/texture besar (kal8/14/16/18/19/5), bukan fog global
       P.sharp -= .35 * env(t, 22.28, 22.6, 24.4, 24.74) + .35 * env(t, 51.06, 51.4, 53.0, 53.34) + .35 * env(t, 53.34, 53.8, 56.8, 57.17) + .30 * env(t, 45.06, 45.4, 47.8, 48.1) + .25 * env(t, 14.38, 14.8, 16.5, 16.86);
@@ -1715,7 +1715,7 @@ export async function build(ctx) {
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
-      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 1.3 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.1 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + .7 * env(t, 45.06, 45.4, 47.8, 48.1) + 1.5 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38); // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
+      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 1.5 * env(t, 1.9, 2.3, 8.3, 8.72) + .9 * env(t, 14.38, 14.8, 16.5, 16.86) + 1.2 * env(t, 16.86, 17.3, 19.1, 19.42) + .8 * env(t, 19.42, 19.9, 21.9, 22.28) + .9 * env(t, 27.4, 27.8, 30.3, 30.66) + .7 * env(t, 42.32, 42.7, 44.7, 45.06) + 1.3 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.1 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + .7 * env(t, 45.06, 45.4, 47.8, 48.1) + 1.5 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38); // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
     },
     subjects(t) { this.update(t, t);
       const who = (act, name, key) => { const J = act.p.J, a = p => p ? [p.x, p.y, p.z] : null;

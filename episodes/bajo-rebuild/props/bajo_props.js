@@ -189,11 +189,11 @@ export function keranjang(ctx, r = .3, isi = 'ikan') {
     for (let i = 0; i < 3; i++) { const daun = mesh(new THREE.CircleGeometry(.09, 9), M.matte('#527a4a', .9), false);
       daun.position.set((i - 1) * r * .5, r * 1.06, r * .3); daun.rotation.set(-1.1, i, 0); g.add(daun); }
   } else if (isi === 'pagi') { // nyaris kosong: 1 ikan kecil di dasar daun
-    const f = ikanJemur(ctx, '#9fb4ae', false); f.scale.setScalar(r * 1.25);
+    const f = ikanJemur(ctx, '#7e968e', false); f.scale.setScalar(r * 1.25); // loop28 ikan pagi gelap caption dropped
     f.position.set(-r * .18, r * 1.04, r * .1); f.rotation.y = .7; g.add(f);
   } else { // 'ikan' default lama 4 ekor; 'sore' pengisi 4 ekor bertumpuk (kerapu hero ditambah film di atasnya)
     const n = isi === 'sore' ? 4 : 4;
-    for (let i = 0; i < n; i++) { const f = ikanJemur(ctx, ['#b8c4c2', '#9fb4ae', '#c8b490', '#a8b8a4'][i % 4], false);
+    for (let i = 0; i < n; i++) { const f = ikanJemur(ctx, ['#8fa39c', '#7e968e', '#a8906c', '#86987e'][i % 4], false); // loop28 ikan keranjang gelap caption dropped
       f.scale.setScalar(r * (isi === 'sore' ? 1.05 : 1.15));
       f.position.set((i % 2 - .5) * r * .8, r * (isi === 'sore' ? 1.02 + (i > 1 ? .16 : 0) : 1.0), (Math.floor(i / 2) - .5) * r * .7);
       f.rotation.y = i * 1.1 + (isi === 'sore' ? .35 : 0); f.rotation.z = isi === 'sore' ? (i % 2 ? .18 : -.14) : 0; g.add(f); } }
@@ -229,7 +229,7 @@ export function ikanJemur(ctx, col = '#c8b490', accent = false) {
   for (const sgn of [-1, 1]) { const tail = mesh(G.rbox(.15, .085, .016, .025), m);   // ekor bercabang
     tail.position.set(-.29, sgn * .055, 0); tail.rotation.z = sgn * .42; g.add(tail); }
   const split = mesh(G.rbox(.3, .012, .042, .004), M.matte('#8a7452', .85), false); split.position.set(-.02, 0, 0); g.add(split);
-  for (let i = 0; i < 7; i++) { const salt = mesh(new THREE.SphereGeometry(.008, 6, 5), M.matte('#f2eee2', .95), false);
+  for (let i = 0; i < 7; i++) { const salt = mesh(new THREE.SphereGeometry(.007, 6, 5), M.matte('#d8d2c0', .95), false); // loop28 garam tidak putih caption
     salt.position.set(-.14 + (i % 4) * .09, .045 - Math.floor(i / 4) * .07, .03); g.add(salt); }
   const fin = mesh(G.rbox(.16, .07, .014, .02), m); fin.position.set(-.02, .1, 0); fin.rotation.z = -.2; g.add(fin);
   for (const sz of [-1, 1]) { const eye = mesh(new THREE.SphereGeometry(.018, 10, 8), M.matte('#1e1a16', .4), false);
