@@ -782,7 +782,7 @@ export async function build(ctx) {
       Sc.hands = { L: mixH(mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 7.10, 7.34))), gripH(railC), ss(seg(t, 8.05, 8.30))), R: handCR }; // loop30 dua tangan anak sisi kepala kontak sheet
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 5.76 && t < 6.12) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 });
-      if (t >= 5.76 && t < 8.30) boatContactList.push({ name: 'tangan ayah L ↔ cup kiri kacamata', a: ayah.p.palm('L'), b: pt('cupSideL'), max: .01 });
+      if (t >= 5.76 && t < 8.14) boatContactList.push({ name: 'tangan ayah L ↔ cup kiri kacamata', a: ayah.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop30iter2 kontak sebelum release
       if (t >= 6.46 && t < 7.50) boatContactList.push({ name: 'tangan ayah R ↔ ujung strap kacamata', a: ayah.p.palm('R'), b: strapPt, max: .01 });
       if (t >= 7.14 && t < 8.62) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata anak`, a: null, b: eyePt(Jc, anak.p.G.R, sg), max: .01, anchor: an });
@@ -899,19 +899,19 @@ export async function build(ctx) {
         new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       const stripDir22 = h => { if (!h || typeof h !== 'object') return h; const { dirB, palmB, ...r } = h; if (r.mix) r.mix = r.mix.map(stripDir22); return r; }; // loop22fix dirB/palmB give/take menggeser palm dari titik grip
-      let handR = mixH(stripDir22(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R),
-        gripH(dp(.05, .95, .48), 'open'), ss(seg(t, 55.08, 55.32))); // loop30 ayah lepas sesudah anak dua tangan pegang, overlap pindah
+      let handR = mixH(mixH(stripDir22(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R), gripH(pt('grip')), ss(seg(t, 54.32, 54.56))),
+        gripH(dp(.05, .95, .48), 'open'), ss(seg(t, 55.08, 55.32))); // loop30iter2 ayah grip sungguhan selama pindah overlap anak R
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1 }, ss(seg(t, 54.34, 54.56))), // loop26 tangan anak kontak cup sebelum cup bergerak ke dada
-        L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 54.58, 54.82))) }; // loop30 dua tangan anak kontak selama cup pindah
+        L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1 }, ss(seg(t, 54.88, 55.10))) }; // loop30iter2 anak L kontak sesudah cup dekat dada reach jujur
       Sf.bob = (Sf.bob || 0) + p19 * .038; Sc.bob = (Sc.bob || 0) + p19b * .034;
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.04) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop30 overlap handoff
       if (t >= 55.10 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
-      if (t >= 54.86 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop30
+      if (t >= 55.14 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop30iter2
       if (t >= 53.44 && t < 58.20) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
       if (t >= 57.14 && t < 58.20) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu ekor', a: ayah.p.palm('R'), b: railF, max: .01 }); // loop16 jendela kontak mulai 57,14
       if (t >= 56.10 && t < 56.90) boatContactList.push({ name: 'telapak ayah ↔ dada anak', a: ayah.p.palm('R'), b: touchPt, max: .01 });
@@ -1607,21 +1607,21 @@ export async function build(ctx) {
       P.expo += -.08 * env(t, 11.7, 12.1, 14.0, 14.38) + .10 * env(t, 14.38, 14.8, 16.5, 16.86) + .06 * env(t, 19.42, 19.9, 21.9, 22.28);
       P.contrast -= .26 * env(t, 8.72, 9.2, 11.4, 11.7) + .98 * env(t, 30.66, 31.1, 34.0, 34.34)
         + .19 * env(t, 37.22, 37.5, 39.3, 39.54) - .12 * env(t, 24.74, 25.1, 27.0, 27.4) + .16 * env(t, 42.32, 42.7, 44.7, 45.06) - .08 * env(t, 14.38, 14.8, 16.5, 16.86) - .10 * env(t, 19.42, 19.9, 21.9, 22.28);
-      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .08 * env(t, 14.80, 15.2, 16.5, 16.86) + 1.24 * env(t, -.5, 0, 3.6, 3.9) + .44 * env(t, 19.42, 19.9, 21.9, 22.28) // loop30 Kal5 flat Kal7 texture contrast turun + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); P.sharp += .42 * env(t, 8.72, 9.2, 11.4, 11.7) + .03 * env(t, 14.38, 14.8, 16.5, 16.86) + 1.06 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 34.34, 34.7, 36.9, 37.22) + .48 * env(t, 37.22, 37.6, 39.2, 39.54);
+      P.contrast += .09 * env(t, 32.9, 33.2, 34.1, 34.34) + .08 * env(t, 14.80, 15.2, 16.5, 16.86) + 1.24 * env(t, -.5, 0, 3.6, 3.9) + .44 * env(t, 19.42, 19.9, 21.9, 22.28) + .22 * env(t, 16.86, 17.3, 19.1, 19.42) + .24 * env(t, 48.10, 48.6, 50.55, 51.06); // loop30iter2 komentar akhir suku Kal6/Kal17 hidup P.sharp += .42 * env(t, 8.72, 9.2, 11.4, 11.7) + .03 * env(t, 14.38, 14.8, 16.5, 16.86) + 1.30 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 34.34, 34.7, 36.9, 37.22) + .48 * env(t, 37.22, 37.6, 39.2, 39.54);
       P.expo += .55 * env(t, 34.34, 34.7, 36.9, 37.22); P.contrast -= .34 * env(t, 34.34, 34.7, 36.9, 37.22);
       P.expo += .18 * env(t, 5.66, 6.1, 8.1, 8.72) + .18 * env(t, 51.06, 51.5, 53.0, 53.34); P.sat -= .07 * env(t, 11.7, 12.1, 16.4, 16.86);
       P.contrast += 1.20 * env(t, 39.54, 39.9, 42.0, 42.32) + .48 * env(t, 16.86, 17.3, 19.1, 19.42) + .08 * env(t, 8.72, 9.2, 11.4, 11.7) + .10 * env(t, 34.34, 34.7, 36.9, 37.22) + .18 * env(t, 37.22, 37.6, 39.2, 39.54) + .10 * env(t, 24.74, 25.1, 27.0, 27.4); P.sharp += 1.08 * env(t, 24.74, 25.1, 27.0, 27.4) + .24 * env(t, 22.28, 22.55, 24.45, 24.74) - .28 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat -= .30 * env(t, 39.54, 39.9, 42.0, 42.32); // loop29 Kal14 sharp turun ;
       P.contrast -= .02 * env(t, 22.28, 22.55, 24.45, 24.74);
-      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .055 * env(t, -.5, 0, .85, 1.65) - .055 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .30 * env(t, 48.10, 48.6, 50.55, 51.06); // loop30 Kal17 bottom dasar frame bertekstur
-      P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06);
+      P.sat += .11 * env(t, 22.28, 22.55, 24.45, 24.74) - .02 * env(t, -.5, 0, 3.6, 3.9) - .055 * env(t, -.5, 0, .85, 1.65) - .055 * env(t, -.5, 0, .85, 1.65) + .10 * env(t, 34.34, 34.7, 36.9, 37.22); P.sharp += .48 * env(t, -.5, 0, 3.6, 3.9) + .55 * env(t, 48.10, 48.6, 50.55, 51.06); // loop30iter2 Kal17 bottom // loop30 Kal17 bottom dasar frame bertekstur
+      P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .08 * env(t, 48.10, 48.60, 50.55, 51.06); P.sharp -= .35 * env(t, 7.90, 8.30, 8.72, 9.00); // loop30iter2 spike native kal2 margin
       // loop27 grade per-beat (bukan global): frame0 sat margin+specks caption, bright kal3/6/12/18, dsat kal12, sat kal15, pulsa peristiwa p90 kal11/12/15
       P.sat -= .05 * env(t, -.5, 0, .85, 1.65); P.bloom -= .56 * env(t, -.5, 0, .85, 1.65); P.expo -= .08 * env(t, -.5, 0, .85, 1.65); P.sat -= .045 * env(t, -.5, 0, .85, 1.65); P.sharp -= .02 * env(t, -.5, 0, .85, 1.65); P.bloom -= .06 * env(t, 39.54, 39.9, 42.0, 42.32); P.rays -= .08 * env(t, -.5, 0, .85, 1.65);
       P.expo += .07 * env(t, 8.72, 9.2, 11.4, 11.7) + .13 * env(t, 16.86, 17.3, 19.1, 19.42) + .05 * env(t, 51.06, 51.4, 53.0, 53.34);
       P.expo -= .15 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat -= .24 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop27iter3 Kal12 dsat+bright margin
-      P.contrast += .30 * env(t, 32.76, 33.0, 33.5, 33.9) + .10 * env(t, 35.5, 35.68, 36.0, 36.4) + .22 * env(t, 43.9, 44.26, 44.6, 44.9); P.expo += .06 * env(t, 32.76, 33.0, 33.5, 33.9); P.contrast += .44 * env(t, 33.55, 33.85, 34.05, 34.34) + .80 * env(t, 36.15, 36.5, 36.9, 37.22); P.sharp += .65 * env(t, 33.55, 33.85, 34.05, 34.34) + 1.0 * env(t, 36.15, 36.5, 36.9, 37.22); P.bloom -= .10 * env(t, 41.55, 41.8, 42.05, 42.32) + .18 * env(t, 53.65, 53.9, 54.15, 54.45); P.expo -= .16 * env(t, 41.55, 41.8, 42.05, 42.32) + .19 * env(t, 53.65, 53.9, 54.15, 54.45); P.sharp -= .30 * env(t, 41.55, 41.8, 42.05, 42.32) + .55 * env(t, 53.65, 53.9, 54.15, 54.45); // loop29 caption t54 dropped0 glove
-      P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .40 * env(t, 43.9, 44.26, 44.6, 44.9);
+      P.contrast += .30 * env(t, 32.76, 33.0, 33.5, 33.9) + .10 * env(t, 35.5, 35.68, 36.0, 36.4) + .14 * env(t, 43.9, 44.26, 44.6, 44.9); P.expo += .06 * env(t, 32.76, 33.0, 33.5, 33.9); P.contrast += .44 * env(t, 33.55, 33.85, 34.05, 34.34) + .80 * env(t, 36.15, 36.5, 36.9, 37.22); P.sharp += .65 * env(t, 33.55, 33.85, 34.05, 34.34) + 1.0 * env(t, 36.15, 36.5, 36.9, 37.22); P.bloom -= .10 * env(t, 41.55, 41.8, 42.05, 42.32) + .18 * env(t, 53.65, 53.9, 54.15, 54.45); P.expo -= .16 * env(t, 41.55, 41.8, 42.05, 42.32) + .19 * env(t, 53.65, 53.9, 54.15, 54.45); P.sharp -= .30 * env(t, 41.55, 41.8, 42.05, 42.32) + .55 * env(t, 53.65, 53.9, 54.15, 54.45); // loop29 caption t54 dropped0 glove
+      P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .10 * env(t, 43.9, 44.26, 44.6, 44.9); // loop30iter2 Kal15 flat
       // loop27iter3 flat naik: sharp-down per-beat margin bottom/side/texture besar (kal8/14/16/18/19/5), bukan fog global
-      P.sharp -= .22 * env(t, 22.28, 22.6, 24.4, 24.74) // loop30 Kal8 bottom median naik flat pantau + .35 * env(t, 51.06, 51.4, 53.0, 53.34) + .35 * env(t, 53.34, 53.8, 56.8, 57.17) + .30 * env(t, 45.06, 45.4, 47.8, 48.1) + .95 * env(t, 14.38, 14.8, 16.5, 16.86); // loop30 Kal5 flat median sharp turun
+      P.sharp -= .22 * env(t, 22.28, 22.6, 24.4, 24.74) + .35 * env(t, 51.06, 51.4, 53.0, 53.34) + .35 * env(t, 53.34, 53.8, 56.8, 57.17) + .30 * env(t, 45.06, 45.4, 47.8, 48.1) + .95 * env(t, 14.38, 14.8, 16.5, 16.86); // loop30iter2 komentar akhir sharp Kal18/19/16/5 hidup
       // loop27iter4 grade Kal14 dibatalkan: caption tinggi/dropped regresi iter3
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
@@ -1717,7 +1717,7 @@ export async function build(ctx) {
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
-      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 2.0 * env(t, 1.9, 2.3, 8.3, 8.72) + 1.55 * env(t, 16.86, 17.3, 19.1, 19.42) + 2.10 * env(t, 19.42, 19.9, 21.9, 22.28) + 1.8 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.45 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + 1.2 * env(t, 45.06, 45.4, 47.8, 48.1) + 2.20 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38) + 1.10 * env(t, 14.38, 14.8, 16.5, 16.86) + .40 * env(t, 24.74, 25.1, 27.0, 27.4); // loop30 DOF Kal14 texture Kal5 flat Kal9 texture bottom8,0 pantau // loop29 DOF Kal6/7 flat Kal14/18 texture satu langkah // loop28iter2 DOF Kal1/2/8/14/16/18, Kal5/10/15 dibatalkan flat/bottom // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
+      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 2.0 * env(t, 1.9, 2.3, 8.3, 8.72) + 1.55 * env(t, 16.86, 17.3, 19.1, 19.42) + 2.10 * env(t, 19.42, 19.9, 21.9, 22.28) + 1.8 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.45 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + 1.2 * env(t, 45.06, 45.4, 47.8, 48.1) + 2.50 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38) + 1.10 * env(t, 14.38, 14.8, 16.5, 16.86) + .65 * env(t, 24.74, 25.1, 27.0, 27.4); // loop30 DOF Kal14 texture Kal5 flat Kal9 texture bottom8,0 pantau // loop29 DOF Kal6/7 flat Kal14/18 texture satu langkah // loop28iter2 DOF Kal1/2/8/14/16/18, Kal5/10/15 dibatalkan flat/bottom // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
     },
     subjects(t) { this.update(t, t);
       const who = (act, name, key) => { const J = act.p.J, a = p => p ? [p.x, p.y, p.z] : null;
