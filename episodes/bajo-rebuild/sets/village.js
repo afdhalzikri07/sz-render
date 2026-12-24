@@ -474,7 +474,7 @@ export function buildVillage(ctx) {
     put(net, 0, H6.floor + 1.0, H6.tz + .62); H6.g.add(net); anim.net = net;
     { const RC = rng(606); let cx2 = -1.18;
       for (let i = 0; i < 8; i++) { if (i !== 4) { const cork = mesh(new THREE.SphereGeometry(.05, 10, 8),
-          M.matte(i === 2 || i === 6 ? '#b8a888' : i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+          M.matte(i === 2 || i === 6 ? '#b8a888' : i % 2 ? '#b39a72' /* loop28 gabus gelap caption */ : '#c86a4a', .85));
         put(cork, cx2, H6.floor + 1.8, H6.tz + .62); H6.g.add(cork); }
         cx2 += .22 + RC() * .23; } }   // spasi .22-.45, 1 gabus hilang
     named.push('jala terbentang', 'pelampung gabus berderet'); }
@@ -582,7 +582,7 @@ export function buildVillage(ctx) {
       [[.28, 1.42, 0], [.22, 1.50, .7], [.17, 1.57, 1.4]].forEach(([rr, yy, ry], ii) => {
         const coil2 = mesh(new THREE.TorusGeometry(rr, .038, 8, 22), M.matte(ii % 2 ? '#46584c' : '#3a4a42', .95));
         coil2.rotation.set(Math.PI / 2, 0, ry); coil2.scale.y = .45; coil2.position.set(x + (ii - 1) * .07, yy, z + (ii % 2) * .08); g.add(coil2); });
-      for (let i = 0; i < 3; i++) { const gb2 = mesh(new THREE.SphereGeometry(.042 + i * .009, 10, 8), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+      for (let i = 0; i < 3; i++) { const gb2 = mesh(new THREE.SphereGeometry(.042 + i * .009, 10, 8), M.matte(i % 2 ? '#b39a72' /* loop28 gabus gelap caption */ : '#c86a4a', .85));
         gb2.scale.y = .72; gb2.position.set(x - .38 + i * .36, 1.44, z + .34); g.add(gb2); } }
     { // loop23 jala gantung kolong dermaga tengah-bawah Kal12: tepi bawah dari benda, sisi exclusion
       const netTex23 = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(38,44,36,.92)'; c.lineWidth = 5;
@@ -824,14 +824,14 @@ export function buildVillage(ctx) {
       const bar = cyl(.03, .03, 2.35, M.timber('#a88a58', { tile: .5 }), 8); put(bar, 0, 1.1, 0, 0, 0, Math.PI / 2); fr.add(bar);
       const net = mesh(new THREE.PlaneGeometry(2.05, 1.05, 10, 6), netM3, false); put(net, 0, .55, 0); fr.add(net);
       anim.nets.push({ g: net, ph: 1.2 });
-      for (let i = 0; i < 7; i++) { const cork = mesh(new THREE.SphereGeometry(.045, 9, 7), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+      for (let i = 0; i < 7; i++) { const cork = mesh(new THREE.SphereGeometry(.045, 9, 7), M.matte(i % 2 ? '#b39a72' /* loop28 gabus gelap caption */ : '#c86a4a', .85));
         put(cork, -.95 + i * .32, 1.08, 0); fr.add(cork); }
       foamRing(-7.3, -.45, .8, .6); foamRing(-5.3, -1.15, .8, .6);
       named.push('rangka jala jemur di air'); }
     { const net = mesh(new THREE.PlaneGeometry(1.75, .82, 10, 5), netM3, false);
       put(net, 2.78, .48, -.95, 0, .06, 0); g.add(net); anim.nets.push({ g: net, ph: 3.4 });
       g.add(tube([[1.85, .92, -.95], [2.78, .72, -.95], [3.7, .92, -.95]], .009, M.rope()));
-      for (let i = 0; i < 6; i++) { const cork = mesh(new THREE.SphereGeometry(.04, 9, 7), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+      for (let i = 0; i < 6; i++) { const cork = mesh(new THREE.SphereGeometry(.04, 9, 7), M.matte(i % 2 ? '#b39a72' /* loop28 gabus gelap caption */ : '#c86a4a', .85));
         put(cork, 2.05 + i * .3, .9 - Math.sin(i / 5 * Math.PI) * .18, -.95); g.add(cork); }
       named.push('jala gantung antar-pancang'); }
     // bui jalur + gulungan tali terapung
@@ -894,7 +894,7 @@ export function buildVillage(ctx) {
       const net = mesh(new THREE.PlaneGeometry(1.40, .95, 10, 6),
         new THREE.MeshStandardMaterial({ map: netTex5, transparent: true, alphaTest: .12, side: THREE.DoubleSide, roughness: .9 }), false);
       put(net, 1.0, .38, -1.98); grp.add(net); anim.nets.push({ g: net, ph: 5.1 });
-      for (let i = 0; i < 6; i++) { const cork = mesh(new THREE.SphereGeometry(.04, 9, 7), M.matte(i % 2 ? '#c86a4a' : '#e0d2ae', .85));
+      for (let i = 0; i < 6; i++) { const cork = mesh(new THREE.SphereGeometry(.04, 9, 7), M.matte(i % 2 ? '#c86a4a' : '#b39a72' /* loop28 gabus gelap caption */, .85));
         put(cork, .42 + i * .23, .85, -1.98); grp.add(cork); }
       named.push('jala rendah timur depan jetty'); }
     { // platform bilah barat tempat turun ke air
@@ -916,7 +916,7 @@ export function buildVillage(ctx) {
       const net = mesh(new THREE.PlaneGeometry(1.75, .82, 10, 5), netM3, false);
       put(net, -4.62, .48, -1.0, 0, .06, 0); g.add(net); anim.nets.push({ g: net, ph: 2.2 });
       g.add(tube([[-5.55, .92, -1.11], [-4.62, .72, -1.0], [-3.7, .92, -.81]], .009, M.rope()));
-      for (let i = 0; i < 6; i++) { const cork = mesh(new THREE.SphereGeometry(.04, 9, 7), M.matte(i % 2 ? '#e0d2ae' : '#c86a4a', .85));
+      for (let i = 0; i < 6; i++) { const cork = mesh(new THREE.SphereGeometry(.04, 9, 7), M.matte(i % 2 ? '#b39a72' /* loop28 gabus gelap caption */ : '#c86a4a', .85));
         put(cork, -5.35 + i * .3, .88 - Math.sin(i / 5 * Math.PI) * .16, -1.05); g.add(cork); }
       const up2 = kano(ctx, { col: '#5e7a72', len: 2.6 }); up2.group.rotation.z = Math.PI;
       up2.group.position.set(2.4, .42, -5.6); up2.group.scale.setScalar(.8); g.add(up2.group);

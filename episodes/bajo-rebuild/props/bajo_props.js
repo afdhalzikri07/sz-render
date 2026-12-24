@@ -189,11 +189,11 @@ export function keranjang(ctx, r = .3, isi = 'ikan') {
     for (let i = 0; i < 3; i++) { const daun = mesh(new THREE.CircleGeometry(.09, 9), M.matte('#527a4a', .9), false);
       daun.position.set((i - 1) * r * .5, r * 1.06, r * .3); daun.rotation.set(-1.1, i, 0); g.add(daun); }
   } else if (isi === 'pagi') { // nyaris kosong: 1 ikan kecil di dasar daun
-    const f = ikanJemur(ctx, '#7e968e', false); f.scale.setScalar(r * 1.25); // loop28 ikan pagi gelap caption dropped
+    const f = ikanJemur(ctx, '#5f756a', false); f.scale.setScalar(r * 1.25); // loop28iter2 ikan pagi gelap caption dropped
     f.position.set(-r * .18, r * 1.04, r * .1); f.rotation.y = .7; g.add(f);
   } else { // 'ikan' default lama 4 ekor; 'sore' pengisi 4 ekor bertumpuk (kerapu hero ditambah film di atasnya)
     const n = isi === 'sore' ? 4 : 4;
-    for (let i = 0; i < n; i++) { const f = ikanJemur(ctx, ['#8fa39c', '#7e968e', '#a8906c', '#86987e'][i % 4], false); // loop28 ikan keranjang gelap caption dropped
+    for (let i = 0; i < n; i++) { const f = ikanJemur(ctx, ['#6e857c', '#637a6e', '#8a744e', '#6e7f63'][i % 4], false); // loop28iter2 ikan keranjang gelap caption dropped
       f.scale.setScalar(r * (isi === 'sore' ? 1.05 : 1.15));
       f.position.set((i % 2 - .5) * r * .8, r * (isi === 'sore' ? 1.02 + (i > 1 ? .16 : 0) : 1.0), (Math.floor(i / 2) - .5) * r * .7);
       f.rotation.y = i * 1.1 + (isi === 'sore' ? .35 : 0); f.rotation.z = isi === 'sore' ? (i % 2 ? .18 : -.14) : 0; g.add(f); } }
