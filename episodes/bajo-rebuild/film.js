@@ -549,8 +549,8 @@ export async function build(ctx) {
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .90, 1.74, 53], // loop19fix6 Kal17 kamera rendah: air polos bawah menyusut, cadik/perahu isi bawah
                 [48.75, -1.36, 1.30, 5.60, .06, .90, 1.76, 52],
-                [49.22, -.80, 1.32, 5.82, .20, .86, 1.80, 53.4], // loop31iter3 LEPA keluar penuh Kal17
-                [49.88, -.52, 1.32, 5.78, .32, .84, 1.82, 53.4], // loop31iter3 LEPA keluar penuh Kal17 target turun bottom
+                [49.22, -.62, 1.32, 5.66, .38, .90, 1.80, 53.4], // loop31iter4 LEPA keluar penuh Kal17
+                [49.88, -.34, 1.32, 5.60, .55, .90, 1.82, 53.4], // loop31iter4 LEPA keluar penuh Kal17 bottom fg dekat
                 [50.40, -.92, 1.26, 5.68, .14, .76, 1.80, 52], // loop31 LEPA masuk lagi utuh Kal17
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.72, 1.40, 5.30, .20, .82, 1.78, 52], // loop19 hero ayah+grin+kacamata dominan dekat
@@ -764,7 +764,7 @@ export async function build(ctx) {
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.18, .12, -.06], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
-      Sf.bob = (Sf.bob || 0) - pullEnv * .015 + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; // loop28 settle ikat lunak spike kal2
+      Sf.bob = (Sf.bob || 0) - pullEnv * .015 - reactPulse(t, 6.46, .030, .45, .5) - reactPulse(t, 7.61, .030, .45, .5); Sc.bob = (Sc.bob || 0) - reactPulse(t, 7.06, .026, .45, .5) - reactPulse(t, 8.08, .026, .45, .5); Sf.lean += reactPulse(t, 7.06, .05, .5, .5); // loop31iter4 peristiwa ikat ev + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; // loop28 settle ikat lunak spike kal2
       Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
       lookF = V(.74, 1.04, 4.45); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
@@ -895,7 +895,7 @@ export async function build(ctx) {
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
-      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .10).addScaledVector(Jc.Tup, -.10); // loop22fix kacamata rapat dada, cupR terjangkau palm anak
+      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .17).addScaledVector(Jc.Tup, -.05); // loop31iter4 kacamata rapat dada cupR terjangkau palm anak
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const move31 = t < 54.50 ? 0 : Math.min(1, springAt(t - 54.50, { from: 0, to: 1, smoothTime: .62, zeta: .68 }).x); // loop31 prop diam kontak lalu pindah spring
       const u = move31;
@@ -1518,7 +1518,7 @@ export async function build(ctx) {
     else if (t >= 37.22 && t < 42.32) { kW = .55; diaW = .51; } // loop14
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .74 * (1 + Math.sin(t * 3.2) * .045 * ss(seg(t, 43.24, 44.26))); // loop19 makro limpa Kal15 memeras terlihat
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
-    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .38 * env(t, 43.2, 44.4, 44.9, 45.06)), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW }); // loop31iter3 makro limpa 1.38x t44.40
+    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .38 * env(t, 43.2, 44.4, 44.9, 45.06)) * (1 + .09 * Math.sin(t * 8.8) * env(t, 42.32, 42.8, 44.8, 45.06)), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW }); // loop31iter3 makro limpa 1.38x t44.40
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1630,9 +1630,9 @@ export async function build(ctx) {
       P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .10 * env(t, 43.9, 44.26, 44.6, 44.9); // loop30iter2 Kal15 flat
       // loop27iter3 flat naik: sharp-down per-beat margin bottom/side/texture besar (kal8/14/16/18/19/5), bukan fog global
       P.sharp -= .22 * env(t, 22.28, 22.6, 24.4, 24.74) + .35 * env(t, 51.06, 51.4, 53.0, 53.34) + .35 * env(t, 53.34, 53.8, 56.8, 57.17) + .30 * env(t, 45.06, 45.4, 47.8, 48.1) + .95 * env(t, 14.38, 14.8, 16.5, 16.86); // loop30iter2 komentar akhir sharp Kal18/19/16/5 hidup
-      P.sharp -= .55 * env(t, 27.4, 27.8, 30.3, 30.66) + .15 * env(t, 37.22, 37.5, 39.3, 39.54) + 1.40 * env(t, 39.54, 39.9, 42.0, 42.32); P.sharp += .95 * env(t, 8.72, 9.2, 11.4, 11.7) + .35 * env(t, 16.86, 17.3, 19.1, 19.42) + .50 * env(t, 48.1, 48.6, 50.8, 51.06); P.sat += .05 * env(t, 42.32, 43.0, 44.8, 45.06); // loop31iter3 texture Kal3/6 bottom Kal17 sat Kal15 pulih
-      P.bloom += .18 * env(t, 27.4, 27.8, 30.3, 30.66) + .06 * env(t, 37.22, 37.5, 39.3, 39.54) + .45 * env(t, 39.54, 39.9, 42.0, 42.32) + .20 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast += .15 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat += .06 * env(t, 27.4, 27.8, 30.3, 30.66); // loop31iter2 bloom zona polos + kompensasi kontras Kal14 sat Kal10
-      P.contrast -= .05 * env(t, 27.4, 27.8, 30.3, 30.66) + .04 * env(t, 37.22, 37.5, 39.3, 39.54); // loop31iter2 kontras zona polos Kal10/13 lembut
+      P.sharp -= .55 * env(t, 27.4, 27.8, 30.3, 30.66) + 1.40 * env(t, 39.54, 39.9, 42.0, 42.32); P.sharp += 1.45 * env(t, 8.72, 9.2, 11.4, 11.7) + .85 * env(t, 16.86, 17.3, 19.1, 19.42) + 1.05 * env(t, 48.1, 48.6, 50.8, 51.06); P.sat += .05 * env(t, 42.32, 43.0, 44.8, 45.06); // loop31iter3 texture Kal3/6 bottom Kal17 sat Kal15 pulih
+      P.bloom += .18 * env(t, 27.4, 27.8, 30.3, 30.66) + .45 * env(t, 39.54, 39.9, 42.0, 42.32) + .20 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast += .15 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat += .06 * env(t, 27.4, 27.8, 30.3, 30.66); // loop31iter2 bloom zona polos + kompensasi kontras Kal14 sat Kal10
+      P.contrast -= .05 * env(t, 27.4, 27.8, 30.3, 30.66); // loop31iter4 kontras zona polos Kal10 saja Kal13 pulih
       // loop27iter4 grade Kal14 dibatalkan: caption tinggi/dropped regresi iter3
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });

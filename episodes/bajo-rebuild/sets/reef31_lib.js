@@ -259,7 +259,7 @@ export function waterBottom() {
         vec3 deep = vec3(0.10,0.34,0.38), lite = vec3(0.45,0.72,0.72);
         vec3 col = mix(deep, lite, clamp(caust,0.0,1.0)*0.8 + foam*0.35);
         col = mix(col, vec3(0.85,0.90,0.86), foam*0.38);
-        float alpha = clamp(0.15 + caust*0.08 + foam*0.09, 0.0, 0.30); // loop31iter2 dasar air alpha lembut pola besar
+        float alpha = clamp(0.08 + caust*0.07 + foam*0.08, 0.0, 0.24); // loop31iter4 dasar air alpha lembut pola besar
         gl_FragColor = vec4(col, alpha); }`,
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(18, 10, 1, 1), mat);
