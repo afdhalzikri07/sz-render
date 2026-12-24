@@ -227,11 +227,11 @@ export function sandPatch(seed = 3105, { w = 18, d = 13 } = {}) {
 export function waterBottom() {
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    uniforms: { uT: { value: 0 } },
+    uniforms: { uT: { value: 0 }, uMul: { value: 1 } },
     vertexShader: `varying vec2 vUv; varying vec3 vW;
       void main(){ vUv = uv; vec4 wp = modelMatrix * vec4(position,1.0); vW = wp.xyz;
         gl_Position = projectionMatrix * viewMatrix * wp; }`,
-    fragmentShader: `varying vec2 vUv; varying vec3 vW; uniform float uT;
+    fragmentShader: `varying vec2 vUv; varying vec3 vW; uniform float uT; uniform float uMul;
       vec2 hash22(vec2 p){ p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)));
         return fract(sin(p)*43758.5453); }
       float voroEdge(vec2 p, float t){
@@ -259,7 +259,7 @@ export function waterBottom() {
         vec3 deep = vec3(0.10,0.34,0.38), lite = vec3(0.45,0.72,0.72);
         vec3 col = mix(deep, lite, clamp(caust,0.0,1.0)*0.8 + foam*0.35);
         col = mix(col, vec3(0.85,0.90,0.86), foam*0.38);
-        float alpha = clamp(0.08 + caust*0.07 + foam*0.08, 0.0, 0.24); // loop31iter4 dasar air alpha lembut pola besar
+        float alpha = clamp((0.08 + caust*0.07 + foam*0.08) * uMul, 0.0, 0.42); // loop31iter6 dasar air alpha pola besar
         gl_FragColor = vec4(col, alpha); }`,
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(18, 10, 1, 1), mat);

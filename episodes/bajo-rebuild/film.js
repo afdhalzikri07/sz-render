@@ -549,8 +549,8 @@ export async function build(ctx) {
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .90, 1.74, 53], // loop19fix6 Kal17 kamera rendah: air polos bawah menyusut, cadik/perahu isi bawah
                 [48.75, -1.36, 1.30, 5.60, .06, .90, 1.76, 52],
-                [49.22, -.62, 1.32, 5.66, .38, .90, 1.80, 53.4], // loop31iter4 LEPA keluar penuh Kal17
-                [49.88, -.34, 1.32, 5.60, .55, .90, 1.82, 53.4], // loop31iter4 LEPA keluar penuh Kal17 bottom fg dekat
+                [49.22, -.62, 1.32, 5.92, .46, .90, 1.80, 53.4], // loop31iter6 LEPA keluar Kal17 head aman
+                [49.88, -.34, 1.32, 5.88, .64, .90, 1.82, 53.4], // loop31iter6 LEPA keluar Kal17 head aman
                 [50.40, -.92, 1.26, 5.68, .14, .76, 1.80, 52], // loop31 LEPA masuk lagi utuh Kal17
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.72, 1.40, 5.30, .20, .82, 1.78, 52], // loop19 hero ayah+grin+kacamata dominan dekat
@@ -764,9 +764,9 @@ export async function build(ctx) {
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.18, .12, -.06], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
-      Sf.bob = (Sf.bob || 0) - pullEnv * .015 - reactPulse(t, 6.46, .030, .45, .5) - reactPulse(t, 7.61, .030, .45, .5) + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; Sf.lean += reactPulse(t, 7.06, .05, .5, .5); // loop31iter5 peristiwa ikat ev settle lunak
+      Sf.bob = (Sf.bob || 0) - pullEnv * .015 - reactPulse(t, 6.46, .065, .45, .5) - reactPulse(t, 7.61, .065, .45, .5) + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; Sf.lean += reactPulse(t, 7.06, .15, .5, .5); Sf.twist = (Sf.twist || 0) + reactPulse(t, 8.08, .12, .5, .5); // loop31iter6 peristiwa ikat ev besar
       Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); // loop19 anak kanan-depan
-      Sc.bob = (Sc.bob || 0) - reactPulse(t, 7.06, .026, .45, .5) - reactPulse(t, 8.08, .026, .45, .5); // loop31iter5 peristiwa ikat anak ev
+      Sc.bob = (Sc.bob || 0) - reactPulse(t, 7.06, .055, .45, .5) - reactPulse(t, 8.08, .055, .45, .5); Sc.lean += reactPulse(t, 6.46, .12, .5, .5); // loop31iter6 peristiwa ikat anak ev besar
       lookF = V(.74, 1.04, 4.45); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -1519,7 +1519,7 @@ export async function build(ctx) {
     else if (t >= 37.22 && t < 42.32) { kW = .55; diaW = .51; } // loop14
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .74 * (1 + Math.sin(t * 3.2) * .045 * ss(seg(t, 43.24, 44.26))); // loop19 makro limpa Kal15 memeras terlihat
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
-    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .38 * env(t, 43.2, 44.4, 44.9, 45.06)) * (1 + .09 * Math.sin(t * 8.8) * env(t, 42.32, 42.8, 44.8, 45.06)), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW }); // loop31iter3 makro limpa 1.38x t44.40
+    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .38 * env(t, 43.2, 44.4, 44.9, 45.06)) * (1 + .20 * Math.sin(t * 11.0) * env(t, 42.32, 42.8, 44.8, 45.06)), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW }); // loop31iter3 makro limpa 1.38x t44.40
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1639,7 +1639,7 @@ export async function build(ctx) {
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
-      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.material.uniforms.uT.value = ts; // loop31iter2 dasar air Kal9/14/18/19 saja
+      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 1.6 * env(t, 48.1, 48.8, 50.6, 51.06); // loop31iter6 dasar air Kal17 bottom edge
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = t >= 34.34 ? .14 : 0;
       fgBoat.visible = false; // loop18 slab jala oval OFF frame0+payoff: bawah diisi cadik/aka/air dunia
