@@ -42,7 +42,7 @@ export function kacamata(ctx, { red = true } = {}) {
   for (let i = 0; i < (red ? 5 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.020, .008, 7, 20), M.matte('#c23b2a', .8)); // loop17 benang merah hero
     wrap.position.set(-.04 + i * .013, -.002, .048); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
-  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .215, .048 + Math.sin(a) * .015, -.015 - Math.sin(a) * .24]); } // loop30 strap dahi lepas mata grin
+  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .215, .082 + Math.sin(a) * .010, -.015 - Math.sin(a) * .24]); } // loop31 strap dahi tinggi lepas mata grin
   const strap = mesh(G.tube(strapPts, .023, 8), M.matte('#4a3428', .9)); strap.scale.y = .40; g.add(strap); // loop30 strap tipis
   const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.22, .005, -.03); knot.scale.set(1.2, .8, .9); g.add(knot);
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
@@ -255,7 +255,7 @@ export function chipRasio(ctx, label, angka, col, big) {
     c.lineWidth = 10; c.strokeStyle = col; c.stroke();
     c.fillStyle = col; c.fillRect(6, 10, 26, h - 20);
     c.fillStyle = '#2a1c14'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 118px CapFont, sans-serif'; // loop24 glyph rasio >=65% canvas
+    c.font = '800 118px CapFont, sans-serif'; // loop31 Montserrat800 glyph rasio >=65% canvas
     c.fillText(`${label} ${angka}`, w / 2 + 8, h / 2 + 2); });
   const sp = hudPlate(tex, 4); sp.scale.set(.56, .56, 1); return sp; // loop27 rasio plane 1x.25 glyph tidak melar
 }
@@ -269,7 +269,7 @@ export function chipO2(ctx) {
     c.fillStyle = 'rgba(255,244,214,.95)'; c.fill(); // loop9 O2 krem terbaca
     c.lineWidth = 8; c.strokeStyle = '#a8544a'; c.stroke();
     c.fillStyle = '#7e1a28'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 118px CapFont, sans-serif'; c.fillText('O₂', 192, 68); // loop27 glyph O2 utuh aspek jujur
+    c.font = '800 118px CapFont, sans-serif'; c.fillText('O₂', 192, 68); // loop27 glyph O2 utuh aspek jujur
     c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(72, 132, 240, 6);
     c.fillStyle = '#a8544a'; c.fillRect(72, 132, 240 * Math.min(1, Math.max(0, k)), 6);
     tex.needsUpdate = true; };
@@ -283,7 +283,7 @@ export function leaderLine(ctx) {
   tubeM.renderOrder = 12; tubeM.frustumCulled = false; ctx.scene.add(tubeM);
   const up = new THREE.Vector3(0, 1, 0);
   return { set(a, b, op) { const d = b.clone().sub(a), full = Math.max(.001, d.length());
-      const len = Math.min(full, .30); // loop30 ikatan tick panjang terbaca tidak putus
+      const len = Math.min(full, .85); // loop31 ikatan menyambung pelat ke organ
       tubeM.position.copy(a).addScaledVector(d.clone().normalize(), len / 2);
       tubeM.scale.set(1, len, 1);
       tubeM.quaternion.setFromUnitVectors(up, d.normalize());

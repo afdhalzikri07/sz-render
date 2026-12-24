@@ -4,11 +4,10 @@
 // maks 2 kata, tidak menyeberang kalimat/koma, tanda baca tidak tampil,
 // grup tidak berakhir kata fungsi, jeda <=0,45 dtk ditahan, pre-roll maks
 // 60 ms hanya untuk grup <0,295 dtk (epsilon: tepat 0,30 tidak dicuri).
-// Font interim 700 apa adanya: file core/Montserrat.ttf = Noto Sans Bold
-// 700 (metadata), bukan Montserrat ExtraBold asli; jangan faux-800,
-// unduh font asli butuh izin Omar.
+// Font Montserrat ExtraBold ASLI 800 (izin Omar 24 Des 23:44, OFL, loop31_prep_caption).
+// Geometri beku: maxWidth 520, y .695, ukuran 74px tidak diubah.
 export const FONT_SPEC = { file: 'core/Montserrat.ttf', family: 'CapFont',
-  actualFamily: 'Noto Sans', actualWeight: 700, css: '700 74px CapFont',
+  actualFamily: 'Montserrat', actualWeight: 800, css: '800 74px CapFont',
   maxWidth: 520, y: .695 };
 const FUNC = new Set('di ke dari yang dan untuk per dengan pun'.split(' '));
 const BACK = new Set(['itu', 'ini', 'pun', 'saja']);       // penempel-belakang

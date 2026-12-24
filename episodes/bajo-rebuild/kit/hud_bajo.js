@@ -10,7 +10,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
-  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.27, .10125), mat); // loop30 pelat depth cap<=190px aspek 2,67 glyph utuh
+  const spr = new THREE.Mesh(new THREE.PlaneGeometry(.215, .0806), mat); // loop30 pelat depth cap<=190px aspek 2,67 glyph utuh
   spr.renderOrder = 12; spr.visible = false; spr.frustumCulled = false; ctx.scene.add(spr);
   // tick ukur pendek dari tepi pelat ke titik jangkar benda
   const tick = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, 1, 6), // loop17 tick klem ramping
@@ -35,7 +35,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(.58, Math.min(.78, 3.4 / dist)); spr.scale.set(k, k, 1); } // loop30 cap px depth <=190
+      const k = Math.max(.50, Math.min(.68, 3.4 / dist)); spr.scale.set(k, k, 1); } // loop31 cap px depth <=190
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;
@@ -45,7 +45,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const halfW = .135 * spr.scale.x; const full = _d.length(), len = Math.min(.09, Math.max(.02, full - halfW)); // loop30 tick tepi pelat baru
+      const halfW = .1075 * spr.scale.x; const full = _d.length(), len = Math.min(.09, Math.max(.02, full - halfW)); // loop30 tick tepi pelat baru
       tick.position.copy(_a).addScaledVector(_d.clone().normalize(), halfW + len / 2); // loop21
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());

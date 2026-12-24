@@ -7,7 +7,7 @@ import { FONT_SPEC, groupCaptions } from './caption_group.js';
 export async function makeCaptions(W, H) {
   // weight '700' persis: file statis Noto Sans Bold 700, bukan variable
   // 100-900; mengklaim rentang membuat browser mensintesis faux-bold.
-  try { const f = new FontFace(FONT_SPEC.family, `url(${FONT_SPEC.file})`, { weight: '700' }); await f.load(); document.fonts.add(f); }
+  try { const f = new FontFace(FONT_SPEC.family, `url(${FONT_SPEC.file})`, { weight: '800' }); await f.load(); document.fonts.add(f); }
   catch (e) { console.warn('caption font core/Montserrat.ttf missing (sz-setup downloads it); using a fallback'); }
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.style.zIndex = 5; document.body.appendChild(c); const g = c.getContext('2d');
   g.font = FONT_SPEC.css;   // measure harus sesudah font termuat + font terpasang
