@@ -236,7 +236,7 @@ export function buildReef(ctx) {
     const fgCols = ['#6e5a44', '#cbb98e', '#4a6a62', '#9a8462'].map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
-      o.scale.set((.80 + rnd() * .35) * (i < 24 ? 1 : .002), (.60 + rnd() * .4) * (i < 24 ? 1 : .002), (.75 + rnd() * .35) * (i < 24 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop31iter2 fg tampil 24 bottom/texture pulih
+      o.scale.set((.80 + rnd() * .35) * (i < 30 ? 1 : .002), (.60 + rnd() * .4) * (i < 30 ? 1 : .002), (.75 + rnd() * .35) * (i < 30 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop31iter3 fg tampil 30 texture Kal3/6 pulih
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop31 lamun berumpun uji31 ganti bilah acak fg
