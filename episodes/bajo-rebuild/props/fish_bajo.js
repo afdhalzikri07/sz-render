@@ -90,13 +90,13 @@ export function buildFish(ctx) {
   // badut di anemon
   for (let i = 0; i < 2; i++) {
     const f = fish({ len: .27, hgt: .11, col: '#c47a4a', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop24 badut anemon terbaca
-    add(f, t => [2.55 + Math.sin(t * 1.1 + i * 3.1) * .22, -2.62 + Math.sin(t * 2.3 + i) * .07,
+    add(f, t => [2.55 + Math.sin(t * 1.1 + i * 3.1) * .40, -2.56 + Math.sin(t * 2.3 + i) * .07,
       1.15 + Math.cos(t * .9 + i * 3.1) * .16], 9);
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
     const f = fish({ len: .24, hgt: .12, col: '#ddd6c2', tailCol: '#b8b2a2', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop26 kardinal desaturasi lane sat turun
-    const off13 = [[0, 0, 0], [.34, .10, .14], [.64, -.04, -.10], [.16, -.28, .20], [.50, -.30, .02]][i]; const bx = .30 + off13[0], by = -2.42 + off13[1], bz = 1.92 + off13[2]; // loop26 kardinal lane tengah-bawah utuh dalam frame, lepas wajah aktor
+    const off13 = [[0, 0, 0], [.34, .10, .14], [.64, -.04, -.10], [.16, -.28, .20], [.50, -.30, .02]][i]; const bx = .30 + off13[0], by = -2.16 + off13[1], bz = 1.92 + off13[2]; // loop29 kardinal naik keluar caption // loop26 kardinal lane tengah-bawah utuh dalam frame, lepas wajah aktor
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
   // kakatua besar menggerus karang background kiri + sedimen

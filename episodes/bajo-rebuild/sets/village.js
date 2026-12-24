@@ -439,12 +439,12 @@ export function buildVillage(ctx) {
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(1.20, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
       put(wf, -1.00, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
-    { const recess = bx(3.05, 1.42, .06, M.matte('#40301f', .98)); put(recess, -.35, H3.floor + 1.06, H3.d / 2 + .07); H3.g.add(recess); // loop26 recess H3 DEPAN dinding foreground bukaan hero terbaca
+    { const recess = bx(3.05, 1.42, .06, M.matte('#5d4430', .98)); put(recess, -.35, H3.floor + 1.06, H3.d / 2 + .07); H3.g.add(recess); // loop26 recess H3 DEPAN dinding foreground bukaan hero terbaca
       for (const sy of [1.28, 1.58]) { const sh24 = bx(2.30, .045, .20, darkWood); put(sh24, -.35, H3.floor + sy, H3.d / 2 + .16); H3.g.add(sh24); } // loop26 rak H3 depan dinding
       for (const dx of [-1.86, 1.16]) { const jamb = bx(.12, 1.46, .30, darkWood); put(jamb, dx, H3.floor + 1.06, H3.d / 2 + .14); H3.g.add(jamb); } const lintel = bx(3.14, .14, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 + .14); H3.g.add(lintel); // loop26 kusen H3 depan dinding
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .24); H3.g.add(shelf); } // loop26 shelf H3 depan recess
     // loop21 strip2 krem H3 dihapus wallpaper
-    for (let i = 0; i < 2; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.07, .08, .22, 12),
+    for (let i = 0; i < 2; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.095, .105, .30, 12),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
       put(jar2, -1.15 + i * .62, H3.floor + 1.70, H3.d / 2 + .18, 0, 0, i ? .5 : 0); H3.g.add(jar2); } // loop26 jar rak H3 depan dinding, satu rebah
     // loop24 rak depan dinding H3 dihapus (rak kini di dalam recess)

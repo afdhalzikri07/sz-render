@@ -228,13 +228,13 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.19, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true, envMapIntensity: .45 }), 85); // loop26 rubble fg besar, tampil <=42
+  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.14, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true, envMapIntensity: .45 }), 85); // loop26 rubble fg besar, tampil <=42
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#5e4630', '#e2d4ae', '#3e5a54', '#a8895e'].map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
-      o.scale.set((1.35 + rnd() * .85) * (i < 28 ? 1 : .002), (.75 + rnd() * .6) * (i < 28 ? 1 : .002), (1.0 + rnd() * .8) * (i < 28 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop27 fg tampil 28/85 kepala kecil terbaca bukan rubble raksasa
+      o.scale.set((.95 + rnd() * .5) * (i < 28 ? 1 : .002), (.6 + rnd() * .45) * (i < 28 ? 1 : .002), (.8 + rnd() * .5) * (i < 28 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop27 fg tampil 28/85 kepala kecil terbaca bukan rubble raksasa
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   grass(54, '#557a5e', .95, .16, .30, // loop26 lamun fg declutter tampil 45%
@@ -254,7 +254,7 @@ export function buildReef(ctx) {
   for (const [x, z, ry] of [[-1.85, 3.55, .4], [1.85, 3.65, .9], [0, 3.95, 1.7]]) { // loop27 staghorn fg 3 grup terbaca declutter
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#c8b088', .92); // loop27 staghorn krem kontras pasir
-    for (let i = 0; i < 7; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.026, .055, .78, 7), dm2); // loop27 cabang staghorn runcing terbaca
+    for (let i = 0; i < 7; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.022, .048, .55, 7), dm2); // loop27 cabang staghorn runcing terbaca
       br.position.set((rnd() - .5) * .5, .30, (rnd() - .5) * .32);
       br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
     const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));
