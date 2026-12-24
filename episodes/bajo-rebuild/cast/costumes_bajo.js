@@ -57,7 +57,7 @@ export const ANAK = { ...CV.kid, name: 'anak_bajo', eyeX: .31, eyeY: -.06, eyeS:
   costume(B) { B.band(0, .24, '#33506e'); B.vline(0, 0, .22, .008, '#22364e'); B.hline(.23, .008, '#22364e');
     B.band(.23, 1, '#e8dcc0'); for (let v = .3; v < .92; v += .13) B.band(v, v + .065, '#c9a13b');
     B.band(.92, 1, '#e8dcc0'); B.hline(.92, .007, 'rgba(120,100,80,.45)'); },
-  hand: ['#f6f3ec'], glove: { col: '#f6f3ec', cuff: '#a86a1e', flare: .34 }, G: { ...CV.kid.G, handW: .110, cuffL: .070 }, boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
+  hand: ['#e6dcc4'], glove: { col: '#e6dcc4', cuff: '#a86a1e', flare: .34 }, G: { ...CV.kid.G, handW: .110, cuffL: .070 }, boot: { col: '#7a5a38', sole: '#3a2a18', lace: null },
   EX: { calm: { open:.85, browA:1, smile:.60, mw:.18, mouthX:0, wide:0, sweat:0, teeth:0 },
     smile: { open:.80, browA:1, smile:.80, mw:.20, wide:0, sweat:0, teeth:0 },
     grin: { open:.78, browA:1, smile:1, mopen:.50, teeth:1, mw:.27, squint:0, tongue:0, sweat:0 },
