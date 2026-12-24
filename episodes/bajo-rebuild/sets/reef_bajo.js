@@ -29,7 +29,7 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(120,125,105,${.13 + .08 * Math.sin(y * .4)})`; // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 900; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.13)' : 'rgba(105,110,92,.11)'; // loop23 crowding pasir speckle sangat lembut
+    for (let i = 0; i < 1400; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.13)' : 'rgba(105,110,92,.11)'; // loop23 crowding pasir speckle sangat lembut
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
@@ -229,14 +229,14 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgGeo = new THREE.IcosahedronGeometry(.11, 1); { const fp = fgGeo.attributes.position; for (let vi = 0; vi < fp.count; vi++) { const n = 1 + (fbm(fp.getX(vi) * 9.1 + 3.7, fp.getY(vi) * 9.1 + fp.getZ(vi) * 7.0, 3) - .5) * .42; fp.setXYZ(vi, fp.getX(vi) * n, fp.getY(vi) * n * .82, fp.getZ(vi) * n); } fgGeo.computeVertexNormals(); } // loop30 fg bentuk batu terdisplace bukan bola faset
+  { const fgGeo = new THREE.IcosahedronGeometry(.13, 1); { const fp = fgGeo.attributes.position; for (let vi = 0; vi < fp.count; vi++) { const n = 1 + (fbm(fp.getX(vi) * 9.1 + 3.7, fp.getY(vi) * 9.1 + fp.getZ(vi) * 7.0, 3) - .5) * .42; fp.setXYZ(vi, fp.getX(vi) * n, fp.getY(vi) * n * .82, fp.getZ(vi) * n); } fgGeo.computeVertexNormals(); } // loop30 fg bentuk batu terdisplace bukan bola faset
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#6e5a44', '#cbb98e', '#4a6a62', '#9a8462'].map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
-      o.scale.set((.80 + rnd() * .35) * (i < 16 ? 1 : .002), (.60 + rnd() * .4) * (i < 16 ? 1 : .002), (.75 + rnd() * .35) * (i < 16 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop31 fg tampil 16 radius kecil zona polos pasir
+      o.scale.set((.80 + rnd() * .35) * (i < 24 ? 1 : .002), (.60 + rnd() * .4) * (i < 24 ? 1 : .002), (.75 + rnd() * .35) * (i < 24 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop31iter2 fg tampil 24 bottom/texture pulih
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop31 lamun berumpun uji31 ganti bilah acak fg

@@ -488,8 +488,8 @@ export async function build(ctx) {
                 [5.66, -3.4, 2.9, 11.4, .15, .55, 1.75, 54]])],
     [5.66, segCam([[5.66, -1.58, 1.58, 5.22, .26, .80, 1.80, 50], // loop19 Kal2 samping penuh: kepala ayah lepas anak celah langit
                 [6.52, -1.64, 1.52, 5.14, .30, .84, 1.80, 50],
-                [7.40, -1.05, 1.56, 5.40, .47, .86, 1.79, 50], // loop31 EPA utuh Kal2
-                [8.22, -.60, 1.54, 5.54, .45, .74, 1.77, 51], // loop31 EPA utuh Kal2
+                [7.40, -1.20, 1.56, 5.45, .28, .86, 1.79, 50], // loop31iter2 EPA utuh Kal2 pandang kiri
+                [8.22, -.78, 1.54, 5.58, .34, .74, 1.77, 51], // loop31iter2 EPA utuh Kal2
                 [8.50, -.18, 1.45, 5.52, .38, .52, 1.76, 51],
                 [8.72, .30, 1.32, 5.25, .46, .12, 1.74, 52]])], // loop16 transisi landai turn turun
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
@@ -541,7 +541,7 @@ export async function build(ctx) {
                 [40.64, 4.75, 2.60, 3.15, 2.95, 1.82, -4.25, 52],
                 [42.32, 5.05, 2.74, 4.70, 2.70, 1.78, -4.55, 53]])],
     [42.32, segCam([[42.32, -.32, 2.02, -.35, -.84, 1.86, -3.52, 50], // loop19fix3 makro Kal15 limpa dominan, kepala warga <18%
-                [43.20, -.58, 2.00, -.55, -.84, 1.88, -3.52, 49], [43.74, -.76, 1.96, -.95, -.84, 1.86, -3.52, 48], [44.40, -.82, 1.95, -1.25, -.85, 1.85, -3.52, 47], // loop31 makro limpa push-in sejati
+                [43.20, -.58, 2.00, -.45, -.84, 1.88, -3.52, 49], [43.74, -.80, 1.96, -.62, -.84, 1.86, -3.52, 49], [44.40, -.92, 1.94, -.78, -.85, 1.85, -3.52, 49], // loop31iter2 makro limpa push-in head aman
                 [45.06, -1.37, 1.92, .65, -.86, 1.86, -3.52, 49]])], // loop31 keluar makro kembali kunci lama
     [45.06, segCam([[45.06, 3.02, 1.52, 2.42, .84, .62, -.77, 50],
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
@@ -549,8 +549,8 @@ export async function build(ctx) {
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .90, 1.74, 53], // loop19fix6 Kal17 kamera rendah: air polos bawah menyusut, cadik/perahu isi bawah
                 [48.75, -1.36, 1.30, 5.60, .06, .90, 1.76, 52],
-                [49.22, -1.02, 1.30, 5.70, .12, .91, 1.80, 53.4], // loop31 LEPA keluar penuh sebelum caption Kal17
-                [49.88, -.90, 1.30, 5.64, .12, .90, 1.82, 53.4], // loop31 LEPA keluar penuh Kal17
+                [49.22, -.88, 1.32, 5.82, .12, .91, 1.80, 53.4], // loop31iter2 LEPA keluar penuh Kal17
+                [49.88, -.74, 1.32, 5.78, .12, .90, 1.82, 53.4], // loop31iter2 LEPA keluar penuh Kal17
                 [50.40, -.92, 1.26, 5.68, .14, .76, 1.80, 52], // loop31 LEPA masuk lagi utuh Kal17
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
     [51.06, segCam([[51.06, -.72, 1.40, 5.30, .20, .82, 1.78, 52], // loop19 hero ayah+grin+kacamata dominan dekat
@@ -907,17 +907,17 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       const stripDir22 = h => { if (!h || typeof h !== 'object') return h; const { dirB, palmB, ...r } = h; if (r.mix) r.mix = r.mix.map(stripDir22); return r; }; // loop22fix dirB/palmB give/take menggeser palm dari titik grip
       let handR = mixH(mixH(stripDir22(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R), gripH(pt('grip'), 'grip', screenPole(-1, camRightAt(t), .3)), ss(seg(t, 53.90, 54.15))),
-        gripH(dp(.05, .95, .48), 'open', screenPole(-1, camRightAt(t), .3)), ss(seg(t, 55.18, 55.45))); // loop31 ayah grip selama pindah, lepas recoil sesudah anak pegang
+        gripH(dp(.05, .95, .48), 'open', screenPole(-1, camRightAt(t), .3)), ss(seg(t, 55.02, 55.30))); // loop31iter2 ayah lepas recoil sesudah anak pegang
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1, pole: screenPole(-1, camRightAt(t), .3) }, ss(seg(t, 53.95, 54.20))), // loop31 anak R kontak sebelum prop bergerak
         L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1, pole: screenPole(-1, camRightAt(t), .3) }, ss(seg(t, 54.85, 55.05))) }; // loop31 anak L ikut kontak selama pindah
-      Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.18, .020, .5, .5); Sc.bob = (Sc.bob || 0) + p19b * .034 - reactPulse(t, 54.20, .014, .55, .5); Sf.lean -= reactPulse(t, 55.18, .05, .55, .5); Sc.lean += reactPulse(t, 55.05, .04, .6, .45); // loop31 press/recoil/settle spring
+      Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.02, .020, .5, .5); Sc.bob = (Sc.bob || 0) + p19b * .034 - reactPulse(t, 54.20, .008, .55, .5); Sf.lean -= reactPulse(t, 55.02, .05, .55, .5); Sc.lean += reactPulse(t, 55.05, .02, .6, .45); // loop31iter2 press/recoil/settle spring
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
-      if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
-      if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
+      if (t >= 53.44 && t < 55.02) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
+      if (t >= 54.20 && t < 55.02) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
       if (t >= 55.10 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
       if (t >= 55.14 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop30iter2
       if (t >= 53.44 && t < 58.20) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
@@ -1630,15 +1630,15 @@ export async function build(ctx) {
       P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .10 * env(t, 43.9, 44.26, 44.6, 44.9); // loop30iter2 Kal15 flat
       // loop27iter3 flat naik: sharp-down per-beat margin bottom/side/texture besar (kal8/14/16/18/19/5), bukan fog global
       P.sharp -= .22 * env(t, 22.28, 22.6, 24.4, 24.74) + .35 * env(t, 51.06, 51.4, 53.0, 53.34) + .35 * env(t, 53.34, 53.8, 56.8, 57.17) + .30 * env(t, 45.06, 45.4, 47.8, 48.1) + .95 * env(t, 14.38, 14.8, 16.5, 16.86); // loop30iter2 komentar akhir sharp Kal18/19/16/5 hidup
-      P.sharp -= .90 * env(t, 27.4, 27.8, 30.3, 30.66) + .70 * env(t, 37.22, 37.5, 39.3, 39.54) + .80 * env(t, 39.54, 39.9, 42.0, 42.32) + .40 * env(t, 22.28, 22.6, 24.4, 24.74); // loop31 zona polos Kal10/13/14/8 gradasi
-      P.bloom += .30 * env(t, 27.4, 27.8, 30.3, 30.66) + .25 * env(t, 37.22, 37.5, 39.3, 39.54) + .30 * env(t, 39.54, 39.9, 42.0, 42.32) + .20 * env(t, 11.7, 12.1, 14.0, 14.38); // loop31 bloom zona polos Kal10/13/14/4
-      P.contrast -= .12 * env(t, 27.4, 27.8, 30.3, 30.66) + .10 * env(t, 37.22, 37.5, 39.3, 39.54); // loop31 kontras zona polos Kal10/13
+      P.sharp -= .55 * env(t, 27.4, 27.8, 30.3, 30.66) + .35 * env(t, 37.22, 37.5, 39.3, 39.54) + 1.40 * env(t, 39.54, 39.9, 42.0, 42.32); P.sharp += .45 * env(t, 8.72, 9.2, 11.4, 11.7); // loop31iter2 zona polos Kal10/13/14, texture Kal3 pulih
+      P.bloom += .18 * env(t, 27.4, 27.8, 30.3, 30.66) + .12 * env(t, 37.22, 37.5, 39.3, 39.54) + .45 * env(t, 39.54, 39.9, 42.0, 42.32) + .20 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast += .15 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat += .06 * env(t, 27.4, 27.8, 30.3, 30.66); // loop31iter2 bloom zona polos + kompensasi kontras Kal14 sat Kal10
+      P.contrast -= .05 * env(t, 27.4, 27.8, 30.3, 30.66) + .04 * env(t, 37.22, 37.5, 39.3, 39.54); // loop31iter2 kontras zona polos Kal10/13 lembut
       // loop27iter4 grade Kal14 dibatalkan: caption tinggi/dropped regresi iter3
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
-      waterBot.group.visible = !waterActive(t); waterBot.material.uniforms.uT.value = ts; // loop31 dasar air kampung/perahu/sore
+      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.material.uniforms.uT.value = ts; // loop31iter2 dasar air Kal9/14/18/19 saja
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = t >= 34.34 ? .14 : 0;
       fgBoat.visible = false; // loop18 slab jala oval OFF frame0+payoff: bawah diisi cadik/aka/air dunia

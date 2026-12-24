@@ -248,7 +248,7 @@ export function waterBottom() {
         float c = hash22(ip+vec2(0,1)).x, d = hash22(ip+vec2(1,1)).x;
         return mix(mix(a,b,fp.x), mix(c,d,fp.x), fp.y); }
       void main(){
-        vec2 p = vW.xz * 2.6 + vec2(vnoise(vW.xz*0.7+uT*0.03), vnoise(vW.xz*0.7+7.3-uT*0.02))*1.4;
+        vec2 p = vW.xz * 1.35 + vec2(vnoise(vW.xz*0.7+uT*0.03), vnoise(vW.xz*0.7+7.3-uT*0.02))*1.4;
         float e1 = voroEdge(p, uT);
         float e2 = voroEdge(p*2.7 + 13.1, uT*1.3);
         float caust = pow(clamp(1.0 - e1*2.6, 0.0, 1.0), 3.0)*0.75
@@ -259,7 +259,7 @@ export function waterBottom() {
         vec3 deep = vec3(0.10,0.34,0.38), lite = vec3(0.45,0.72,0.72);
         vec3 col = mix(deep, lite, clamp(caust,0.0,1.0)*0.8 + foam*0.35);
         col = mix(col, vec3(0.85,0.90,0.86), foam*0.38);
-        float alpha = clamp(0.24 + caust*0.10 + foam*0.12, 0.0, 0.40); // loop31 dasar air alpha lembut
+        float alpha = clamp(0.15 + caust*0.08 + foam*0.09, 0.0, 0.30); // loop31iter2 dasar air alpha lembut pola besar
         gl_FragColor = vec4(col, alpha); }`,
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(18, 10, 1, 1), mat);
