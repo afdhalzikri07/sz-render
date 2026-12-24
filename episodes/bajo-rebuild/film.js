@@ -608,7 +608,7 @@ export async function build(ctx) {
   const wm = document.createElement('canvas'); wm.width = ctx.W; wm.height = ctx.H;
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const alphaState = t => ({ t, // loop24 alpha per elemen endcard+watermark
-    ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96, shade: ss(seg(t, 56.96, 57.30)) * .96 * .46, ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: t <= 57.14 ? 0 : ss(seg(t, 56.96, 57.30)), bar: t <= 57.14 ? 0 : ss(seg(t, 56.96, 57.30)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
+    ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96, shade: ss(seg(t, 56.96, 57.30)) * .96 * .46, ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: ss(seg(t, 57.14, 57.32)), bar: ss(seg(t, 57.14, 57.32)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
     wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1) });
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H); if (typeof window !== 'undefined') window.__bajoAlpha = alphaState(t);
     wm.style.display = (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : ''; if (t < 3) return; const a = // loop17 display:none alpha0 twist+payoff, fade 53.15-53.60 tetap
@@ -637,14 +637,14 @@ export async function build(ctx) {
     g.save(); g.globalAlpha = ss(seg(t, 56.96, 57.30)) * .96; g.drawImage(ecShade, 0, 0); g.restore(); // loop14 endcard fade lembut
     const fadeEc = ss(seg(t, 56.96, 57.30)); // loop19fix3 alpha ring/bar sama di grab+browser
     const ring = (rx, t0) => { const s = pop(t0); if (s <= 0) return;
-      g.save(); g.globalAlpha = fadeEc; g.translate(rx, 368); g.scale(s, s); // loop9 ring jauh di atas kepala
+      g.save(); g.globalAlpha = t0 > 57 ? ss(seg(t, 57.14, 57.32)) : fadeEc; // loop30 alpha ring kanan lahir dari 0 g.translate(rx, 368); g.scale(s, s); // loop9 ring jauh di atas kepala
       g.lineCap = 'round';
       g.strokeStyle = '#6E4220'; g.lineWidth = 44; g.beginPath(); g.arc(0, 0, 118, 0, Math.PI * 2); g.stroke();
       g.strokeStyle = '#A86A36'; g.lineWidth = 34; g.beginPath(); g.arc(0, 0, 118, 0, Math.PI * 2); g.stroke();
       g.strokeStyle = '#F0B854'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 118, Math.PI * 200 / 180, Math.PI * 290 / 180); g.stroke();
       g.restore(); };
     ring(cx - 128, 56.96); ring(cx + 128, 57.14);
-    if (t >= 57.14) { const s = pop(57.14); g.save(); g.globalAlpha = fadeEc; g.translate(cx, 340); g.scale(s, s); // loop19fix3 bar fade globalAlpha
+    if (t >= 57.14) { const s = pop(57.14); g.save(); g.globalAlpha = ss(seg(t, 57.14, 57.32)); // loop30 alpha bar lahir dari 0 g.translate(cx, 340); g.scale(s, s); // loop19fix3 bar fade globalAlpha
       g.strokeStyle = '#6E4220'; g.lineWidth = 30; g.lineCap = 'round';
       g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke();
       g.strokeStyle = '#A86A36'; g.lineWidth = 22;
@@ -1717,7 +1717,7 @@ export async function build(ctx) {
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
       focus(ctx, FT, tc, C);
-      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 2.0 * env(t, 1.9, 2.3, 8.3, 8.72) + 1.55 * env(t, 16.86, 17.3, 19.1, 19.42) + 2.10 * env(t, 19.42, 19.9, 21.9, 22.28) // loop30 Kal7 texture/flat DOF + 1.8 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.45 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + 1.2 * env(t, 45.06, 45.4, 47.8, 48.1) + 2.20 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38) + 1.10 * env(t, 14.38, 14.8, 16.5, 16.86) + .40 * env(t, 24.74, 25.1, 27.0, 27.4); // loop30 DOF Kal14 texture Kal5 flat Kal9 texture bottom8,0 pantau // loop29 DOF Kal6/7 flat Kal14/18 texture satu langkah // loop28iter2 DOF Kal1/2/8/14/16/18, Kal5/10/15 dibatalkan flat/bottom // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
+      P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 2.0 * env(t, 1.9, 2.3, 8.3, 8.72) + 1.55 * env(t, 16.86, 17.3, 19.1, 19.42) + 2.10 * env(t, 19.42, 19.9, 21.9, 22.28) + 1.8 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.45 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + 1.2 * env(t, 45.06, 45.4, 47.8, 48.1) + 2.20 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38) + 1.10 * env(t, 14.38, 14.8, 16.5, 16.86) + .40 * env(t, 24.74, 25.1, 27.0, 27.4); // loop30 DOF Kal14 texture Kal5 flat Kal9 texture bottom8,0 pantau // loop29 DOF Kal6/7 flat Kal14/18 texture satu langkah // loop28iter2 DOF Kal1/2/8/14/16/18, Kal5/10/15 dibatalkan flat/bottom // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
     },
     subjects(t) { this.update(t, t);
       const who = (act, name, key) => { const J = act.p.J, a = p => p ? [p.x, p.y, p.z] : null;
