@@ -274,8 +274,9 @@ export function make(ctx, def, o = {}) {
       if (def.glove) { const E = Q['el' + k], H = Q['ha' + k], Sh = Q['sh' + k], mx = E.x + (H.x - E.x) * .10, my = E.y + (H.y - E.y) * .10; // loop28 sleeve upper-arm+forearm siluet terpisah torso
         c.beginPath(); c.moveTo(Sh.x, Sh.y); c.lineTo(E.x, E.y); c.lineWidth = G.wLimb * 2.55 * E.s; c.strokeStyle = OUT; c.stroke();
         c.beginPath(); c.moveTo(Sh.x, Sh.y); c.lineTo(E.x, E.y); c.lineWidth = G.wLimb * 2.05 * E.s; c.strokeStyle = def.sleeveCol || def.base || OUT; c.stroke();
-        c.beginPath(); c.moveTo(E.x, E.y); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.9 * E.s; c.strokeStyle = OUT; c.stroke();
-        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.45 * E.s; c.strokeStyle = def.sleeveCol || def.base || OUT; c.stroke();
+        c.beginPath(); c.moveTo(E.x, E.y); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 3.15 * E.s; c.strokeStyle = OUT; c.stroke(); // loop30 forearm outline kontak sheet
+        c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * 2.70 * E.s; c.strokeStyle = def.sleeveCol || def.base || OUT; c.stroke(); // loop30 sleeve forearm tebal elbow keluar torso
+        c.beginPath(); c.arc(E.x, E.y, G.wLimb * 1.05 * E.s, 0, 6.283); c.fillStyle = def.sleeveCol || def.base || OUT; c.fill(); c.lineWidth = G.wLimb * .42 * E.s; c.strokeStyle = OUT; c.stroke(); // loop30 titik siku terbaca
         c.beginPath(); c.moveTo(mx, my); c.lineTo(H.x, H.y); c.lineWidth = G.wLimb * .5 * E.s; c.strokeStyle = 'rgba(255,255,255,.20)'; c.stroke(); }
       drawHand(ctxD, k); };
 

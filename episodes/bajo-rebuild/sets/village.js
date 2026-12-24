@@ -440,13 +440,13 @@ export function buildVillage(ctx) {
       const wf = mesh(new THREE.PlaneGeometry(1.20, .36), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
       put(wf, -1.00, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
     { const recess = bx(3.05, 1.42, .06, M.matte('#5d4430', .98)); put(recess, -.35, H3.floor + 1.06, H3.d / 2 + .07); H3.g.add(recess); // loop26 recess H3 DEPAN dinding foreground bukaan hero terbaca
-      for (const sy of [1.28, 1.58]) { const sh24 = bx(2.30, .045, .20, darkWood); put(sh24, -.35, H3.floor + sy, H3.d / 2 + .16); H3.g.add(sh24); } // loop26 rak H3 depan dinding
+      for (const sy of [1.28, 1.58]) { const sh24 = bx(2.30, .06, .22, M.matte('#8a6a44', .9)); put(sh24, -.35, H3.floor + sy, H3.d / 2 + .16); H3.g.add(sh24); } // loop30 rak H3 dua tingkat kontras terbaca
       for (const dx of [-1.86, 1.16]) { const jamb = bx(.12, 1.46, .30, darkWood); put(jamb, dx, H3.floor + 1.06, H3.d / 2 + .14); H3.g.add(jamb); } const lintel = bx(3.14, .14, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 + .14); H3.g.add(lintel); // loop26 kusen H3 depan dinding
       const shelf = bx(2.45, .05, .24, darkWood); put(shelf, -.35, H3.floor + 1.32, H3.d / 2 + .24); H3.g.add(shelf); } // loop26 shelf H3 depan recess
     // loop21 strip2 krem H3 dihapus wallpaper
-    for (let i = 0; i < 2; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.095, .105, .30, 12),
+    for (let i = 0; i < 3; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.095, .105, .30, 12), // loop30 jar H3 tiga hero
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .85, envMapIntensity: 1.4 }));
-      put(jar2, -1.15 + i * .62, H3.floor + 1.70, H3.d / 2 + .18, 0, 0, i ? .5 : 0); H3.g.add(jar2); } // loop26 jar rak H3 depan dinding, satu rebah
+      put(jar2, -1.25 + i * .58, H3.floor + 1.70, H3.d / 2 + .18, 0, 0, i === 2 ? .5 : 0); H3.g.add(jar2); } // loop30 jar rak H3, satu rebah
     // loop24 rak depan dinding H3 dihapus (rak kini di dalam recess)
     const lampM3 = new THREE.MeshStandardMaterial({ color: '#3a3226', emissive: '#ffb45e', emissiveIntensity: 0, roughness: .6 });
     const lamp3 = mesh(G.rbox(.15, .2, .15, .02), lampM3); put(lamp3, 1.75, H3.floor + 1.75, H3.tz + .45); H3.g.add(lamp3);

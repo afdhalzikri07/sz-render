@@ -86,7 +86,7 @@ const braidBajo = (col, colL, tie) => Hd => { if (Hd.back > .7) return; const sg
     c.fillStyle = tie; c.beginPath(); c.ellipse(x, -1.82, .13, .09, 0, 0, TAU); c.fill(); }); };
 
 // ── PENELITI: rompi olive 4 kantong + topi lapangan (basis photographer/reporter) ──
-export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY: -.11, eyeS: .98, mouthY: -.53, faceS: .98, browW: .75, browLen: 1.10, cheek: { x: .52, y: -.34, rx: .11, ry: .06, a: .16 }, sweatSide: 1, sweatY: .40, base: '#6a7048', hairCol: '#1e1a16', brow: '#1e1a16',
+export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY: -.11, eyeS: .98, mouthY: -.53, faceS: .98, browW: .75, browLen: 1.10, cheek: { x: .52, y: -.34, rx: .11, ry: .06, a: .16 }, sweatSide: 1, sweatY: .40, base: '#6a7048', sleeveCol: '#4c5432', // loop30 sleeve peneliti probe11 kontak hairCol: '#1e1a16', brow: '#1e1a16',
   hat: { e0: .62, h: .24, r0: .94, r1: .82, dome: .35, brim: 1.18, k: .2, col: '#6a7048', colD: '#474c2e', colL: '#8a9068', tilt: -.03 },
   hair: Hd => { hairSidesSoft('#1e1a16', '#3a3026', -.55, .45, .14)(Hd); braidBajo('#1e1a16', '#3a3026', '#6a7048')(Hd); },
   face(c, E) { c.beginPath(); c.moveTo(-.30, -.44); c.quadraticCurveTo(-.36, -.52, -.30, -.60); c.lineWidth = .026; c.strokeStyle = 'rgba(90,70,60,.38)'; c.stroke(); },
@@ -106,7 +106,7 @@ export const PENELITI = { ...CV.photographer, name: 'peneliti', eyeX: .27, eyeY:
     think: { open:.70, lookX:.9, lookY:.7, browA:1, browAsym:.9, smile:-.10, mw:.09, mouthX:-.7, sweat:0 } } };
 
 // ── WARGA BAJO: blus terracotta + sarung garis indigo + selendang krem (basis shopper) ──
-export const WARGA = { ...CV.shopper, name: 'warga_bajo', eyeX: .29, eyeY: -.09, eyeS: 1.02, mouthY: -.51, faceS: 1.01, browW: 1.0, browLen: 1.0, cheek: { x: .55, y: -.35, rx: .12, ry: .07, a: .34 }, sweatSide: -1, base: '#b4654a', hairCol: '#e8dcc0', brow: '#3a2a1e', bodyW: 1.12, top: .8, flare: 1.10,
+export const WARGA = { ...CV.shopper, name: 'warga_bajo', eyeX: .29, eyeY: -.09, eyeS: 1.02, mouthY: -.51, faceS: 1.01, browW: 1.0, browLen: 1.0, cheek: { x: .55, y: -.35, rx: .12, ry: .07, a: .34 }, sweatSide: -1, base: '#b4654a', sleeveCol: '#8a4a34', // loop30 sleeve warga hairCol: '#e8dcc0', brow: '#3a2a1e', bodyW: 1.12, top: .8, flare: 1.10,
   hair: hairSidesSoft('#e8dcc0', '#c9b896', -.7, .4, .16), hairTop: headBand('#e8dcc0', '#c9b896', -1),
   face(c) { for (const sg of [-1, 1]) { c.beginPath(); c.arc(sg * .97, -.28, .045, 0, TAU); c.fillStyle = '#c9a13b'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke(); } },
   costume(B) { B.band(0, .42, '#33436a'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : '#5a6c96'); // sarung 12 garis membungkus
@@ -193,14 +193,14 @@ export const anakVarian = i => ({ ...ANAK, ...dnaVarian('anak', i), name: 'anak_
 
 // IBU (wajah.md §3): DNA sendiri, bukan varian crowd generik
 export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eyeS: 1.05,
-  mouthY: -.50, faceS: 1.00, browW: .90, browLen: 1.00, sweatSide: -1, base: '#4a7a72',
+  mouthY: -.50, faceS: 1.00, browW: .80, browLen: .82, sweatSide: -1, base: '#4a7a72', sleeveCol: '#35665e', // loop30 brow ibu pendek garis tidak melintasi wajah
   hairCol: '#241a14', brow: '#241a14', bodyW: 1.14, top: .8, flare: 1.10,
   cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .32 },
   hair: hairSidesSoft('#241a14', '#54402c', -.7, .4, .16), hairTop: headBand('#c9a13b', '#a8842e', -1),
-  face(c) { c.beginPath(); c.arc(-.97, -.28, .045, 0, TAU); // loop10 anting kiri emas saja
-      c.fillStyle = '#c9a13b'; c.fill(); c.lineWidth = .02; c.strokeStyle = OUT; c.stroke();
+  face(c) { c.beginPath(); c.arc(-.82, -.42, .065, 0, TAU); // loop30 anting kiri di telinga
+      c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .028; c.strokeStyle = OUT; c.stroke();
     c.beginPath(); c.arc(.34, -.62, .052, 0, TAU); c.fillStyle = 'rgba(70,40,25,.92)'; c.fill(); // loop28 mole ibu terbaca sheet kecil
-    c.beginPath(); c.arc(.94, -.36, .072, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .028; c.strokeStyle = OUT; c.stroke(); }, // loop27 anting ibu besar di telinga terbaca
+    c.beginPath(); c.arc(.82, -.42, .065, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .028; c.strokeStyle = OUT; c.stroke(); }, // loop30 anting kanan di telinga simetris
   costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
     ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');

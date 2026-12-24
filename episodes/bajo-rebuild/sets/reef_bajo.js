@@ -228,7 +228,8 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgRub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.155, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true, envMapIntensity: .45 }), 85); // loop26 rubble fg besar, tampil <=42
+  { const fgGeo = new THREE.IcosahedronGeometry(.155, 1); { const fp = fgGeo.attributes.position; for (let vi = 0; vi < fp.count; vi++) { const n = 1 + (fbm(fp.getX(vi) * 9.1 + 3.7, fp.getY(vi) * 9.1 + fp.getZ(vi) * 7.0, 3) - .5) * .42; fp.setXYZ(vi, fp.getX(vi) * n, fp.getY(vi) * n * .82, fp.getZ(vi) * n); } fgGeo.computeVertexNormals(); } // loop30 fg bentuk batu terdisplace bukan bola faset
+    const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#5e4630', '#e2d4ae', '#3e5a54', '#a8895e'].map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
@@ -254,8 +255,8 @@ export function buildReef(ctx) {
   for (const [x, z, ry] of [[-1.85, 3.55, .4], [1.85, 3.65, .9], [0, 3.95, 1.7]]) { // loop27 staghorn fg 3 grup terbaca declutter
     const dead2 = new THREE.Group(); dead2.position.set(x, -3.16, z); dead2.rotation.y = ry; g.add(dead2);
     const dm2 = matte('#c8b088', .92); // loop27 staghorn krem kontras pasir
-    for (let i = 0; i < 7; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.022, .048, .55, 7), dm2); // loop27 cabang staghorn runcing terbaca
-      br.position.set((rnd() - .5) * .5, .30, (rnd() - .5) * .32);
+    for (let i = 0; i < 7; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.020, .044, .42, 7), dm2); // loop30 dead2 cabang pendek spec<=0,35 mendekat
+      br.position.set((rnd() - .5) * .5, .23, (rnd() - .5) * .32);
       br.rotation.set((rnd() - .5) * .8, 0, (rnd() - .5) * 1.0); br.castShadow = true; dead2.add(br); }
     const rock2 = new THREE.Mesh(new THREE.IcosahedronGeometry(.24, 0), matte('#8a7a5c', .95));
     rock2.position.set(.18, .02, .10); rock2.scale.set(1.25, .55, .9); dead2.add(rock2); }

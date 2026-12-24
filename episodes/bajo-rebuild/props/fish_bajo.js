@@ -81,7 +81,7 @@ export function buildFish(ctx) {
   }
   // chromis di atas staghorn kiri
   for (let i = 0; i < 7; i++) { // loop26 chromis declutter objek
-    const f = fish({ len: .16, hgt: .072, col: '#4a9a94', colB: '#c8e8de', tailCol: '#4a7e7a' });
+    const f = fish({ len: .16 * (.82 + rnd() * .42), hgt: .072 * (.85 + rnd() * .35), col: i % 2 ? '#4a9a94' : '#5aa894', colB: '#c8e8de', tailCol: '#4a7e7a' }); // loop30 chromis varian
     const a0 = rnd() * 6.28, r = .35 + rnd() * .55, y0 = -1.78 + rnd() * .5;
     add(f, t => { const dart = Math.floor(t * .8 + i) + ss(((t * .8 + i) % 1) * 2.2); // dart-pause
       const a = a0 + dart * .55;
@@ -89,13 +89,13 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .27, hgt: .11, col: '#c47a4a', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop24 badut anemon terbaca
+    const f = fish({ len: .27 * (.88 + i * .22), hgt: .11 * (.9 + i * .18), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop30 badut varian ukuran
     add(f, t => [2.55 + Math.sin(t * 1.1 + i * 3.1) * .40, -2.56 + Math.sin(t * 2.3 + i) * .07,
       1.15 + Math.cos(t * .9 + i * 3.1) * .16], 9);
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
-    const f = fish({ len: .24, hgt: .12, col: '#ddd6c2', tailCol: '#b8b2a2', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop26 kardinal desaturasi lane sat turun
+    const f = fish({ len: .24 * (.84 + rnd() * .36), hgt: .12 * (.86 + rnd() * .3), col: i % 2 ? '#ddd6c2' : '#d2c8ae', tailCol: '#b8b2a2', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop30 kardinal varian
     const off13 = [[0, 0, 0], [.34, .10, .14], [.64, -.04, -.10], [.16, -.28, .20], [.50, -.30, .02]][i]; const bx = .30 + off13[0], by = -2.16 + off13[1], bz = 1.92 + off13[2]; // loop29 kardinal naik keluar caption // loop26 kardinal lane tengah-bawah utuh dalam frame, lepas wajah aktor
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
