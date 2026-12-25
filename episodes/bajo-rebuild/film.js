@@ -907,8 +907,8 @@ export async function build(ctx) {
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const move31 = t < 54.65 ? 0 : Math.min(1, springAt(t - 54.65, { from: 0, to: 1, smoothTime: .62, zeta: .68 }).x); // loop34 kontak diam >=3sel lalu transit >=3sel
       const u = move31;
-      const handPt = dp(.18, 1.18, .60); // loop34iter2 celah antar-tokoh depan dada dalam reach dua tangan
-      gogPos = dp(.02, 1.20 + Math.sin(t * 2.0) * .016, .58).lerp(dp(.12, 1.17, .60), ss(seg(t, 53.34, 53.90))) // loop34iter2 cup rendah depan reach aman
+      const handPt = dp(.24, 1.12, .38); // loop34iter3 celah antar-tokoh depan dada reach anak terbukti framecheck
+      gogPos = dp(.04, 1.22 + Math.sin(t * 2.0) * .016, .46).lerp(dp(.16, 1.14, .40), ss(seg(t, 53.34, 53.90))) // loop34iter3 cup rendah depan reach aman
         .lerp(handPt, ss(seg(t, 53.90, 54.20))).lerp(chestPt, move31); gogPos.y += Math.sin(Math.min(1, u) * Math.PI) * .05; // loop31 diam 54.20-54.50 kontak bersamaan, pindah terkunci
       gogQuat = holdQuat.clone().slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(.05, -.05, 0)), ss(seg(t, 53.34, 53.90)))
         .slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u); // loop34 ring hadap kamera diam+transit
@@ -1053,7 +1053,7 @@ export async function build(ctx) {
     // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
     // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
     if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 8.94) + phase5(t, 9.34) + phase5(t, 9.74) + phase5(t, 10.14) + phase5(t, 10.54) + phase5(t, 10.94) + phase5(t, 11.34); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
-      Sc.bob = (Sc.bob || 0) - p3 * .105; Sc.lean += p3 * .23; Sc.twist = (Sc.twist || 0) + p3 * .17;
+      Sc.bob = (Sc.bob || 0) - p3 * .078; Sc.lean += p3 * .17; Sc.twist = (Sc.twist || 0) + p3 * .13; // loop34iter3 spike kal3 lunak
       Sf.bob = (Sf.bob || 0) + p3 * .05; Sf.lean += p3 * .10; Sf.twist = (Sf.twist || 0) - p3 * .09; }
     if (t >= 16.86 && t < 19.42) { const p6 = phase5(t, 17.12) + phase5(t, 17.64) + phase5(t, 18.16) + phase5(t, 18.68); // loop24 kal6 anti-tabung condong peristiwa
       Sc.bob = (Sc.bob || 0) + p6 * .08; Sc.lean += p6 * .18; Sc.twist = (Sc.twist || 0) + p6 * .14; }
@@ -1645,7 +1645,7 @@ export async function build(ctx) {
       P.sharp += 2.20 * env(t, 9.8, 10.2, 11.4, 11.7) + 2.40 * env(t, 17.3, 17.7, 19.1, 19.42) + 1.70 * env(t, 22.6, 23.0, 24.4, 24.74); P.contrast += .16 * env(t, 9.8, 10.2, 11.4, 11.7) + .14 * env(t, 17.3, 17.7, 19.1, 19.42) + .06 * env(t, 22.6, 23.0, 24.4, 24.74); P.sat += .06 * env(t, 14.8, 15.2, 16.5, 16.86); P.sharp += .60 * env(t, 49.2, 49.6, 50.6, 51.06) + .50 * env(t, 27.8, 28.1, 30.3, 30.66); P.expo -= .10 * env(t, 48.3, 48.55, 49.05, 49.45); P.contrast += .035 * env(t, 14.8, 15.2, 16.5, 16.86) // loop33iter7 Kal5 dcon flat tengah - .15 * env(t, 48.3, 48.5, 48.8, 49.0); // loop33iter6 Kal5 dcon caption speck kontras P.sharp -= .90 * env(t, 9.8, 10.2, 11.4, 11.7) + 1.30 * env(t, 17.3, 17.7, 19.1, 19.42); P.bloom += .30 * env(t, 9.8, 10.2, 11.4, 11.7) + .35 * env(t, 17.3, 17.7, 19.1, 19.42); P.expo += .12 * Math.exp(-(((t - 50.60) / .07) ** 2)); P.sharp -= .70 * env(t, 39.9, 40.3, 42.0, 42.32) + 1.00 * env(t, 37.6, 38.0, 39.2, 39.54); P.bloom += .20 * env(t, 39.9, 40.3, 42.0, 42.32) + .30 * env(t, 37.6, 38.0, 39.2, 39.54); // loop33iter5 flat Kal14 Kal13 spike expo awal dihapus
       P.sharp -= .15 * env(t, 14.8, 15.2, 16.5, 16.86) + 1.70 * env(t, 19.9, 20.3, 21.9, 22.28) + .90 * env(t, 39.9, 40.3, 42.0, 42.32) + .80 * env(t, 51.4, 51.8, 53.0, 53.34) + .70 * env(t, 6.0, 6.4, 8.15, 8.72); P.contrast -= .04 * env(t, 14.8, 15.2, 16.5, 16.86) + .08 * env(t, 19.9, 20.3, 21.9, 22.28) + .01 * env(t, 39.9, 40.3, 42.0, 42.32) + .06 * env(t, 51.4, 51.8, 53.0, 53.34); P.bloom += .15 * env(t, 14.8, 15.2, 16.5, 16.86) + .30 * env(t, 19.9, 20.3, 21.9, 22.28) + .25 * env(t, 39.9, 40.3, 42.0, 42.32) + .25 * env(t, 51.4, 51.8, 53.0, 53.34); // loop33iter4 flat zona polos baris utuh Kal7 kuat
       // loop27iter4 grade Kal14 dibatalkan: caption tinggi/dropped regresi iter3
-      P.sharp += 1.15 * env(t, 27.6, 28.0, 30.2, 30.66); P.contrast += .05 * env(t, 27.6, 28.0, 30.2, 30.66); P.dofMax *= 1 - .62 * env(t, 27.6, 28.0, 30.2, 30.66); P.dofNearK *= 1 - .40 * env(t, 27.6, 28.0, 30.2, 30.66); P.sharp -= .85 * env(t, 8.45, 8.65, 8.85, 9.10); P.expo -= .06 * env(t, 8.45, 8.65, 8.85, 9.10); // loop34 Kal10 side DOF turun sharp naik, transisi t8.73 lunak
+      P.sharp += 1.15 * env(t, 27.6, 28.0, 30.2, 30.66); P.contrast += .05 * env(t, 27.6, 28.0, 30.2, 30.66); P.dofMax *= 1 - .62 * env(t, 27.6, 28.0, 30.2, 30.66); P.dofNearK *= 1 - .40 * env(t, 27.6, 28.0, 30.2, 30.66); P.sharp -= 1.70 * env(t, 8.45, 8.65, 8.95, 9.25); P.expo -= .12 * env(t, 8.45, 8.65, 8.95, 9.25); P.bloom += .35 * env(t, 8.45, 8.65, 8.95, 9.25); // loop34iter3 transisi t8.73 lunak kuat
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
