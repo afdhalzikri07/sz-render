@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#6e5458', fanTip: '#967a72', table: '#6f7050', tableTip: '#a9a878',
+  fan: '#8a6a72', fanTip: '#e3d3ae', table: '#5f6b46', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -28,8 +28,7 @@ function segMesh(segs, radial = 7) {
   const o = new THREE.Object3D(), up = V(0, 1, 0), d = new THREE.Vector3();
   segs.forEach((s, i) => { d.subVectors(s.b, s.a); const len = d.length() || 1e-4;
     o.position.copy(s.a); o.quaternion.setFromUnitVectors(up, d.normalize());
-    // radius rata-rata; tirus sejati per-segmen butuh geo per radius -> kompromi
-    // spike: skala x/z = r0, ujung ditutup segmen berikut/tip sphere.
+    // loop35 tirus sejati geo r1=.62r0, skala x/z=r0 pangkal, ujung .62r0.
     o.scale.set(s.r0, len, s.r0); o.updateMatrix(); inst.setMatrixAt(i, o.matrix);
     inst.setColorAt(i, s.col); });
   inst.count = segs.length; inst.receiveShadow = true;
@@ -104,7 +103,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
     grow(end, ang + spread * (.8 + rnd() * .4), len * (.80 + rnd() * .08), rad * .74, d - 1);
     if (rnd() < .18) grow(end, ang + (rnd() - .5) * .2, len * .72, rad * .66, d - 1);
   };
-  for (const bx of [-.09, 0, .09]) grow(V(bx * scale, 0, 0), bx * 1.6 + (rnd() - .5) * .12, .27 * scale, .028 * scale, depth - 1); // loop31 pangkal kipas bercabang dari batu
+  for (const bx of [-.09, 0, .09]) grow(V(bx * scale, 0, 0), bx * 1.6 + (rnd() - .5) * .12, .27 * scale, .045 * scale, depth - 1); // loop35 rad pangkal kipas x1,6 segmen terbaca
   // anastomosis: hubungkan node sedepth berjarak < ambang (jaring kipas)
   let bridges = 0;
   for (const [d, nodes] of byDepth) {
@@ -113,7 +112,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
     for (let i = 0; i + 1 < sorted.length && segs.length < cap; i++) {
       const dist = sorted[i].distanceTo(sorted[i + 1]);
       if (dist > .015 * scale && dist < .16 * scale && rnd() < .55) {
-        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .006 * scale,
+        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .011 * scale, // loop35 jaring kipas terbaca
           col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); bridges++;
       }
     }

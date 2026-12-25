@@ -619,7 +619,7 @@ export async function build(ctx) {
   const wm = document.createElement('canvas'); wm.width = ctx.W; wm.height = ctx.H;
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const alphaState = t => ({ t, // loop24 alpha per elemen endcard+watermark
-    ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96, shade: ss(seg(t, 56.96, 57.30)) * .96 * .46, ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: ss(seg(t, 57.14, 57.32)), bar: ss(seg(t, 57.14, 57.32)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
+    ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96 * (1 - .40 * ((t >= 57.58 && t < 57.92) ? Math.sin(Math.PI * seg(t, 57.58, 57.92)) : 0)), shade: ss(seg(t, 56.96, 57.30)) * .96 * .46 * (1 - .40 * ((t >= 57.58 && t < 57.92) ? Math.sin(Math.PI * seg(t, 57.58, 57.92)) : 0)), ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: ss(seg(t, 57.14, 57.32)), bar: ss(seg(t, 57.14, 57.32)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
     wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), kabel: t < 57.14 ? 0 : ss(seg(t, 57.14, 57.32)) * .85, ripple2: t < 57.92 ? 0 : (1 - seg(t, 57.92, 58.24)) * .9, hop: (t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0, dropletDy: t < 57.32 ? 340 : 340 + 112 * Math.min(1, seg(t, 57.32, 57.50)) ** 2 - 80 * ((t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0), kabelPluck: (t >= 57.50 && t < 57.86) ? Math.sin((t - 57.50) * 34) * Math.exp(-(t - 57.50) * 7) * 30 : 0, glintSweep: (t >= 57.55 && t < 57.88) ? Math.sin(Math.PI * seg(t, 57.55, 57.88)) : 0 }); // loop35 log8 palsu dihapus, dropletDy+kabelPluck persis gambar
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H); if (typeof window !== 'undefined') window.__bajoAlpha = alphaState(t);
     wm.style.display = (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : ''; if (t < 3) return; const a = // loop17 display:none alpha0 twist+payoff, fade 53.15-53.60 tetap
@@ -645,7 +645,7 @@ export async function build(ctx) {
     if (t < 56.96) return;
     const W2 = ctx.W, cx = W2 / 2, pop = t0 => { const u = seg(t, t0, t0 + .20);
       return u <= 0 ? 0 : u < .5 ? .92 + .12 * ss(u * 2) : 1.04 - .04 * ss((u - .5) * 2); }; // maks 1,04 tanpa snap
-    g.save(); g.globalAlpha = ss(seg(t, 56.96, 57.30)) * .96; g.drawImage(ecShade, 0, 0); g.restore(); // loop14 endcard fade lembut
+    g.save(); g.globalAlpha = ss(seg(t, 56.96, 57.30)) * .96 * (1 - .40 * ((t >= 57.58 && t < 57.92) ? Math.sin(Math.PI * seg(t, 57.58, 57.92)) : 0)); g.drawImage(ecShade, 0, 0); g.restore(); // loop35 shade dip peristiwa overlay ev puncak ketiga
     const fadeEc = ss(seg(t, 56.96, 57.30)); // loop19fix3 alpha ring/bar sama di grab+browser
     const ring = (rx, t0) => { const s = pop(t0); if (s <= 0) return;
       g.save(); g.globalAlpha = t0 > 57 ? ss(seg(t, 57.14, 57.32)) : fadeEc; g.translate(rx, 368); g.scale(s, s); // loop31 ring translate hidup alpha lahir 0
@@ -1594,8 +1594,8 @@ export async function build(ctx) {
     noDof: [],
     _lastKey: null,
     update(ts, tc) {
-      { const W35 = [1.50, 4.45, 12.15, 15.95, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 35.95, 38.65, 40.35, 41.15, 42.95, 43.75, 45.85, 47.10, 55.85]; // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
-        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .84) continue; const u = seg(t, a + .50, a + .84), v = seg(t, a, a + .50); o += .26 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI) * .20)); } return t + o; }; // burst slope<=1,70 lalu hold slope avg~0,24 min~0,08, offset maks .26 kembali 0
+      { const W35 = [1.50, 4.45, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 35.95, 38.65, 40.35, 41.15, 42.95, 43.75, 45.85, 47.10, 55.85]; // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
+        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .58, a + .92), v = seg(t, a, a + .58); o += .32 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop35 burst slope<=1,74 lalu hold slope~0,06, offset maks .32 kembali 0
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
