@@ -903,7 +903,7 @@ export async function build(ctx) {
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
-      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .17).addScaledVector(Jc.Tup, -.05); // loop31iter4 kacamata rapat dada cupR terjangkau palm anak
+      const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .145).addScaledVector(Jc.Tup, -.05); // loop34iter4 kacamata rapat dada cupSideL terjangkau palm anak L
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
       const move31 = t < 54.65 ? 0 : Math.min(1, springAt(t - 54.65, { from: 0, to: 1, smoothTime: .62, zeta: .68 }).x); // loop34 kontak diam >=3sel lalu transit >=3sel
       const u = move31;
