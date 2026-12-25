@@ -29,7 +29,7 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 7) { c.fillStyle = `rgba(120,125,105,${.09 + .05 * Math.sin(y * .4)})`; // loop32 riak pasir gradasi rendah zona polos // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1900; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.15)' : 'rgba(105,110,92,.13)'; // loop32 speckle pasir dipangkas pembunuh flat
+    for (let i = 0; i < 2300; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.15)' : 'rgba(105,110,92,.13)'; // loop32 speckle pasir dipangkas pembunuh flat
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
