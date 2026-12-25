@@ -34,7 +34,7 @@ export function buildReef(ctx) {
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 36; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.08)' : rnd() > .3 ? 'rgba(122,102,58,.09)' : 'rgba(245,232,190,.08)'); // loop32 bercak lembut gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop23 bercak pasir lembut
+      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.08)' : rnd() > .3 ? 'rgba(122,102,58,.09)' : 'rgba(245,232,190,.08)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop32 bercak lembut
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
     c.strokeStyle = 'rgba(250,246,220,.07)'; c.lineWidth = 2; // loop32 caustic pasir tipis zona polos
     for (let i = 0; i < 10; i++) { const x = rnd() * w, y = rnd() * h;
@@ -233,7 +233,7 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#46341f', '#b39a6e', '#2e4a44', '#7a6248'] // loop32 fg siluet gelap tepi bawah Kal6.map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
+    const fgCols = ['#46341f', '#b39a6e', '#2e4a44', '#7a6248'].map(hx => new THREE.Color(hx)); // loop32 fg siluet gelap tepi bawah Kal6
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
       o.scale.set((1.05 + rnd() * .45) * (i < 22 ? 1 : .002), (.80 + rnd() * .5) * (i < 22 ? 1 : .002), (.95 + rnd() * .45) * (i < 22 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop32 fg tampil 22 besar siluet bottom bukan speckle
