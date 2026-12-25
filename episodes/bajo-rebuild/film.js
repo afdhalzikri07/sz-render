@@ -1669,7 +1669,7 @@ export async function build(ctx) {
       P.sharp -= 2.40 * env(t, 19.9, 20.3, 21.9, 22.28); P.bloom += 1.30 * env(t, 19.9, 20.3, 21.9, 22.28); // loop35 flat Kal7 iter11
       P.sharp -= 2.00 * env(t, 51.6, 52.0, 52.9, 53.34); P.bloom += 1.00 * env(t, 51.6, 52.0, 52.9, 53.34); // loop35 flat Kal18 iter13
       P.sharp -= 2.00 * env(t, 2.2, 2.55, 3.3, 3.9); P.bloom += 1.00 * env(t, 2.2, 2.55, 3.3, 3.9); // loop35 flat Kal1 iter13 frame0 aman
-      P.sharp -= 1.20 * env(t, 43.7, 44.05, 44.8, 45.06); P.bloom += .60 * env(t, 43.7, 44.05, 44.8, 45.06); // loop35 flat Kal15 iter13 side dijaga
+      P.dofMax *= 1 + 1.6 * env(t, 19.9, 20.3, 21.9, 22.28); P.dofMax *= 1 + 1.4 * env(t, 48.6, 49.0, 50.4, 51.06); P.dofMax *= 1 + 1.8 * env(t, 51.6, 52.0, 52.9, 53.34); P.dofMax *= 1 + 1.4 * env(t, 2.2, 2.55, 3.3, 3.9); // loop35 flat DOF Kal7/17/18/1 iter15 Kal15 grade cabut side
       P.sharp += .45 * env(t, 22.6, 23.0, 24.3, 24.74); // loop35 texture Kal8 pulih pairs
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
