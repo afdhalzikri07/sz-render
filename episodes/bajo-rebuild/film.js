@@ -495,8 +495,8 @@ export async function build(ctx) {
     // beat 3-7 SATU spline kontinu: tembus permukaan, arc tubuh, wide karang,
     // tilt naik split-level, whip-tilt 19,42, detail bidik. Tanpa lompatan.
     [8.72, segCam([[8.72, .30, 1.32, 5.25, .46, .12, 1.74, 52], // loop16 sambung Kal2 samping
-                [8.95, .12, .72, 6.28, .34, -.34, 2.58, 52], // loop21 duck dekat badan utuh permukaan
-                [9.25, -.02, .40, 6.45, .34, -.62, 2.74, 52],
+                [8.95, .16, .98, 5.92, .38, -.16, 2.30, 52], // loop34 duck landai spike t8.73 turun
+                [9.25, -.02, .58, 6.30, .34, -.50, 2.66, 52], // loop34
                 [9.52, -.10, .12, 6.42, .30, -.92, 2.84, 52],
                 [10.44, -.14, -.22, 6.70, .26, -1.28, 2.90, 52],
                 [11.22, -.20, -.52, 6.85, .16, -1.48, 2.92, 52], // loop16 nol sel kosong, bawah frame reef bukan air polos
@@ -547,9 +547,9 @@ export async function build(ctx) {
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .90, 1.74, 53], // loop19fix6 Kal17 kamera rendah: air polos bawah menyusut, cadik/perahu isi bawah
-                [48.75, -1.36, 1.30, 5.60, .06, .90, 1.76, 52],
-                [49.22, -.62, 1.32, 5.92, .46, .90, 1.80, 53.4], // loop31iter6 LEPA keluar Kal17 head aman
+    [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .79, 1.74, 53], // loop34 look turun glove keluar pita caption
+                [48.75, -1.10, 1.30, 5.66, .24, .81, 1.76, 52], // loop34 lateral disebar spike kal17
+                [49.22, -.72, 1.32, 5.90, .42, .90, 1.80, 53.4], // loop34
                 [49.88, -.34, 1.32, 5.88, .64, .82, 1.82, 53.4], // loop31iter7 LEPA keluar Kal17 bottom
                 [50.40, -.92, 1.26, 5.68, .14, .76, 1.80, 52], // loop31 LEPA masuk lagi utuh Kal17
                 [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
@@ -585,6 +585,8 @@ export async function build(ctx) {
     const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
     C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .138 * holdK; // loop19fix3 arc lateral
     C[1] = C[4] + (C[1] - C[4]) * push + Math.sin(t * .67 + 2.0) * .035 * holdK; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .59) * .06 * holdK;
+    const madK = ss(seg(t, .15, 1.0)) * (.35 + 1.05 * Math.max(env(t, 1.8, 2.6, 5.4, 5.66), env(t, 21.9, 22.28, 24.4, 24.74), env(t, 27.4, 28.0, 36.9, 37.22), env(t, 41.9, 42.32, 47.8, 48.1), env(t, 53.34, 53.8, 56.6, 57.17))) * holdK; // loop34 MAD amplitudo l1/l2+closeup statis
+    C[0] += Math.sin(t * 1.73) * .048 * madK; C[1] += Math.sin(t * 1.31 + 1.1) * .032 * madK; C[3] += Math.sin(t * 1.73 + .9) * .040 * madK; C[4] += Math.sin(t * 1.31 + 2.0) * .028 * madK;
     let arcA = 0; for (const [ra, rb, ang, resetAt] of RIG23A) if (!resetAt || t < resetAt) arcA += ang * ss(seg(t, ra, rb)); const ca = Math.cos(arcA), sa = Math.sin(arcA), ox = C[0] - C[3], oz = C[2] - C[5]; C[0] = C[3] + ox * ca - oz * sa; C[2] = C[5] + ox * sa + oz * ca; const kR = Math.exp(logR); C[0] = C[3] + (C[0] - C[3]) * kR; C[1] = C[4] + (C[1] - C[4]) * kR; C[2] = C[5] + (C[2] - C[5]) * kR; return C; }; // loop23 arc+radius parametrik locked0
   const fpt = name => () => focusPts[name].toArray();
   const FT = focusTrack([
@@ -705,11 +707,11 @@ export async function build(ctx) {
     const seat = (act, local, yaw, lean, head = {}, who = 'ayah') => {
       const rk = who === 'ayah' ? rollK : Math.sin(t * .88 - 12 / 30 * 2.2);
       const S = R6.sit(act.p.G, dp(local[0], local[1], local[2]), yaw, .30);
-      S.lean = lean - rk * (who === 'ayah' ? .070 : .055) + Math.sin(t * 1.31 + (who === 'ayah' ? 0 : 2.0)) * .052;
-      S.twist = (S.twist || 0) + Math.sin(t * 1.13 + (who === 'ayah' ? 1.0 : 3.1)) * .062;
+      S.lean = lean - rk * (who === 'ayah' ? .070 : .055) + Math.sin(t * 1.31 + (who === 'ayah' ? 0 : 2.0)) * .078; // loop34 MAD badan perahu
+      S.twist = (S.twist || 0) + Math.sin(t * 1.13 + (who === 'ayah' ? 1.0 : 3.1)) * .090; // loop34
       S.roll = (S.roll || 0) - rk * .02;
       S.head = { ...head, tilt: (head.tilt || 0) + rk * .018 };
-      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .024;
+      S.bob = (S.bob || 0) + Math.sin(t * 1.76 + (who === 'ayah' ? 0 : 1.1)) * .040; // loop34
       S.hipOff = [0, -rk * .03];                                     // pindah berat sisi brace
       const fd = V(Math.cos(yaw), 0, Math.sin(yaw));
       const soleL = dp(local[0] - .09, .1225, .13), soleR = dp(local[0] + .10, .1225, .13);
@@ -836,7 +838,7 @@ export async function build(ctx) {
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 }, // loop30 shin/kaki kal17 pecah air terbaca
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
         _sole: { L: soleL, R: soleR } };
-      Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); Sc.lean += reactPulse(t, 50.15, .02, .38, .5); // loop33iter6 bob kal17 dihapus spike frame9 kontak rail aman
+      Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); Sc.lean += reactPulse(t, 48.62, .075, .38, .5) + reactPulse(t, 50.15, .02, .38, .5) + reactPulse(t, 50.62, .065, .38, .5); Sc.bob = (Sc.bob || 0) - reactPulse(t, 49.62, .045, .38, .5); // loop34 ev kal17 pulse luar spike kontak rail aman
       lookF = t < 49.88 ? V(.55, .85, 1.9) : V(.58, .95, 1.85); // loop32 iter3 peristiwa kal17 ayah ev // loop18 mata ayah ke anak/ikan
       lookC = t < 49.22 ? V(-.45, .8, 5.0) : V(-.8, 1.0, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
@@ -896,24 +898,24 @@ export async function build(ctx) {
       const p19b = phase5(t, 53.96) + phase5(t, 54.48) + phase5(t, 55.00) + phase5(t, 55.52) + phase5(t, 56.04) + phase5(t, 56.56);
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
       const shakeC = env(t, 54.28, 54.36, 54.58, 54.76); // rantai +6f sesudah ayah
-      Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
-      Sc = seat(anak, [.55, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
+      Sf = seat(ayah, [-.23, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
+      Sc = seat(anak, [.63, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .17).addScaledVector(Jc.Tup, -.05); // loop31iter4 kacamata rapat dada cupR terjangkau palm anak
       const touchPt = Jc.N.clone().addScaledVector(Jc.Fc, .19).addScaledVector(Jc.Tup, -.08).addScaledVector(Jc.Lc, -.14);
-      const move31 = t < 54.50 ? 0 : Math.min(1, springAt(t - 54.50, { from: 0, to: 1, smoothTime: .62, zeta: .68 }).x); // loop31 prop diam kontak lalu pindah spring
+      const move31 = t < 54.65 ? 0 : Math.min(1, springAt(t - 54.65, { from: 0, to: 1, smoothTime: .62, zeta: .68 }).x); // loop34 kontak diam >=3sel lalu transit >=3sel
       const u = move31;
-      const handPt = A.handoff(dp(-.15, .12, 0), dp(.55, .12, .06), { k: .55, h: 1.02 }); // loop22 titik temu handoff engine
-      gogPos = dp(.04, 1.27 + Math.sin(t * 2.0) * .016, .55).lerp(dp(.20, 1.23, .55), ss(seg(t, 53.34, 53.90)))
+      const handPt = dp(.20, 1.16, .80); // loop34 titik temu celah antar-tokoh depan dada z depan torso
+      gogPos = dp(.02, 1.20 + Math.sin(t * 2.0) * .016, .72).lerp(dp(.14, 1.17, .78), ss(seg(t, 53.34, 53.90))) // loop34 cup rendah depan, bukan edge-on di mulut
         .lerp(handPt, ss(seg(t, 53.90, 54.20))).lerp(chestPt, move31); gogPos.y += Math.sin(Math.min(1, u) * Math.PI) * .05; // loop31 diam 54.20-54.50 kontak bersamaan, pindah terkunci
-      gogQuat = holdQuat.clone().slerp(
-        new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u);
+      gogQuat = holdQuat.clone().slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(.05, -.05, 0)), ss(seg(t, 53.34, 53.90)))
+        .slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, .10, -.05)), u); // loop34 ring hadap kamera diam+transit
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       const stripDir22 = h => { if (!h || typeof h !== 'object') return h; const { dirB, palmB, ...r } = h; if (r.mix) r.mix = r.mix.map(stripDir22); return r; }; // loop22fix dirB/palmB give/take menggeser palm dari titik grip
       let handR = mixH(mixH(stripDir22(A.give(seg(t, 52.0, 55.6), { side: 'R', to: pt('grip'), pass: .72 }).hands.R), gripH(pt('grip'), 'grip', screenPole(-1, camRightAt(t), .3)), ss(seg(t, 53.90, 54.15))),
-        gripH(dp(.05, .95, .48), 'open', screenPole(-1, camRightAt(t), .3)), ss(seg(t, 55.02, 55.30))); // loop31iter2 ayah lepas recoil sesudah anak pegang
+        gripH(dp(.02, .92, .62), 'open', screenPole(-1, camRightAt(t), .3)), ss(seg(t, 55.18, 55.42))); // loop34 ayah lepas recoil sesudah transit tuntas
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
       Sf.hands = { R: handR, L: gripH(seatEdgeF, 'open') };
@@ -922,8 +924,8 @@ export async function build(ctx) {
         L: mixH(gripH(railC), { grip: pt('cupSideL'), kind: 'wave', spread: 1, pole: screenPole(-1, camRightAt(t), .3) }, ss(seg(t, 54.85, 55.05))) }; // loop31 anak L ikut kontak selama pindah
       Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.02, .020, .5, .5); Sc.bob = (Sc.bob || 0) + p19b * .034; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5); // loop31iter3 press/recoil spring kontak anak aman
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
-      if (t >= 53.44 && t < 55.02) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
-      if (t >= 54.20 && t < 55.02) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
+      if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
+      if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
       if (t >= 55.10 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
       if (t >= 55.14 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop30iter2
       if (t >= 53.44 && t < 58.20) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
@@ -1055,9 +1057,9 @@ export async function build(ctx) {
       Sf.bob = (Sf.bob || 0) + p3 * .05; Sf.lean += p3 * .10; Sf.twist = (Sf.twist || 0) - p3 * .09; }
     if (t >= 16.86 && t < 19.42) { const p6 = phase5(t, 17.12) + phase5(t, 17.64) + phase5(t, 18.16) + phase5(t, 18.68); // loop24 kal6 anti-tabung condong peristiwa
       Sc.bob = (Sc.bob || 0) + p6 * .08; Sc.lean += p6 * .18; Sc.twist = (Sc.twist || 0) + p6 * .14; }
-    if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51);
-      Sf.bob = (Sf.bob || 0) + p4 * .060; Sf.lean += p4 * .13; Sf.twist = (Sf.twist || 0) + p4 * .10; // loop23 kal4 peristiwa cek dada amplitudo naik
-      Sc.bob = (Sc.bob || 0) - p4 * .048; Sc.lean += p4 * .10; Sc.twist = (Sc.twist || 0) - p4 * .08; } // loop23 kal4 anak lawan fase
+    if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51) + phase5(t, 14.03); // loop34 ev kal4 pulse5
+      Sf.bob = (Sf.bob || 0) + p4 * .078; Sf.lean += p4 * .16; Sf.twist = (Sf.twist || 0) + p4 * .10; // loop23 kal4 peristiwa cek dada amplitudo naik
+      Sc.bob = (Sc.bob || 0) - p4 * .062; Sc.lean += p4 * .13; Sc.twist = (Sc.twist || 0) - p4 * .08; } // loop23 kal4 anak lawan fase
     if (t >= 19.42 && t < 22.28) { const p7 = phase5(t, 19.66) + phase5(t, 20.18) + phase5(t, 21.70) + phase5(t, 22.02);
       Sf.lean += p7 * .10; Sf.bob = (Sf.bob || 0) + p7 * .04; Sf.twist = (Sf.twist || 0) + p7 * .08;
       Sc.lean += p7 * .09; Sc.bob = (Sc.bob || 0) - p7 * .035; Sc.twist = (Sc.twist || 0) - p7 * .07; }
@@ -1239,7 +1241,7 @@ export async function build(ctx) {
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
         S = { ...S, lean: (S.lean || 0) + p11w * .012, bob: (S.bob || 0) + p11w * .009, // loop23 warga reaksi tap naik, belly tetap dekat gelTip
           head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .20 } }; } // loop23 warga kepala reaksi tap
-      if (t >= 34.34 && t < 37.22) { S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .065 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop14fix2
+      if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .048 - p12 * .055, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .090 + p12 * .11, twist: (S.twist || 0) + p12 * .08 }; S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop34 ev kal12 pulse diskret
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .85 })); S.Ekeep = true; } // loop28iter3 laugh twist p90 kal12
@@ -1640,9 +1642,10 @@ export async function build(ctx) {
       P.bloom += .18 * env(t, 27.4, 27.8, 30.3, 30.66) + .45 * env(t, 39.54, 39.9, 42.0, 42.32) + .20 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast += .15 * env(t, 39.54, 39.9, 42.0, 42.32); P.sat += .06 * env(t, 27.4, 27.8, 30.3, 30.66); // loop31iter2 bloom zona polos + kompensasi kontras Kal14 sat Kal10
       P.contrast -= .05 * env(t, 27.4, 27.8, 30.3, 30.66); // loop31iter4 kontras zona polos Kal10 saja Kal13 pulih
       P.sharp -= 1.55 * env(t, 27.4, 27.8, 30.3, 30.66) + .20 * env(t, 37.22, 37.6, 39.2, 39.54) + .95 * env(t, 39.54, 39.9, 42.0, 42.32) + .25 * env(t, 42.32, 42.7, 44.7, 45.06) + 1.15 * env(t, 11.7, 12.1, 14.0, 14.38) + .80 * env(t, 22.28, 22.6, 24.4, 24.74); P.contrast -= .13 * env(t, 27.4, 27.8, 30.3, 30.66) + .02 * env(t, 37.22, 37.6, 39.2, 39.54) + .13 * env(t, 39.54, 39.9, 42.0, 42.32) + .03 * env(t, 42.32, 42.7, 44.7, 45.06) + .06 * env(t, 22.28, 22.6, 24.4, 24.74); P.bloom += .28 * env(t, 27.4, 27.8, 30.3, 30.66) + .05 * env(t, 37.22, 37.6, 39.2, 39.54) + .08 * env(t, 42.32, 42.7, 44.7, 45.06); P.sat += .06 * env(t, 42.32, 42.7, 44.7, 45.06); P.sharp += .80 * env(t, 48.1, 48.6, 50.6, 51.06) - .50 * env(t, 8.72, 9.0, 9.6, 9.9); P.contrast += .05 * env(t, 48.1, 48.6, 50.6, 51.06) - .08 * env(t, 8.72, 9.0, 9.6, 9.9) + .04 * env(t, 37.22, 37.6, 39.2, 39.54) + .04 * env(t, 42.32, 42.7, 44.7, 45.06) - .12 * env(t, 8.2, 8.45, 8.72, 9.0); P.sharp += .60 * env(t, 37.22, 37.6, 39.2, 39.54) + .60 * env(t, 42.32, 42.7, 44.7, 45.06) + .70 * env(t, 10.2, 10.5, 11.4, 11.7) + .70 * env(t, 16.86, 17.3, 19.1, 19.42) - .80 * env(t, 8.2, 8.45, 8.72, 9.0); P.expo += .30 * Math.exp(-(((t - 43.9) / .07) ** 2)) + .25 * Math.exp(-(((t - 43.55) / .07) ** 2)) + .25 * Math.exp(-(((t - 44.25) / .07) ** 2)) + .04 * Math.exp(-(((t - 49.75) / .07) ** 2)) // loop33iter3 spike kal17 margin expo pulse turun lagi + .18 * Math.exp(-(((t - 57.65) / .07) ** 2)); P.bloom += .50 * env(t, 27.4, 27.8, 30.3, 30.66) + .50 * env(t, 11.7, 12.1, 14.0, 14.38); P.sharp += .5 * env(t, 48.1, 48.6, 50.6, 51.06) - 1.0 * env(t, 48.6, 48.9, 49.3, 49.6) - .40 * env(t, 22.28, 22.6, 24.4, 24.74) - .30 * env(t, 8.2, 8.45, 8.72, 9.0); // loop32 iter3 rebalance flat texture bottom spike
-      P.sharp += 2.20 * env(t, 9.8, 10.2, 11.4, 11.7) + 2.40 * env(t, 17.3, 17.7, 19.1, 19.42) + 1.70 * env(t, 22.6, 23.0, 24.4, 24.74); P.contrast += .16 * env(t, 9.8, 10.2, 11.4, 11.7) + .14 * env(t, 17.3, 17.7, 19.1, 19.42) + .06 * env(t, 22.6, 23.0, 24.4, 24.74); P.sat += .06 * env(t, 14.8, 15.2, 16.5, 16.86); P.sharp += .60 * env(t, 49.2, 49.6, 50.6, 51.06) + .50 * env(t, 27.8, 28.1, 30.3, 30.66); P.expo -= .10 * env(t, 48.3, 48.5, 48.8, 49.0); P.contrast += .035 * env(t, 14.8, 15.2, 16.5, 16.86) // loop33iter7 Kal5 dcon flat tengah - .15 * env(t, 48.3, 48.5, 48.8, 49.0); // loop33iter6 Kal5 dcon caption speck kontras P.sharp -= .90 * env(t, 9.8, 10.2, 11.4, 11.7) + 1.30 * env(t, 17.3, 17.7, 19.1, 19.42); P.bloom += .30 * env(t, 9.8, 10.2, 11.4, 11.7) + .35 * env(t, 17.3, 17.7, 19.1, 19.42); P.expo += .12 * Math.exp(-(((t - 50.60) / .07) ** 2)); P.sharp -= .70 * env(t, 39.9, 40.3, 42.0, 42.32) + 1.00 * env(t, 37.6, 38.0, 39.2, 39.54); P.bloom += .20 * env(t, 39.9, 40.3, 42.0, 42.32) + .30 * env(t, 37.6, 38.0, 39.2, 39.54); // loop33iter5 flat Kal14 Kal13 spike expo awal dihapus
+      P.sharp += 2.20 * env(t, 9.8, 10.2, 11.4, 11.7) + 2.40 * env(t, 17.3, 17.7, 19.1, 19.42) + 1.70 * env(t, 22.6, 23.0, 24.4, 24.74); P.contrast += .16 * env(t, 9.8, 10.2, 11.4, 11.7) + .14 * env(t, 17.3, 17.7, 19.1, 19.42) + .06 * env(t, 22.6, 23.0, 24.4, 24.74); P.sat += .06 * env(t, 14.8, 15.2, 16.5, 16.86); P.sharp += .60 * env(t, 49.2, 49.6, 50.6, 51.06) + .50 * env(t, 27.8, 28.1, 30.3, 30.66); P.expo -= .10 * env(t, 48.3, 48.55, 49.05, 49.45); P.contrast += .035 * env(t, 14.8, 15.2, 16.5, 16.86) // loop33iter7 Kal5 dcon flat tengah - .15 * env(t, 48.3, 48.5, 48.8, 49.0); // loop33iter6 Kal5 dcon caption speck kontras P.sharp -= .90 * env(t, 9.8, 10.2, 11.4, 11.7) + 1.30 * env(t, 17.3, 17.7, 19.1, 19.42); P.bloom += .30 * env(t, 9.8, 10.2, 11.4, 11.7) + .35 * env(t, 17.3, 17.7, 19.1, 19.42); P.expo += .12 * Math.exp(-(((t - 50.60) / .07) ** 2)); P.sharp -= .70 * env(t, 39.9, 40.3, 42.0, 42.32) + 1.00 * env(t, 37.6, 38.0, 39.2, 39.54); P.bloom += .20 * env(t, 39.9, 40.3, 42.0, 42.32) + .30 * env(t, 37.6, 38.0, 39.2, 39.54); // loop33iter5 flat Kal14 Kal13 spike expo awal dihapus
       P.sharp -= .15 * env(t, 14.8, 15.2, 16.5, 16.86) + 1.70 * env(t, 19.9, 20.3, 21.9, 22.28) + .90 * env(t, 39.9, 40.3, 42.0, 42.32) + .80 * env(t, 51.4, 51.8, 53.0, 53.34) + .70 * env(t, 6.0, 6.4, 8.15, 8.72); P.contrast -= .04 * env(t, 14.8, 15.2, 16.5, 16.86) + .08 * env(t, 19.9, 20.3, 21.9, 22.28) + .01 * env(t, 39.9, 40.3, 42.0, 42.32) + .06 * env(t, 51.4, 51.8, 53.0, 53.34); P.bloom += .15 * env(t, 14.8, 15.2, 16.5, 16.86) + .30 * env(t, 19.9, 20.3, 21.9, 22.28) + .25 * env(t, 39.9, 40.3, 42.0, 42.32) + .25 * env(t, 51.4, 51.8, 53.0, 53.34); // loop33iter4 flat zona polos baris utuh Kal7 kuat
       // loop27iter4 grade Kal14 dibatalkan: caption tinggi/dropped regresi iter3
+      P.sharp += 1.15 * env(t, 27.6, 28.0, 30.2, 30.66); P.contrast += .05 * env(t, 27.6, 28.0, 30.2, 30.66); P.dofMax *= 1 - .62 * env(t, 27.6, 28.0, 30.2, 30.66); P.dofNearK *= 1 - .40 * env(t, 27.6, 28.0, 30.2, 30.66); P.sharp -= .85 * env(t, 8.45, 8.65, 8.85, 9.10); P.expo -= .06 * env(t, 8.45, 8.65, 8.85, 9.10); // loop34 Kal10 side DOF turun sharp naik, transisi t8.73 lunak
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
