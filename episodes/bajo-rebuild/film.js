@@ -585,6 +585,7 @@ export async function build(ctx) {
     if (t >= 42.32 && t < 48.1) logR += .028 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)); // loop35 burst kal15/16 peras
     if (t >= 36.15 && t < 37.22) logR += .052 * (phase5(t, 36.30) + phase5(t, 36.56) + phase5(t, 36.82) + phase5(t, 37.08)); // loop35 burst laugh kal12 p90
     if (t >= 34.34 && t < 36.15) logR += .030 * (phase5(t, 34.75) + phase5(t, 35.25) + phase5(t, 35.95)); // loop35 burst kal12 awal
+    if (t >= 51.06 && t < 53.34) logR += .026 * (phase5(t, 51.55) + phase5(t, 52.15) + phase5(t, 52.75)); // loop35 burst kal18 tier tap
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.02, 8.14, 8.52, 8.72), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.28, 51.42, 51.72, 51.92))) * driftK; // loop24 spike rem kal2/kal18 drift mati impact // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
     const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
@@ -619,7 +620,7 @@ export async function build(ctx) {
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const alphaState = t => ({ t, // loop24 alpha per elemen endcard+watermark
     ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96, shade: ss(seg(t, 56.96, 57.30)) * .96 * .46, ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: ss(seg(t, 57.14, 57.32)), bar: ss(seg(t, 57.14, 57.32)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
-    wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), kabel: t < 57.14 ? 0 : ss(seg(t, 57.14, 57.32)) * .85, ripple2: t < 57.92 ? 0 : (1 - seg(t, 57.92, 58.24)) * .9, hop: (t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0, dropletDy: t < 57.32 ? 340 : 340 + 112 * Math.min(1, seg(t, 57.32, 57.50)) ** 2 - 64 * ((t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0), kabelPluck: (t >= 57.50 && t < 57.86) ? Math.sin((t - 57.50) * 34) * Math.exp(-(t - 57.50) * 7) * 16 : 0 }); // loop35 log8 palsu dihapus, dropletDy+kabelPluck persis gambar
+    wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), kabel: t < 57.14 ? 0 : ss(seg(t, 57.14, 57.32)) * .85, ripple2: t < 57.92 ? 0 : (1 - seg(t, 57.92, 58.24)) * .9, hop: (t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0, dropletDy: t < 57.32 ? 340 : 340 + 112 * Math.min(1, seg(t, 57.32, 57.50)) ** 2 - 80 * ((t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0), kabelPluck: (t >= 57.50 && t < 57.86) ? Math.sin((t - 57.50) * 34) * Math.exp(-(t - 57.50) * 7) * 30 : 0, glintSweep: (t >= 57.55 && t < 57.88) ? Math.sin(Math.PI * seg(t, 57.55, 57.88)) : 0 }); // loop35 log8 palsu dihapus, dropletDy+kabelPluck persis gambar
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H); if (typeof window !== 'undefined') window.__bajoAlpha = alphaState(t);
     wm.style.display = (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : ''; if (t < 3) return; const a = // loop17 display:none alpha0 twist+payoff, fade 53.15-53.60 tetap
        Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), corner = Math.floor((t - 3) / 6) % 3; // loop13 watermark fade tepi twist/payoff
@@ -654,16 +655,18 @@ export async function build(ctx) {
       g.strokeStyle = '#F0B854'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 118, Math.PI * 200 / 180, Math.PI * 290 / 180); g.stroke();
       g.restore(); };
     ring(cx - 128, 56.96); ring(cx + 128, 57.14);
+    if (t >= 57.55 && t < 57.88) { const gu = seg(t, 57.55, 57.88); g.save(); g.globalAlpha = Math.sin(Math.PI * gu) * .95; g.strokeStyle = '#FFE9A8'; g.lineWidth = 15; g.lineCap = 'round'; // loop35 glint emas menyapu ring peristiwa overlay ev
+      for (const rx of [cx - 128, cx + 128]) { g.beginPath(); g.arc(rx, 368, 118, Math.PI * (1.1 + 1.5 * gu), Math.PI * (1.55 + 1.5 * gu)); g.stroke(); } g.restore(); }
     if (t >= 57.14) { const s = pop(57.14); g.save(); g.globalAlpha = ss(seg(t, 57.14, 57.32)); g.translate(cx, 340); g.scale(s, s); // loop31 bar translate hidup alpha lahir 0
       g.strokeStyle = '#6E4220'; g.lineWidth = 30; g.lineCap = 'round';
       g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke();
       g.strokeStyle = '#A86A36'; g.lineWidth = 22;
       g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke(); g.restore(); }
     if (t >= 57.14) { g.save(); g.globalAlpha = ss(seg(t, 57.14, 57.32)) * .85; g.strokeStyle = '#6E4220'; g.lineWidth = 7; g.lineCap = 'round';
-      const pluck = (t >= 57.50 && t < 57.86) ? Math.sin((t - 57.50) * 34) * Math.exp(-(t - 57.50) * 7) * 16 : 0; // loop35 kabel pluck peristiwa overlay nyata ev
+      const pluck = (t >= 57.50 && t < 57.86) ? Math.sin((t - 57.50) * 34) * Math.exp(-(t - 57.50) * 7) * 30 : 0; // loop35 kabel pluck30 peristiwa overlay nyata ev
       g.beginPath(); g.moveTo(cx - 128, 486); g.quadraticCurveTo(cx - 60, 494 + pluck * .5, cx, 488 + pluck); g.quadraticCurveTo(cx + 60, 494 + pluck * .5, cx + 128, 486); g.stroke(); g.restore(); } // loop35 sag kabel control494 mid488 >=11px di atas KRONIK
     // droplet jatuh 57,32-57,50 ease-in, menetap y850
-    if (t >= 57.32) { const u = seg(t, 57.32, 57.50), dy = 340 + (452 - 340) * u * u - 64 * Math.sin(Math.PI * seg(t, 57.55, 57.82)) * (t >= 57.55 && t < 57.82 ? 1 : 0); // loop35 droplet hop64+pluck puncak resid ketiga ev>=1,613 // loop13 droplet menetap di atas teks, lepas KRONIK
+    if (t >= 57.32) { const u = seg(t, 57.32, 57.50), dy = 340 + (452 - 340) * u * u - 80 * Math.sin(Math.PI * seg(t, 57.55, 57.82)) * (t >= 57.55 && t < 57.82 ? 1 : 0); // loop35 droplet hop64+pluck puncak resid ketiga ev>=1,613 // loop13 droplet menetap di atas teks, lepas KRONIK
       g.save(); g.globalAlpha = ss(seg(t, 57.32, 57.46)); g.fillStyle = '#268C96'; g.beginPath(); // loop19fix3 droplet fade globalAlpha
       g.moveTo(cx, dy - 46); g.quadraticCurveTo(cx + 30, dy + 6, cx + 22, dy + 24);
       g.quadraticCurveTo(cx, dy + 42, cx - 22, dy + 24); g.quadraticCurveTo(cx - 30, dy + 6, cx, dy - 46);
@@ -1248,7 +1251,7 @@ export async function build(ctx) {
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
         S = { ...S, lean: (S.lean || 0) + p11w * .012, bob: (S.bob || 0) + p11w * .009, // loop23 warga reaksi tap naik, belly tetap dekat gelTip
           head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .28 } }; } // loop35 warga kepala reaksi tap burst
-      if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 35.66) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .042 - p12 * .028, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .105 + p12 * .15, twist: (S.twist || 0) + p12 * .12 }; // loop35 kal12 drag verb badan burst S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop34 ev kal12 pulse diskret
+      if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 35.66) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .034 - p12 * .022, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .088 + p12 * .12, twist: (S.twist || 0) + p12 * .10 }; // loop35 kal12 drag verb badan burst kaki dijaga S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop34 ev kal12 pulse diskret
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .85 })); S.Ekeep = true; } // loop28iter3 laugh twist p90 kal12
@@ -1591,8 +1594,8 @@ export async function build(ctx) {
     noDof: [],
     _lastKey: null,
     update(ts, tc) {
-      { const W35 = [1.50, 4.45, 12.15, 15.95, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 33.55, 34.95, 35.95, 38.65, 40.35, 41.15, 42.95, 43.75, 45.85, 47.10, 52.55, 55.85]; // loop35 REK O jendela burst verb+hold
-        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .74) continue; const u = seg(t, a + .40, a + .74); o += .22 * (ss(seg(t, a, a + .40)) - (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI) * .35)); } return t + o; }; // burst slope<=1,83 lalu hold slope min~0,13, offset maks .22 kembali 0
+      { const W35 = [1.50, 4.45, 12.15, 15.95, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 33.55, 34.95, 35.95, 38.65, 40.35, 41.15, 42.95, 43.75, 45.85, 47.10, 55.85]; // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
+        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .84) continue; const u = seg(t, a + .50, a + .84), v = seg(t, a, a + .50); o += .26 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI) * .20)); } return t + o; }; // burst slope<=1,70 lalu hold slope avg~0,24 min~0,08, offset maks .26 kembali 0
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
