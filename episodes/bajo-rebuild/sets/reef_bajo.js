@@ -29,7 +29,7 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 7) { c.fillStyle = `rgba(120,125,105,${.09 + .05 * Math.sin(y * .4)})`; // loop32 riak pasir gradasi rendah zona polos // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.15)' : 'rgba(105,110,92,.13)'; // loop32 speckle pasir dipangkas pembunuh flat
+    for (let i = 0; i < 1900; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.15)' : 'rgba(105,110,92,.13)'; // loop32 speckle pasir dipangkas pembunuh flat
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
@@ -236,7 +236,7 @@ export function buildReef(ctx) {
     const fgCols = ['#46341f', '#b39a6e', '#2e4a44', '#7a6248'].map(hx => new THREE.Color(hx)); // loop32 fg siluet gelap tepi bawah Kal6
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
-      o.scale.set((1.05 + rnd() * .45) * (i < 30 ? 1 : .002), (.80 + rnd() * .5) * (i < 30 ? 1 : .002), (.95 + rnd() * .45) * (i < 30 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop32 fg tampil 22 besar siluet bottom bukan speckle
+      o.scale.set((1.05 + rnd() * .45) * (i < 36 ? 1 : .002), (.80 + rnd() * .5) * (i < 36 ? 1 : .002), (.95 + rnd() * .45) * (i < 36 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop32 fg tampil 22 besar siluet bottom bukan speckle
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 68 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop32 lamun rumpun dipangkas pembunuh flat

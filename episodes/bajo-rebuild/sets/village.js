@@ -21,7 +21,7 @@ export function buildVillage(ctx) {
   const anim = { fish: [], laundry: [], chicken: null, farBoat: null, lanternGlow: [], signs: [], foam: [], ripples: [], surfFish: [], buoys: [], nets: [], refl: [] };
   const named = [];
   const postM = M.timber('#9a7a52', { tile: 1.1, worn: .25 }), darkWood = M.timber('#7a5c38', { tile: .9, worn: .25 }); // loop23 crowding tiang kampung lembut
-  const deckM = [M.wood({ col: '#c4a06e', boards: 2, tile: 4.6, worn: .18, gap: .025 }), M.wood({ col: '#b8945e', boards: 2, tile: 4.6, worn: .18, gap: .025, seed: 7 }), M.wood({ col: '#cfae7c', boards: 2, tile: 4.6, worn: .18, gap: .025, seed: 11 })]; // loop32 seam dek tepi bawah Kal17 pulih
+  const deckM = [M.wood({ col: '#c4a06e', boards: 2, tile: 4.6, worn: .24, gap: .04 }), M.wood({ col: '#b8945e', boards: 2, tile: 4.6, worn: .24, gap: .04, seed: 7 }), M.wood({ col: '#cfae7c', boards: 2, tile: 4.6, worn: .24, gap: .04, seed: 11 })]; // loop32 seam dek tepi bawah Kal17 pulih
   const kal13Blockers = [];
   const DECK = 1.35;
 
