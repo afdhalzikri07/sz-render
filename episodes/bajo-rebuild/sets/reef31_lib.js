@@ -23,7 +23,7 @@ export const PALETTE = {
 
 // instanced tapered segments [{a,b,r0,r1,col}] -> 1 draw call
 function segMesh(segs, radial = 7) {
-  const geo = new THREE.CylinderGeometry(1, 1, 1, radial, 1, true); geo.translate(0, .5, 0);
+  const geo = new THREE.CylinderGeometry(.62, 1, 1, radial, 1, true); geo.translate(0, .5, 0); // loop35 segMesh tirus sejati r1=.62r0
   const inst = new THREE.InstancedMesh(geo, matte('#ffffff', .9), Math.max(1, segs.length));
   const o = new THREE.Object3D(), up = V(0, 1, 0), d = new THREE.Vector3();
   segs.forEach((s, i) => { d.subVectors(s.b, s.a); const len = d.length() || 1e-4;
