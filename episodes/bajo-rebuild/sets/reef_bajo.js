@@ -27,20 +27,20 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(120,125,105,${.13 + .08 * Math.sin(y * .4)})`; // loop23 crowding riak pasir lembut
+    for (let y = 0; y < h; y += 9) { c.fillStyle = `rgba(120,125,105,${.06 + .04 * Math.sin(y * .4)})`; // loop32 riak pasir gradasi rendah zona polos // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 2550; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.185)' : 'rgba(105,110,92,.155)'; // loop31iter8 pasir speckle texture Kal3 flat seimbang
+    for (let i = 0; i < 300; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.09)' : 'rgba(105,110,92,.08)'; // loop32 speckle pasir dipangkas pembunuh flat
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
-    for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h, r = 14 + rnd() * 46;
+    for (let i = 0; i < 36; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.16)' : rnd() > .3 ? 'rgba(122,102,58,.17)' : 'rgba(245,232,190,.15)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop23 bercak pasir lembut
+      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.08)' : rnd() > .3 ? 'rgba(122,102,58,.09)' : 'rgba(245,232,190,.08)'); // loop32 bercak lembut gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop23 bercak pasir lembut
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.16)'; c.lineWidth = 2; // loop23 caustic pasir Kal6 coverage pulih
-    for (let i = 0; i < 34; i++) { const x = rnd() * w, y = rnd() * h;
+    c.strokeStyle = 'rgba(250,246,220,.07)'; c.lineWidth = 2; // loop32 caustic pasir tipis zona polos
+    for (let i = 0; i < 10; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(3.4, 2.7); // loop23 tekstur pasir pulih Kal3/Kal5/Kal6 pairs, tetap di bawah loop22
+  sandTex.repeat.set(1.7, 1.35); // loop32 pasir fitur besar gradasi rendah flat naik
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
@@ -193,9 +193,9 @@ export function buildReef(ctx) {
       o.scale.set(wScale, (hMin + rnd() * (hMax - hMin)) * (i < n * showFrac ? 1 : .002), 1); o.updateMatrix(); inst.setMatrixAt(i, o.matrix); } // loop26 lamun declutter per petak
     inst.receiveShadow = true; g.add(inst); return inst; };
   const enhalus = grass(18, '#5a7a62', 1.5, .80, 1.20,
-    [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]]); // loop27iter4 enhalus pulih sat Kal4/Kal5
+    [[-3.15, 3.9, .9, 1.6], [3.25, 3.85, .9, 1.6], [-3.5, 1.5, 1.1, 1.4], [3.6, 1.4, 1.1, 1.4]], .6); // loop32 enhalus tampil 60% lamun pangkas
   const thalassia = grass(55, '#5f8266', .85, .30, .52,
-    [[-2.7, 2.6, 2.2, 2.4], [2.8, 2.5, 2.2, 2.4], [-1.2, .7, 3.4, 1.5], [1.6, .55, 3.2, 1.5], [0, 4.15, 4.6, .8]]); // loop27iter4 thalassia pulih sat Kal4/Kal5
+    [[-2.7, 2.6, 2.2, 2.4], [2.8, 2.5, 2.2, 2.4], [-1.2, .7, 3.4, 1.5], [1.6, .55, 3.2, 1.5], [0, 4.15, 4.6, .8]], .45); // loop32 thalassia tampil 45% lamun pangkas
 
   // ── bulu babi Diadema + bintang laut Linckia ──
   { const centers = [[2.95, -3.08, 2.15], [3.25, -3.1, 1.85], [-3.05, -3.09, 1.75], [-2.8, -3.11, 1.45], [2.7, -3.1, 2.5], [-3.3, -3.1, 2.05]];
@@ -233,13 +233,13 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#6e5a44', '#cbb98e', '#4a6a62', '#9a8462'].map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
+    const fgCols = ['#46341f', '#b39a6e', '#2e4a44', '#7a6248'] // loop32 fg siluet gelap tepi bawah Kal6.map(hx => new THREE.Color(hx)); // loop27 kontras famili reef terbaca
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
-      o.scale.set((.80 + rnd() * .35) * (i < 36 ? 1 : .002), (.60 + rnd() * .4) * (i < 36 ? 1 : .002), (.75 + rnd() * .35) * (i < 36 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop31iter4 fg tampil 36 texture Kal3/6 pulih
+      o.scale.set((1.05 + rnd() * .45) * (i < 22 ? 1 : .002), (.80 + rnd() * .5) * (i < 22 ? 1 : .002), (.95 + rnd() * .45) * (i < 22 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop32 fg tampil 22 besar siluet bottom bukan speckle
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
-  { const cl = seagrassClumps(3107, { clumps: 10, cap: 95 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop31 lamun berumpun uji31 ganti bilah acak fg
+  { const cl = seagrassClumps(3107, { clumps: 6, cap: 36 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop32 lamun rumpun dipangkas pembunuh flat
   for (const [x, z, ry] of [[-1.55, 4.55, .9], [1.25, 4.7, 2.6], [.15, 4.15, 1.7]]) {
     const star = new THREE.Group(); star.position.set(x, -3.10, z); star.rotation.y = ry; g.add(star);
     const sm = matte('#c46a3a', .85); // loop27 bintang fg kontras terbaca
@@ -249,7 +249,7 @@ export function buildReef(ctx) {
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
   grass(40, '#4f7260', 1.05, .18, .32, // loop26 lamun fg declutter tampil 40%
-    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .34); // loop27 lamun fg declutter
+    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .18); // loop32 lamun fg tampil 18%
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.05 });
     br31.group.position.set(-2.65, -3.18, 3.85); br31.group.rotation.y = .4; g.add(br31.group);

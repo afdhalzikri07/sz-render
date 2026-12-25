@@ -21,7 +21,7 @@ export function buildVillage(ctx) {
   const anim = { fish: [], laundry: [], chicken: null, farBoat: null, lanternGlow: [], signs: [], foam: [], ripples: [], surfFish: [], buoys: [], nets: [], refl: [] };
   const named = [];
   const postM = M.timber('#9a7a52', { tile: 1.1, worn: .25 }), darkWood = M.timber('#7a5c38', { tile: .9, worn: .25 }); // loop23 crowding tiang kampung lembut
-  const deckM = [M.wood({ col: '#c4a06e', boards: 2, tile: 4.6, worn: .07, gap: .006 }), M.wood({ col: '#b8945e', boards: 2, tile: 4.6, worn: .07, gap: .006, seed: 7 }), M.wood({ col: '#cfae7c', boards: 2, tile: 4.6, worn: .07, gap: .006, seed: 11 })]; // loop23 crowding dek lembut
+  const deckM = [M.wood({ col: '#c4a06e', boards: 2, tile: 4.6, worn: .18, gap: .025 }), M.wood({ col: '#b8945e', boards: 2, tile: 4.6, worn: .18, gap: .025, seed: 7 }), M.wood({ col: '#cfae7c', boards: 2, tile: 4.6, worn: .18, gap: .025, seed: 11 })]; // loop32 seam dek tepi bawah Kal17 pulih
   const kal13Blockers = [];
   const DECK = 1.35;
 
@@ -451,8 +451,8 @@ export function buildVillage(ctx) {
     }
     for (let i = 0; i < 3; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.13, .14, .42, 14),
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .88, envMapIntensity: 1.4 }));
-      put(jar2, -1.35 + i * .62, H3.floor + 1.82, H3.d / 2 + .30); H3.g.add(jar2);
-      const lid2 = cyl(.135, .135, .05, darkWood, 14); put(lid2, -1.35 + i * .62, H3.floor + 2.055, H3.d / 2 + .30); H3.g.add(lid2); } // loop31 jar hero r.13 h.42 bertutup duduk rak 1.58
+      put(jar2, -1.35 + i * .62, H3.floor + 1.82, H3.d / 2 + .42); jar2.scale.setScalar(1.18); H3.g.add(jar2); // loop32 jar H3 maju besar terbaca px
+      const lid2 = cyl(.135, .135, .05, darkWood, 14); put(lid2, -1.35 + i * .62, H3.floor + 2.10, H3.d / 2 + .42); lid2.scale.setScalar(1.18); H3.g.add(lid2); } // loop32 tutup jar H3 ikut maju
     { const jarR = mesh(new THREE.CylinderGeometry(.13, .14, .42, 14),
       new THREE.MeshPhysicalMaterial({ color: jarCols[3], roughness: .15, transparent: true, opacity: .88, envMapIntensity: 1.4 }));
       put(jarR, .55, H3.floor + 1.74, H3.d / 2 + .30, 0, 0, Math.PI / 2); H3.g.add(jarR);
