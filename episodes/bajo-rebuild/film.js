@@ -1595,7 +1595,7 @@ export async function build(ctx) {
     _lastKey: null,
     update(ts, tc) {
       { const W35 = [1.50, 4.45, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 35.95, 38.55, 40.35, 42.95, 45.85, 47.10, 55.85]; // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
-        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .86) continue; const u = seg(t, a + .48, a + .86), v = seg(t, a, a + .48); o += .38 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop35 iter10 burst slope<=1,99 hold slope~0 offset maks .38 (p90)
+        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .54, a + .92), v = seg(t, a, a + .54); o += .38 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop35 iter12 burst slope<=1,86 hold slope~0 offset .38 (ev kal12 pulih)
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
