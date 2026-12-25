@@ -424,7 +424,7 @@ export function buildVillage(ctx) {
     named.push('keranjang garam', 'timbangan gantung kuningan'); }
   { // H3 warung: counter, toples berderet, bangku, strip nama warna, gelas
     at(H3, put(bx(3.0, .78, .62, M.wood({ boards: 5, tile: 1, worn: .5 })), 0, 0, 0), -.3, H3.floor + .4, H3.tz + .34); // loop14 bukaan H3 counter maju terbaca
-    const jarCols = ['#b08a72', '#b8a888', '#8a9a8a', '#9a8a9a', '#a88a7a', '#7a8a92']; // loop24 jar H3 desaturasi
+    const jarCols = ['#d98a1f', '#c23b2a', '#5e8a3a', '#9a8a9a', '#a88a7a', '#7a8a92']; // loop33 jar H3 isi jenuh kunyit cabai hijau
     jarCols.slice(0, 4).forEach((col, i) => { const jar = mesh(new THREE.CylinderGeometry(.075, .085, .24, 14),
       new THREE.MeshPhysicalMaterial({ color: col, roughness: .15, transparent: true, opacity: .82, envMapIntensity: 1.4 }));
       put(jar, [-1.18, -.80, -.38, .10][i], H3.floor + .93, H3.tz + .1); H3.g.add(jar);
@@ -449,10 +449,10 @@ export function buildVillage(ctx) {
       for (const sy of [1.28, 1.58]) { const sh24 = bx(2.30, .06, .26, M.matte('#a87e52', .9)); put(sh24, -.35, H3.floor + sy, H3.d / 2 + .20); H3.g.add(sh24); } // loop31 rak tepat dua tingkat tepi terang
       for (const dx of [-1.86, 1.16]) { const jamb = bx(.12, 1.46, .30, darkWood); put(jamb, dx, H3.floor + 1.06, H3.d / 2 + .14); H3.g.add(jamb); } const lintel = bx(3.14, .14, .30, darkWood); put(lintel, -.35, H3.floor + 1.72, H3.d / 2 + .14); H3.g.add(lintel); // loop26 kusen H3 depan dinding
     }
-    for (let i = 0; i < 3; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.13, .14, .42, 14),
+    for (let i = 0; i < 3; i++) { const jar2 = mesh(new THREE.CylinderGeometry(.15, .16, .48, 14), // loop33 jar hero r.15 h.48 rak bawah
       new THREE.MeshPhysicalMaterial({ color: jarCols[i], roughness: .15, transparent: true, opacity: .88, envMapIntensity: 1.4 }));
-      put(jar2, -1.35 + i * .62, H3.floor + 1.82, H3.d / 2 + .42); jar2.scale.setScalar(1.18); H3.g.add(jar2); // loop32 jar H3 maju besar terbaca px
-      const lid2 = cyl(.135, .135, .05, darkWood, 14); put(lid2, -1.35 + i * .62, H3.floor + 2.10, H3.d / 2 + .42); lid2.scale.setScalar(1.18); H3.g.add(lid2); } // loop32 tutup jar H3 ikut maju
+      put(jar2, -1.35 + i * .62, H3.floor + 1.52, H3.d / 2 + .48); H3.g.add(jar2); // loop33 jar H3 rak bawah 1.28 maju terbaca px
+      const lid2 = cyl(.135, .135, .05, darkWood, 14); put(lid2, -1.35 + i * .62, H3.floor + 1.79, H3.d / 2 + .48); H3.g.add(lid2); } // loop33 tutup jar H3 rak bawah gelap
     { const jarR = mesh(new THREE.CylinderGeometry(.13, .14, .42, 14),
       new THREE.MeshPhysicalMaterial({ color: jarCols[3], roughness: .15, transparent: true, opacity: .88, envMapIntensity: 1.4 }));
       put(jarR, .55, H3.floor + 1.74, H3.d / 2 + .30, 0, 0, Math.PI / 2); H3.g.add(jarR);

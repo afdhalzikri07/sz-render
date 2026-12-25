@@ -43,7 +43,7 @@ export function kacamata(ctx, { red = true } = {}) {
     wrap.position.set(-.04 + i * .013, -.002, .048); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
   const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .215, .082 + Math.sin(a) * .010, -.015 - Math.sin(a) * .24]); } // loop31 strap dahi tinggi lepas mata grin
-  const strap = mesh(G.tube(strapPts, .023, 8), M.matte('#4a3428', .9)); strap.scale.y = .40; g.add(strap); // loop30 strap tipis
+  const strap = mesh(G.tube(strapPts, .017, 8), M.matte('#4a3428', .9)); strap.scale.y = .34; g.add(strap); // loop33 strap lebih tipis lepas mata
   const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.22, .005, -.03); knot.scale.set(1.2, .8, .9); g.add(knot);
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
   // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)

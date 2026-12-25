@@ -29,7 +29,7 @@ export function buildReef(ctx) {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 7) { c.fillStyle = `rgba(120,125,105,${.09 + .05 * Math.sin(y * .4)})`; // loop32 riak pasir gradasi rendah zona polos // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 2300; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.15)' : 'rgba(105,110,92,.13)'; // loop32 speckle pasir dipangkas pembunuh flat
+    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.08)' : 'rgba(105,110,92,.07)'; // loop33 speckle pasir 1200 alpha.08 spec
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
@@ -73,7 +73,7 @@ export function buildReef(ctx) {
   const stagClumps = [
     [-4.35, -3.2, 4.55, 1.35], [4.45, -3.2, 4.6, 1.25],           // loop24 fg staghorn exclusion sisi
     [-2.5, -3.2, 1.15, 1.25], [2.55, -3.2, 1.0, 1.15],           // L3 tepi jalur
-    [-3.9, -3.2, -.4, 1.5], [4.1, -3.2, -.6, 1.4], [-1.9, -3.2, -.9, 1.0], [1.95, -3.2, -1.1, 1.05],
+    [-3.9, -3.2, -.4, 1.5], [4.1, -3.2, -.6, 1.4], // loop33 stag 11 ke 9 ganti hero midground
     [-5.6, -3.2, -2.2, 1.7], [5.8, -3.2, -2.4, 1.6], [0.2, -3.2, -2.0, 1.2]];
   stagClumps.forEach(([x, y, z, s], ci) => { curClump = ci;
     for (let i = 0; i < 5; i++) grow(V(x + (rnd() - .5) * .55 * s, y, z + (rnd() - .5) * .45 * s),
@@ -95,7 +95,7 @@ export function buildReef(ctx) {
     g.add(tipInst); }
 
   // ── meja Acropora hyacinthus x3 ──
-  for (const [x, z, r, ry] of [[-3.85, .35, .88, .4], [-.95, -1.55, .60, 2.1]]) { // loop31 meja kanan diganti branchlet uji31 di bawah
+  for (const [x, z, r, ry] of []) { // loop33 meja cakram lama dihapus table branchlet satu-satunya
     const stem = mesh(new THREE.CylinderGeometry(.13, .2, .62, 10), matte('#6e5a3e'), x, -2.9, z);
     const topGeo = new THREE.CylinderGeometry(r, r * .78, .09, 23);
     { const pp = topGeo.attributes.position;
@@ -125,7 +125,7 @@ export function buildReef(ctx) {
   const brainGeo = new THREE.SphereGeometry(.50, 26, 18); { const bp = brainGeo.attributes.position; for (let vi = 0; vi < bp.count; vi++) { const n = 1 + (fbm(bp.getX(vi) * 5.2 + 8.3, bp.getY(vi) * 5.2 + bp.getZ(vi) * 4.0, 3) - .5) * .10; bp.setXYZ(vi, bp.getX(vi) * n, bp.getY(vi) * n, bp.getZ(vi) * n); } brainGeo.computeVertexNormals(); } // loop24 brain displace tipis
   const brainHero = mesh(brainGeo, brainMat, -1.32, -2.32, 2.72);
   brainHero.scale.set(1.28, 1.0, .92); brainHero.position.y = -2.40; // loop21 brain hero skala spec, puncak kontak
-  for (const [x, y, z, r] of [[2.85, -3.02, 2.5, .36], [-2.85, -3.04, 2.35, .32]]) { // loop18 brain non-hero tepi saja
+  for (const [x, y, z, r] of []) { // loop33 brain non-hero pipih dihapus rockCoral ganti
     const b = mesh(new THREE.SphereGeometry(r, 22, 16), brainMat, x, y, z); b.scale.y = .45; }
   for (const [x, y, z, r] of [[-4.1, -2.92, 1.9, .62], [4.2, -2.95, 1.75, .56], [-5.6, -2.85, -.8, .85], [5.8, -2.88, -1.0, .8]]) { // loop18 domes tengah dihapus, tepi pipih
     const geo = new THREE.SphereGeometry(r, 24, 17), p = geo.attributes.position;
@@ -229,14 +229,14 @@ export function buildReef(ctx) {
     geo.computeVertexNormals();
     const mound = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, roughness: .97, envMapIntensity: .35 }), x, -3.38, z);
     mound.scale.set(1.45, .16, .85); mound.rotation.y = x * .7; }
-  { const fgGeo = new THREE.IcosahedronGeometry(.13, 1); { const fp = fgGeo.attributes.position; for (let vi = 0; vi < fp.count; vi++) { const n = 1 + (fbm(fp.getX(vi) * 9.1 + 3.7, fp.getY(vi) * 9.1 + fp.getZ(vi) * 7.0, 3) - .5) * .42; fp.setXYZ(vi, fp.getX(vi) * n, fp.getY(vi) * n * .82, fp.getZ(vi) * n); } fgGeo.computeVertexNormals(); } // loop30 fg bentuk batu terdisplace bukan bola faset
+  { const fgGeo = new THREE.IcosahedronGeometry(.085, 1); // loop33 fg radius geo .085 efektif <=.09 { const fp = fgGeo.attributes.position; for (let vi = 0; vi < fp.count; vi++) { const n = 1 + (fbm(fp.getX(vi) * 9.1 + 3.7, fp.getY(vi) * 9.1 + fp.getZ(vi) * 7.0, 3) - .5) * .42; fp.setXYZ(vi, fp.getX(vi) * n, fp.getY(vi) * n * .82, fp.getZ(vi) * n); } fgGeo.computeVertexNormals(); } // loop30 fg bentuk batu terdisplace bukan bola faset
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#46341f', '#b39a6e', '#2e4a44', '#7a6248'].map(hx => new THREE.Color(hx)); // loop32 fg siluet gelap tepi bawah Kal6
+    const fgCols = ['#8a7355', '#cbb98e', '#a08a68', '#b39a6e'].map(hx => new THREE.Color(hx)); // loop33 fg famili pasir desaturasi bukan telur
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.12 + rnd() * .05, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop27 sebar fg lebar celah pasir
-      o.scale.set((1.05 + rnd() * .45) * (i < 36 ? 1 : .002), (.80 + rnd() * .5) * (i < 36 ? 1 : .002), (.95 + rnd() * .45) * (i < 36 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop32 fg tampil 22 besar siluet bottom bukan speckle
+      o.scale.set((.70 + rnd() * .30) * (i < 24 ? 1 : .002), (.55 + rnd() * .35) * (i < 24 ? 1 : .002), (.65 + rnd() * .30) * (i < 24 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop33 fg tampil 24 radius efektif <=.09
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 68 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop32 lamun rumpun dipangkas pembunuh flat
@@ -251,15 +251,15 @@ export function buildReef(ctx) {
   grass(40, '#4f7260', 1.05, .18, .32, // loop26 lamun fg declutter tampil 40%
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .26); // loop32 lamun fg tampil 18%
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
-  { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.05 });
-    br31.group.position.set(-2.65, -3.18, 3.85); br31.group.rotation.y = .4; g.add(br31.group);
-    const fan31 = seaFan(3102, { depth: 6, cap: 520, scale: .82 });
-    fan31.group.position.set(2.75, -3.18, 3.55); fan31.group.rotation.y = -.25; g.add(fan31.group);
-    const tab31 = tableCoral(3103, { r: .85, branchlets: 100 });
-    tab31.group.position.set(3.55, -3.18, .55); tab31.group.rotation.y = 1.1; g.add(tab31.group);
+  { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop33 hero branching midground kanan-tengah
+    br31.group.position.set(1.80, -3.18, .80); br31.group.rotation.y = .4; g.add(br31.group);
+    const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.05 }); // loop33 hero kipas midground kiri cap300
+    fan31.group.position.set(-2.20, -3.18, .40); fan31.group.rotation.y = .15; g.add(fan31.group);
+    const tab31 = tableCoral(3103, { r: .85, branchlets: 100 }); // loop33 hero meja midground masuk frame
+    tab31.group.position.set(2.90, -3.18, .20); tab31.group.rotation.y = 1.1; g.add(tab31.group);
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
-  for (const [x, z, ry] of [[-3.55, 4.75, .5], [3.65, 4.65, 2.4], [-2.45, 5.35, 1.4], [2.55, 5.3, 3.1]]) {   // cabang mati foreground
+  for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
     const dead = new THREE.Group(); dead.position.set(x, -3.18, z); dead.rotation.y = ry; g.add(dead);
     const dm = matte('#e0d2a8', .94);
     for (let i = 0; i < 7; i++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(.018, .034, .62, 7), dm);
