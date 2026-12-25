@@ -1594,7 +1594,7 @@ export async function build(ctx) {
     noDof: [],
     _lastKey: null,
     update(ts, tc) {
-      { const W35 = [1.50, 4.45, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 35.95, 38.55, 40.35, 41.15, 42.95, 43.75, 45.85, 47.10, 55.85]; // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
+      { const W35 = [1.50, 4.45, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 35.95, 38.55, 40.35, 42.95, 45.85, 47.10, 55.85]; // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
         const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .94) continue; const u = seg(t, a + .60, a + .94), v = seg(t, a, a + .60); o += .34 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop35 burst slope<=1,77 lalu hold slope~0, offset maks .34 kembali 0
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
