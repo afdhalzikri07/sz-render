@@ -27,20 +27,20 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 7) { c.fillStyle = `rgba(120,125,105,${.09 + .05 * Math.sin(y * .4)})`; // loop32 riak pasir gradasi rendah zona polos // loop23 crowding riak pasir lembut
+    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(105,112,92,${.16 + .07 * Math.sin(y * .4)})`; // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
     for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.08)' : 'rgba(105,110,92,.07)'; // loop33 speckle pasir 1200 alpha.08 spec
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.11)' : rnd() > .3 ? 'rgba(122,102,58,.12)' : 'rgba(245,232,190,.11)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop32 bercak lembut
+      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.18)' : rnd() > .3 ? 'rgba(122,102,58,.19)' : 'rgba(245,232,190,.17)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop33iter3 bercak pasir kontras texture
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.10)'; c.lineWidth = 2; // loop32 caustic pasir tipis zona polos
+    c.strokeStyle = 'rgba(250,246,220,.17)'; c.lineWidth = 2; // loop33iter3 caustic pasir terbaca texture
     for (let i = 0; i < 18; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(2.3, 1.8); // loop32 pasir fitur besar gradasi rendah flat naik
+  sandTex.repeat.set(2.9, 2.2); // loop33iter3 pasir fitur rapat texture Kal3/6 flat dijaga zona polos
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
