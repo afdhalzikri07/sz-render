@@ -27,16 +27,16 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(105,112,92,${.16 + .07 * Math.sin(y * .4)})`; // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
+    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(105,112,92,${.23 + .08 * Math.sin(y * .4)})`; // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.08)' : 'rgba(105,110,92,.07)'; // loop33 speckle pasir 1200 alpha.08 spec
+    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(240,236,214,.14)' : 'rgba(105,110,92,.12)'; // loop33 speckle pasir 1200 alpha.08 spec
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.18)' : rnd() > .3 ? 'rgba(122,102,58,.19)' : 'rgba(245,232,190,.17)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop33iter3 bercak pasir kontras texture
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.17)'; c.lineWidth = 2; // loop33iter3 caustic pasir terbaca texture
+    c.strokeStyle = 'rgba(250,246,220,.26)'; c.lineWidth = 2; // loop33iter3 caustic pasir terbaca texture
     for (let i = 0; i < 18; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
@@ -254,9 +254,9 @@ export function buildReef(ctx) {
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop33 hero branching midground kanan-tengah
     br31.group.position.set(1.80, -3.18, .80); br31.group.rotation.y = .4; g.add(br31.group);
     const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.68 }); // loop35 hero kipas terbaca cap300
-    fan31.group.position.set(-1.25, -3.18, 1.75); fan31.group.rotation.y = .15; g.add(fan31.group);
+    fan31.group.position.set(-2.05, -3.18, 1.35); fan31.group.rotation.y = .15; g.add(fan31.group);
     const tab31 = tableCoral(3103, { r: 1.18, branchlets: 100 }); // loop35 hero meja terbaca
-    tab31.group.position.set(1.95, -2.92, 1.55); tab31.group.rotation.y = 1.1; g.add(tab31.group); // loop35 puncak meja naik di atas pita caption
+    tab31.group.position.set(1.62, -2.92, 1.28); tab31.group.rotation.y = 1.1; g.add(tab31.group); // loop35 puncak meja naik di atas pita caption
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
   for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
