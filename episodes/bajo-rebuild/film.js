@@ -276,7 +276,7 @@ export async function build(ctx) {
     [13.31, BIDIK, .3], [14.38, FOKUS_AYAH, .45], [15.46, BIDIK, .14], [16.86, 'smile', .3], [17.6, 'grin', .22],
     [19.42, BIDIK, .3], [19.76, BIDIK, .14], [21.06, 'effort', .14], [22.28, 'calm', .45], [24.7, 'smile', .45], [42.3, 'calm', .45],
     [45.06, TAHAN_AYAH, .3], [46.42, 'effort', .14], [47.7, 'smile', .3],
-    [48.1, 'effort', .3], [49.88, 'grin', .14], [50.4, 'proud', .22], [50.78, 'grin', .10], [51.90, 'grin', .14], [52.55, LEGA_AYAH, .3], [52.82, 'proud', .3], // loop19 grin tahan sampai still pairs t52,30
+    [48.1, 'effort', .3], [49.88, 'grin', .14], [50.4, 'proud', .22], [50.78, 'grin', .10], [52.45, 'grin', .14], [52.55, LEGA_AYAH, .3], [52.82, 'proud', .3], // loop19 grin tahan sampai still pairs t52,30
     [53.34, 'calm', .45], [54.08, 'smile', .22], [55.2, 'proud', .3], [55.98, 'smile', .22], [56.44, 'calm', .45]], 3);
   const anak = actor(ANAK, [[0, 'smile', .3], [1.2, KAGUM_ANAK, .22], [2.16, 'grin', .14], [3.9, 'surprise', .14], [4.6, 'smile', .3], [5.18, 'smile', .3], [5.66, 'surprise', .14],
     [6.52, 'worry', .22], [7.46, 'smile', .22], [7.94, 'grin', .14], [8.3, 'smile', .22], [8.72, TAHAN_ANAK, .22], [9.14, TAHAN_ANAK, .14],
@@ -1596,8 +1596,8 @@ export async function build(ctx) {
     noDof: [],
     _lastKey: null,
     update(ts, tc) {
-      { const W35 = [1.50, 4.45, 51.90, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 53.60, 55.85] // iter17 jendela49,90/50,95 cabut spike kal17/18; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
-        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .44, a + .92), v = seg(t, a, a + .44), off = [51.90, 19.85, 31.15, 34.95, 42.95, 53.60].includes(a) ? .43 : .38; o += off * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop36 iter7 warp dua-tier hold6 kal18/7/11/12/15/19 slope .104, lain slope .208
+      { const W35 = [1.50, 4.45, 52.45, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 53.60, 55.85] // iter17 jendela49,90/50,95 cabut spike kal17/18; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
+        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .44, a + .92), v = seg(t, a, a + .44), off = [52.45, 19.85, 31.15, 34.95, 42.95, 53.60].includes(a) ? .43 : .38; o += off * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop36 iter7 warp dua-tier hold6 kal18/7/11/12/15/19 slope .104, lain slope .208
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
