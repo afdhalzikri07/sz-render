@@ -579,11 +579,11 @@ export async function build(ctx) {
       logR += slope * (pv ? Math.max(0, Math.min(rb, t) - pv) : Math.max(ra, Math.min(rb, t)) - (ra + rb) / 2) * env(t, ra - 1.7, ra - .75, rb + .75, rb + 1.7); }
     for (const [ra, rb, slope, resetAt] of RIG23) if (!resetAt || t < resetAt)
       logR += slope * (rb - ra) * ss(seg(t, ra, rb)); // loop23 integral rig
-    if (t >= 30.66 && t < 34.34) logR += .076 * (phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04)); // loop35 burst tap kal11 p90
-    if (t >= 22.28 && t < 24.74) logR += .066 * (phase5(t, 22.75) + phase5(t, 23.30) + phase5(t, 23.85) + phase5(t, 24.35)); // loop35 burst kal8
+    if (t >= 30.66 && t < 34.34) logR += .069 * (phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04)); // loop35 burst tap kal11 p90
+    if (t >= 22.28 && t < 24.74) logR += .060 * (phase5(t, 22.75) + phase5(t, 23.30) + phase5(t, 23.85) + phase5(t, 24.35)); // loop35 burst kal8
     if (t >= 37.22 && t < 42.32) logR += .054 * (phase5(t, 37.75) + phase5(t, 38.45) + phase5(t, 39.85) + phase5(t, 40.55) + phase5(t, 41.25) + phase5(t, 41.90)); // loop35 burst kal13/14
-    if (t >= 42.32 && t < 48.1) logR += .070 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)); // loop35 burst kal15/16 peras
-    if (t >= 36.15 && t < 37.22) logR += .100 * (phase5(t, 36.30) + phase5(t, 36.56) + phase5(t, 36.82) + phase5(t, 37.08)); // loop35 burst laugh kal12 p90
+    if (t >= 42.32 && t < 48.1) logR += .064 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)); // loop35 burst kal15/16 peras
+    if (t >= 36.15 && t < 37.22) logR += .092 * (phase5(t, 36.30) + phase5(t, 36.56) + phase5(t, 36.82) + phase5(t, 37.08)); // loop35 burst laugh kal12 p90
     if (t >= 34.34 && t < 36.15) logR += .066 * (phase5(t, 34.75) + phase5(t, 35.25) + phase5(t, 35.95)); // loop35 burst kal12 awal
     if (t >= 51.06 && t < 53.34) logR += .048 * (phase5(t, 51.55) + phase5(t, 52.15) + phase5(t, 52.75)); // loop35 burst kal18 tier tap
     if (t >= 11.70 && t < 14.38) logR += .062 * (phase5(t, 12.05) + phase5(t, 12.75) + phase5(t, 13.45) + phase5(t, 14.05)); // loop36 burst kal4 ev pulih
