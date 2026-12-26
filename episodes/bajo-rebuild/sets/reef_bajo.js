@@ -253,10 +253,10 @@ export function buildReef(ctx) {
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop33 hero branching midground kanan-tengah
     br31.group.position.set(1.80, -3.18, .80); br31.group.rotation.y = .4; g.add(br31.group);
-    const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.68 }); // loop35 hero kipas terbaca cap300
+    const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.82 }); // loop35 hero kipas terbaca cap300
     fan31.group.position.set(-2.05, -3.18, 1.35); fan31.group.rotation.y = .15; g.add(fan31.group);
     const tab31 = tableCoral(3103, { r: 1.18, branchlets: 100 }); // loop35 hero meja terbaca
-    tab31.group.position.set(1.62, -2.92, 1.28); tab31.group.rotation.y = 1.1; g.add(tab31.group); // loop35 puncak meja naik di atas pita caption
+    tab31.group.position.set(1.45, -2.92, 1.22); tab31.group.rotation.y = 1.1; g.add(tab31.group); // loop35 puncak meja naik di atas pita caption
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
   for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
