@@ -510,8 +510,8 @@ export async function build(ctx) {
                 [17.90, .05, -.50, 6.90, .16, -.98, 2.90, 52], // loop9 rendah-dekat: berat naik + foreground karang Kal6
                 [18.60, -.45, -.58, 7.35, .10, -0.90, 2.90, 52], // loop19fix8 Kal6 look naik: bawah karang tengah, bukan pasir polos
                 [19.42, -.72, -.72, 7.35, .08, -1.00, 2.88, 52], // loop19fix8
-                [19.92, -1.42, -.92, 7.18, .06, -1.45, 2.92, 54],
-                [20.98, -1.40, -1.02, 7.12, .06, -1.30, 2.95, 54], // loop35 turn21.3 look landai
+                [19.92, -1.42, -.92, 7.18, .06, -1.20, 2.92, 54], // loop35 iter16 turn landai
+                [20.98, -1.40, -1.02, 7.12, .06, -1.26, 2.95, 54], // loop35 turn21.3 look landai
                 [21.63, -1.39, -1.05, 7.14, .06, -1.24, 2.95, 54],
                 [22.28, -1.38, -1.08, 7.16, .06, -1.20, 2.95, 54]])], // loop35 Kal7 recoil turn<=53
     [22.28, segCam([[22.28, .10, 1.32, 5.50, .66, .72, 1.70, 52],
@@ -1594,7 +1594,7 @@ export async function build(ctx) {
     noDof: [],
     _lastKey: null,
     update(ts, tc) {
-      { const W35 = [1.50, 4.45, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 49.90, 53.60, 55.85]; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
+      { const W35 = [1.50, 4.45, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 49.90, 50.95, 53.60, 55.85]; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
         const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .54, a + .92), v = seg(t, a, a + .54); o += .38 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop35 iter12 burst slope<=1,86 hold slope~0 offset .38 (ev kal12 pulih)
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
