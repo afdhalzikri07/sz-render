@@ -579,19 +579,20 @@ export async function build(ctx) {
       logR += slope * (pv ? Math.max(0, Math.min(rb, t) - pv) : Math.max(ra, Math.min(rb, t)) - (ra + rb) / 2) * env(t, ra - 1.7, ra - .75, rb + .75, rb + 1.7); }
     for (const [ra, rb, slope, resetAt] of RIG23) if (!resetAt || t < resetAt)
       logR += slope * (rb - ra) * ss(seg(t, ra, rb)); // loop23 integral rig
-    if (t >= 30.66 && t < 34.34) logR += .030 * (phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04)); // loop35 burst tap kal11 p90
-    if (t >= 22.28 && t < 24.74) logR += .026 * (phase5(t, 22.75) + phase5(t, 23.30) + phase5(t, 23.85) + phase5(t, 24.35)); // loop35 burst kal8
-    if (t >= 37.22 && t < 42.32) logR += .024 * (phase5(t, 37.75) + phase5(t, 38.45) + phase5(t, 39.85) + phase5(t, 40.55) + phase5(t, 41.25) + phase5(t, 41.90)); // loop35 burst kal13/14
-    if (t >= 42.32 && t < 48.1) logR += .028 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)); // loop35 burst kal15/16 peras
-    if (t >= 36.15 && t < 37.22) logR += .052 * (phase5(t, 36.30) + phase5(t, 36.56) + phase5(t, 36.82) + phase5(t, 37.08)); // loop35 burst laugh kal12 p90
-    if (t >= 34.34 && t < 36.15) logR += .030 * (phase5(t, 34.75) + phase5(t, 35.25) + phase5(t, 35.95)); // loop35 burst kal12 awal
-    if (t >= 51.06 && t < 53.34) logR += .026 * (phase5(t, 51.55) + phase5(t, 52.15) + phase5(t, 52.75)); // loop35 burst kal18 tier tap
+    if (t >= 30.66 && t < 34.34) logR += .048 * (phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04)); // loop35 burst tap kal11 p90
+    if (t >= 22.28 && t < 24.74) logR += .042 * (phase5(t, 22.75) + phase5(t, 23.30) + phase5(t, 23.85) + phase5(t, 24.35)); // loop35 burst kal8
+    if (t >= 37.22 && t < 42.32) logR += .038 * (phase5(t, 37.75) + phase5(t, 38.45) + phase5(t, 39.85) + phase5(t, 40.55) + phase5(t, 41.25) + phase5(t, 41.90)); // loop35 burst kal13/14
+    if (t >= 42.32 && t < 48.1) logR += .045 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)); // loop35 burst kal15/16 peras
+    if (t >= 36.15 && t < 37.22) logR += .070 * (phase5(t, 36.30) + phase5(t, 36.56) + phase5(t, 36.82) + phase5(t, 37.08)); // loop35 burst laugh kal12 p90
+    if (t >= 34.34 && t < 36.15) logR += .048 * (phase5(t, 34.75) + phase5(t, 35.25) + phase5(t, 35.95)); // loop35 burst kal12 awal
+    if (t >= 51.06 && t < 53.34) logR += .040 * (phase5(t, 51.55) + phase5(t, 52.15) + phase5(t, 52.75)); // loop35 burst kal18 tier tap
+    if (t >= 53.34 && t < 57.17) logR += .042 * (phase5(t, 53.95) + phase5(t, 54.65) + phase5(t, 55.35) + phase5(t, 56.05) + phase5(t, 56.70)); // loop36 burst kal19 ev dada
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.02, 8.14, 8.52, 8.72), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.28, 51.42, 51.72, 51.92))) * driftK; // loop24 spike rem kal2/kal18 drift mati impact // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
     const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
     C[0] = C[3] + (C[0] - C[3]) * push + Math.sin(t * .83) * .138 * holdK; // loop19fix3 arc lateral
     C[1] = C[4] + (C[1] - C[4]) * push + Math.sin(t * .67 + 2.0) * .035 * holdK; C[2] = C[5] + (C[2] - C[5]) * push + Math.cos(t * .59) * .06 * holdK;
-    const madK = ss(seg(t, .15, 1.0)) * (.80 + 2.05 * Math.max(env(t, 27.4, 28.0, 36.9, 37.22), env(t, 41.9, 42.32, 47.8, 48.1), env(t, 54.6, 55.0, 56.6, 57.17)) + 1.05 * env(t, 22.28, 22.6, 24.4, 24.74) + 2.85 * env(t, 1.8, 2.6, 8.3, 8.72)) * (1 - .55 * env(t, 51.0, 51.3, 53.0, 53.34)) * (1 - env(t, 56.2, 56.5, 58.2, 58.3)) * (1 - .45 * env(t, 16.86, 17.2, 19.0, 19.42)) * (1 - .72 * env(t, 8.85, 9.05, 9.55, 9.85)) * (1 - .65 * env(t, 20.85, 21.05, 21.55, 21.85)) * holdK; // loop35 MAD drag kal8/11/12/15/16, dip spike kal3/turn21.3, endcard ev gerak pulih
+    const madK = ss(seg(t, .15, 1.0)) * (1.05 + 2.60 * Math.max(env(t, 27.4, 28.0, 36.9, 37.22), env(t, 41.9, 42.32, 47.8, 48.1), env(t, 54.6, 55.0, 56.6, 57.17)) + 1.40 * env(t, 22.28, 22.6, 24.4, 24.74) + 2.85 * env(t, 1.8, 2.6, 8.3, 8.72)) * (1 - .55 * env(t, 51.0, 51.3, 53.0, 53.34)) * (1 - env(t, 56.2, 56.5, 58.2, 58.3)) * (1 - .45 * env(t, 16.86, 17.2, 19.0, 19.42)) * (1 - .85 * env(t, 8.60, 8.80, 9.55, 9.90)) * (1 - .82 * env(t, 20.60, 20.90, 21.70, 22.05)) * holdK; // loop35 MAD drag kal8/11/12/15/16, dip spike kal3/turn21.3, endcard ev gerak pulih
     C[0] += Math.sin(t * 1.73) * .062 * madK; C[1] += Math.sin(t * 1.31 + 1.1) * .042 * madK; C[3] += Math.sin(t * 1.73 + .9) * .052 * madK; C[4] += Math.sin(t * 1.31 + 2.0) * .036 * madK; // loop34iter6
     let arcA = 0; for (const [ra, rb, ang, resetAt] of RIG23A) if (!resetAt || t < resetAt) arcA += ang * ss(seg(t, ra, rb)); const ca = Math.cos(arcA), sa = Math.sin(arcA), ox = C[0] - C[3], oz = C[2] - C[5]; C[0] = C[3] + ox * ca - oz * sa; C[2] = C[5] + ox * sa + oz * ca; const kR = Math.exp(logR); C[0] = C[3] + (C[0] - C[3]) * kR; C[1] = C[4] + (C[1] - C[4]) * kR; C[2] = C[5] + (C[2] - C[5]) * kR; return C; }; // loop23 arc+radius parametrik locked0
   const fpt = name => () => focusPts[name].toArray();
@@ -1570,7 +1571,7 @@ export async function build(ctx) {
       chipO2sp.position.set(xrWarga.spleenPos.x + .44, xrWarga.spleenPos.y + .04, xrWarga.spleenPos.z + .40); // loop35 HUD O2 warga samping limpa utuh
       chipO2sp.userData.redraw(ss(seg(t, 43.24, 44.58)) * .85);
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
-    else { chipO2sp.scale.set(.22, .22, 1); // loop35 O2 ayah skala naik samping limpa
+    else { chipO2sp.scale.set(.27, .27, 1); // loop36 O2 ayah skala naik samping limpa
       chipO2sp.position.set(xrAyah.spleenPos.x + .42, xrAyah.spleenPos.y + .02, xrAyah.spleenPos.z + .40); // loop35 HUD O2 ayah samping limpa lepas wajah
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.12, -.07, 0)), xrAyah.spleenPos, o2K); } // loop30 tick O2 ayah tepi pelat ikatan
@@ -1595,7 +1596,7 @@ export async function build(ctx) {
     _lastKey: null,
     update(ts, tc) {
       { const W35 = [1.50, 4.45, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 53.60, 55.85] // iter17 jendela49,90/50,95 cabut spike kal17/18; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
-        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .54, a + .92), v = seg(t, a, a + .54); o += .38 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop35 iter12 burst slope<=1,86 hold slope~0 offset .38 (ev kal12 pulih)
+        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .44, a + .92), v = seg(t, a, a + .44); o += .20 * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop36 warp slope-lantai hold .583 burst<=1,61 offset .20 anti still/freeze
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
@@ -1671,6 +1672,7 @@ export async function build(ctx) {
       P.sharp -= 2.00 * env(t, 2.2, 2.55, 3.3, 3.9); P.bloom += 1.00 * env(t, 2.2, 2.55, 3.3, 3.9); // loop35 flat Kal1 iter13 frame0 aman
       P.dofMax *= 1 + 1.6 * env(t, 19.9, 20.3, 21.9, 22.28); P.dofMax *= 1 + 1.4 * env(t, 48.6, 49.0, 50.4, 51.06); P.dofMax *= 1 + 1.8 * env(t, 51.6, 52.0, 52.9, 53.34); P.dofMax *= 1 + 1.4 * env(t, 2.2, 2.55, 3.3, 3.9); // loop35 flat DOF Kal7/17/18/1 iter15 Kal15 grade cabut side
       P.sharp += .45 * env(t, 22.6, 23.0, 24.3, 24.74); // loop35 texture Kal8 pulih pairs
+      P.sharp -= 1.30 * env(t, 27.6, 28.0, 30.2, 30.66) + 1.10 * env(t, 48.6, 49.0, 50.4, 51.06) + .80 * env(t, 39.9, 40.3, 42.0, 42.32) + .70 * env(t, 51.6, 52.0, 52.9, 53.34); P.bloom += .65 * env(t, 27.6, 28.0, 30.2, 30.66) + .55 * env(t, 48.6, 49.0, 50.4, 51.06) + .40 * env(t, 39.9, 40.3, 42.0, 42.32) + .35 * env(t, 51.6, 52.0, 52.9, 53.34); P.dofMax *= (1 + .9 * env(t, 27.6, 28.0, 30.2, 30.66)) * (1 + .7 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop36 flat Kal10/17/14/18 zona polos
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
