@@ -261,8 +261,8 @@ export function buildReef(ctx) {
       pp.setXYZ(i, px * n, py * n * .72, pz * n); }
     geo.computeVertexNormals();
     const rk = mesh(geo, matte(col, .96), x, y, z); rk.scale.set(1.25, .62, .9); rk.rotation.y = x * .8; }
-  grass(40, '#46685a', 1.20, .34, .55, // loop39iter3 lamun fg tinggi bottom Kal5 // loop26 lamun fg declutter tampil 40%
-    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .62); // loop39iter2 lamun fg 62% bottom Kal5
+  grass(40, '#3d5c4e', 1.30, .42, .66, // loop39iter10 lamun fg gelap tinggi bottom Kal5/6
+    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .82); // loop39iter10 lamun fg 82% bottom
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop38 branching kiri-belakang lepas fan/table
     br31.group.position.set(-2.85, -3.18, .35); br31.group.rotation.y = .4; g.add(br31.group);
