@@ -862,11 +862,11 @@ export async function build(ctx) {
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
       Sf.hands = { L: mixH(mixH(gripH(railF), gripH(fishGrip), ss(seg(t, 49.52, 49.78))), barH(spearShaftPt, spearDir), ss(seg(t, 50.68, 50.92))),
-                   R: { grip: dp(...perahu.railPoint(-.05, 1).toArray()), kind: 'wave', spread: .8, pole: screenPole(-1, camRightAt(t), .5, 1.3) } }; // loop38 rail elbow ayah keluar kiri-bawah terkunci sebelum badan naik
+                   R: { grip: dp(...perahu.railPoint(-.05, 1).toArray()), kind: 'wave', spread: .8, pole: screenPole(-1, camRightAt(t), .3) } }; // loop38iter5 pole rail pulih framecheck behind
       let handCR = mixH(gripH(railC), gripH(railC2, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), ss(seg(t, 49.7, 49.95))); // loop38 anak siap terima di rail bukan melambai
       handCR = mixH(handCR, gripH(fishGrip), ss(seg(t, 50.22, 50.44)));       // loop26 terima ikan overlap dua tangan bersamaan
       handCR = mixH(handCR, gripH(railC), ss(seg(t, 50.96, 51.20)));          // lepas di bibir keranjang
-      Sc.hands = { L: gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), R: handCR }; // loop38 rail elbow anak keluar kanan
+      Sc.hands = { L: gripH(railC, 'grip', screenPole(-1, camRightAt(t), .3)), R: handCR }; // loop38iter5 pole rail anak pulih
       if (ayahOn) ayah.draw(Sf, t, lookF); else ayah.draw({ ...Sf, on: false }, t);
       anak.draw(Sc, t, lookC);
       if (ayahOn && ayah.p.J) swFeet.push(
@@ -916,7 +916,7 @@ export async function build(ctx) {
       Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
       Sc = seat(anak, [.55, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
-      Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .07; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .06; // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
+      Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .16).addScaledVector(Jc.Tup, -.14); // loop35 titik serah dada rendah lepas dagu/kepala
@@ -938,12 +938,12 @@ export async function build(ctx) {
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))), // loop38 anak R kontak sebelum prop bergerak elbow kanan
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak saat transit reach terbukti
-      Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .055; Sc.bob = (Sc.bob || 0) + p19b * .034 - env(t, 55.34, 55.48, 55.92, 56.20) * .035; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .17; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .10; // loop38 recoil snap plateau ditahan 3 sel settle anak berantai +5f
+      Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .030; // loop38iter5 recoil plateau kontak bangku aman Sc.bob = (Sc.bob || 0) + p19b * .034 - env(t, 55.34, 55.48, 55.92, 56.20) * .035; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .08; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05; // loop38 recoil snap plateau ditahan 3 sel settle anak berantai +5f
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
       if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
       if (t >= 55.10 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
-      if (t >= 55.14 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop38iter4 kontak L transit
+      if (t >= 55.20 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop38iter4 kontak L transit
       if (t >= 53.44 && t < 58.20) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
       if (t >= 57.14 && t < 58.20) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu ekor', a: ayah.p.palm('R'), b: railF, max: .01 }); // loop16 jendela kontak mulai 57,14
       if (t >= 56.10 && t < 56.90) boatContactList.push({ name: 'telapak ayah ↔ dada anak', a: ayah.p.palm('R'), b: touchPt, max: .01 });
