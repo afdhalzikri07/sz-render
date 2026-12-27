@@ -934,7 +934,7 @@ export async function build(ctx) {
         gripH(dp(-.08, .92, .50), 'open', screenPole(-1, camRightAt(t), .5, 1.3)), ss(seg(t, 55.18, 55.42))); // loop38 recoil titik kiri-bawah elbow ayah terbaca
       handR = mixH(handR, gripH(touchPt, 'open'), ss(seg(t, 55.72, 56.04)));
       handR = mixH(handR, gripH(railF), ss(seg(t, 56.92, 57.14)));
-      Sf.hands = { R: handR, L: mixH(mixH(gripH(seatEdgeF, 'open'), gripH(railF), ss(seg(t, 55.10, 55.30))), gripH(seatEdgeF, 'open'), ss(seg(t, 56.10, 56.35))) }; // loop38iter9 tangan L brace rail saat recoil snap
+      Sf.hands = { R: handR, L: mixH(mixH(gripH(seatEdgeF, 'open'), gripH(dp(-.30, .55, .30), 'open'), ss(seg(t, 55.10, 55.30))), gripH(seatEdgeF, 'open'), ss(seg(t, 56.10, 56.35))) }; // loop38iter10 tangan L brace lambung kiri recoil
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))), // loop38 anak R kontak sebelum prop bergerak elbow kanan
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak saat transit reach terbukti
@@ -945,7 +945,7 @@ export async function build(ctx) {
       if (t >= 55.10 && t < 58.20) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 });
       if (t >= 55.20 && t < 58.20) boatContactList.push({ name: 'tangan anak L ↔ cup kiri kacamata', a: anak.p.palm('L'), b: pt('cupSideL'), max: .01 }); // loop38iter4 kontak L transit
       if ((t >= 53.44 && t < 55.10) || (t >= 56.35 && t < 58.20)) boatContactList.push({ name: 'tangan ayah L ↔ bangku perahu', a: ayah.p.palm('L'), b: seatEdgeF, max: .01 });
-      if (t >= 55.32 && t < 56.08) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu brace recoil', a: ayah.p.palm('L'), b: railF, max: .01 }); // loop38iter9
+      if (t >= 55.32 && t < 56.08) boatContactList.push({ name: 'tangan ayah L ↔ lambung kiri brace recoil', a: ayah.p.palm('L'), b: dp(-.30, .55, .30), max: .01 }); // loop38iter10
       if (t >= 57.14 && t < 58.20) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu ekor', a: ayah.p.palm('R'), b: railF, max: .01 }); // loop16 jendela kontak mulai 57,14
       if (t >= 56.10 && t < 56.90) boatContactList.push({ name: 'telapak ayah ↔ dada anak', a: ayah.p.palm('R'), b: touchPt, max: .01 });
       feetContacts(ayah, Sf, 'ayah', 53.44, 58.20); feetContacts(anak, Sc, 'anak', 53.44, 58.20);
