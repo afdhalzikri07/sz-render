@@ -590,7 +590,7 @@ export async function build(ctx) {
     if (t >= 53.34 && t < 57.17) logR += .058 * (phase5(t, 53.95) + phase5(t, 54.65) + phase5(t, 55.35) + phase5(t, 56.05) + phase5(t, 56.70)) + .075 * phase5(t, 56.38); // loop39iter4 ev kal19 burst i31
     if (t >= 16.86 && t < 19.42) logR += .055 * phase5(t, 18.68); // loop39iter3 ev kal6 verb puncak i19
     const troughK = Math.max(env(t, 22.35, 22.7, 24.35, 24.7), env(t, 37.3, 37.65, 39.15, 39.5), env(t, 39.65, 40.0, 41.9, 42.25), env(t, 45.15, 45.5, 47.7, 48.05)); // loop39 trough secondary kal8/13/14/16 titik aman mad
-    logR += .044 * Math.sin(t * 2.9) * troughK + .030 * Math.sin(t * 4.7 + 1.2) * troughK; // loop40iter2 trough margin MAD lt5 >=8f
+    logR += .038 * Math.sin(t * 2.9) * troughK + .026 * Math.sin(t * 4.7 + 1.2) * troughK; // loop40iter3 trough MAD margin head dijaga
     if (t >= 19.42 && t < 22.28) logR += .070 * phase5(t, 20.78); // loop39iter9 ev kal7 burst i15
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.02, 8.14, 8.52, 8.72), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.28, 51.42, 51.72, 51.92))) * driftK; // loop24 spike rem kal2/kal18 drift mati impact // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
@@ -1570,7 +1570,7 @@ export async function build(ctx) {
     chipDarat.material.opacity = Math.max(chipK, chipK13); chipDarat.visible = Math.max(chipK, chipK13) > .01;
     chipDarat.scale.set(.34, .34, 1); // loop24 rasio skala <=.34 canvas 768x192
     if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + .72, xrTetangga.spleenPos.y + .30, xrTetangga.spleenPos.z + .65); // loop31 chip darat ikatan pendek lepas wajah
-    else chipDarat.position.set(-.84, 2.24, -2.60); // loop40iter2 DARAT D lepas kepala/limpa t36
+    else chipDarat.position.set(-.60, 2.20, -2.60); // loop40iter3 DARAT D utuh dalam frame t36
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.34, .34, 1); // loop24 rasio skala <=.34
     chipBajo.position.set(.28, 1.98, -2.60); // loop21 sebaris DARAT
@@ -1690,7 +1690,7 @@ export async function build(ctx) {
       P.sat -= .16 * env(t, 8.72, 9.15, 11.35, 11.7) + .42 * env(t, 16.86, 17.3, 19.05, 19.42); P.sat += .04 * env(t, 11.7, 12.1, 14.0, 14.38) + .02 * env(t, 14.38, 14.8, 16.5, 16.86); // loop40 sat per-beat Kal3/Kal6 desat Kal4/Kal5 jaga
       P.sharp -= 1.15 * env(t, 8.72, 9.15, 11.35, 11.7) + 1.55 * env(t, 16.86, 17.3, 19.05, 19.42); P.bloom += .34 * env(t, 8.72, 9.15, 11.35, 11.7) + .52 * env(t, 16.86, 17.3, 19.05, 19.42); // loop40 flat carrier soft Kal3/Kal6 texture margin besar
       P.dofMax *= (1 + 1.15 * env(t, 11.7, 12.1, 14.0, 14.38)) * (1 + .85 * env(t, 16.86, 17.3, 19.05, 19.42)) * (1 + .55 * env(t, 14.38, 14.8, 16.5, 16.86)); // loop40 flat DOF latar Kal4/Kal6/Kal5
-      P.contrast += .24 * env(t, 11.7, 12.1, 14.0, 14.38) + .40 * env(t, 14.38, 14.8, 16.5, 16.86) + .24 * env(t, 16.86, 17.3, 19.05, 19.42) + .42 * env(t, 19.42, 19.9, 21.9, 22.28); P.sharp += 1.70 * env(t, 11.7, 12.1, 14.0, 14.38) + 1.70 * env(t, 14.38, 14.8, 16.5, 16.86) + 1.30 * env(t, 16.86, 17.3, 19.05, 19.42) + 1.00 * env(t, 19.42, 19.9, 21.9, 22.28); P.bloom -= .22 * env(t, 14.38, 14.8, 16.5, 16.86) + .22 * env(t, 19.42, 19.9, 21.9, 22.28); P.sat -= .02 * env(t, 11.7, 12.1, 14.0, 14.38) + .03 * env(t, 14.38, 14.8, 16.5, 16.86); // loop40iter2 bottom Kal4/5/6 kontras Kal5/7 flat median dijaga carrier lain
+      P.contrast += .16 * env(t, 14.38, 14.8, 16.5, 16.86) + .18 * env(t, 19.42, 19.9, 21.9, 22.28); P.sat -= .07 * env(t, 11.7, 12.1, 14.0, 14.38) + .08 * env(t, 14.38, 14.8, 16.5, 16.86) + .04 * env(t, 16.86, 17.3, 19.05, 19.42) + .09 * env(t, 19.42, 19.9, 21.9, 22.28); P.bloom -= .10 * env(t, 14.38, 14.8, 16.5, 16.86) + .10 * env(t, 19.42, 19.9, 21.9, 22.28); P.dofMax *= (1 - .55 * env(t, 11.7, 12.1, 14.0, 14.38)) * (1 - .55 * env(t, 14.38, 14.8, 16.5, 16.86)) * (1 - .45 * env(t, 16.86, 17.3, 19.05, 19.42)) * (1 - .30 * env(t, 19.42, 19.9, 21.9, 22.28)); // loop40iter3 bottom DOF fokus fg desat dsat kontras kecil Kal5/7 ev dijaga
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
