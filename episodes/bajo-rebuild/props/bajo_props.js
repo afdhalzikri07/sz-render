@@ -42,9 +42,9 @@ export function kacamata(ctx, { red = true } = {}) {
   for (let i = 0; i < (red ? 5 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.020, .008, 7, 20), M.matte('#c23b2a', .8)); // loop17 benang merah hero
     wrap.position.set(-.04 + i * .013, -.002, .048); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
-  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .215, .138 + Math.sin(a) * .012, -.030 - Math.sin(a) * .24]); } // loop37 strap dahi naik lepas mata/brow
-  const strap = mesh(G.tube(strapPts, .013, 8), M.matte('#4a3428', .9)); g.add(strap); // loop35 scale.y kompres dihapus akar strap memotong mata
-  const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.22, .09, -.03); // loop35 simpul naik lepas pipi knot.scale.set(1.2, .8, .9); g.add(knot);
+  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .20, .168 + Math.sin(a) * .014, -.030 - Math.sin(a) * .24]); } // loop38 strap lengkung keluar siluet wajah lepas dahi/mata
+  const strap = mesh(G.tube(strapPts, .011, 8), M.matte('#4a3428', .9)); g.add(strap); // loop38 strap tipis keluar siluet
+  const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.205, .135, -.03); knot.scale.set(1.2, .8, .9); g.add(knot); // loop38 simpul naik lepas pipi/mata
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
   // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)
   const tails = [];
@@ -270,8 +270,8 @@ export function chipO2(ctx) {
     c.lineWidth = 8; c.strokeStyle = '#a8544a'; c.stroke();
     c.fillStyle = '#7e1a28'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '800 118px CapFont, sans-serif'; c.fillText('O₂', 192, 68); // loop27 glyph O2 utuh aspek jujur
-    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(72, 132, 240, 6);
-    c.fillStyle = '#a8544a'; c.fillRect(72, 132, 240 * Math.min(1, Math.max(0, k)), 6);
+    c.fillStyle = 'rgba(232,224,204,.22)'; c.fillRect(42, 128, 300, 10); // loop38 bar 78,1% lebar canvas kosong sisi <=15%
+    c.fillStyle = '#a8544a'; c.fillRect(42, 128, 300 * Math.min(1, Math.max(0, k)), 10);
     tex.needsUpdate = true; };
   draw(0);
   const sp = hudPlate(tex, 2.4); sp.scale.set(.54, .54, 1); sp.userData.redraw = draw; return sp; // loop27 O2 plane 1x.417
