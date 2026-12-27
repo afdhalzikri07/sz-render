@@ -71,7 +71,7 @@ export async function build(ctx) {
   L.STATES.bajo_under = { ...seaUnder, I: 4.6, env: .66, col: [.76, .94, 1.0],
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
-    post: { ...(seaUnder.post || seaDay.post), sat: .90, contrast: .82, expo: 1.10, vig: .08, // loop39iter4 sat Kal5>=0,28 kontras Kal5/7
+    post: { ...(seaUnder.post || seaDay.post), sat: 1.0, contrast: .88, expo: 1.08, vig: .10, // loop39iter5 sat Kal5 kontras bimodal vig
       bloom: .17, rays: .07, fogMax: .60, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
       aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.17, .30, .32], caust: .60 } }; // loop25 iter4 caust reef cakupan Kal6 // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
@@ -582,7 +582,7 @@ export async function build(ctx) {
     if (t >= 30.66 && t < 34.34) logR += .076 * (phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04)); // loop35 burst tap kal11 p90
     if (t >= 22.28 && t < 24.74) logR += .066 * (phase5(t, 22.75) + phase5(t, 23.30) + phase5(t, 23.85) + phase5(t, 24.35)); // loop35 burst kal8
     if (t >= 37.22 && t < 42.32) logR += .059 * (phase5(t, 37.75) + phase5(t, 38.45) + phase5(t, 39.85) + phase5(t, 40.55) + phase5(t, 41.25) + phase5(t, 41.90)); // loop35 burst kal13/14
-    if (t >= 42.32 && t < 48.1) logR += .070 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)) + .080 * phase5(t, 43.62); // loop39iter4 ev kal15 burst i14
+    if (t >= 42.32 && t < 48.1) logR += .070 * (phase5(t, 42.85) + phase5(t, 43.55) + phase5(t, 44.25) + phase5(t, 44.85) + phase5(t, 45.65) + phase5(t, 46.42) + phase5(t, 47.20)) + .075 * phase5(t, 43.80); // loop39iter5 ev kal15 burst geser head<=18
     if (t >= 36.15 && t < 37.22) logR += .100 * (phase5(t, 36.30) + phase5(t, 36.56) + phase5(t, 36.82) + phase5(t, 37.08)); // loop35 burst laugh kal12 p90
     if (t >= 34.34 && t < 36.15) logR += .071 * (phase5(t, 34.75) + phase5(t, 35.25) + phase5(t, 35.95)); // loop35 burst kal12 awal
     if (t >= 51.06 && t < 53.34) logR += .056 * (phase5(t, 51.55) + phase5(t, 52.15) + phase5(t, 52.75)); // loop35 burst kal18 tier tap
