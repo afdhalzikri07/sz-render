@@ -240,7 +240,7 @@ export function buildReef(ctx) {
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#6e5a42', '#d8c49a', '#7d6a4e', '#c2a878'].map(hx => new THREE.Color(hx)); // loop39 fg kontras bottom // loop33 fg famili pasir desaturasi bukan telur
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
-      o.position.set(-2.45 + px * 1.36, -3.10 + rnd() * .04, 3.30 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39 fg bottom edge naik kubur separuh
+      o.position.set(-2.45 + px * 1.36, -3.05 + rnd() * .04, 3.45 + pz * 1.05); // loop39iter3 fg naik-depan bottom Kal5 o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39 fg bottom edge naik kubur separuh
       o.scale.set((1.05 + rnd() * .55) * (i < 62 ? 1 : .002), (.85 + rnd() * .50) * (i < 62 ? 1 : .002), (.95 + rnd() * .45) * (i < 62 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop39iter2 fg tampil62 bottom Kal5
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
@@ -253,7 +253,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.026, .055, .36, 8), sm); // loop27 lengan bintang terbaca
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
-  grass(40, '#46685a', 1.15, .26, .44, // loop39 lamun fg bottom edge // loop26 lamun fg declutter tampil 40%
+  grass(40, '#46685a', 1.20, .34, .55, // loop39iter3 lamun fg tinggi bottom Kal5 // loop26 lamun fg declutter tampil 40%
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .62); // loop39iter2 lamun fg 62% bottom Kal5
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop38 branching kiri-belakang lepas fan/table
@@ -297,7 +297,7 @@ export function buildReef(ctx) {
   // ber-alpha tak rata (atas di bawah permukaan, tidak memotong langit/perahu),
   // gradasi kedalaman + kepala karang jauh; parallax antar lapis saat kamera arc.
   for (const [z, yTop, hgt, colTop, colBot, seedOff] of [
-      [-9.5, -0.50, 3.4, '#4a767e', '#2c5058', 0], [-7.2, -0.95, 2.9, '#3e6a72', '#26484f', 37]]) { // loop39iter2 dinding gelap desat kontras+sat
+      [-9.5, -0.50, 3.4, '#55787e', '#37555c', 0], [-7.2, -0.95, 2.9, '#4a6e74', '#2f4f55', 37]]) { // loop39iter3 dinding abu-teal desat sat t18,60
     const wallTex = canvasTex(1024, 320, (c, w, h) => {
       c.clearRect(0, 0, w, h);
       const topAt = x => h * .34 + Math.sin(x * .011 + seedOff) * h * .16
