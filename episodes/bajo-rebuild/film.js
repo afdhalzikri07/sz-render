@@ -71,7 +71,7 @@ export async function build(ctx) {
   L.STATES.bajo_under = { ...seaUnder, I: 4.6, env: .66, col: [.76, .94, 1.0],
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
-    post: { ...(seaUnder.post || seaDay.post), sat: 1.07, contrast: .54, expo: .92, vig: .16, // loop23 crowding reef kontras lembut
+    post: { ...(seaUnder.post || seaDay.post), sat: .96, contrast: .54, // loop38 sat reef desat expo: .92, vig: .16, // loop23 crowding reef kontras lembut
       bloom: .17, rays: .07, fogMax: .60, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
       aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.10, .30, .32], caust: .60 } }; // loop25 iter4 caust reef cakupan Kal6 // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
