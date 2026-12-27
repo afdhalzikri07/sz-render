@@ -553,8 +553,8 @@ export async function build(ctx) {
                 [49.22, -.72, 1.27, 5.90, .42, 1.00, 1.80, 53.4], // loop37 langit sore flat ev iter4
                 [49.88, -.34, 1.27, 5.88, .64, .94, 1.82, 53.4], // loop37 langit sore flat ev iter4 LEPA dijaga
                 [50.40, -.92, 1.24, 5.68, .14, .85, 1.80, 52], // loop37 langit sore flat ev iter4 LEPA utuh
-                [51.06, -.80, 1.38, 5.30, .20, .72, 1.78, 52]])],
-    [51.06, segCam([[51.06, -.72, 1.36, 5.30, .20, .90, 1.78, 52], // loop37 flat langit Kal18 hero dominan
+                [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop37 turn51 sambung look
+    [51.06, segCam([[51.06, -.78, 1.37, 5.30, .20, .86, 1.78, 52], // loop37 turn51 sambung look flat langit Kal18
                 [52.14, -.90, 1.28, 5.26, .12, .88, 1.82, 50], // loop37 flat langit Kal18
                 [53.34, -.50, 1.44, 5.20, .20, .84, 1.80, 52]])], // loop19fix3 payoff kepala anak margin spike nol
     [53.34, segCam([[53.34, -.65, 1.44, 5.20, .05, .84, 1.80, 52], // loop31 EPA utuh payoff
