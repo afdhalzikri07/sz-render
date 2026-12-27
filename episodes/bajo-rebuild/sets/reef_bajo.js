@@ -27,25 +27,25 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(74,82,62,${.25 + .07 * Math.sin(y * .4)})`; // loop40iter4 streak tegas bottom edge texture // loop39iter2 streak flat carrier jaga // loop38iter1b streak tengah texture pairs // loop38 streak pasir alpha<=.13 riak geometri yang bicara // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
+    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(82,90,70,${.18 + .06 * Math.sin(y * .4)})`; // loop40iter6 streak tengah flat bottom // loop39iter2 streak flat carrier jaga // loop38iter1b streak tengah texture pairs // loop38 streak pasir alpha<=.13 riak geometri yang bicara // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(250,244,224,.32)' : 'rgba(70,78,60,.30)'; // loop40iter4 speckle tegas bottom kontras // loop39iter2 speckle flat jaga // loop38iter1b speckle tengah // loop38 speckle alpha<=.08 spec // loop33 speckle pasir 1200 alpha.08 spec
+    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(248,242,222,.21)' : 'rgba(78,86,68,.19)'; // loop40iter6 speckle tengah flat bottom // loop39iter2 speckle flat jaga // loop38iter1b speckle tengah // loop38 speckle alpha<=.08 spec // loop33 speckle pasir 1200 alpha.08 spec
       c.fillRect(rnd() * w, rnd() * h, 3 + rnd() * 4, 3); } // loop40iter4 speckle besar terbaca skala 270
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.18)' : rnd() > .3 ? 'rgba(122,102,58,.19)' : 'rgba(245,232,190,.17)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop33iter3 bercak pasir kontras texture
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(252,248,226,.58)'; c.lineWidth = 4; // loop40iter4 caustic tegas bottom edge // loop33iter3 caustic pasir terbaca texture
+    c.strokeStyle = 'rgba(251,247,224,.47)'; c.lineWidth = 4; // loop40iter6 caustic tengah bottom flat // loop33iter3 caustic pasir terbaca texture
     for (let i = 0; i < 18; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
-  sandTex.repeat.set(3.6, 2.8); // loop40iter4 repeat rapat fitur pasir bottom texture // loop38 repeat longgar streak tidak periodik rapat // loop33iter3 pasir fitur rapat texture Kal3/6 flat dijaga zona polos
+  sandTex.repeat.set(3.2, 2.5); // loop40iter6 repeat tengah flat bottom // loop38 repeat longgar streak tidak periodik rapat // loop33iter3 pasir fitur rapat texture Kal3/6 flat dijaga zona polos
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
     new THREE.MeshStandardMaterial({ map: sandTex, vertexColors: true, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
   { const p = sand.geometry.attributes.position, cols = []; // loop38 riak pasir skala besar lambda~1m + vertex-color puncak/lembah (Astra 5 skala, tri sama 48x30)
-    const crest = new THREE.Color('#dbc9a0'), trough = new THREE.Color('#6f5f3c'), tmp = new THREE.Color(); // loop40iter4 riak vertex kontras bottom
+    const crest = new THREE.Color('#d2bf96'), trough = new THREE.Color('#7d6c48'), tmp = new THREE.Color(); // loop40iter6 riak vertex tengah flat bottom
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i);
       const rip = Math.sin(x * 2.9 + y * 1.15 + Math.sin(y * .8) * 1.3);
       p.setZ(i, Math.sin(x * .55 + y * .3) * .07 + rip * .055 + Math.sin(x * 6.5 - y * 2.6) * .014 - Math.max(0, -y - 4) * .06);
