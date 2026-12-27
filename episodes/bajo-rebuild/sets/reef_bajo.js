@@ -240,8 +240,8 @@ export function buildReef(ctx) {
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#8a7355', '#cbb98e', '#a08a68', '#b39a6e'].map(hx => new THREE.Color(hx)); // loop33 fg famili pasir desaturasi bukan telur
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
-      o.position.set(-2.45 + px * 1.36, -3.175 + rnd() * .03, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop38 fg kubur separuh tidak melayang
-      o.scale.set((.70 + rnd() * .30) * (i < 24 ? 1 : .002), (.34 + rnd() * .20) * (i < 24 ? 1 : .002), (.65 + rnd() * .30) * (i < 24 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop38 fg pipih y.34-.54 tampil24
+      o.position.set(-2.45 + px * 1.36, -3.13 + rnd() * .03, 3.15 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop38 fg kubur separuh tidak melayang
+      o.scale.set((.70 + rnd() * .30) * (i < 24 ? 1 : .002), (.55 + rnd() * .30) * (i < 24 ? 1 : .002), (.65 + rnd() * .30) * (i < 24 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop38 fg pipih y.34-.54 tampil24
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130
