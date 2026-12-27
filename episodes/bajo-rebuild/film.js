@@ -71,9 +71,9 @@ export async function build(ctx) {
   L.STATES.bajo_under = { ...seaUnder, I: 4.6, env: .66, col: [.76, .94, 1.0],
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
-    post: { ...(seaUnder.post || seaDay.post), sat: 1.0, contrast: .88, expo: 1.08, vig: .10, // loop39iter5 sat Kal5 kontras bimodal vig
+    post: { ...(seaUnder.post || seaDay.post), sat: .95, contrast: .80, expo: 1.08, vig: .12, // loop39iter7 flat carrier kontras scene bimodal
       bloom: .17, rays: .07, fogMax: .60, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
-      aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.17, .30, .32], caust: .60 } }; // loop25 iter4 caust reef cakupan Kal6 // loop19 bawah air: sat/kontras margin, latar haze
+      aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.20, .30, .32], caust: .60 } }; // loop25 iter4 caust reef cakupan Kal6 // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
   ctx.setState('bajo_village', false, true);
   const setLight = makeLight(ctx, { sky: null });   // sky.blend manual: nama state kustom tidak dikenal sky_sea

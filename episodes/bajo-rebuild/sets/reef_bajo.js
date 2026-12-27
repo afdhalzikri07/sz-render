@@ -27,9 +27,9 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(92,98,78,${.27 + .09 * Math.sin(y * .4)})`; // loop39iter2 streak flat carrier jaga // loop38iter1b streak tengah texture pairs // loop38 streak pasir alpha<=.13 riak geometri yang bicara // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
+    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(92,98,78,${.19 + .07 * Math.sin(y * .4)})`; // loop39iter7 streak lembut flat carrier // loop39iter2 streak flat carrier jaga // loop38iter1b streak tengah texture pairs // loop38 streak pasir alpha<=.13 riak geometri yang bicara // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(246,240,220,.19)' : 'rgba(88,94,76,.16)'; // loop39iter2 speckle flat jaga // loop38iter1b speckle tengah // loop38 speckle alpha<=.08 spec // loop33 speckle pasir 1200 alpha.08 spec
+    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(246,240,220,.12)' : 'rgba(88,94,76,.10)'; // loop39iter7 speckle lembut flat // loop39iter2 speckle flat jaga // loop38iter1b speckle tengah // loop38 speckle alpha<=.08 spec // loop33 speckle pasir 1200 alpha.08 spec
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
@@ -254,6 +254,13 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.026, .055, .36, 8), sm); // loop27 lengan bintang terbaca
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
+  for (const [x, y, z, r, col] of [[-2.75, -2.92, 2.35, .78, '#2c3833'], [2.85, -2.98, 2.55, .70, '#33413a'], [0.15, -3.24, 4.35, .95, '#e2d2a4']]) { // loop39iter7 siluet fg bimodal kontras bottom
+    const geo = new THREE.SphereGeometry(r, 22, 15), pp = geo.attributes.position;
+    for (let i = 0; i < pp.count; i++) { const px = pp.getX(i), py = pp.getY(i), pz = pp.getZ(i);
+      const n = 1 + Math.sin(px * 8.3 + z * 4) * .13 + Math.sin(py * 11.7 + px * 6.1) * .09 + Math.sin(pz * 9.9 + x * 3) * .10;
+      pp.setXYZ(i, px * n, py * n * .72, pz * n); }
+    geo.computeVertexNormals();
+    const rk = mesh(geo, matte(col, .96), x, y, z); rk.scale.set(1.25, .62, .9); rk.rotation.y = x * .8; }
   grass(40, '#46685a', 1.20, .34, .55, // loop39iter3 lamun fg tinggi bottom Kal5 // loop26 lamun fg declutter tampil 40%
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .62); // loop39iter2 lamun fg 62% bottom Kal5
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
