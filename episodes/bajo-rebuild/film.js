@@ -745,7 +745,7 @@ export async function build(ctx) {
     let ayahOn = true, gogOn = true;
     const railF = dp(...perahu.railPoint(-.42, 1).toArray()), railC = dp(...perahu.railPoint(.58, 1).toArray());
     const railF2 = dp(...perahu.railPoint(-.05, 1).toArray()), railC2 = dp(...perahu.railPoint(.30, 1).toArray());
-    const seatEdgeF = dp(-.05, .4225, .20); // loop38iter6 bangku dekat ayah kontak recoil aman
+    const seatEdgeF = dp(-.02, .4225, .20);
     // tombak sandar diagonal lambung (jalur murni t; tangan grip shaft beat 1)
     const spearGrip = dp(.05, .52, .42), spearDir = dp(-.6, 1.25, .05).sub(spearGrip).normalize();
     const spearShaftPt = spearGrip.clone().addScaledVector(spearDir, .22);
@@ -938,7 +938,7 @@ export async function build(ctx) {
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))), // loop38 anak R kontak sebelum prop bergerak elbow kanan
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak saat transit reach terbukti
-      Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .030; // loop38iter5 recoil plateau kontak bangku aman Sc.bob = (Sc.bob || 0) + p19b * .034 - env(t, 55.34, 55.48, 55.92, 56.20) * .035; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .08; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05; // loop38 recoil snap plateau ditahan 3 sel settle anak berantai +5f
+      Sf.bob = (Sf.bob || 0) + p19 * .038 - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015; // loop38iter7 recoil plateau kontak bangku aman Sc.bob = (Sc.bob || 0) + p19b * .034 - env(t, 55.34, 55.48, 55.92, 56.20) * .035; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05; // loop38 recoil snap plateau ditahan 3 sel settle anak berantai +5f
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
       if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
