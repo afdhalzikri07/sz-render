@@ -548,8 +548,8 @@ export async function build(ctx) {
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .79, 1.74, 53], // loop34 look turun glove keluar pita caption
-                [48.75, -1.10, 1.30, 5.66, .24, .81, 1.76, 52], // loop34 lateral disebar spike kal17 caption0 iter2
+    [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .53, 1.74, 53], // loop40iter2 look turun muka ayah keluar band caption t48,60
+                [48.75, -1.10, 1.30, 5.66, .24, .57, 1.76, 52], // loop40iter2 look turun lateral spike dijaga
                 [49.22, -.72, 1.27, 5.90, .42, 1.00, 1.80, 53.4], // loop37 langit sore flat ev iter4
                 [49.88, -.34, 1.27, 5.88, .64, .94, 1.82, 53.4], // loop37 langit sore flat ev iter4 LEPA dijaga
                 [50.40, -.92, 1.24, 5.68, .14, .85, 1.80, 52], // loop37 langit sore flat ev iter4 LEPA utuh
@@ -590,7 +590,7 @@ export async function build(ctx) {
     if (t >= 53.34 && t < 57.17) logR += .058 * (phase5(t, 53.95) + phase5(t, 54.65) + phase5(t, 55.35) + phase5(t, 56.05) + phase5(t, 56.70)) + .075 * phase5(t, 56.38); // loop39iter4 ev kal19 burst i31
     if (t >= 16.86 && t < 19.42) logR += .055 * phase5(t, 18.68); // loop39iter3 ev kal6 verb puncak i19
     const troughK = Math.max(env(t, 22.35, 22.7, 24.35, 24.7), env(t, 37.3, 37.65, 39.15, 39.5), env(t, 39.65, 40.0, 41.9, 42.25), env(t, 45.15, 45.5, 47.7, 48.05)); // loop39 trough secondary kal8/13/14/16 titik aman mad
-    logR += .032 * Math.sin(t * 2.9) * troughK + .022 * Math.sin(t * 4.7 + 1.2) * troughK; // loop40 trough margin MAD lt5 >=8f
+    logR += .044 * Math.sin(t * 2.9) * troughK + .030 * Math.sin(t * 4.7 + 1.2) * troughK; // loop40iter2 trough margin MAD lt5 >=8f
     if (t >= 19.42 && t < 22.28) logR += .070 * phase5(t, 20.78); // loop39iter9 ev kal7 burst i15
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.02, 8.14, 8.52, 8.72), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.28, 51.42, 51.72, 51.92))) * driftK; // loop24 spike rem kal2/kal18 drift mati impact // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
@@ -856,7 +856,7 @@ export async function build(ctx) {
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), climb), pitch: .3 }, // loop38iter4 kaki pulih framecheck behind
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), climb), pitch: .3 } },
         _sole: { L: soleL, R: soleR } };
-      Sf.bob = (Sf.bob || 0) + env(t, 48.10, 48.42, 49.02, 49.38) * .27; // loop40 muka ayah angkat keluar band caption t48,60 grip IK tetap
+      Sf.bob = (Sf.bob || 0) + env(t, 48.10, 48.42, 49.02, 49.38) * .03; // loop40iter2 bob kecil kontak grip IK pulih muka via kamera
       Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); Sc.lean += reactPulse(t, 48.62, .075, .38, .5) + reactPulse(t, 50.15, .02, .38, .5) + reactPulse(t, 50.62, .065, .38, .5); Sc.bob = (Sc.bob || 0) - reactPulse(t, 49.62, .045, .38, .5); // loop34 ev kal17 pulse luar spike kontak rail aman
       lookF = t < 49.88 ? V(.55, .85, 1.9) : V(.58, .95, 1.85); // loop32 iter3 peristiwa kal17 ayah ev // loop18 mata ayah ke anak/ikan
       lookC = t < 49.22 ? V(-.45, .8, 5.0) : V(-.8, 1.0, 5.2);
@@ -1570,7 +1570,7 @@ export async function build(ctx) {
     chipDarat.material.opacity = Math.max(chipK, chipK13); chipDarat.visible = Math.max(chipK, chipK13) > .01;
     chipDarat.scale.set(.34, .34, 1); // loop24 rasio skala <=.34 canvas 768x192
     if (chipK13 > .01) chipDarat.position.set(xrTetangga.spleenPos.x + .72, xrTetangga.spleenPos.y + .30, xrTetangga.spleenPos.z + .65); // loop31 chip darat ikatan pendek lepas wajah
-    else chipDarat.position.set(-.64, 2.14, -2.60); // loop40 DARAT D lepas limpa t36
+    else chipDarat.position.set(-.84, 2.24, -2.60); // loop40iter2 DARAT D lepas kepala/limpa t36
     chipBajo.material.opacity = chipK; chipBajo.visible = chipK > .01;
     chipBajo.scale.set(.34, .34, 1); // loop24 rasio skala <=.34
     chipBajo.position.set(.28, 1.98, -2.60); // loop21 sebaris DARAT
@@ -1585,7 +1585,7 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.74, 44.86)) * .27)); // loop39iter2 O2 bar step selaras snap
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.34, .34, 1); // loop40 O2 ayah skala tegas masuk frame
-      chipO2sp.position.set(xrAyah.spleenPos.x + .52, xrAyah.spleenPos.y + .44, xrAyah.spleenPos.z + .30); // loop40 HUD O2 ayah masuk frame lepas tombak
+      chipO2sp.position.set(xrAyah.spleenPos.x + .36, xrAyah.spleenPos.y + .52, xrAyah.spleenPos.z + .30); // loop40iter2 HUD O2 ayah masuk frame tegas
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.12, -.07, 0)), xrAyah.spleenPos, o2K); } // loop30 tick O2 ayah tepi pelat ikatan
   }
@@ -1690,6 +1690,7 @@ export async function build(ctx) {
       P.sat -= .16 * env(t, 8.72, 9.15, 11.35, 11.7) + .42 * env(t, 16.86, 17.3, 19.05, 19.42); P.sat += .04 * env(t, 11.7, 12.1, 14.0, 14.38) + .02 * env(t, 14.38, 14.8, 16.5, 16.86); // loop40 sat per-beat Kal3/Kal6 desat Kal4/Kal5 jaga
       P.sharp -= 1.15 * env(t, 8.72, 9.15, 11.35, 11.7) + 1.55 * env(t, 16.86, 17.3, 19.05, 19.42); P.bloom += .34 * env(t, 8.72, 9.15, 11.35, 11.7) + .52 * env(t, 16.86, 17.3, 19.05, 19.42); // loop40 flat carrier soft Kal3/Kal6 texture margin besar
       P.dofMax *= (1 + 1.15 * env(t, 11.7, 12.1, 14.0, 14.38)) * (1 + .85 * env(t, 16.86, 17.3, 19.05, 19.42)) * (1 + .55 * env(t, 14.38, 14.8, 16.5, 16.86)); // loop40 flat DOF latar Kal4/Kal6/Kal5
+      P.contrast += .24 * env(t, 11.7, 12.1, 14.0, 14.38) + .40 * env(t, 14.38, 14.8, 16.5, 16.86) + .24 * env(t, 16.86, 17.3, 19.05, 19.42) + .42 * env(t, 19.42, 19.9, 21.9, 22.28); P.sharp += 1.70 * env(t, 11.7, 12.1, 14.0, 14.38) + 1.70 * env(t, 14.38, 14.8, 16.5, 16.86) + 1.30 * env(t, 16.86, 17.3, 19.05, 19.42) + 1.00 * env(t, 19.42, 19.9, 21.9, 22.28); P.bloom -= .22 * env(t, 14.38, 14.8, 16.5, 16.86) + .22 * env(t, 19.42, 19.9, 21.9, 22.28); P.sat -= .02 * env(t, 11.7, 12.1, 14.0, 14.38) + .03 * env(t, 14.38, 14.8, 16.5, 16.86); // loop40iter2 bottom Kal4/5/6 kontras Kal5/7 flat median dijaga carrier lain
       sea.set({ state: waterActive(t) ? ['day', 'under_bajo', underK] : uSky > 0 ? ['day', 'dusk', uSky] : 'day',
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung

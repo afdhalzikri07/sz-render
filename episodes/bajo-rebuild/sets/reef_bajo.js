@@ -238,11 +238,11 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#5a4630', '#e2d2a8', '#6b543a', '#cbb27e'].map(hx => new THREE.Color(hx)); // loop40 fg netral desat bottom
+    const fgCols = ['#3f3122', '#efe0b8', '#54402c', '#dcc491'].map(hx => new THREE.Color(hx)); // loop40iter2 fg kontras gelap-terang bottom edge
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
-      o.position.set(-2.45 + px * 1.36, -2.98 + rnd() * .04, 3.85 + pz * 1.05); // loop39iter13 fg dekat bottom Kal5
+      o.position.set(-2.45 + px * 1.36, -2.93 + rnd() * .04, 4.05 + pz * 1.02); // loop40iter2 fg lebih dekat kamera bottom Kal4/5/6
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
-      o.scale.set((1.50 + rnd() * .70) * (i < 85 ? 1 : .002), (1.15 + rnd() * .60) * (i < 85 ? 1 : .002), (1.35 + rnd() * .55) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop39iter9 fg tampil85 bottom Kal4/5
+      o.scale.set((1.78 + rnd() * .82) * (i < 85 ? 1 : .002), (1.38 + rnd() * .70) * (i < 85 ? 1 : .002), (1.60 + rnd() * .64) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop40iter2 fg besar bottom edge Kal4/5/6
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130
@@ -254,14 +254,14 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.026, .055, .36, 8), sm); // loop27 lengan bintang terbaca
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
-  for (const [x, y, z, r, col] of [[-2.65, -2.86, 2.55, .88, '#4a5a50'], [2.75, -2.92, 2.75, .80, '#52645a'], [0.15, -3.22, 4.28, 1.02, '#d9c69c']]) { // loop40 crest bertekstur pecah siluet turun mundur
+  for (const [x, y, z, r, col] of [[-2.65, -2.80, 2.55, .88, '#42544a'], [2.75, -2.86, 2.75, .80, '#4a5c52'], [0.15, -3.10, 4.45, 1.02, '#c9b183']]) { // loop40iter2 crest bertekstur naik dekat bottom edge
     const geo = new THREE.SphereGeometry(r, 26, 18), pp = geo.attributes.position;
     for (let i = 0; i < pp.count; i++) { const px = pp.getX(i), py = pp.getY(i), pz = pp.getZ(i);
       const n = 1 + Math.sin(px * 9.7 + z * 4) * .17 + Math.sin(py * 13.1 + px * 7.3) * .12 + Math.sin(pz * 11.3 + x * 3) * .14 + Math.sin((px + pz) * 17.9) * .06;
       pp.setXYZ(i, px * n, py * n * .66, pz * n); }
     geo.computeVertexNormals();
     const rk = mesh(geo, new THREE.MeshStandardMaterial({ map: sandTex, color: col, roughness: .97, envMapIntensity: .35 }), x, y, z); rk.scale.set(1.25, .58, .9); rk.rotation.y = x * .8; }
-  grass(40, '#3d5c4e', 1.30, .42, .66, // loop39iter10 lamun fg gelap tinggi bottom Kal5/6
+  grass(40, '#2c463a', 1.30, .50, .76, // loop40iter2 lamun fg gelap tinggi bottom Kal4/5/6
     [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .95); // loop39iter12 lamun fg 95% bottom Kal5
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop38 branching kiri-belakang lepas fan/table
@@ -269,7 +269,7 @@ export function buildReef(ctx) {
     const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.82 }); // loop38 fan PINDAH celah tengah lepas brain(-1.32,2.72) scale/cap sama
     fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .08; g.add(fan31.group);
     const tab31 = tableCoral(3103, { r: .92, branchlets: 100 }); // loop38 table r.92 spec .85-.95 utuh lepas anemon(2.55,1.15)
-    tab31.group.position.set(1.68, -2.82, .82); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .06; g.add(tab31.group); // loop40 table masuk frame cakram/strut utuh kardinal
+    tab31.group.position.set(1.50, -2.82, .82); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .06; g.add(tab31.group); // loop40iter2 table masuk frame utuh kardinal
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
   for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
