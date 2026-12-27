@@ -71,7 +71,7 @@ export async function build(ctx) {
   L.STATES.bajo_under = { ...seaUnder, I: 4.6, env: .66, col: [.76, .94, 1.0],
     sky: ['#3d7d8c', '#4a8a94', '#356e7c'], clouds: 0,
     puppet: { key: [.82, .96, 1.0], amb: [.66, .84, .92] },
-    post: { ...(seaUnder.post || seaDay.post), sat: .95, contrast: .65, expo: 1.02, vig: .11, // loop39 pairs Kal4-7 bright/contrast/bottom pulih sat Kal6/t18,60 turun
+    post: { ...(seaUnder.post || seaDay.post), sat: .86, contrast: .74, expo: 1.06, vig: .09, // loop39iter2 kontras Kal5/7 sat t18,60 flat dijaga
       bloom: .17, rays: .07, fogMax: .60, split: .50, shTint: [.90, .98, 1.06], hiTint: [.98, 1.02, .94],
       aoRad: .5, aoStr: .12, sharp: 0, uwDen: .011, uwY: 0, uwCol: [.10, .30, .32], caust: .60 } }; // loop25 iter4 caust reef cakupan Kal6 // loop19 bawah air: sat/kontras margin, latar haze
   if (SEA.SEA_STATES) SEA.SEA_STATES.under_bajo = { ...SEA.SEA_STATES.day, Hs: .22, cap: 0, spray: 0 };
@@ -624,7 +624,7 @@ export async function build(ctx) {
   wm.style.zIndex = 4; wm.style.pointerEvents = 'none'; document.body.appendChild(wm);
   const alphaState = t => ({ t, // loop24 alpha per elemen endcard+watermark
     ec: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), shadeGlobal: ss(seg(t, 56.96, 57.30)) * .96, shade: ss(seg(t, 56.96, 57.30)) * .96 * .46, ringL: t < 56.96 ? 0 : ss(seg(t, 56.96, 57.30)), ringR: ss(seg(t, 57.14, 57.32)), bar: ss(seg(t, 57.14, 57.32)), teks: ss(seg(t, 57.14, 57.32)), droplet: t < 57.32 ? 0 : ss(seg(t, 57.32, 57.46)), ripple: t < 57.32 ? 0 : (1 - seg(t, 57.32, 57.66)) * .8, ecDisplay: t < 56.96 ? 'none' : '', wmDisplay: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : '', // loop27 alpha jujur sama gambar ring pisah
-    wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), kabel: t < 57.14 ? 0 : ss(seg(t, 57.14, 57.32)) * .85, ripple2: t < 57.92 ? 0 : (1 - seg(t, 57.92, 58.24)) * .9, hop: (t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0, dropletDy: t < 57.32 ? 340 : 340 + 112 * Math.min(1, seg(t, 57.32, 57.50)) ** 2 - 80 * ((t >= 57.55 && t < 57.82) ? Math.sin(Math.PI * seg(t, 57.55, 57.82)) : 0) - 80 * ((t >= 57.96 && t < 58.24) ? Math.sin(Math.PI * seg(t, 57.96, 58.24)) : 0), kabelPluck: (t >= 57.50 && t < 57.86) ? -Math.abs(Math.sin((t - 57.50) * 34)) * Math.exp(-(t - 57.50) * 7) * 22 : 0, glintSweep: (t >= 57.55 && t < 57.88) ? Math.sin(Math.PI * seg(t, 57.55, 57.88)) : 0, bounce2: (t >= 57.96 && t < 58.24) ? Math.sin(Math.PI * seg(t, 57.96, 58.24)) : 0, sweepBand: (t >= 57.96 && t < 58.14) ? Math.sin(Math.PI * seg(t, 57.96, 58.14)) : 0, underline: t < 57.96 ? 0 : ss(seg(t, 57.96, 58.10)), pop: (t >= 57.96 && t < 58.24) ? 1 + .13 * Math.sin(Math.PI * seg(t, 57.96, 58.24)) ** 1.6 : 1 }); // loop39 log10 persis gambar ev tajam
+    wm: (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 0 : Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), kabel: t < 57.14 ? 0 : ss(seg(t, 57.14, 57.32)) * .85, ripple2: t < 57.92 ? 0 : (1 - seg(t, 57.92, 58.24)) * .9, hop: env(t, 57.56, 57.63, 57.72, 57.86), dropletDy: t < 57.32 ? 340 : 340 + 112 * Math.min(1, seg(t, 57.32, 57.50)) ** 2 - 118 * env(t, 57.56, 57.63, 57.72, 57.86) - 80 * ((t >= 57.96 && t < 58.24) ? Math.sin(Math.PI * seg(t, 57.96, 58.24)) : 0), kabelPluck: (t >= 57.50 && t < 57.86) ? -Math.abs(Math.sin((t - 57.50) * 34)) * Math.exp(-(t - 57.50) * 7) * 34 : 0, glintSweep: (t >= 57.55 && t < 57.88) ? Math.sin(Math.PI * seg(t, 57.55, 57.88)) : 0, bounce2: (t >= 57.96 && t < 58.24) ? Math.sin(Math.PI * seg(t, 57.96, 58.24)) : 0, sweepBand: (t >= 57.96 && t < 58.14) ? Math.sin(Math.PI * seg(t, 57.96, 58.14)) : 0, underline: t < 57.96 ? 0 : ss(seg(t, 57.96, 58.10)), pop: (t >= 57.96 && t < 58.24) ? 1 + .13 * Math.sin(Math.PI * seg(t, 57.96, 58.24)) ** 1.6 : 1 }); // loop39 log10 persis gambar ev tajam
   const drawWatermark = t => { const g = wm.getContext('2d'); g.clearRect(0, 0, ctx.W, ctx.H); if (typeof window !== 'undefined') window.__bajoAlpha = alphaState(t);
     wm.style.display = (t < 3 || (t >= 34.48 && t < 36.92) || t >= 53.60) ? 'none' : ''; if (t < 3) return; const a = // loop17 display:none alpha0 twist+payoff, fade 53.15-53.60 tetap
        Math.min(1, (t - 3) / .33) * .42 * (1 - ss(seg(t, 53.15, 53.60))) * (1 - env(t, 34.20, 34.45, 36.95, 37.22)) * (t >= 8.72 && t < 22.28 ? .72 : 1), corner = Math.floor((t - 3) / 6) % 3; // loop13 watermark fade tepi twist/payoff
@@ -661,17 +661,17 @@ export async function build(ctx) {
       g.restore(); };
     ring(cx - 128, 56.96); ring(cx + 128, 57.14);
     if (t >= 57.55 && t < 57.88) { const gu = seg(t, 57.55, 57.88); g.save(); g.globalAlpha = Math.sin(Math.PI * gu) * .95; g.strokeStyle = '#FFE9A8'; g.lineWidth = 15; g.lineCap = 'round'; // loop35 glint emas menyapu ring peristiwa overlay ev
-      for (const rx of [cx - 128, cx + 128]) { g.beginPath(); g.arc(rx, 368, 118, Math.PI * (1.1 + 1.5 * gu), Math.PI * (1.55 + 1.5 * gu)); g.stroke(); } g.restore(); }
+      for (const rx of [cx - 128, cx + 128]) { g.beginPath(); g.arc(rx, 368, 118 * pop2, Math.PI * (1.1 + 1.5 * gu), Math.PI * (1.55 + 1.5 * gu)); g.stroke(); } g.restore(); } // loop39iter2 glint nempel ring caption0
     if (t >= 57.14) { const s = pop(57.14) * pop2; g.save(); g.globalAlpha = ss(seg(t, 57.14, 57.32)); g.translate(cx, 340); g.scale(s, s); // loop38 bar pop peristiwa elemen
       g.strokeStyle = '#6E4220'; g.lineWidth = 30; g.lineCap = 'round';
       g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke();
       g.strokeStyle = '#A86A36'; g.lineWidth = 22;
       g.beginPath(); g.moveTo(-128, 0); g.lineTo(128, 0); g.stroke(); g.restore(); }
     if (t >= 57.14) { g.save(); g.globalAlpha = ss(seg(t, 57.14, 57.32)) * .85; g.strokeStyle = '#6E4220'; g.lineWidth = 7; g.lineCap = 'round';
-      const pluck = (t >= 57.50 && t < 57.86) ? -Math.abs(Math.sin((t - 57.50) * 34)) * Math.exp(-(t - 57.50) * 7) * 22 : 0; // loop38 pluck clamp hanya ke atas tepi bawah kabel <=494,5
+      const pluck = (t >= 57.50 && t < 57.86) ? -Math.abs(Math.sin((t - 57.50) * 34)) * Math.exp(-(t - 57.50) * 7) * 34 : 0; // loop39iter2 pluck ev clamp ke atas
       g.beginPath(); g.moveTo(cx - 128, 486); g.quadraticCurveTo(cx - 60, 494 + pluck * .5, cx, 488 + pluck); g.quadraticCurveTo(cx + 60, 494 + pluck * .5, cx + 128, 486); g.stroke(); g.restore(); } // loop35 sag kabel control494 mid488 >=11px di atas KRONIK
     // droplet jatuh 57,32-57,50 ease-in, menetap y850
-    if (t >= 57.32) { const u = seg(t, 57.32, 57.50), dy = 340 + (452 - 340) * u * u - 80 * Math.sin(Math.PI * seg(t, 57.55, 57.82)) * (t >= 57.55 && t < 57.82 ? 1 : 0) - 80 * Math.sin(Math.PI * seg(t, 57.96, 58.24)) * (t >= 57.96 && t < 58.24 ? 1 : 0); // loop38iter8 bounce2 dy-64 tangga spec ev
+    if (t >= 57.32) { const u = seg(t, 57.32, 57.50), dy = 340 + (452 - 340) * u * u - 118 * env(t, 57.56, 57.63, 57.72, 57.86) - 80 * Math.sin(Math.PI * seg(t, 57.96, 58.24)) * (t >= 57.96 && t < 58.24 ? 1 : 0); // loop39iter2 hop snap ev bounce2 tetap
       g.save(); g.globalAlpha = ss(seg(t, 57.32, 57.46)); g.fillStyle = '#268C96'; g.beginPath(); // loop19fix3 droplet fade globalAlpha
       g.moveTo(cx, dy - 46); g.quadraticCurveTo(cx + 30, dy + 6, cx + 22, dy + 24);
       g.quadraticCurveTo(cx, dy + 42, cx - 22, dy + 24); g.quadraticCurveTo(cx - 30, dy + 6, cx, dy - 46);
@@ -941,7 +941,7 @@ export async function build(ctx) {
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))), // loop38 anak R kontak sebelum prop bergerak elbow kanan
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak saat transit reach terbukti
-      Sf.bob = (Sf.bob || 0) + p19 * .048 - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015 - reactPulse(t, 56.42, .055, .34, .5); Sc.bob = (Sc.bob || 0) + p19b * .042 - env(t, 55.34, 55.48, 55.92, 56.20) * .035 - reactPulse(t, 56.58, .045, .34, .5); Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03 + reactPulse(t, 56.42, .10, .34, .5); Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09 + reactPulse(t, 56.58, .08, .34, .5); Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05 - reactPulse(t, 56.42, .07, .34, .5); Sc.twist = (Sc.twist || 0) + reactPulse(t, 56.58, .06, .34, .5); // loop39 ev kal19 settle snap kedua berantai kontak tetap // loop38 recoil snap plateau
+      Sf.bob = (Sf.bob || 0) + p19 * .048 - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015 - env(t, 56.36, 56.44, 56.54, 56.70) * .075; Sc.bob = (Sc.bob || 0) + p19b * .042 - env(t, 55.34, 55.48, 55.92, 56.20) * .035 - env(t, 56.50, 56.58, 56.68, 56.84) * .060; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03 + env(t, 56.36, 56.44, 56.54, 56.70) * .16; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09 + env(t, 56.50, 56.58, 56.68, 56.84) * .13; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05 - env(t, 56.36, 56.44, 56.54, 56.70) * .11; Sc.twist = (Sc.twist || 0) + env(t, 56.50, 56.58, 56.68, 56.84) * .09; // loop39iter2 ev kal19 settle snap env cepat berantai kontak tetap
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
       if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
@@ -1546,7 +1546,7 @@ export async function build(ctx) {
     else if (t >= 37.22 && t < 42.32) { kW = .55; diaW = .51; } // loop14
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
-    const snap15 = (t >= 42.32 && t < 45.06) ? .10 * env(t, 42.82, 42.92, 43.10, 43.30) + .10 * env(t, 44.48, 44.58, 44.76, 44.96) : 0; // loop39 ev kal15 snap organ dua peristiwa plateau tetap
+    const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter2 ev kal15 snap pisah >=3 frame plateau tetap
     placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .38 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW, tall: 1 + .30 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop38 makro hold >=3 sampel tall asimetris pulse dicabut
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
@@ -1579,7 +1579,7 @@ export async function build(ctx) {
     chipO2sp.material.opacity = o2K; chipO2sp.visible = o2K > .01;
     if (t < 45.06) { const o2pop = .30 * (1 + .22 * env(t, 43.82, 43.90, 44.04, 44.22)); chipO2sp.scale.set(o2pop, o2pop, 1); // loop39 ev kal15 O2 pop snap peristiwa HUD tegas
       chipO2sp.position.set(xrWarga.spleenPos.x + .52, xrWarga.spleenPos.y + .06, xrWarga.spleenPos.z + .18); // loop38 HUD O2 warga bidang fokus tajam celah limpa
-      chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.58, 44.72)) * .27)); // loop39 O2 bar step tiga peristiwa ev
+      chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.74, 44.86)) * .27)); // loop39iter2 O2 bar step selaras snap
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.31, .31, 1); // loop37 O2 ayah skala naik lepas tombak
       chipO2sp.position.set(xrAyah.spleenPos.x + .72, xrAyah.spleenPos.y + .26, xrAyah.spleenPos.z + .30); // loop38 HUD O2 ayah jangkar keluar diagonal tombak bidang fokus

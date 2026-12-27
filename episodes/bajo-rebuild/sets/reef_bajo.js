@@ -27,9 +27,9 @@ export function buildReef(ctx) {
   // ── dasar pasir karbonat beriak + rubble ──
   const sandTex = canvasTex(512, 512, (c, w, h) => {
     c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(92,98,78,${.32 + .10 * Math.sin(y * .4)})`; // loop39 bottom edge pasir kontras // loop38iter1b streak tengah texture pairs // loop38 streak pasir alpha<=.13 riak geometri yang bicara // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
+    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(92,98,78,${.27 + .09 * Math.sin(y * .4)})`; // loop39iter2 streak flat carrier jaga // loop38iter1b streak tengah texture pairs // loop38 streak pasir alpha<=.13 riak geometri yang bicara // loop33iter3 riak pasir terbaca texture Kal3/5/6 // loop23 crowding riak pasir lembut
       c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(246,240,220,.24)' : 'rgba(88,94,76,.20)'; // loop39 speckle bottom // loop38iter1b speckle tengah // loop38 speckle alpha<=.08 spec // loop33 speckle pasir 1200 alpha.08 spec
+    for (let i = 0; i < 1200; i++) { c.fillStyle = rnd() > .5 ? 'rgba(246,240,220,.19)' : 'rgba(88,94,76,.16)'; // loop39iter2 speckle flat jaga // loop38iter1b speckle tengah // loop38 speckle alpha<=.08 spec // loop33 speckle pasir 1200 alpha.08 spec
       c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2); }
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
@@ -241,7 +241,7 @@ export function buildReef(ctx) {
     const fgCols = ['#6e5a42', '#d8c49a', '#7d6a4e', '#c2a878'].map(hx => new THREE.Color(hx)); // loop39 fg kontras bottom // loop33 fg famili pasir desaturasi bukan telur
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -3.10 + rnd() * .04, 3.30 + pz * 1.05); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39 fg bottom edge naik kubur separuh
-      o.scale.set((.90 + rnd() * .45) * (i < 44 ? 1 : .002), (.75 + rnd() * .45) * (i < 44 ? 1 : .002), (.85 + rnd() * .40) * (i < 44 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop39 fg tampil44 bottom
+      o.scale.set((1.05 + rnd() * .55) * (i < 62 ? 1 : .002), (.85 + rnd() * .50) * (i < 62 ? 1 : .002), (.95 + rnd() * .45) * (i < 62 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop39iter2 fg tampil62 bottom Kal5
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130
@@ -254,7 +254,7 @@ export function buildReef(ctx) {
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
   grass(40, '#46685a', 1.15, .26, .44, // loop39 lamun fg bottom edge // loop26 lamun fg declutter tampil 40%
-    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .50); // loop39 lamun fg tampil 50% bottom
+    [[-2.6, 5.15, 2.4, .7], [2.6, 5.1, 2.4, .7], [0, 4.45, 3.4, .6 ]], .62); // loop39iter2 lamun fg 62% bottom Kal5
   // loop31 grass(16) dihapus: lamun terdaftar 18+55+40+rumpun<=64 <=180
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop38 branching kiri-belakang lepas fan/table
     br31.group.position.set(-2.85, -3.18, .35); br31.group.rotation.y = .4; g.add(br31.group);
@@ -272,7 +272,7 @@ export function buildReef(ctx) {
       br.rotation.set((rnd() - .5) * .9, 0, (rnd() - .5) * 1.1); br.receiveShadow = true; dead.add(br); } }
 
   // ── punggungan karang 2 tingkat penutup horizon (haze makin pucat) ──
-  for (const [z, y, col, s] of [[-4.4, -3.12, '#3d6a70', 1], [-6.8, -2.95, '#4a7a80', 1.45]]) // loop38 ridge desat HSV<.55
+  for (const [z, y, col, s] of [[-4.4, -3.12, '#2e545c', 1], [-6.8, -2.95, '#3a666e', 1.45]]) // loop39iter2 ridge gelap kontras Kal5/7
     for (let i = 0; i < 11; i++) { const x = -10 + i * 2.0 + (rnd() - .5);
       const geo = new THREE.SphereGeometry((1.05 + rnd() * .65) * s, 20, 14), pp = geo.attributes.position;
       for (let j = 0; j < pp.count; j++) { const n = 1 + Math.sin(pp.getX(j) * 6.1 + i * 2.7) * .14
@@ -297,7 +297,7 @@ export function buildReef(ctx) {
   // ber-alpha tak rata (atas di bawah permukaan, tidak memotong langit/perahu),
   // gradasi kedalaman + kepala karang jauh; parallax antar lapis saat kamera arc.
   for (const [z, yTop, hgt, colTop, colBot, seedOff] of [
-      [-9.5, -0.50, 3.4, '#5a8a90', '#38626a', 0], [-7.2, -0.95, 2.9, '#4c7c82', '#2f565e', 37]]) { // loop38 dinding teal desat sat
+      [-9.5, -0.50, 3.4, '#4a767e', '#2c5058', 0], [-7.2, -0.95, 2.9, '#3e6a72', '#26484f', 37]]) { // loop39iter2 dinding gelap desat kontras+sat
     const wallTex = canvasTex(1024, 320, (c, w, h) => {
       c.clearRect(0, 0, w, h);
       const topAt = x => h * .34 + Math.sin(x * .011 + seedOff) * h * .16
