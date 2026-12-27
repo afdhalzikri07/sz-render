@@ -240,7 +240,7 @@ export function buildReef(ctx) {
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
     const fgCols = ['#5a3a1e', '#e8d8ae', '#7a4a22', '#d8a860'].map(hx => new THREE.Color(hx)); // loop39iter12 fg oranye sat bottom
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
-      o.position.set(-2.45 + px * 1.36, -3.02 + rnd() * .04, 3.60 + pz * 1.05);
+      o.position.set(-2.45 + px * 1.36, -2.98 + rnd() * .04, 3.85 + pz * 1.05); // loop39iter13 fg dekat bottom Kal5
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
       o.scale.set((1.50 + rnd() * .70) * (i < 85 ? 1 : .002), (1.15 + rnd() * .60) * (i < 85 ? 1 : .002), (1.35 + rnd() * .55) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop39iter9 fg tampil85 bottom Kal4/5
       fgRub.setColorAt(i, fgCols[i % 4]); }
@@ -254,7 +254,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.026, .055, .36, 8), sm); // loop27 lengan bintang terbaca
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
-  for (const [x, y, z, r, col] of [[-2.65, -2.86, 2.55, .88, '#24302a'], [2.75, -2.92, 2.75, .80, '#2a3831'], [0.15, -3.14, 4.05, 1.05, '#ecdcae']]) { // loop39iter11 crest iter8 kontras flat fg bottom
+  for (const [x, y, z, r, col] of [[-2.65, -2.86, 2.55, .88, '#24302a'], [2.75, -2.92, 2.75, .80, '#2a3831'], [0.15, -3.14, 4.05, 1.05, '#e8c880']]) { // loop39iter11 crest iter8 kontras flat fg bottom
     const geo = new THREE.SphereGeometry(r, 22, 15), pp = geo.attributes.position;
     for (let i = 0; i < pp.count; i++) { const px = pp.getX(i), py = pp.getY(i), pz = pp.getZ(i);
       const n = 1 + Math.sin(px * 8.3 + z * 4) * .13 + Math.sin(py * 11.7 + px * 6.1) * .09 + Math.sin(pz * 9.9 + x * 3) * .10;
