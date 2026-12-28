@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#59394c', fanTip: '#b98a94', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#59394c', fanTip: '#a97a86', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -111,7 +111,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
     for (let i = 0; i + 1 < sorted.length && segs.length < cap; i++) {
       const dist = sorted[i].distanceTo(sorted[i + 1]);
       if (dist > .015 * scale && dist < .22 * scale && rnd() < .85) { // loop41 anastomosis bridges cap300 bidang kipas
-        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .014 * scale, // loop41 jembatan fan tebal bidang terbaca
+        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .019 * scale, // loop42 jembatan fan bidang terbaca bridges tetap
           col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); bridges++;
       }
     }
@@ -153,8 +153,8 @@ export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
     const foot = V(Math.cos(a) * r * .22, 0, Math.sin(a) * r * .18);
     const knee = V(Math.cos(a) * r * .48, .30 + rnd() * .08, Math.sin(a) * r * .40);
     const head = V(Math.cos(a) * r * .72, .545, Math.sin(a) * r * .60);
-    const col = lerpCol(PALETTE.table, PALETTE.rockA, .25).multiplyScalar(.7); // loop41 strut table gelap lawan pasir
-    segs.push({ a: foot, b: knee, r0: .065, col }, { a: knee, b: head, r0: .045, col }); // loop41 strut table tegas
+    const col = lerpCol(PALETTE.table, PALETTE.rockA, .25).multiplyScalar(.60); // loop42 strut table gelap tegas lawan pasir
+    segs.push({ a: foot, b: knee, r0: .078, col }, { a: knee, b: head, r0: .054, col }); // loop42 strut table tegas terbaca
   }
   const s = segMesh(segs, 6), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);

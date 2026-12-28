@@ -555,7 +555,7 @@ export async function build(ctx) {
                 [50.40, -.92, 1.24, 5.68, .14, .85, 1.80, 52], // loop37 langit sore flat ev iter4 LEPA utuh
                 [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop37 turn51 sambung look
     [51.06, segCam([[51.06, -.78, 1.37, 5.30, .20, .86, 1.78, 52], // loop37 turn51 sambung look flat langit Kal18
-                [52.14, -.90, 1.28, 5.26, .12, .88, 1.82, 50], // loop37 flat langit Kal18
+                [52.14, -1.04, 1.24, 4.98, .12, .88, 1.82, 49], // loop42 warn barely kal18 push-in arc jangkar ujung tetap
                 [53.34, -.50, 1.44, 5.20, .20, .84, 1.80, 52]])], // loop19fix3 payoff kepala anak margin spike nol
     [53.34, segCam([[53.34, -.65, 1.44, 5.20, .05, .84, 1.80, 52], // loop31 EPA utuh payoff
                 [54.56, -.58, 1.45, 5.28, .08, 1.06, 1.79, 51], // loop31 EPA utuh payoff
@@ -1274,7 +1274,7 @@ export async function build(ctx) {
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .85 })); S.Ekeep = true; } // loop28iter3 laugh twist p90 kal12
       if (t >= 42.32 && t < 45.06) { const breathe = Math.sin(t * 2.4) * .02, press15 = Math.max(0, Math.sin((t - 43.24) * 3.2)) * ss(seg(t, 43.24, 44.26));
-        S = { ...S, bob: (S.bob || 0) + breathe - press15 * .07 - reactPulse(t, 42.65, .10, .38, .5) - reactPulse(t, 43.55, .19, .34, .5) - reactPulse(t, 44.45, .10, .38, .5) - reactPulse(t, 44.88, .14, .30, .5), lean: (S.lean || 0) + press15 * .22 + reactPulse(t, 43.10, .11, .38, .5) + reactPulse(t, 43.95, .27, .34, .5), twist: (S.twist || 0) + Math.sin((t - 43.24) * 3.2) * .11 * ss(seg(t, 43.24, 44.26)), hands: { L: { chest: [.30 + press15 * .04, .20, -.42], kind: 'wave', spread: .7, curl: .55 + press15 * .35, palmB: [-1, 0, 0] }, R: { chest: [.32 + press15 * .04, -.04, -.16], kind: 'wave', spread: .7, curl: .55 + press15 * .35, palmB: [-1, 0, 0] } } }; } // loop41 dua tangan menahan limpa socket bawah sisi curl squeeze
+        S = { ...S, bob: (S.bob || 0) + breathe - press15 * .07 - reactPulse(t, 42.65, .10, .38, .5) - reactPulse(t, 43.55, .19, .34, .5) - reactPulse(t, 44.45, .10, .38, .5) - reactPulse(t, 44.88, .14, .30, .5), lean: (S.lean || 0) + press15 * .22 + reactPulse(t, 43.10, .11, .38, .5) + reactPulse(t, 43.95, .27, .34, .5), twist: (S.twist || 0) + Math.sin((t - 43.24) * 3.2) * .11 * ss(seg(t, 43.24, 44.26)), hands: { L: { chest: [.34 + press15 * .04, .36, -.55], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] }, R: { chest: [.36 + press15 * .04, -.32, -.42], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] } } }; } // loop41 dua tangan menahan limpa socket bawah sisi curl squeeze
       warga.draw(S, t, t < 34.34 ? [.15, 2.1, -3.05] : t < 37.22 ? [-.85, 2.2, -3.3] : [.4, 2.4, 2]);
       wargaBellyHand = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .24).addScaledVector(warga.p.J.Lc, -.10).addScaledVector(warga.p.J.Tup, -.09) : V(0, -9, 0);
       bellyPt = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .255).addScaledVector(warga.p.J.Lc, .045 + Math.sin((t - 32.76) * 2.6) * .10 * ss(seg(t, 32.76, 33.1))).addScaledVector(warga.p.J.Tup, -.04) : V(-.75, 2.15, -3.25);
@@ -1585,8 +1585,8 @@ export async function build(ctx) {
     // chip O2 beat 15-16, bar naik sinkron aliran/memeras
     const o2K = (t >= 42.32 && t < 48.1) ? ss(seg(t, 43.24, 43.6)) * (1 - ss(seg(t, 47.85, 48.1))) : 0;
     chipO2sp.material.opacity = o2K; chipO2sp.visible = o2K > .01;
-    if (t < 45.06) { const o2pop = .30 * (1 + .30 * env(t, 43.66, 43.74, 43.86, 44.02)); chipO2sp.scale.set(o2pop, o2pop, 1); // loop39iter3 ev kal15 O2 pop i14 HUD tegas
-      chipO2sp.position.set(xrWarga.spleenPos.x + .52, xrWarga.spleenPos.y + .06, xrWarga.spleenPos.z + .18); // loop38 HUD O2 warga bidang fokus tajam celah limpa
+    if (t < 45.06) { const o2pop = .34 * (1 + .30 * env(t, 43.66, 43.74, 43.86, 44.02)); chipO2sp.scale.set(o2pop, o2pop, 1); // loop39iter3 ev kal15 O2 pop i14 HUD tegas
+      chipO2sp.position.set(xrWarga.spleenPos.x + .80, xrWarga.spleenPos.y + .44, xrWarga.spleenPos.z + .30); // loop42 HUD O2 warga keluar balik limpa makro
       chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.74, 44.86)) * .27)); // loop39iter2 O2 bar step selaras snap
       leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
     else { chipO2sp.scale.set(.34, .34, 1); // loop40 O2 ayah skala tegas masuk frame
