@@ -91,10 +91,10 @@ export async function build(ctx) {
                  7: [0.75, 4.8, 24, 0.75, 2.6, -10.5, 44], 8: [0.75, 8.5, 21, 0.75, 1.9, -10.5, 48],
                  9: [-3.15, 6.5, -4.5, -3.15, 2.6, -13, 50], // loop41 gate0 sheet6 kamera A-F fasad9 shot3-8
                  10: [.85, 6.5, -4.5, .85, 2.6, -13, 50], 11: [4.55, 6.5, -4.5, 4.55, 2.6, -13, 50],
-                 12: [7.85, 6.5, -4.5, 7.85, 2.6, -13, 50] };
-  return { dur: 13, cuts: [{ t: 1, why: 'uji xray -> uji kacamata' }, { t: 2, why: 'uji kacamata -> turnaround' }, { t: 3, why: 'turnaround -> debug wide kampung' }],
+                 12: [7.85, 6.5, -4.5, 7.85, 2.6, -13, 50], 13: [0.75, 3.6, 16.5, 0.75, 2.6, -10.5, 52], 14: [0.75, 4.2, 18, 0.75, 2.8, -10.5, 50], 15: [-4.5, 3.8, 16, 0.5, 2.6, -10.5, 52] }; // loop42 gate0 kamera G H I fasad9
+  return { dur: 16, // loop42 gate0 dur uji GHI cuts: [{ t: 1, why: 'uji xray -> uji kacamata' }, { t: 2, why: 'uji kacamata -> turnaround' }, { t: 3, why: 'turnaround -> debug wide kampung' }],
     update(ts, tc) {
-      const shot = Math.min(12, Math.floor(ts));
+      const shot = Math.min(15, Math.floor(ts)); // loop42 gate0 shot GHI
       place(ctx, CAMS[shot]);
       const P = ctx.post.P; P.sat = 1.02; P.contrast = .70; P.expo = .97; P.bloom = .18; P.vig = .14;
       sea.set({ state: 'day', t: ts }); village.update(ts);

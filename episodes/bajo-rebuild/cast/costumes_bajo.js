@@ -196,11 +196,11 @@ export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eye
   mouthY: -.50, faceS: 1.00, browW: .80, browLen: .82, sweatSide: -1, base: '#4a7a72', sleeveCol: '#35665e', // loop30 brow ibu pendek garis tidak melintasi wajah
   hairCol: '#241a14', brow: '#241a14', bodyW: 1.14, top: .8, flare: 1.10,
   cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .32 },
-  hair: hairSidesSoft('#241a14', '#54402c', -.7, .4, .16), hairTop: headBand('#c9a13b', '#a8842e', -1, 0), // loop38 segitiga ujung kiri ikat kuning ibu hilang
-  face(c) { c.beginPath(); c.arc(-.86, -.40, .092, 0, TAU); // loop38 anting kiri telinga >=14px tertunjuk grayscale
+  hair: hairSidesSoft('#241a14', '#54402c', -.42, .4, .16), hairTop: headBand('#c9a13b', '#a8842e', -1, 0), // loop38 segitiga ujung kiri ikat kuning ibu hilang
+  face(c) { c.beginPath(); c.arc(-.90, -.40, .13, 0, TAU); // loop42 anting kiri telinga besar grayscale dua gate
       c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .032; c.strokeStyle = OUT; c.stroke();
     c.beginPath(); c.arc(.34, -.62, .052, 0, TAU); c.fillStyle = 'rgba(70,40,25,.92)'; c.fill(); // loop28 mole ibu terbaca sheet kecil
-    c.beginPath(); c.arc(.86, -.40, .092, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .032; c.strokeStyle = OUT; c.stroke(); }, // loop38 anting kanan telinga simetris >=14px
+    c.beginPath(); c.arc(.90, -.40, .13, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .032; c.strokeStyle = OUT; c.stroke(); }, // loop42 anting kanan telinga besar grayscale dua gate
   costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
     ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');
