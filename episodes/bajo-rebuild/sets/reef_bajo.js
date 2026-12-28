@@ -392,5 +392,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(1.85, -2.76, 1.75) // loop42 anemonePos ikut lane }; // loop41 anemon depan kanan badut bebas table
+  return { group: g, update, brainTop, anemonePos: V(1.85, -2.76, 1.75) }; // loop42 anemonePos ikut lane badut bebas table
 }
