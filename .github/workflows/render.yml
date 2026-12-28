@@ -96,7 +96,7 @@ jobs:
             for (const t of times) { const d = await tab.evaluate(t => { window.render(t); return window.__bajoHudDump || null; }, t); if (!d || Math.abs(d.t - t) > 1e-6) { console.log('HUD_DUMP_ABSEN t=' + t); out.push({ t, absen: true }); } else out.push(d); }
             await writeFile(process.env.OUTDIR + '/hud_dump.json', JSON.stringify({ episode: process.env.EPISODE, times, dumps: out }, null, 1));
             console.log('HUD_DUMP_OK', out.length); await browser.close(); server.close();
-            EOF
+          EOF
             time node hud_dump_run.mjs 2>&1 | tee -a render.log
             ls -la "$OUTDIR" | tee -a render.log
             if [ "$CAMCHECK" = "true" ]; then
