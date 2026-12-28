@@ -540,8 +540,8 @@ export async function build(ctx) {
                 [32.30, -.14, 2.08, 1.08, .10, 1.94, -3.82, 54], // loop18 Kal11 dek bawah keluar, scanner hero
                 [33.46, -.06, 2.12, 1.18, .14, 1.98, -3.80, 54], // loop18 layar scanner dominan, warga utuh kiri
                 [34.34, -.38, 2.12, .42, -.02, 2.04, -3.60, 53]])], // loop16 sambung twist
-    [34.34, segCam([[34.34, -.33, 2.10, .42, -.02, 2.08, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
-                [35.05, -.70, 2.12, .30, -.10, 2.12, -3.58, 54.5], [35.68, -.44, 2.06, .18, .0, 2.10, -3.57, 54.5], [36.25, -.26, 2.00, -.02, .08, 2.06, -3.56, 54.5], // loop23 fov Kal12 WARUNG utuh + crowding sisi turun
+    [34.34, segCam([[34.34, -.37, 2.10, .42, -.02, 2.08, -3.60, 53], // loop19fix8 twist look naik: bawah papan dermaga, tetangga lepas tepi
+                [35.05, -.74, 2.12, .30, -.10, 2.12, -3.58, 54.5], [35.68, -.48, 2.06, .18, .0, 2.10, -3.57, 54.5], [36.25, -.30, 2.00, -.02, .08, 2.06, -3.56, 54.5], // loop23 fov Kal12 WARUNG utuh + crowding sisi turun
                 [37.22, -.62, 2.04, -.08, .04, 2.08, -3.57, 53]])], // loop20 // loop9 sambungan mulus + slab bawah terpotong, chip utuh
     [37.22, segCam([[37.22, -6.05, 2.66, -2.15, -8.60, 1.42, -4.55, 50],
                 [38.40, -5.82, 2.66, -2.02, -8.60, 1.40, -4.55, 50], // loop20 arc Kal13
@@ -1562,7 +1562,7 @@ export async function build(ctx) {
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
     const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .17 * env(t, 43.66, 43.74, 43.86, 44.02) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter3 ev kal15 snap i14 pisah plateau
-    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .30 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW, tall: 1 + 1.38 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop41 makro tall2,0 fov47 plateau >=3 sampel 55x35
+    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .30 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW, tall: 1 + 1.58 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop41 makro tall2,0 fov47 plateau >=3 sampel 55x35
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1697,7 +1697,7 @@ export async function build(ctx) {
       P.expo += .30 * env(t, 48.10, 48.60, 50.55, 51.06); P.sat += .12 * env(t, 48.10, 48.60, 50.55, 51.06); P.contrast += .18 * env(t, 48.10, 48.60, 50.55, 51.06); P.bloom += .70 * env(t, 14.38, 14.8, 16.5, 16.86) + .60 * env(t, 43.9, 44.26, 44.6, 44.9) + .50 * env(t, 51.06, 51.4, 53.0, 53.34); P.contrast += .30 * env(t, 16.86, 17.3, 19.1, 19.42); // loop30iter4 Kal6 texture flat bloom kuat // loop30iter3 flat median bloom Kal5/15/18 P.sharp -= .35 * env(t, 7.90, 8.30, 8.72, 9.00); // loop30iter2 spike native kal2 margin
       // loop27 grade per-beat (bukan global): frame0 sat margin+specks caption, bright kal3/6/12/18, dsat kal12, sat kal15, pulsa peristiwa p90 kal11/12/15
       P.sat -= .05 * env(t, -.5, 0, .85, 1.65); P.bloom -= .56 * env(t, -.5, 0, .85, 1.65); P.expo -= .08 * env(t, -.5, 0, .85, 1.65); P.sat -= .045 * env(t, -.5, 0, .85, 1.65); P.sharp -= .02 * env(t, -.5, 0, .85, 1.65); P.bloom -= .06 * env(t, 39.54, 39.9, 42.0, 42.32); P.rays -= .08 * env(t, -.5, 0, .85, 1.65);
-      P.expo += .07 * env(t, 8.72, 9.2, 11.4, 11.7) + .13 * env(t, 16.86, 17.3, 19.1, 19.42) + .05 * env(t, 51.06, 51.4, 53.0, 53.34); P.expo -= .06 * env(t, 46.55, 46.85, 47.35, 47.65); // loop42 white caption t4670 turun scene lokal
+      P.expo += .07 * env(t, 8.72, 9.2, 11.4, 11.7) + .13 * env(t, 16.86, 17.3, 19.1, 19.42) + .05 * env(t, 51.06, 51.4, 53.0, 53.34); P.expo -= .06 * env(t, 46.55, 46.85, 47.35, 47.65); P.sat += .06 * env(t, 17.3, 17.8, 19.0, 19.42); P.expo -= .05 * env(t, 17.3, 17.8, 19.0, 19.42); // loop42 white caption kal6 sat bright lokal
       P.expo -= .15 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat -= .24 * env(t, 34.34, 34.7, 36.9, 37.22); P.sat += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop27iter3 Kal12 dsat+bright margin
       P.contrast += .30 * env(t, 32.76, 33.0, 33.5, 33.9) + .10 * env(t, 35.5, 35.68, 36.0, 36.4) + .14 * env(t, 43.9, 44.26, 44.6, 44.9); P.expo += .06 * env(t, 32.76, 33.0, 33.5, 33.9); P.contrast += .44 * env(t, 33.55, 33.85, 34.05, 34.34) + .80 * env(t, 36.15, 36.5, 36.9, 37.22); P.sharp += .65 * env(t, 33.55, 33.85, 34.05, 34.34) + 1.0 * env(t, 36.15, 36.5, 36.9, 37.22); P.bloom -= .10 * env(t, 41.55, 41.8, 42.05, 42.32) + .18 * env(t, 53.65, 53.9, 54.15, 54.45); P.expo -= .16 * env(t, 41.55, 41.8, 42.05, 42.32) + .19 * env(t, 53.65, 53.9, 54.15, 54.45); P.sharp -= .30 * env(t, 41.55, 41.8, 42.05, 42.32) + .55 * env(t, 53.65, 53.9, 54.15, 54.45); // loop29 caption t54 dropped0 glove
       P.sharp += .55 * env(t, 32.76, 33.0, 33.5, 33.9) + .25 * env(t, 35.5, 35.68, 36.0, 36.4) + .10 * env(t, 43.9, 44.26, 44.6, 44.9); // loop30iter2 Kal15 flat

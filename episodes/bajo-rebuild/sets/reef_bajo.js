@@ -248,7 +248,7 @@ export function buildReef(ctx) {
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -2.96 + rnd() * .04, 4.26 + pz * 1.00); // loop42 rubble setengah terkubur bottom dijaga skala xz
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
-      o.scale.set((2.30 + rnd() * .90) * (i < 85 ? 1 : .002), (1.45 + rnd() * .75) * .62 * (i < 85 ? 1 : .002), (1.75 + rnd() * .70) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop42 rubble pipih terkubur pecahan karang bukan bola
+      o.scale.set((2.30 + rnd() * .90) * (i < 85 ? 1 : .002), (1.45 + rnd() * .75) * .80 * (i < 85 ? 1 : .002), (1.75 + rnd() * .70) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop42 rubble pipih terkubur pecahan karang bukan bola
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130

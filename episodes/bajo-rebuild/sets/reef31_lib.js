@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#59394c', fanTip: '#b98a94', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#4e3342', fanTip: '#9a6a76', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
