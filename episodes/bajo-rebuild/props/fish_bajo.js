@@ -89,7 +89,7 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .34 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop41 badut besar >=70px
+    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop41 badut besar >=70px
     add(f, t => [2.05 + Math.sin(t * 1.1 + i * 3.1) * .20, -2.38 + Math.sin(t * 2.3 + i) * .06,
       1.72 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop41 badut spec depan anemon bebas tentakel table
   }
