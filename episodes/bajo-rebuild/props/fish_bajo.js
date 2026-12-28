@@ -89,9 +89,9 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .50 * (1 + i * .12), hgt: .16 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop42 badut >=70px bebas
-    add(f, t => [2.05 + Math.sin(t * 1.1 + i * 3.1) * .20, -2.36 + Math.sin(t * 2.3 + i) * .06,
-      1.72 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop41 badut spec depan anemon bebas tentakel table
+    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop42 badut >=70px bebas
+    add(f, t => [1.85 + Math.sin(t * 1.1 + i * 3.1) * .16, -2.34 + Math.sin(t * 2.3 + i) * .06,
+      1.92 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop42 badut lebih depan bebas tentakel table kardinal
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong

@@ -81,6 +81,23 @@ jobs:
               mkdir -p "$OUTDIR/debug"
               time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5&m=uji" --stills "3.5,4.5,5.5,6.5,7.5,8.5,9.5,10.5,11.5,12.5" --dir "$OUTDIR/debug" 2>&1 | tee -a render.log || echo "DEBUGWIDE_EXIT=$?" | tee -a render.log
             fi
+            cat > hud_dump_run.mjs <<'EOF'
+            import http from 'node:http'; import { readFile, writeFile } from 'node:fs/promises'; import path from 'node:path';
+            const ROOT = process.cwd(), MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.txt': 'text/plain' };
+            const server = http.createServer(async (q, r) => { try { const p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!p.startsWith(ROOT)) { r.writeHead(403); return r.end(); } const b = await readFile(p); r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+            await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+            const puppeteer = (await import('puppeteer-core')).default;
+            const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH, headless: true, protocolTimeout: 0, args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+            const tab = await browser.newPage(); await tab.setViewport({ width: 540, height: 960 });
+            await tab.goto(`http://127.0.0.1:${server.address().port}/episodes/${process.env.EPISODE}/index.html?s=.5`);
+            await tab.waitForFunction('window.READY === true', { timeout: 900000 });
+            const times = [2.83, 10.84, 13.80, 15.54, 18.60, 20.80, 26.30, 28.32, 33.40, 34.30, 36.00, 38.40, 41.90, 44.10, 44.40, 44.70, 45.68, 46.70, 48.60, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.50, 52.75, 53.00, 53.25, 54.90, 57.00];
+            const out = [];
+            for (const t of times) { const d = await tab.evaluate(t => { window.render(t); return window.__bajoHudDump || null; }, t); if (!d || Math.abs(d.t - t) > 1e-6) throw new Error('hud dump absen/stale t=' + t); out.push(d); }
+            await writeFile(process.env.OUTDIR + '/hud_dump.json', JSON.stringify({ episode: process.env.EPISODE, times, dumps: out }, null, 1));
+            console.log('HUD_DUMP_OK', out.length); await browser.close(); server.close();
+            EOF
+            time node hud_dump_run.mjs 2>&1 | tee -a render.log
             ls -la "$OUTDIR" | tee -a render.log
             if [ "$CAMCHECK" = "true" ]; then
               time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5" --camcheck 2>&1 | tee camcheck.log || echo "CAMCHECK_EXIT=$?" | tee -a camcheck.log

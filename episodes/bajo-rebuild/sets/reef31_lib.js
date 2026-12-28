@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#59394c', fanTip: '#a97a86', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#59394c', fanTip: '#b98a94', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -87,35 +87,21 @@ export function branchingCoral(seed = 3101, { stems = 6, depth = 3, cap = 360, s
 // ── 1b. kipas gorgonian: rekursi planar dikotom + anastomosis (jembatan
 // antar node sedepth berdekatan) + warp fbm keluar bidang. Bentuk ini
 // BELUM ADA di reef_bajo (audit: belum ada kipas terbaca).
-export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
-  const rnd = rng(seed), segs = [], tips = [], byDepth = new Map();
-  const grow = (base, ang, len, rad, d) => {
-    if (segs.length >= cap) return;
-    const warp = (fbm(base.x * 2.1 + seed * .01, base.y * 2.1, 3) - .5) * .06 * scale; // loop41 fan bidang pipih warp kecil
-    const end = V(base.x + Math.sin(ang) * len, base.y + Math.cos(ang) * len, warp);
-    const u = 1 - d / (depth + 1);
-    segs.push({ a: base, b: end, r0: rad, col: lerpCol(PALETTE.fan, PALETTE.fanTip, u * .55) }); // loop41 fan mauve gelap bukan pohon krem
-    if (!byDepth.has(d)) byDepth.set(d, []);
-    byDepth.get(d).push(end);
-    if (d <= 0) { tips.push({ p: end, r: rad * .8, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); return; } // loop41 tip fan redam bidang
-    const spread = .42 + rnd() * .18; // loop41 fan bidang kipas lebar bukan pohon
-    grow(end, ang - spread, len * (.80 + rnd() * .08), rad * .74, d - 1);
-    grow(end, ang + spread * (.8 + rnd() * .4), len * (.80 + rnd() * .08), rad * .74, d - 1);
-  };
-  for (const bx of [-.09, 0, .09]) grow(V(bx * scale, 0, 0), bx * 1.6 + (rnd() - .5) * .12, .24 * scale, .022 * scale, depth - 1); // loop41 pangkal fan tipis bidang
-  // anastomosis: hubungkan node sedepth berjarak < ambang (jaring kipas)
+export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { // loop42 fan lattice bidang 19 rusuk 7 level bbox iter11 sama
+  const rnd = rng(seed), segs = [], tips = [], R = 1.005 * scale, FR = [.16, .30, .44, .58, .72, .86, 1.00], nodes = [];
+  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .024, rib = [];
+    for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .06);
+      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .06)); } // loop42 node lattice jitter kecil sel teratur bidang
+    nodes.push(rib); }
+  for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0);
+    for (let lv = 0; lv < 7; lv++) { const fr = FR[lv];
+      segs.push({ a: prev, b: nodes[i][lv], r0: .020 + (.007 - .020) * fr, col: lerpCol(PALETTE.fan, PALETTE.fanTip, fr * .55) }); // loop42 rusuk fan r pangkal rim lerp palet iter11
+      prev = nodes[i][lv]; }
+    tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); } // loop42 tip rim fan halus
   let bridges = 0;
-  for (const [d, nodes] of byDepth) {
-    if (d > depth - 2) continue;
-    const sorted = [...nodes].sort((p, q) => p.x - q.x);
-    for (let i = 0; i + 1 < sorted.length && segs.length < cap; i++) {
-      const dist = sorted[i].distanceTo(sorted[i + 1]);
-      if (dist > .015 * scale && dist < .22 * scale && rnd() < .85) { // loop41 anastomosis bridges cap300 bidang kipas
-        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .019 * scale, // loop42 jembatan fan bidang terbaca bridges tetap
-          col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); bridges++;
-      }
-    }
-  }
+  for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) {
+    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .009 : .0065, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop42 busur konsentris bridges126 rim penutup siluet
+  for (const bx of [-.05, 0, .05]) segs.push({ a: V(bx, -.02, 0), b: V(0, .16, 0), r0: .030, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .1) }); // loop42 tiga akar pendek satu pangkal bukan batang pohon
   const g = new THREE.Group(), s = segMesh(segs, 5), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);
   return { group: g, stats: { kind: 'seaFan', segments: segs.length, bridges, tips: tips.length, tris: s.tris + t.tris, drawCalls: 2 } };
@@ -145,7 +131,7 @@ export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
     const lean = V((rnd() - .5) * .3, 1, (rnd() - .5) * .3).normalize();
     const a = V(x, .60, z), b = a.clone().addScaledVector(lean, h);
     segs.push({ a, b, r0: .018, col: lerpCol(PALETTE.table, PALETTE.tableTip, rnd() * .55) }); // loop41 branchlet table gemuk tip redam
-    tips.push({ p: b, r: .013, col: lerpCol(PALETTE.table, PALETTE.tableTip, .9) });
+    tips.push({ p: b, r: .010, col: lerpCol(PALETTE.table, PALETTE.tableTip, .45) }); // loop42 table tip polip lerp45 bukan paku putih
   }
   // strut bawah bercabang
   for (let i = 0; i < 6; i++) {
