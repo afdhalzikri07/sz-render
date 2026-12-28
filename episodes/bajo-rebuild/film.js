@@ -238,7 +238,7 @@ export async function build(ctx) {
   const cable = thread(ctx, { r: .014, col: '#20242a' });
   const chipDarat = chipRasio(ctx, 'DARAT', '1,0×', '#9a5a52', false); ctx.scene.add(chipDarat);
   const chipBajo = chipRasio(ctx, 'BAJO', '1,5×', '#c23b2e', true); ctx.scene.add(chipBajo);
-  const chipO2sp = chipO2(ctx); ctx.scene.add(chipO2sp);
+  const chipO2sp = chipO2(ctx); chipO2sp.renderOrder = 30; chipO2sp.material.depthTest = false; ctx.scene.add(chipO2sp); // loop42 HUD O2 exempt limpa makro
   const leadDarat = leaderLine(ctx), leadBajo = leaderLine(ctx), leadO2 = leaderLine(ctx);
   // caping di tangan tetangga beat 12 (kamera.md §4) + tombak ayah beat 16
   const caping = new THREE.Group();
@@ -555,7 +555,7 @@ export async function build(ctx) {
                 [50.40, -.92, 1.24, 5.68, .14, .85, 1.80, 52], // loop37 langit sore flat ev iter4 LEPA utuh
                 [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop37 turn51 sambung look
     [51.06, segCam([[51.06, -.78, 1.37, 5.30, .20, .86, 1.78, 52], // loop37 turn51 sambung look flat langit Kal18
-                [52.14, -1.04, 1.24, 4.98, .12, .88, 1.82, 49], // loop42 warn barely kal18 push-in arc jangkar ujung tetap
+                [52.14, -.92, 1.27, 5.20, .12, .88, 1.82, 50], [52.90, -1.06, 1.22, 4.94, .14, .86, 1.80, 49], // loop42 warn kal18 push akhir coverage pairs pulih
                 [53.34, -.50, 1.44, 5.20, .20, .84, 1.80, 52]])], // loop19fix3 payoff kepala anak margin spike nol
     [53.34, segCam([[53.34, -.65, 1.44, 5.20, .05, .84, 1.80, 52], // loop31 EPA utuh payoff
                 [54.56, -.58, 1.45, 5.28, .08, 1.06, 1.79, 51], // loop31 EPA utuh payoff
@@ -1274,7 +1274,7 @@ export async function build(ctx) {
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .85 })); S.Ekeep = true; } // loop28iter3 laugh twist p90 kal12
       if (t >= 42.32 && t < 45.06) { const breathe = Math.sin(t * 2.4) * .02, press15 = Math.max(0, Math.sin((t - 43.24) * 3.2)) * ss(seg(t, 43.24, 44.26));
-        S = { ...S, bob: (S.bob || 0) + breathe - press15 * .07 - reactPulse(t, 42.65, .10, .38, .5) - reactPulse(t, 43.55, .19, .34, .5) - reactPulse(t, 44.45, .10, .38, .5) - reactPulse(t, 44.88, .14, .30, .5), lean: (S.lean || 0) + press15 * .22 + reactPulse(t, 43.10, .11, .38, .5) + reactPulse(t, 43.95, .27, .34, .5), twist: (S.twist || 0) + Math.sin((t - 43.24) * 3.2) * .11 * ss(seg(t, 43.24, 44.26)), hands: { L: { chest: [.34 + press15 * .04, .36, -.55], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] }, R: { chest: [.36 + press15 * .04, -.32, -.42], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] } } }; } // loop41 dua tangan menahan limpa socket bawah sisi curl squeeze
+        S = { ...S, bob: (S.bob || 0) + breathe - press15 * .07 - reactPulse(t, 42.65, .10, .38, .5) - reactPulse(t, 43.55, .19, .34, .5) - reactPulse(t, 44.45, .10, .38, .5) - reactPulse(t, 44.88, .14, .30, .5), lean: (S.lean || 0) + press15 * .22 + reactPulse(t, 43.10, .11, .38, .5) + reactPulse(t, 43.95, .27, .34, .5), twist: (S.twist || 0) + Math.sin((t - 43.24) * 3.2) * .11 * ss(seg(t, 43.24, 44.26)), hands: { L: { chest: [.38 + press15 * .04, .46, -.78], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] }, R: { chest: [.40 + press15 * .04, -.42, -.68], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] } } }; } // loop41 dua tangan menahan limpa socket bawah sisi curl squeeze
       warga.draw(S, t, t < 34.34 ? [.15, 2.1, -3.05] : t < 37.22 ? [-.85, 2.2, -3.3] : [.4, 2.4, 2]);
       wargaBellyHand = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .24).addScaledVector(warga.p.J.Lc, -.10).addScaledVector(warga.p.J.Tup, -.09) : V(0, -9, 0);
       bellyPt = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .255).addScaledVector(warga.p.J.Lc, .045 + Math.sin((t - 32.76) * 2.6) * .10 * ss(seg(t, 32.76, 33.1))).addScaledVector(warga.p.J.Tup, -.04) : V(-.75, 2.15, -3.25);

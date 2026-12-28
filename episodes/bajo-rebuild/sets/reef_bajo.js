@@ -244,7 +244,7 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#5a564c', '#c9b995', '#6a6558', '#b7a37f'].map(hx => new THREE.Color(hx)); // loop41 fg rubble redam tidak bola hitam-putih artifisial
+    const fgCols = ['#5a564c', '#d8cdb2', '#6a6558', '#c9bb9c'].map(hx => new THREE.Color(hx)); // loop41 fg rubble redam tidak bola hitam-putih artifisial
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -2.89 + rnd() * .04, 4.26 + pz * 1.00); // loop40iter13 fg dekat kamera bottom Kal4
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
