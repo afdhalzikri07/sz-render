@@ -909,7 +909,7 @@ export async function build(ctx) {
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.06, 51.68), u = Math.min(1, ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .04 + Math.max(0, phase5(t, 51.06)) * .025); // loop24 angkat direm spike, kontak tangan sebelum cup bergerak
-      gogPos = pose.pos.clone().lerp(dp(.06, 1.20 + Math.sin(t * 2.0) * .014, .45), Math.min(1, u)); // loop42 glint y120 kontak cup pulih mulut dagu utuh
+      gogPos = pose.pos.clone().lerp(dp(.06, 1.17 + Math.sin(t * 2.0) * .014, .45), Math.min(1, u)); // loop42 glint y120 kontak cup pulih mulut dagu utuh
       gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
