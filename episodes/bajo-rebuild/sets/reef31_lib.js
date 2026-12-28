@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#8a6a72', fanTip: '#e3d3ae', table: '#5f6b46', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#7a5a68', fanTip: '#cbb59a', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -98,12 +98,12 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
     if (!byDepth.has(d)) byDepth.set(d, []);
     byDepth.get(d).push(end);
     if (d <= 0) { tips.push({ p: end, r: rad * 1.1, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .9) }); return; }
-    const spread = .30 + rnd() * .22;
+    const spread = .42 + rnd() * .18; // loop41 fan bidang kipas lebar bukan pohon
     grow(end, ang - spread, len * (.80 + rnd() * .08), rad * .74, d - 1);
     grow(end, ang + spread * (.8 + rnd() * .4), len * (.80 + rnd() * .08), rad * .74, d - 1);
     if (rnd() < .18) grow(end, ang + (rnd() - .5) * .2, len * .72, rad * .66, d - 1);
   };
-  for (const bx of [-.09, 0, .09]) grow(V(bx * scale, 0, 0), bx * 1.6 + (rnd() - .5) * .12, .27 * scale, .045 * scale, depth - 1); // loop35 rad pangkal kipas x1,6 segmen terbaca
+  for (const bx of [-.09, 0, .09]) grow(V(bx * scale, 0, 0), bx * 1.6 + (rnd() - .5) * .12, .24 * scale, .022 * scale, depth - 1); // loop41 pangkal fan tipis bidang
   // anastomosis: hubungkan node sedepth berjarak < ambang (jaring kipas)
   let bridges = 0;
   for (const [d, nodes] of byDepth) {
@@ -111,8 +111,8 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
     const sorted = [...nodes].sort((p, q) => p.x - q.x);
     for (let i = 0; i + 1 < sorted.length && segs.length < cap; i++) {
       const dist = sorted[i].distanceTo(sorted[i + 1]);
-      if (dist > .015 * scale && dist < .16 * scale && rnd() < .55) {
-        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .011 * scale, // loop35 jaring kipas terbaca
+      if (dist > .015 * scale && dist < .22 * scale && rnd() < .80) { // loop41 anastomosis jaring kipas rapat
+        segs.push({ a: sorted[i], b: sorted[i + 1], r0: .008 * scale, // loop41 jembatan fan tipis bidang
           col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); bridges++;
       }
     }
@@ -127,7 +127,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
 // bawah (bukan tiang tunggal jamur). r tetap <=0,95 spec lama.
 export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
   const rnd = rng(seed), g = new THREE.Group();
-  const topGeo = new THREE.CylinderGeometry(r, r * .80, .075, 44, 1);
+  const topGeo = new THREE.CylinderGeometry(r, r * .80, .11, 44, 1); // loop41 cakram table tebal tegas
   { const p = topGeo.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), rr = Math.hypot(x, z);
       if (rr > r * .45) { const a = Math.atan2(z, x);
@@ -142,10 +142,10 @@ export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
   const segs = [], tips = [];
   for (const [px, pz] of pts) {
     const x = (px - 1) * r, z = (pz - 1) * r * .82;
-    const h = .05 + fbm(x * 4 + seed * .01, z * 4, 3) * .085;
+    const h = (.05 + fbm(x * 4 + seed * .01, z * 4, 3) * .085) * .6; // loop41 branchlet table pendek bukan paku
     const lean = V((rnd() - .5) * .3, 1, (rnd() - .5) * .3).normalize();
     const a = V(x, .60, z), b = a.clone().addScaledVector(lean, h);
-    segs.push({ a, b, r0: .014, col: lerpCol(PALETTE.table, PALETTE.tableTip, rnd() * .8) });
+    segs.push({ a, b, r0: .018, col: lerpCol(PALETTE.table, PALETTE.tableTip, rnd() * .55) }); // loop41 branchlet table gemuk tip redam
     tips.push({ p: b, r: .013, col: lerpCol(PALETTE.table, PALETTE.tableTip, .9) });
   }
   // strut bawah bercabang
@@ -154,8 +154,8 @@ export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
     const foot = V(Math.cos(a) * r * .22, 0, Math.sin(a) * r * .18);
     const knee = V(Math.cos(a) * r * .48, .30 + rnd() * .08, Math.sin(a) * r * .40);
     const head = V(Math.cos(a) * r * .72, .545, Math.sin(a) * r * .60);
-    const col = lerpCol(PALETTE.table, PALETTE.rockA, .55);
-    segs.push({ a: foot, b: knee, r0: .045, col }, { a: knee, b: head, r0: .030, col });
+    const col = lerpCol(PALETTE.table, PALETTE.rockA, .25).multiplyScalar(.7); // loop41 strut table gelap lawan pasir
+    segs.push({ a: foot, b: knee, r0: .065, col }, { a: knee, b: head, r0: .045, col }); // loop41 strut table tegas
   }
   const s = segMesh(segs, 6), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);

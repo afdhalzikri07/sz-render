@@ -151,7 +151,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(2.55, -3.10, 1.15); anemone.scale.setScalar(.92); g.add(anemone); // loop21 anemon masuk frame utuh
+  const anemone = new THREE.Group(); anemone.position.set(2.15, -3.08, 1.55); anemone.scale.setScalar(.92); g.add(anemone); // loop21 anemon masuk frame utuh
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -244,11 +244,11 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#383838', '#f2ecd9', '#524e48', '#e0d5ba'].map(hx => new THREE.Color(hx)); // loop40iter12 fg kontras netral bottom Kal4
+    const fgCols = ['#5a564c', '#d8cdb2', '#6a6558', '#c9bb9c'].map(hx => new THREE.Color(hx)); // loop41 fg rubble redam tidak bola hitam-putih artifisial
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -2.89 + rnd() * .04, 4.26 + pz * 1.00); // loop40iter13 fg dekat kamera bottom Kal4
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
-      o.scale.set((2.12 + rnd() * .98) * (i < 85 ? 1 : .002), (1.66 + rnd() * .85) * (i < 85 ? 1 : .002), (1.90 + rnd() * .78) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop40iter13 fg besar bottom edge Kal4
+      o.scale.set((1.95 + rnd() * .90) * (i < 85 ? 1 : .002), (1.45 + rnd() * .75) * (i < 85 ? 1 : .002), (1.75 + rnd() * .70) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop41 fg rubble pipih alami bottom dijaga posisi
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130
@@ -273,9 +273,9 @@ export function buildReef(ctx) {
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop38 branching kiri-belakang lepas fan/table
     br31.group.position.set(-2.85, -3.18, .35); br31.group.rotation.y = .4; g.add(br31.group);
     const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.82 }); // loop38 fan PINDAH celah tengah lepas brain(-1.32,2.72) scale/cap sama
-    fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .08; g.add(fan31.group);
+    fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .08; fan31.group.scale.set(1.10, 1, .55); g.add(fan31.group); // loop41 fan pipih bidang kipas celah tengah
     const tab31 = tableCoral(3103, { r: .92, branchlets: 100 }); // loop38 table r.92 spec .85-.95 utuh lepas anemon(2.55,1.15)
-    tab31.group.position.set(1.36, -2.82, .82); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .06; g.add(tab31.group); // loop40iter3 table masuk frame utuh kardinal
+    tab31.group.position.set(1.62, -2.94, .80); // loop41 table kanan utuh strut terlihat tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .06; g.add(tab31.group); // loop40iter3 table masuk frame utuh kardinal
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
   for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
@@ -392,5 +392,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(2.55, -2.78, 1.15) }; // loop21
+  return { group: g, update, brainTop, anemonePos: V(2.15, -2.76, 1.55) }; // loop41 anemon depan kanan badut bebas table
 }

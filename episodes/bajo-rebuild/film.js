@@ -804,7 +804,7 @@ export async function build(ctx) {
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       // ujung strap + simpul bergerak saat ditarik (kontak.md 2.2)
       const pullK = ss(seg(t, 7.28, 8.12));
-      const pullLocal = V(lerp(.17, .185, pullK), lerp(-.06, -.14, pullK), lerp(-.02, .03, pullK)); // loop17 strap dalam reach tangan ayah // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
+      const pullLocal = V(lerp(.145, .17, pullK), lerp(-.035, -.12, pullK), lerp(-.02, .03, pullK)); // loop41 strap dalam reach kontak pulih // loop17 strap dalam reach tangan ayah // loop16 strap diagonal keluar-bawah, tangan+strap satu garis // loop14fix2 strap dalam reach // loop14 strap juntai besar terbaca strip // loop13 ujung strap menjuntai jauh ke kanan-bawah, tarikan terbaca
       const knotLocal = V(lerp(.17, .205, pullK), lerp(.005, -.07, pullK), lerp(-.03, .02, pullK)); // loop16 simpul ikut diagonal
       gog.setStrap(pullLocal, knotLocal);
       const strapPt = gogPos.clone().add(pullLocal.clone().applyQuaternion(gogQuat));
@@ -871,7 +871,7 @@ export async function build(ctx) {
         [50.66, dp(.26, .80, .54)], [50.86, dp(.20, .85, .42)], [50.96, dp(.170, .807, .413)]], t); // loop26 ikan diam di air sampai tangan ayah kontak, baru diangkat
       fishQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(.08, .55, lerp(-.45, 0, ss(seg(t, 49.54, 50.4)))));
       const fishGrip = fishPos.clone(); // origin loop tali asli
-      Sf.hands = { L: mixH(mixH({ grip: railF, kind: 'wave', spread: .8, curl: 1 }, { grip: fishGrip, kind: 'wave', spread: .8, curl: ss(seg(t, 49.52, 49.78)) }, ss(seg(t, 49.52, 49.78))), { grip: railF, kind: 'wave', spread: .8, curl: ss(seg(t, 50.62, 50.82)) }, ss(seg(t, 50.62, 50.82))),
+      Sf.hands = { L: mixH(mixH({ grip: railF, kind: 'wave', spread: .8, curl: 1 }, { grip: fishGrip, kind: 'wave', spread: .8, curl: ss(seg(t, 49.52, 49.78)) }, ss(seg(t, 49.52, 49.78))), { grip: dp(...perahu.railPoint(-.20, 1).toArray()), kind: 'wave', spread: .8, curl: ss(seg(t, 50.62, 50.82)) }, ss(seg(t, 50.62, 50.82))), // loop41 L rail dekat badan kontak pulih
                    R: { grip: dp(...perahu.railPoint(-.05, 1).toArray()), kind: 'wave', spread: .8, curl: 1, pole: screenPole(-1, camRightAt(t), .3) } }; // loop41 rail grip dua tangan curl penuh kaki bergerak sesudahnya
       let handCR = mixH(gripH(railC), gripH(railC2, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), ss(seg(t, 49.7, 49.95))); // loop38 anak siap terima di rail bukan melambai
       handCR = mixH(handCR, { grip: fishGrip, kind: 'wave', spread: .8, curl: ss(seg(t, 50.22, 50.44)) }, ss(seg(t, 50.22, 50.44))); // loop41 jari anak curl terima ikan
@@ -884,7 +884,8 @@ export async function build(ctx) {
         { ank: ayah.p.J.anR, kn: ayah.p.J.knR, wet: 1 - climb * .5, surfY: 0 });
       if (t >= 49.32 && t < 51.0) for (const [nm, sg, an] of [['L', -1, 'flangeL'], ['R', 1, 'flangeR']])
         boatContactList.push({ name: `flange kacamata ${nm} ↔ mata ayah`, a: null, b: eyePt(Jf, ayah.p.G.R, sg), max: .01, anchor: an });
-      if ((t >= 48.40 && t < 49.50) || (t >= 50.82 && t < 51.0)) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: railF, max: .01 }); // loop41 L kembali rail sesudah ikan lepas
+      if (t >= 48.40 && t < 49.50) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: railF, max: .01 });
+      if (t >= 50.82 && t < 51.0) boatContactList.push({ name: 'tangan ayah L ↔ bibiran perahu tarik', a: ayah.p.palm('L'), b: dp(...perahu.railPoint(-.20, 1).toArray()), max: .01 }); // loop41 L rail dekat kontak terukur
       if (t >= 49.84 && t < 50.62) boatContactList.push({ name: 'tangan ayah L ↔ tali insang kerapu', a: ayah.p.palm('L'), b: fishGrip, max: .01 });
       if (t >= 50.48 && t < 50.96) boatContactList.push({ name: 'tangan anak R ↔ tali insang kerapu', a: anak.p.palm('R'), b: fishGrip, max: .01 });
       if (t >= 48.40 && t < 51.0) boatContactList.push({ name: 'tangan ayah R ↔ bibiran perahu', a: ayah.p.palm('R'), b: dp(...perahu.railPoint(-.05, 1).toArray()), max: .01 }); // loop16 kontak R sejak tangan muncul
