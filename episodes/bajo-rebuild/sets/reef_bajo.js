@@ -151,7 +151,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(2.15, -3.08, 1.55); anemone.scale.setScalar(.92); g.add(anemone); // loop21 anemon masuk frame utuh
+  const anemone = new THREE.Group(); anemone.position.set(2.05, -3.08, 1.55); anemone.scale.setScalar(.92); g.add(anemone); // loop21 anemon masuk frame utuh
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -275,7 +275,7 @@ export function buildReef(ctx) {
     const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.82 }); // loop38 fan PINDAH celah tengah lepas brain(-1.32,2.72) scale/cap sama
     fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .08; fan31.group.scale.set(1.10, 1, .55); g.add(fan31.group); // loop41 fan pipih bidang kipas celah tengah
     const tab31 = tableCoral(3103, { r: .92, branchlets: 100 }); // loop38 table r.92 spec .85-.95 utuh lepas anemon(2.55,1.15)
-    tab31.group.position.set(1.62, -2.94, .80); // loop41 table kanan utuh strut terlihat tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .06; g.add(tab31.group); // loop40iter3 table masuk frame utuh kardinal
+    tab31.group.position.set(1.18, -2.96, .95); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .06; g.add(tab31.group); // loop41 table utuh strut g.add pulih komentar iter2 menelan
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
   for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
@@ -392,5 +392,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(2.15, -2.76, 1.55) }; // loop41 anemon depan kanan badut bebas table
+  return { group: g, update, brainTop, anemonePos: V(2.05, -2.76, 1.55) }; // loop41 anemon depan kanan badut bebas table
 }

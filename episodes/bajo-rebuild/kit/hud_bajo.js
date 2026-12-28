@@ -7,7 +7,7 @@ import * as THREE from 'three';
 export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
   const CW = 512, CH = 192; // loop27 canvas depth/time aspek 2,67 = pelat, glyph tidak melar
   const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; // loop41 HUD anisotropy tajam
   const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0,
     roughness: .92, depthTest: true, depthWrite: false, side: THREE.DoubleSide });
   const spr = new THREE.Mesh(new THREE.PlaneGeometry(.26, .0975), mat); // loop38 pelat depth/time cap px aspek 2,67 glyph tajam

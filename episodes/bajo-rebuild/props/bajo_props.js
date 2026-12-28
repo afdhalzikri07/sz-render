@@ -262,7 +262,7 @@ export function chipRasio(ctx, label, angka, col, big) {
 // tag O2 beat 15-16: teks O₂ + garis level tipis (bukan health bar beruas)
 export function chipO2(ctx) {
   const cv = document.createElement('canvas'); cv.width = 384; cv.height = 160; // loop27 canvas O2 384x160 aspek 2,4
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; // loop41 O2 anisotropy tajam
   let lastK = -1; const draw = k => { if (Math.abs(k - lastK) < .01) return; lastK = k; const c = cv.getContext('2d');
     c.clearRect(0, 0, 384, 160);
     c.beginPath(); c.roundRect(6, 8, 372, 144, 12); // loop27 pelat O2 aspek jujur

@@ -90,13 +90,13 @@ export function buildFish(ctx) {
   // badut di anemon
   for (let i = 0; i < 2; i++) {
     const f = fish({ len: .34 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop41 badut besar >=70px
-    add(f, t => [2.15 + Math.sin(t * 1.1 + i * 3.1) * .20, -2.38 + Math.sin(t * 2.3 + i) * .06,
-      1.66 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop41 badut depan anemon bebas tentakel table
+    add(f, t => [2.05 + Math.sin(t * 1.1 + i * 3.1) * .20, -2.38 + Math.sin(t * 2.3 + i) * .06,
+      1.72 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop41 badut spec depan anemon bebas tentakel table
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
     const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: i % 2 ? '#ddd6c2' : '#d2c8ae', tailCol: '#b8b2a2', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop38 kardinal clamp .21-.27 varian
-    const off13 = [[0, 0, 0], [.28, .09, .12], [.52, -.03, -.08], [.13, -.24, .16], [.41, -.26, .02]][i]; const bx = -.05 + off13[0], by = -1.92 + off13[1], bz = 1.92 + off13[2]; // loop41 kardinal naik kiri lepas caption tombak >=4 bersih
+    const off13 = [[-.10, .10, .05], [.14, .16, -.06], [.38, .08, .10], [.02, -.06, .16], [.28, -.08, -.02]][i]; const bx = .10 + off13[0], by = -1.98 + off13[1], bz = 1.92 + off13[2]; // loop41 kardinal spec rapat vertikal >=4 bersih
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
   // kakatua besar menggerus karang background kiri + sedimen

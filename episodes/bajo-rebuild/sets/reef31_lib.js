@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#7a5a68', fanTip: '#cbb59a', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#6e4a5e', fanTip: '#b98a94', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -91,17 +91,16 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
   const rnd = rng(seed), segs = [], tips = [], byDepth = new Map();
   const grow = (base, ang, len, rad, d) => {
     if (segs.length >= cap) return;
-    const warp = (fbm(base.x * 2.1 + seed * .01, base.y * 2.1, 3) - .5) * .16 * scale;
+    const warp = (fbm(base.x * 2.1 + seed * .01, base.y * 2.1, 3) - .5) * .06 * scale; // loop41 fan bidang pipih warp kecil
     const end = V(base.x + Math.sin(ang) * len, base.y + Math.cos(ang) * len, warp);
     const u = 1 - d / (depth + 1);
-    segs.push({ a: base, b: end, r0: rad, col: lerpCol(PALETTE.fan, PALETTE.fanTip, u) });
+    segs.push({ a: base, b: end, r0: rad, col: lerpCol(PALETTE.fan, PALETTE.fanTip, u * .55) }); // loop41 fan mauve gelap bukan pohon krem
     if (!byDepth.has(d)) byDepth.set(d, []);
     byDepth.get(d).push(end);
-    if (d <= 0) { tips.push({ p: end, r: rad * 1.1, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .9) }); return; }
+    if (d <= 0) { tips.push({ p: end, r: rad * .8, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); return; } // loop41 tip fan redam bidang
     const spread = .42 + rnd() * .18; // loop41 fan bidang kipas lebar bukan pohon
     grow(end, ang - spread, len * (.80 + rnd() * .08), rad * .74, d - 1);
     grow(end, ang + spread * (.8 + rnd() * .4), len * (.80 + rnd() * .08), rad * .74, d - 1);
-    if (rnd() < .18) grow(end, ang + (rnd() - .5) * .2, len * .72, rad * .66, d - 1);
   };
   for (const bx of [-.09, 0, .09]) grow(V(bx * scale, 0, 0), bx * 1.6 + (rnd() - .5) * .12, .24 * scale, .022 * scale, depth - 1); // loop41 pangkal fan tipis bidang
   // anastomosis: hubungkan node sedepth berjarak < ambang (jaring kipas)
@@ -111,7 +110,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) {
     const sorted = [...nodes].sort((p, q) => p.x - q.x);
     for (let i = 0; i + 1 < sorted.length && segs.length < cap; i++) {
       const dist = sorted[i].distanceTo(sorted[i + 1]);
-      if (dist > .015 * scale && dist < .22 * scale && rnd() < .80) { // loop41 anastomosis jaring kipas rapat
+      if (dist > .015 * scale && dist < .22 * scale && rnd() < .85) { // loop41 anastomosis bridges cap300 bidang kipas
         segs.push({ a: sorted[i], b: sorted[i + 1], r0: .008 * scale, // loop41 jembatan fan tipis bidang
           col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); bridges++;
       }
