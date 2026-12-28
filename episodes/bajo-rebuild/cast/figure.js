@@ -71,12 +71,12 @@ function handTarget(G, J, sg, h, sh0, AL, Dn) {
   const B3 = a => a.isVector3 ? a.clone() : Fc.clone().multiplyScalar(a[0]).addScaledVector(Lc, sg * a[1]).addScaledVector(Tup, a[2]);
   const palm = h.palm ? A3(h.palm) : h.palmB ? B3(h.palmB) : null, dir = h.dir ? A3(h.dir) : h.dirB ? B3(h.dirB) : null;
   const base = { kind: h.kind || 'fist', pole: h.pole ? A3(h.pole) : h.poleB ? B3(h.poleB).normalize() : Fc.clone().multiplyScalar(-.55).addScaledVector(Lc, sg * .75).addScaledVector(Tup, -.25),
-    palm, palmW: palm ? 1 : 0, dir, dirW: dir ? 1 : 0, straight: !!h.straight, spread: h.spread };
+    palm, palmW: palm ? 1 : 0, dir, dirW: dir ? 1 : 0, straight: !!h.straight, spread: h.spread, curl: h.curl }; // loop41 curl jari berurutan
   if (h.mix) { const [A, B, u] = h.mix, a = handTarget(G, J, sg, A || {}, sh0, AL, Dn), b = handTarget(G, J, sg, B || {}, sh0, AL, Dn);
     const vw = (x, xw, y, yw) => x && y ? [x.clone().lerp(y, u), lerp(xw, yw, u)] : x ? [x.clone(), xw * (1 - u)] : y ? [y.clone(), yw * u] : [null, 0];
     const [pm, pw] = vw(a.palm, a.palmW, b.palm, b.palmW), [dr, dw] = vw(a.dir, a.dirW, b.dir, b.dirW);
     return { mix: [a, b, u], T: a.T.clone().lerp(b.T, u), kind: u < .5 ? a.kind : b.kind, pole: a.pole.clone().lerp(b.pole, u), palm: pm, palmW: pw, dir: dr, dirW: dw,
-      bar: u < .5 ? a.bar : b.bar, spread: u < .5 ? a.spread : b.spread, kinds: [[a.kind, a.bar, 1 - u], [b.kind, b.bar, u]] }; }
+      bar: u < .5 ? a.bar : b.bar, spread: u < .5 ? a.spread : b.spread, curl: a.curl == null ? b.curl : b.curl == null ? a.curl : lerp(a.curl, b.curl, u), kinds: [[a.kind, a.bar, 1 - u], [b.kind, b.bar, u]] }; }
   if (h.bar) { const bar = barOf(h.bar); return { ...base, kind: h.kind || 'grip', T: onSeg(bar.a, bar.b, h.p ? A3(h.p) : sh0), palmT: true, bar }; }
   if (h.grip) return { ...base, T: A3(h.grip), palmT: true };
   if (h.head) { const a = h.head; return { ...base, T: Hc.clone().addScaledVector(Fh, a[0] * R).addScaledVector(Lh, sg * a[1] * R).addScaledVector(Uh, a[2] * R), palmT: true }; }
@@ -128,7 +128,7 @@ export function solve(G, S) {
     let pn = R.kinds ? R.kinds.reduce((acc, [kd, br, w]) => acc.addScaledVector(palmDefault(kd, sg, J, hx, br).normalize(), w), v3()) : palmDefault(R.kind, sg, J, hx, R.bar).normalize();
     if (R.palm && R.palmW > 0) pn.lerp(R.palm.clone().normalize(), R.palmW); pn.addScaledVector(hx, -pn.dot(hx)); if (pn.lengthSq() < 1e-6) { pn = Lc.clone().multiplyScalar(-sg); pn.addScaledVector(hx, -pn.dot(hx)); } pn.normalize();
     const tb = v3().crossVectors(pn, hx).multiplyScalar(sg).normalize(), pa = arm.e.clone().addScaledVector(gripK ? hik : hx, G.handL * .42), hw = gripK ? pa.clone().addScaledVector(hx, -G.handL * .42) : arm.e.clone();
-    Object.assign(J, { ['sh' + k]: sh, ['el' + k]: arm.m, ['ha' + k]: arm.e, ['hw' + k]: hw, ['pa' + k]: pa, ['hd' + k]: hx, ['hn' + k]: pn, ['ht' + k]: tb, ['hk' + k]: R.kind, ['hb' + k]: R.bar || null, ['hs' + k]: R.spread,
+    Object.assign(J, { ['sh' + k]: sh, ['el' + k]: arm.m, ['ha' + k]: arm.e, ['hw' + k]: hw, ['pa' + k]: pa, ['hd' + k]: hx, ['hn' + k]: pn, ['ht' + k]: tb, ['hk' + k]: R.kind, ['hb' + k]: R.bar || null, ['hs' + k]: R.spread, ['hc' + k]: R.curl, 
       ['hip' + k]: hip, ['kn' + k]: leg.m, ['an' + k]: leg.e, ['fd' + k]: fd, ['fp' + k]: pit });
   }
   return J;
@@ -503,13 +503,22 @@ function drawHand(D, k) {
   // thumb
   const thumb = (base, tip, r) => parts.push({ t: 'c', A: P2(...base), B: P2(...tip), r, col, z: (pr(P3(...base)).z + pr(P3(...tip)).z) / 2 });
   const add = (p, d, l) => [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l], nd = (x, y, z) => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
-  if (fistK) thumb([.8 * a, .28 * L, .45 * b], [.18 * a, .5 * L, 1.25 * b], (M ? .32 : .25) * a);
+  const curl41 = J['hc' + k];
+  if (curl41 != null) { const cu = clamp(curl41), wv = kind === 'wave' ? 1 : 0, base = [.74 * a, .24 * L, .22 * b];
+    const tipO = add(base, nd(.74 + .2 * wv, .64 - .2 * wv, .2), (M ? .4 : .36) * L), tipF = [.18 * a, .5 * L, 1.25 * b];
+    thumb([lerp(base[0], .8 * a, cu), lerp(base[1], .28 * L, cu), lerp(base[2], .45 * b, cu)],
+      [lerp(tipO[0], tipF[0], cu), lerp(tipO[1], tipF[1], cu), lerp(tipO[2], tipF[2], cu)], (M ? .32 : .25) * a); }
+  else if (fistK) thumb([.8 * a, .28 * L, .45 * b], [.18 * a, .5 * L, 1.25 * b], (M ? .32 : .25) * a);
   else { const wv = kind === 'wave' ? 1 : 0, base = [.74 * a, .24 * L, .22 * b]; thumb(base, add(base, nd(.74 + .2 * wv, .64 - .2 * wv, .2), (M ? .4 : .36) * L), (M ? .34 : .25) * a); }
   // fingers: always for a glove, for a mitten only with point / two (knitted fingers)
   const fx = [.64, .21, -.22, -.64], fl = [.4, .45, .42, .33], fr = (M ? .26 : .21) * a, ext = kind === 'point' ? [1, 0, 0, 0] : kind === 'two' ? [1, 1, 0, 0] : fistK ? [0, 0, 0, 0] : [1, 1, 1, 1];
   const spr = sp ?? (kind === 'two' ? .32 : kind === 'wave' ? .55 : .25);
   for (let i = 0; i < 4; i++) { const xb = fx[i] * a * (M ? .8 : 1);
-    if (ext[i]) { if (M && !fistK) continue; const base = [xb, (fistK ? .5 : .52) * L, .05 * b]; let dx = 0;
+    if (curl41 != null) { const ci = clamp(curl41 * 1.3 - i * .1), base = [xb, .52 * L, .05 * b];
+      const dx = (fx[i] / .64) * spr * .5, tipO = add(base, nd(dx, 1, 0), fl[i] * L * (M ? .95 : 1)), tipF = [xb * .95, .6 * L, .95 * b];
+      const tip = [lerp(tipO[0], tipF[0], ci), lerp(tipO[1], tipF[1], ci), lerp(tipO[2], tipF[2], ci)];
+      parts.push({ t: 'c', A: P2(...base), B: P2(...tip), r: fr * (1 + .1 * ci), col, z: pr(P3(...base)).z - .002 }); }
+    else if (ext[i]) { if (M && !fistK) continue; const base = [xb, (fistK ? .5 : .52) * L, .05 * b]; let dx = 0;
       if (kind === 'two') dx = (i === 0 ? .5 : -.5) * spr; else if (!fistK) dx = (fx[i] / .64) * spr * .5;
       parts.push({ t: 'c', A: P2(...base), B: P2(...add(base, nd(dx, 1, 0), fl[i] * L * (M ? .95 : 1))), r: fr, col, z: pr(P3(...base)).z - .002 }); }
     else if (Gl && !(M && fistK)) parts.push({ t: 'c', A: P2(xb, .5 * L, .25 * b), B: P2(xb * .95, .6 * L, .95 * b), r: fr * 1.1, col, z: pr(P3(xb, .55 * L, .6 * b)).z }); }
