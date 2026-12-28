@@ -43,8 +43,8 @@ export function buildReef(ctx) {
   sandTex.repeat.set(2.9, 2.2); // loop40iter8 repeat plane lembut flat carrier
   const _sdSave = _sd; _sd = 777001; // loop40iter8 tekstur keras crest/mound bottom tanpa geser rnd reef
   const sandTexHard = canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#b3a075'; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(70,78,58,${.30 + .08 * Math.sin(y * .4)})`; c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); }
-    for (let i = 0; i < 1600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(252,246,226,.38)' : 'rgba(62,70,52,.36)'; c.fillRect(rnd() * w, rnd() * h, 3 + rnd() * 4, 3); }
+    for (let y = 0; y < h; y += 5) { c.fillStyle = `rgba(74,74,74,${.30 + .08 * Math.sin(y * .4)})`; c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, y + Math.sin(x * .05 + y * .3) * 3); c.lineTo(w, y + 4); c.lineTo(0, y + 4); c.fill(); } // loop40iter9 streak keras netral sat
+    for (let i = 0; i < 1600; i++) { c.fillStyle = rnd() > .5 ? 'rgba(252,252,252,.38)' : 'rgba(58,58,58,.36)'; c.fillRect(rnd() * w, rnd() * h, 3 + rnd() * 4, 3); } // loop40iter9 speckle keras netral sat
     c.strokeStyle = 'rgba(252,248,226,.62)'; c.lineWidth = 4; for (let i = 0; i < 22; i++) { const x = rnd() * w, y = rnd() * h; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); } }, { repeat: true });
   sandTexHard.repeat.set(3.8, 3.0); _sd = _sdSave; // loop40iter8 crest/mound bottom edge keras plane tetap polos // loop38 repeat longgar streak tidak periodik rapat // loop33iter3 pasir fitur rapat texture Kal3/6 flat dijaga zona polos
   const sand = mesh(new THREE.PlaneGeometry(30, 14, 48, 30),
