@@ -549,8 +549,8 @@ export async function build(ctx) {
                 [47.20, 2.94, 1.47, 2.05, .86, .60, -.72, 50], // loop11fix3 kepala ayah <=18%
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
     [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .53, 1.74, 53], // loop40iter2 look turun muka ayah keluar band caption t48,60
-                [48.75, -1.10, 1.30, 5.66, .24, .57, 1.76, 52], // loop40iter2 look turun lateral spike dijaga
-                [49.22, -.72, 1.27, 5.90, .42, 1.00, 1.80, 53.4], // loop37 langit sore flat ev iter4
+                [48.75, -1.10, 1.30, 5.66, .24, .63, 1.76, 52], // loop40iter14 ramp ty halus spike native kal17
+                [49.22, -.72, 1.27, 5.90, .42, .80, 1.80, 53.4], // loop40iter14 ramp ty halus spike native kal17
                 [49.88, -.34, 1.27, 5.88, .64, .94, 1.82, 53.4], // loop37 langit sore flat ev iter4 LEPA dijaga
                 [50.40, -.92, 1.24, 5.68, .14, .85, 1.80, 52], // loop37 langit sore flat ev iter4 LEPA utuh
                 [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop37 turn51 sambung look
