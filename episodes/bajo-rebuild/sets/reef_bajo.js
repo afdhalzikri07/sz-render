@@ -244,11 +244,11 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#4a3d2e', '#e6d6ae', '#5c4c38', '#d3bd8d'].map(hx => new THREE.Color(hx)); // loop40iter3 fg kontras sedang desat bottom
+    const fgCols = ['#383838', '#f2ecd9', '#524e48', '#e0d5ba'].map(hx => new THREE.Color(hx)); // loop40iter12 fg kontras netral bottom Kal4
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
-      o.position.set(-2.45 + px * 1.36, -2.96 + rnd() * .04, 3.92 + pz * 1.04); // loop40iter3 fg dekat sedang bottom Kal4/5/6
+      o.position.set(-2.45 + px * 1.36, -2.91 + rnd() * .04, 4.14 + pz * 1.02); // loop40iter12 fg dekat kamera bottom Kal4
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
-      o.scale.set((1.58 + rnd() * .74) * (i < 85 ? 1 : .002), (1.22 + rnd() * .63) * (i < 85 ? 1 : .002), (1.42 + rnd() * .58) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop40iter3 fg sedang bottom edge
+      o.scale.set((1.95 + rnd() * .90) * (i < 85 ? 1 : .002), (1.52 + rnd() * .78) * (i < 85 ? 1 : .002), (1.75 + rnd() * .72) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop40iter12 fg besar bottom edge Kal4
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130
