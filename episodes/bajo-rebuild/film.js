@@ -416,12 +416,12 @@ export async function build(ctx) {
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
           vec3 col = mix(vec3(.30,.04,.08), vec3(.82,.16,.22), g); // loop43 organ berat bawah gelap
-          col = mix(col, vec3(.95,.28,.30), smoothstep(.12,.3,vLocal.y) * .65);
-          col *= 1. - .65 * vHilum; // loop43 hilum terbaca
+          col = mix(col, vec3(.88,.24,.26), smoothstep(.12,.3,vLocal.y) * .50);
+          col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
-          col *= 1. + .09 * pulp; // loop43 pulp organ
+          col *= 1. + .16 * pulp; // loop43 pulp organ
           col *= .55 + .45 * max(dot(n, sun), 0.);
-          col += pow(max(dot(reflect(-sun, n), v), 0.), 60.) * .08 * vec3(1.,.75,.6); // loop43 kilau balon turun
+          col += pow(max(dot(reflect(-sun, n), v), 0.), 60.) * .04 * vec3(1.,.75,.6); // loop43 kilau balon turun
           col = mix(col, vec3(.16,.03,.06), pow(1. - abs(dot(n, v)), 2.5) * .55);
           col *= 1. + .18 * uSqueeze;
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
@@ -725,9 +725,9 @@ export async function build(ctx) {
   const gripH = (pt, kind = 'grip', pole = null) => pole ? { grip: pt, kind, pole } : { grip: pt, kind }; // loop31 pole sadar-layar
   const camRightAt = t => { const C = camAt(t); const fx = C[3] - C[0], fz = C[5] - C[2]; const l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; }; // loop31 kanan layar dunia
   const barH = (pt, dir, kind = 'grip') => ({ bar: { p: pt, d: dir, len: .18 }, p: pt, kind });
-  const pelvis41 = (S, t, F, amp = 1) => { const a = -0.042 * amp * env(t, F - .43, F - .33, F - .20, F - .10) + 0.035 * amp * env(t, F - .20, F - .10, F + .27, F + .57);
+  const pelvis41 = (S, t, F, amp = 1) => { const a = -0.032 * amp * env(t, F - .43, F - .33, F - .20, F - .10) + 0.027 * amp * env(t, F - .20, F - .10, F + .27, F + .57);
     S.hipOff = [(S.hipOff ? S.hipOff[0] : 0) + a, (S.hipOff ? S.hipOff[1] : 0) + a * .55];
-    S.bob = (S.bob || 0) - 0.021 * amp * env(t, F - .43, F - .33, F - .10, F + .07) + 0.014 * amp * env(t, F - .10, F + .07, F + .37, F + .63); return S; }; // loop41 pelvis hipOff sebelum reach grip settle sesudah prop
+    S.bob = (S.bob || 0) - 0.016 * amp * env(t, F - .43, F - .33, F - .10, F + .07) + 0.011 * amp * env(t, F - .10, F + .07, F + .37, F + .63); return S; }; // loop41 pelvis hipOff sebelum reach grip settle sesudah prop
   function stageBoat(t) {
     boatContactList = []; swFeet = [];
     const dp = (x, y, z) => perahu.deckPoint(V(x, y, z), t);
@@ -800,7 +800,7 @@ export async function build(ctx) {
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.18, .12, -.06], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
       pelvis41(Sf, t, 7.28); Sf.bob = (Sf.bob || 0) - pullEnv * .015  - reactPulse(t, 6.46, .030, .45, .5) - reactPulse(t, 7.61, .030, .45, .5) + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; Sf.lean += reactPulse(t, 7.06, .05, .5, .5); // loop31iter7 peristiwa ikat ev kontak aman
-      Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); pelvis41(Sc, t, 7.38, .65); // loop41 pelvis anak sesudah seat
+      Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); pelvis41(Sc, t, 7.38, 1.1); // loop41 pelvis anak sesudah seat
       Sc.bob = (Sc.bob || 0) - reactPulse(t, 5.95, .060, .40, .5) - reactPulse(t, 6.25, .090, .32, .5) - reactPulse(t, 7.06, .045, .45, .5) - reactPulse(t, 8.08, .045, .45, .5); Sc.lean += reactPulse(t, 6.55, .08, .40, .5) + reactPulse(t, 6.25, .12, .32, .5); // loop38iter8 ev kal2 pulih // loop32 peristiwa ikat awal ev kal2 kontak aman
       lookF = V(.74, 1.04, 4.45); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
@@ -957,7 +957,7 @@ export async function build(ctx) {
       Sc.hands = { R: mixH(mixH(gripH(railC), stripDir22(A.take(seg(t, 53.34, 55.34), { side: 'R', to: pt('cupR'), pass: .70 }).hands.R), ss(seg(t, 53.34, 53.60))),
           { grip: pt('cupR'), kind: 'wave', spread: 1, curl: ss(seg(t, 54.10, 54.55)), pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))) , // loop38 anak R kontak
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, curl: ss(seg(t, 54.80, 55.25)), pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak
-      pelvis41(Sf, t, 54.65, .8); pelvis41(Sc, t, 54.75, .6); Sf.hipOff = [Sf.hipOff[0] - .012 * env(t, 55.18, 55.30, 55.52, 55.72), Sf.hipOff[1] - .014 * env(t, 55.18, 55.30, 55.52, 55.72)]; Sc.hipOff = [Sc.hipOff[0] + .018 * env(t, 55.34, 55.48, 55.66, 55.86), Sc.hipOff[1]]; Sf.bob = (Sf.bob || 0) + p19 * .048 - env(t, 54.00, 54.20, 54.60, 54.85) * .06  - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015 - env(t, 56.48, 56.56, 56.66, 56.82) * .075; Sc.bob = (Sc.bob || 0) + p19b * .042 - env(t, 55.34, 55.48, 55.92, 56.20) * .035 - env(t, 56.62, 56.70, 56.80, 56.96) * .060; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03 + env(t, 56.48, 56.56, 56.66, 56.82) * .16; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09 + env(t, 56.62, 56.70, 56.80, 56.96) * .13; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05 - env(t, 56.48, 56.56, 56.66, 56.82) * .11; Sc.twist = (Sc.twist || 0) + env(t, 56.62, 56.70, 56.80, 56.96) * .09; // loop39iter3 ev kal19 snap i30 pisah kontak tetap
+      pelvis41(Sf, t, 54.65, .8); pelvis41(Sc, t, 54.75, 1.2); Sf.hipOff = [Sf.hipOff[0] - .012 * env(t, 55.18, 55.30, 55.52, 55.72), Sf.hipOff[1] - .014 * env(t, 55.18, 55.30, 55.52, 55.72)]; Sc.hipOff = [Sc.hipOff[0] + .018 * env(t, 55.34, 55.48, 55.66, 55.86), Sc.hipOff[1]]; Sf.bob = (Sf.bob || 0) + p19 * .048 - env(t, 54.00, 54.20, 54.60, 54.85) * .06  - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015 - env(t, 56.48, 56.56, 56.66, 56.82) * .075; Sc.bob = (Sc.bob || 0) + p19b * .042 - env(t, 55.34, 55.48, 55.92, 56.20) * .035 - env(t, 56.62, 56.70, 56.80, 56.96) * .060; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03 + env(t, 56.48, 56.56, 56.66, 56.82) * .16; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09 + env(t, 56.62, 56.70, 56.80, 56.96) * .13; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05 - env(t, 56.48, 56.56, 56.66, 56.82) * .11; Sc.twist = (Sc.twist || 0) + env(t, 56.62, 56.70, 56.80, 56.96) * .09; // loop39iter3 ev kal19 snap i30 pisah kontak tetap
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
       if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
@@ -1595,9 +1595,9 @@ export async function build(ctx) {
     const o2K = (t >= 42.32 && t < 48.1) ? ss(seg(t, 43.24, 43.6)) * (1 - ss(seg(t, 47.85, 48.1))) : 0;
     chipO2sp.material.opacity = o2K; chipO2sp.visible = o2K > .01;
     if (t < 45.06) { const o2pop = .34 * (1 + .30 * env(t, 43.66, 43.74, 43.86, 44.02)); chipO2sp.scale.set(o2pop, o2pop, 1); // loop39iter3 ev kal15 O2 pop i14 HUD tegas
-      chipO2sp.position.set(xrWarga.spleenPos.x + .80, xrWarga.spleenPos.y + .44, xrWarga.spleenPos.z + .30); // loop42 HUD O2 warga keluar balik limpa makro
+      chipO2sp.position.set(xrWarga.spleenPos.x + .46, xrWarga.spleenPos.y + .60, xrWarga.spleenPos.z + .30); // loop42 HUD O2 warga keluar balik limpa makro
       chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.74, 44.86)) * .27)); // loop39iter2 O2 bar step selaras snap
-      leadO2.set(chipO2sp.position.clone().add(V(-.16, -.06, 0)), xrWarga.spleenPos, o2K); }
+      leadO2.set(chipO2sp.position.clone().add(V(-.10, -.08, 0)), xrWarga.spleenPos.clone().add(V(.08, .18, 0)), o2K); }
     else { chipO2sp.scale.set(.34, .34, 1); // loop40 O2 ayah skala tegas masuk frame
       chipO2sp.position.set(xrAyah.spleenPos.x + .58, xrAyah.spleenPos.y + .30, xrAyah.spleenPos.z + .34); // loop41 O2 ayah lepas wajah dalam frame
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
@@ -1613,16 +1613,16 @@ export async function build(ctx) {
           chipO2sp.position.addScaledVector(cR, dx * mpp).addScaledVector(cU, -dy * mpp); clampDx = dx; clampDy = dy; } }
       const gk = env(t, 43.2, 43.74, 44.70, 45.06); // loop42 glove fg plateau makro saja
       gloveFg.forEach((sp, i) => { const J = warga.p.J, pa = J && (i ? J.paR : J.paL); sp.visible = gk > .01 && !!pa; sp.material.opacity = gk; // loop42 glove fg ikut telapak warga squeeze
-        if (pa) { const gt = xrWarga.spleenPos.clone().addScaledVector(cR, i ? .37 : -.37).addScaledVector(cU, -.26); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .30 * (1 + .06 * Math.sin((t - 43.24) * 3.2) * gk); sp.scale.set(sq, sq, 1); sp.material.rotation = i ? -.35 : .35; } });
+        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.37 - .075 * sqK)).addScaledVector(cU, -.26 + .055 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .30 * (1 - .07 * sqK); sp.scale.set(sq, sq, 1); sp.material.rotation = (i ? -1 : 1) * (.35 + .18 * sqK); } });
       if (typeof window !== 'undefined') window.__bajoHudDump = { t, cam: { W: 1080, H: 1920, proj: cam.projectionMatrix.elements.slice(), view: cam.matrixWorldInverse.elements.slice() }, // loop42 dump HUD ROI alpha aktual harness
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },
           bajo: { bboxPx: bboxOf(chipBajo.position, .34, .085), opacity: chipBajo.material.opacity, visible: chipBajo.visible },
-          depth: { bboxPx: bboxOf(hudDepth.sprite.position, .26, .0975), opacity: hudDepth.sprite.material.opacity, visible: hudDepth.sprite.visible },
-          time: { bboxPx: bboxOf(hudInfo.sprite.position, .26, .0975), opacity: hudInfo.sprite.material.opacity, visible: hudInfo.sprite.visible } },
+          depth: { bboxPx: bboxOf(hudDepth.sprite.position, hudDepth.sprite.scale.x, hudDepth.sprite.scale.y), opacity: hudDepth.sprite.material.opacity, visible: hudDepth.sprite.visible },
+          time: { bboxPx: bboxOf(hudInfo.sprite.position, hudInfo.sprite.scale.x, hudInfo.sprite.scale.y), opacity: hudInfo.sprite.material.opacity, visible: hudInfo.sprite.visible } },
         spleenPx: { warga: pxOf(xrWarga.spleenPos).map(Math.round), ayah: pxOf(xrAyah.spleenPos).map(Math.round) },
         facePx: { warga: warga.p.J ? pxOf(warga.p.J.Hc).map(Math.round) : null, ayah: ayah.p.J ? pxOf(ayah.p.J.Hc).map(Math.round) : null },
-        glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay },
+        glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), gloveBbox: gloveFg.map(sp => bboxOf(sp.position, sp.scale.x, sp.scale.y)), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay },
         subj: { ayah: ayah.p.J ? { px: pxOf(ayah.p.J.Hc).map(v => Math.round(v * 10) / 10), dist: Math.round(ayah.p.J.Hc.distanceTo(cam.position) * 1000) / 1000 } : null, anak: anak.p.J ? { px: pxOf(anak.p.J.Hc).map(v => Math.round(v * 10) / 10), dist: Math.round(anak.p.J.Hc.distanceTo(cam.position) * 1000) / 1000 } : null, gog: { px: pxOf(focusPts.gog).map(v => Math.round(v * 10) / 10), dist: Math.round(focusPts.gog.distanceTo(cam.position) * 1000) / 1000 } } }; } // loop43 dump perpindahan subjek layar jarak warn
     if (typeof window !== 'undefined') window.__bajoHudAlpha = { t, o2: o2K, o2Pos: chipO2sp.position.toArray(), o2Scale: chipO2sp.scale.x, o2Visible: chipO2sp.visible,
       darat: Math.max(chipK, chipK13), daratPos: chipDarat.position.toArray(), bajo: chipK, bajoPos: chipBajo.position.toArray(),
