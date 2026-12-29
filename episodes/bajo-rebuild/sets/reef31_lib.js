@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#4e3342', fanTip: '#9a6a76', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#4e3342', fanTip: '#a87e88', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -89,8 +89,8 @@ export function branchingCoral(seed = 3101, { stems = 6, depth = 3, cap = 360, s
 // BELUM ADA di reef_bajo (audit: belum ada kipas terbaca).
 export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { // loop42 fan lattice bidang 19 rusuk 7 level bbox iter11 sama
   const rnd = rng(seed), segs = [], tips = [], R = 1.005 * scale, FR = [.16, .30, .44, .58, .72, .86, 1.00], nodes = [];
-  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .024, rib = [];
-    for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .06);
+  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .050, rib = [];
+    for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .10);
       rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .06)); } // loop42 node lattice jitter kecil sel teratur bidang
     nodes.push(rib); }
   for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0);
@@ -100,7 +100,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { 
     tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); } // loop42 tip rim fan halus
   let bridges = 0;
   for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) {
-    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .009 : .0065, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop42 busur konsentris bridges126 rim penutup siluet
+    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .009 : .0080, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop42 busur konsentris bridges126 rim penutup siluet
   for (const bx of [-.05, 0, .05]) segs.push({ a: V(bx, -.02, 0), b: V(0, .16, 0), r0: .030, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .1) }); // loop42 tiga akar pendek satu pangkal bukan batang pohon
   const g = new THREE.Group(), s = segMesh(segs, 5), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);

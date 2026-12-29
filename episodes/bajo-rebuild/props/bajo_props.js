@@ -42,9 +42,9 @@ export function kacamata(ctx, { red = true } = {}) {
   for (let i = 0; i < (red ? 5 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.020, .008, 7, 20), M.matte('#c23b2a', .8)); // loop17 benang merah hero
     wrap.position.set(-.04 + i * .013, -.002, .048); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
-  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .20, .168 + Math.sin(a) * .014, -.030 - Math.sin(a) * .24]); } // loop38 strap lengkung keluar siluet wajah lepas dahi/mata
+  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .20, .205 + Math.sin(a) * .014, -.045 - Math.sin(a) * .24]); } // loop38 strap lengkung keluar siluet wajah lepas dahi/mata
   const strap = mesh(G.tube(strapPts, .011, 8), M.matte('#4a3428', .9)); g.add(strap); // loop38 strap tipis keluar siluet
-  const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.205, .135, -.03); knot.scale.set(1.2, .8, .9); g.add(knot); // loop38 simpul naik lepas pipi/mata
+  const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.205, .175, -.03); knot.scale.set(1.2, .8, .9); g.add(knot); // loop38 simpul naik lepas pipi/mata
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
   // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)
   const tails = [];
@@ -52,7 +52,7 @@ export function kacamata(ctx, { red = true } = {}) {
   const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
   function setStrap(pullLocal, knotLocal) {
     if (knotLocal) knot.position.copy(knotLocal);
-    const pull = pullLocal || V(.225, -.01, -.03); // loop35 ujung strap lepas mata/pipi
+    const pull = pullLocal || V(.235, .06, -.03); // loop35 ujung strap lepas mata/pipi
     tails.forEach((tm, i) => {
       _a.copy(knot.position).add(V(i * .018, -i * .006, i * .008));
       _b.copy(pull).add(V(i * .02, i * .025, i * .01));
