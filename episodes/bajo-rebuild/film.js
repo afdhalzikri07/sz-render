@@ -725,9 +725,9 @@ export async function build(ctx) {
   const gripH = (pt, kind = 'grip', pole = null) => pole ? { grip: pt, kind, pole } : { grip: pt, kind }; // loop31 pole sadar-layar
   const camRightAt = t => { const C = camAt(t); const fx = C[3] - C[0], fz = C[5] - C[2]; const l = Math.hypot(fx, fz) || 1; return [-fz / l, 0, fx / l]; }; // loop31 kanan layar dunia
   const barH = (pt, dir, kind = 'grip') => ({ bar: { p: pt, d: dir, len: .18 }, p: pt, kind });
-  const pelvis41 = (S, t, F, amp = 1) => { const a = -0.070 * amp * env(t, F - .43, F - .33, F - .20, F - .10) + 0.058 * amp * env(t, F - .20, F - .10, F + .27, F + .57);
+  const pelvis41 = (S, t, F, amp = 1) => { const a = -0.042 * amp * env(t, F - .43, F - .33, F - .20, F - .10) + 0.035 * amp * env(t, F - .20, F - .10, F + .27, F + .57);
     S.hipOff = [(S.hipOff ? S.hipOff[0] : 0) + a, (S.hipOff ? S.hipOff[1] : 0) + a * .55];
-    S.bob = (S.bob || 0) - 0.034 * amp * env(t, F - .43, F - .33, F - .10, F + .07) + 0.024 * amp * env(t, F - .10, F + .07, F + .37, F + .63); return S; }; // loop41 pelvis hipOff sebelum reach grip settle sesudah prop
+    S.bob = (S.bob || 0) - 0.021 * amp * env(t, F - .43, F - .33, F - .10, F + .07) + 0.014 * amp * env(t, F - .10, F + .07, F + .37, F + .63); return S; }; // loop41 pelvis hipOff sebelum reach grip settle sesudah prop
   function stageBoat(t) {
     boatContactList = []; swFeet = [];
     const dp = (x, y, z) => perahu.deckPoint(V(x, y, z), t);
@@ -863,8 +863,8 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.55) * 10) * Math.exp(-Math.max(0, t - 50.55) * 3.2) * .035; // loop41 settle badan sesudah pelvis transfer kaki2 plant
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.02, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .12, hipOff: [0.03 * env(t, 49.90, 50.30, 50.78, 51.06), 0], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
-        hipY: lerp(.54, .40, Math.min(1, climb)), lean: lerp(.40, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
+      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.20, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .12, hipOff: [0.03 * env(t, 49.90, 50.30, 50.78, 51.06), 0], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
+        hipY: lerp(.54, .40, Math.min(1, climb)), lean: lerp(.48, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), footL41).add(V(0, Math.sin(footL41 * Math.PI) * .13, 0)), pitch: .3 },
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), footR41).add(V(0, Math.sin(footR41 * Math.PI) * .13, 0)), pitch: .3 } }, // loop41 kaki berurutan clearance13cm plant sebelum pelvis
         _sole: { L: soleL, R: soleR } };
