@@ -902,7 +902,7 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.06, 51.40, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
-      Sf = seat(ayah, [-.15 + ss(seg(t, 51.06, 52.45)) * .10, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
+      Sf = seat(ayah, [-.15 + trapU(seg(t, 51.25, 52.45)) * .11, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
       pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)); Sf.pos.y += warnR * .03; Sf.bob = (Sf.bob || 0) + warnK * .10; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .18, (Sf.hipOff?.[1] || 0) + warnK * .08]; Sf.lean = (Sf.lean || 0) + warnK * .12; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); pelvis41(Sc, t, 51.78, .6); // loop41 pelvis anak sesudah seat
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 kontak mata ayah-anak
@@ -932,7 +932,7 @@ export async function build(ctx) {
       const p19b = phase5(t, 53.96) + phase5(t, 54.48) + phase5(t, 55.00) + phase5(t, 55.52) + phase5(t, 56.04) + phase5(t, 56.56);
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
       const shakeC = env(t, 54.28, 54.36, 54.58, 54.76); // rantai +6f sesudah ayah
-      Sf = seat(ayah, [-.05 - ss(seg(t, 53.90, 55.40)) * .05, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .04 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
+      Sf = seat(ayah, [-.04 - ss(seg(t, 53.90, 55.40)) * .05, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .04 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
       Sc = seat(anak, [.55 - .06 * ss(seg(t, 53.34, 55.50)), .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .03 * shakeC, // loop43 hold kal19 shake kecil
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       const dec19 = 1 - ss(seg(t, 53.34, 53.90)); Sf.pos.y += dec19 * .03; Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
