@@ -415,13 +415,13 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.48,.07,.13), vec3(.82,.16,.22), g);
+          vec3 col = mix(vec3(.30,.04,.08), vec3(.82,.16,.22), g); // loop43 organ berat bawah gelap
           col = mix(col, vec3(.95,.28,.30), smoothstep(.12,.3,vLocal.y) * .65);
-          col *= 1. - .45 * vHilum;
+          col *= 1. - .65 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
-          col *= 1. + .045 * pulp;
+          col *= 1. + .09 * pulp; // loop43 pulp organ
           col *= .55 + .45 * max(dot(n, sun), 0.);
-          col += pow(max(dot(reflect(-sun, n), v), 0.), 60.) * .16 * vec3(1.,.75,.6);
+          col += pow(max(dot(reflect(-sun, n), v), 0.), 60.) * .08 * vec3(1.,.75,.6); // loop43 kilau balon turun
           col = mix(col, vec3(.16,.03,.06), pow(1. - abs(dot(n, v)), 2.5) * .55);
           col *= 1. + .18 * uSqueeze;
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
@@ -903,14 +903,14 @@ export async function build(ctx) {
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.06, 51.40, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
       Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
-      pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)) * (1 - ss(seg(t, 53.00, 53.34))); Sf.pos.add(V(...camRightAt(t)).multiplyScalar(warnR * .13)); Sf.pos.y += warnR * .03; // loop43 ayah condong anak perpindahan subjek warn kamera beku Sf.bob = (Sf.bob || 0) + warnK * .10; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .18, (Sf.hipOff?.[1] || 0) + warnK * .08]; Sf.lean = (Sf.lean || 0) + warnK * .12; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
+      pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)) * (1 - ss(seg(t, 53.00, 53.34))); const wOff = V(...camRightAt(t)).multiplyScalar(warnR * .16); Sf.pos.add(wOff); Sf.pos.y += warnR * .03; for (const k of ['L','R']) if (Sf.feet[k].p) Sf.feet[k].p.add(wOff); Sf.bob = (Sf.bob || 0) + warnK * .10; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .18, (Sf.hipOff?.[1] || 0) + warnK * .08]; Sf.lean = (Sf.lean || 0) + warnK * .12; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); pelvis41(Sc, t, 51.78, .6); // loop41 pelvis anak sesudah seat
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 kontak mata ayah-anak
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
       const pose = seatPose(Jf, ayah.p.G.R);
       const uRaw = seg(t, 51.06, 51.68), u = Math.min(1, ss(uRaw) + Math.sin(Math.min(1, uRaw) * Math.PI) * .04 + Math.max(0, phase5(t, 51.06)) * .025); // loop24 angkat direm spike, kontak tangan sebelum cup bergerak
       gogPos = pose.pos.clone().lerp(dp(.06, 1.17 + Math.sin(t * 2.0) * .014, .45), Math.min(1, u)); // loop42 glint y120 kontak cup pulih mulut dagu utuh
-      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; gogPos.add(V(warnR * .19, -warnR * .13, warnR * .05)); // loop43 gog serah anak kanan bawah lepas wajah perpindahan subjek warn // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
+      gogPos.y += Math.sin(Math.min(1, uRaw) * Math.PI) * .145; gogPos.add(V(warnR * .15, -warnR * .10, warnR * .05)); // loop43 gog serah anak // loop14fix2 arc dalam reach cup L // loop14 arc angkat Kal18 besar // loop13 arc angkat besar terbaca strip
       gogQuat = pose.quat.clone().slerp(holdQuat, u);
       const pt = an => gogPos.clone().add(gog.anchors[an].clone().applyQuaternion(gogQuat));
       Sf.hands = { R: mixH({ grip: dp(...perahu.railPoint(-.05, 1).toArray()), kind: 'wave', spread: .8, curl: 1 }, { grip: pt('grip'), kind: 'wave', spread: .8, curl: 1, pole: screenPole(-1, camRightAt(t), .5, 1.3) }, ss(seg(t, 51.06, 51.26))),
@@ -932,8 +932,8 @@ export async function build(ctx) {
       const p19b = phase5(t, 53.96) + phase5(t, 54.48) + phase5(t, 55.00) + phase5(t, 55.52) + phase5(t, 56.04) + phase5(t, 56.56);
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
       const shakeC = env(t, 54.28, 54.36, 54.58, 54.76); // rantai +6f sesudah ayah
-      Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
-      Sc = seat(anak, [.55 - .06 * ss(seg(t, 53.34, 55.50)), .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
+      Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .08 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
+      Sc = seat(anak, [.55 - .06 * ss(seg(t, 53.34, 55.50)), .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .05 * shakeC, // loop43 hold kal19 shake kecil
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
@@ -1563,7 +1563,7 @@ export async function build(ctx) {
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
     const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .17 * env(t, 43.66, 43.74, 43.86, 44.02) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter3 ev kal15 snap i14 pisah plateau
-    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .30 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW, tall: 1 + 1.58 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop41 makro tall2,0 fov47 plateau >=3 sampel 55x35
+    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .12 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW, tall: 1 + 1.85 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop41 makro tall2,0 fov47 plateau >=3 sampel 55x35
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1612,7 +1612,7 @@ export async function build(ctx) {
           chipO2sp.position.addScaledVector(cR, dx * mpp).addScaledVector(cU, -dy * mpp); clampDx = dx; clampDy = dy; } }
       const gk = env(t, 43.2, 43.74, 44.70, 45.06); // loop42 glove fg plateau makro saja
       gloveFg.forEach((sp, i) => { const J = warga.p.J, pa = J && (i ? J.paR : J.paL); sp.visible = gk > .01 && !!pa; sp.material.opacity = gk; // loop42 glove fg ikut telapak warga squeeze
-        if (pa) { sp.position.copy(pa).addScaledVector(cF, -.30); const sq = .30 * (1 + .06 * Math.sin((t - 43.24) * 3.2) * gk); sp.scale.set(sq, sq, 1); sp.material.rotation = i ? -.35 : .35; } });
+        if (pa) { const gt = xrWarga.spleenPos.clone().addScaledVector(cR, i ? .37 : -.37).addScaledVector(cU, -.26); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .30 * (1 + .06 * Math.sin((t - 43.24) * 3.2) * gk); sp.scale.set(sq, sq, 1); sp.material.rotation = i ? -.35 : .35; } });
       if (typeof window !== 'undefined') window.__bajoHudDump = { t, cam: { W: 1080, H: 1920, proj: cam.projectionMatrix.elements.slice(), view: cam.matrixWorldInverse.elements.slice() }, // loop42 dump HUD ROI alpha aktual harness
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },

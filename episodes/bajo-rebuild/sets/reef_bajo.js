@@ -151,7 +151,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(1.85, -3.08, 1.75); // loop42 anemon lane badut masuk frame beat reef anemone.scale.setScalar(.92); g.add(anemone); // loop21 anemon masuk frame utuh
+  const anemone = new THREE.Group(); anemone.position.set(1.68, -3.08, 1.85); anemone.scale.setScalar(.92); g.add(anemone); // loop43 anemon lane badut + g.add pulih komentar telan
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -244,11 +244,11 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#8a7d68', '#c9b995', '#96876f', '#b3a07e'].map(hx => new THREE.Color(hx)); // loop41 fg rubble redam tidak bola hitam-putih artifisial
+    const fgCols = ['#6b6252', '#b7a888', '#7d7260', '#a08e6e'].map(hx => new THREE.Color(hx)); // loop41 fg rubble redam tidak bola hitam-putih artifisial
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
-      o.position.set(-2.45 + px * 1.36, -2.96 + rnd() * .04, 4.26 + pz * 1.00); // loop42 rubble setengah terkubur bottom dijaga skala xz
+      o.position.set(-2.45 + px * 1.36, -2.93 + rnd() * .04, 4.26 + pz * 1.00); // loop43 rubble naik bottom // loop42 rubble setengah terkubur bottom dijaga skala xz
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
-      o.scale.set((2.30 + rnd() * .90) * (i < 85 ? 1 : .002), (1.45 + rnd() * .75) * 1.05 * (i < 85 ? 1 : .002), (1.75 + rnd() * .70) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop42 rubble pipih terkubur pecahan karang bukan bola
+      o.scale.set((2.30 + rnd() * .90) * (i < 85 ? 1 : .002), (1.45 + rnd() * .75) * .80 * (i < 85 ? 1 : .002), (1.75 + rnd() * .70) * (i < 85 ? 1 : .002)); o.updateMatrix(); fgRub.setMatrixAt(i, o.matrix); // loop42 rubble pipih terkubur pecahan karang bukan bola
       fgRub.setColorAt(i, fgCols[i % 4]); }
     fgRub.receiveShadow = true; g.add(fgRub); }
   { const cl = seagrassClumps(3107, { clumps: 8, cap: 64 }); cl.group.position.set(0, -3.19, 3.55); g.add(cl.group); } // loop38 lamun terdaftar 177 tampil ~130
@@ -392,5 +392,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(1.85, -2.76, 1.75) }; // loop42 anemonePos ikut lane badut bebas table
+  return { group: g, update, brainTop, anemonePos: V(1.68, -2.76, 1.85) }; // loop43 anemonePos lane // loop42 anemonePos ikut lane badut bebas table
 }

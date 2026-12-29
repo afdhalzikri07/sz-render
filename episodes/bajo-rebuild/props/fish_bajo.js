@@ -89,14 +89,14 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop42 badut >=70px bebas
-    add(f, t => [1.85 + Math.sin(t * 1.1 + i * 3.1) * .16, -2.34 + Math.sin(t * 2.3 + i) * .06,
-      1.92 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop42 badut lebih depan bebas tentakel table kardinal
+    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#b87a52' : '#c98a5e', tailCol: '#b87a4e', bands: [.3, -.02, -.34], fan: true }); // loop42 badut >=70px bebas
+    add(f, t => [1.68 + Math.sin(t * 1.1 + i * 3.1) * .12, -2.32 + Math.sin(t * 2.3 + i) * .06,
+      2.02 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop43 badut lane masuk frame // loop42 badut lebih depan bebas tentakel table kardinal
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
     const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: i % 2 ? '#ddd6c2' : '#d2c8ae', tailCol: '#b8b2a2', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop38 kardinal clamp .21-.27 varian
-    const off13 = [[-.10, .10, .05], [.14, .16, -.06], [.38, .08, .10], [.02, -.06, .16], [.28, -.08, -.02]][i]; const bx = .10 + off13[0], by = -1.98 + off13[1], bz = 1.92 + off13[2]; // loop41 kardinal spec rapat vertikal >=4 bersih
+    const off13 = [[-.16, .10, .05], [.08, .16, -.06], [.34, .08, .10], [-.02, -.06, .16], [.24, -.08, -.02]][i]; const bx = .10 + off13[0], by = -1.94 + off13[1], bz = 1.92 + off13[2]; // loop43 kardinal gugus tidak segaris Kal6 // loop41 kardinal spec rapat vertikal >=4 bersih
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
   }
   // kakatua besar menggerus karang background kiri + sedimen
