@@ -932,7 +932,7 @@ export async function build(ctx) {
       const p19b = phase5(t, 53.96) + phase5(t, 54.48) + phase5(t, 55.00) + phase5(t, 55.52) + phase5(t, 56.04) + phase5(t, 56.56);
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
       const shakeC = env(t, 54.28, 54.36, 54.58, 54.76); // rantai +6f sesudah ayah
-      Sf = seat(ayah, [-.15 + (1 - ss(seg(t, 53.34, 54.90))) * .10, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .04 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
+      Sf = seat(ayah, [-.05, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .04 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
       Sc = seat(anak, [.55 - .06 * ss(seg(t, 53.34, 55.50)), .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .03 * shakeC, // loop43 hold kal19 shake kecil
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       const dec19 = 1 - ss(seg(t, 53.34, 53.90)); Sf.pos.y += dec19 * .03; Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
@@ -1008,7 +1008,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    if (t >= 15.90 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 15.90, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .16, w6 * .10 + w6a * .04, w6 * .12 + w6a * .05)); } // loop44 ayah menyusul anak kanan atas endpoint warn15,75 kamera beku
+    if (t >= 16.62 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 16.62, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .20, w6 * .10 + w6a * .05, w6 * .12 + w6a * .06)); } // loop44 ayah menyusul sesudah lepas brain endpoint warn15,75 kamera beku
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
@@ -1057,7 +1057,7 @@ export async function build(ctx) {
     spearGrip.x -= recoil * .27; spearGrip.y += recoil * .12; guidePt.x -= recoil * .27; guidePt.y += recoil * .12; // loop20 recoil besar ditahan // loop17 recoil tombak+torso ditahan 2-3 sel
     const recoilBody = recoil * ss(seg(t, 21.42, 21.72)); // loop22fix recoil badan sesudah rebound strike, bahu tidak meninggalkan grip
     const Sf = swim(fPos.clone().add(V(-recoilBody * .17, recoilBody * .12, 0)), fYaw, fLean - recoilBody * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
-      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, t >= 14.38 && t < 16.86 ? .035 : .13, 0, .18); // loop14fix2 kickHz pulih
+      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, (t >= 14.38 && t < 16.86 ? .035 : .13) - env(t, 20.45, 20.62, 20.80, 20.95) * .045, 0, .18); // loop44 dip kick ayah windup kal7 hold resid
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
       A.hold({ side: 'L', at: [.18, .28, -.05] }).hands.L, env(t, 11.75, 11.90, 13.05, 13.40)), // loop22 A.hold cek dada Kal4 ditahan >=3 sel
@@ -1080,7 +1080,7 @@ export async function build(ctx) {
       Sf.head = { pitch: Sf.head.pitch * (1 - kIn) + st.S.head.pitch * kIn }; }
     const anakRail = t < 8.85 || (t >= 18.58 && t < 18.66); // loop16 kontak rail sebelum lepas // loop16 kontak rail sebelum tangan lepas stroke
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
-      t >= 16.86 ? .58 : .42, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop13 kick besar antar sel Kal3+Kal6
+      (t >= 16.86 ? .58 : .42) - env(t, 20.45, 20.62, 20.80, 20.95) * .18, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop44 dip kick anak windup kal7 hold resid
     let handCR = gripH(stroke(cPos, 2.2, .16), 'open');
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .26), 'open'), ss(seg(t, 9.15, 9.55))); // loop10 stroke duck-dive besar
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
