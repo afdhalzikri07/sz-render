@@ -91,9 +91,9 @@ jobs:
             const tab = await browser.newPage(); await tab.setViewport({ width: 540, height: 960 });
             await tab.goto(`http://127.0.0.1:${server.address().port}/episodes/${process.env.EPISODE}/index.html?s=.5`);
             await tab.waitForFunction('window.READY === true', { timeout: 900000 });
-            const times = [2.83, 10.84, 13.80, 15.54, 18.60, 20.80, 26.30, 28.32, 33.40, 34.30, 36.00, 38.40, 41.90, 44.10, 44.40, 44.70, 45.68, 46.70, 48.60, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.50, 52.75, 53.00, 53.25, 54.90, 57.00];
+            const times = [2.83, 10.84, 13.80, 15.54, 16.75, 17.00, 17.25, 17.50, 17.75, 18.00, 18.25, 18.50, 18.60, 18.75, 19.00, 19.25, 20.80, 26.30, 28.32, 33.40, 34.30, 36.00, 38.40, 41.90, 44.10, 44.40, 44.70, 45.68, 46.70, 48.60, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.50, 52.75, 53.00, 53.25, 54.90, 57.00];
             const out = [];
-            for (const t of times) { const d = await tab.evaluate(t => { window.render(t); return window.__bajoHudDump || null; }, t); if (!d || Math.abs(d.t - t) > 1e-6) { console.log('HUD_DUMP_ABSEN t=' + t); out.push({ t, absen: true }); } else out.push(d); }
+            for (const t of times) { const d = await tab.evaluate(t => { window.render(t); return window.__bajoHudDump || null; }, t); if (!d) { console.log('HUD_DUMP_ABSEN t=' + t); out.push({ t, absen: true }); } else out.push({ req: t, ...d }); }
             await writeFile(process.env.OUTDIR + '/hud_dump.json', JSON.stringify({ episode: process.env.EPISODE, times, dumps: out }, null, 1));
             console.log('HUD_DUMP_OK', out.length); await browser.close(); server.close();
           EOF
