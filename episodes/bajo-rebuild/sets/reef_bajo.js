@@ -151,7 +151,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(1.60, -3.08, 1.90); anemone.scale.setScalar(.92); g.add(anemone); // loop44 anemon masuk scene lane badut
+  const anemone = new THREE.Group(); anemone.position.set(1.60, -3.08, 1.72); anemone.scale.setScalar(.80); g.add(anemone); // loop44 anemon masuk scene lane badut
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -274,8 +274,8 @@ export function buildReef(ctx) {
     br31.group.position.set(-2.85, -3.18, .35); br31.group.rotation.y = .4; g.add(br31.group);
     const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.82 }); // loop38 fan PINDAH celah tengah lepas brain(-1.32,2.72) scale/cap sama
     fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .08; fan31.group.scale.set(1.10, 1, .55); g.add(fan31.group); // loop41 fan pipih bidang kipas celah tengah
-    const tab31 = tableCoral(3103, { r: .92, branchlets: 100 }); // loop38 table r.92 spec .85-.95 utuh lepas anemon(2.55,1.15)
-    tab31.group.position.set(.94, -2.88, 1.05); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .10; g.add(tab31.group); // loop44 table masuk scene cakram strut foot pasir
+    const tab31 = tableCoral(3103, { r: .80, branchlets: 100 }); // loop38 table r.92 spec .85-.95 utuh lepas anemon(2.55,1.15)
+    tab31.group.position.set(.94, -2.92, .82); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .10; g.add(tab31.group); // loop44 table masuk scene cakram strut foot pasir
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {
       const rk = rockCoral(sd, { r }); rk.group.position.set(x, -3.05, z); g.add(rk.group); } } // loop31 tiga bentuk hero uji31 ganti dead2/meja cakram
   for (const [x, z, ry] of []) { // loop33 dead fg dihapus ganti hero midground
@@ -386,7 +386,7 @@ export function buildReef(ctx) {
   const brainTop = V(-1.32, brainHero.position.y + .50 * brainHero.scale.y + .01, 2.72); // loop24 brainTop terhitung puncak hero +-0,03
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;
-    anemone.scale.setScalar(.92 * (1 + Math.sin(t * 1.6) * .012)); // loop44 denyut anemon reda hold kal7
+    anemone.scale.setScalar(.80 * (1 + Math.sin(t * 1.6) * .012)); // loop44 denyut anemon reda hold kal7
     const clamClose = .55 - .3 * (ss(seg(t, 15.9, 16.5)) - ss(seg(t, 17.2, 17.9)));
     clamShells[0].rotation.x = -clamClose; clamShells[1].rotation.x = clamClose;
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
