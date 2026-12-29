@@ -771,7 +771,7 @@ export async function build(ctx) {
         a: act.p.J['an' + k].clone().sub(R6.footAnkle(act.p.G, V(0, 0, 0), S._fd || V(1, 0, 0), .25)), b: S._sole[k], max: .01 }); };
     if (t < 5.66) { // ── BEAT 1 hook: sentuh cup, tombak di tangan, sapuan horizon ──
       const touchK = env(t, .58, .95, 1.84, 2.56);
-      Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + touchK * .16, { pitch: .08 + touchK * .18 });
+      Sf = seat(ayah, [-.15 + (1 - ss(seg(t, 53.34, 53.90))) * .13, .12, 0], 1.15, .10 + touchK * .16, { pitch: .08 + touchK * .18 });
       Sc = seat(anak, [.55, .12, .06], 2.30, .10, { tilt: Math.sin(t * .8) * .05 }, 'anak');
       lookF = t < .58 ? V(-.55, 1.12, 5.20) : t < 1.74 ? V(.18, .55, 2.2) : t < 3.12 ? V(.55, 1.0, 1.85) : t < 3.9 ? V(3.5, 1.5, 4.5) : V(7, 1.7, -9); // loop18 mata ke anak/keranjang, bukan kamera
       lookC = t < 3.9 ? V(-.7, 1.25, 5.2) : V(7, 1.7, -9);
@@ -1008,7 +1008,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    if (t >= 16.62 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 16.62, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .20, w6 * .10 + w6a * .05, w6 * .12 + w6a * .06)); } // loop43 ayah menyusul anak kanan atas perpindahan subjek warn kamera beku
+    if (t >= 16.62 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 16.62, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .12, w6 * .10 + w6a * .03, w6 * .12 + w6a * .04)); } // loop43 ayah menyusul anak kanan atas perpindahan subjek warn kamera beku
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
