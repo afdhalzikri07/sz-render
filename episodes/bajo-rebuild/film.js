@@ -903,7 +903,7 @@ export async function build(ctx) {
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.06, 51.40, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
       Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
-      pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)); Sf.pos.y += warnR * .03; Sf.bob = (Sf.bob || 0) + warnK * .14; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .30, (Sf.hipOff?.[1] || 0) + warnK * .10]; Sf.lean = (Sf.lean || 0) + warnK * .20; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
+      pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)); Sf.pos.y += warnR * .03; Sf.bob = (Sf.bob || 0) + warnK * .10; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .18, (Sf.hipOff?.[1] || 0) + warnK * .08]; Sf.lean = (Sf.lean || 0) + warnK * .12; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); pelvis41(Sc, t, 51.78, .6); // loop41 pelvis anak sesudah seat
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 kontak mata ayah-anak
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });

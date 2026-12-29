@@ -151,7 +151,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(1.85, -3.08, 1.75); anemone.scale.setScalar(.92); g.add(anemone); // loop43 anemon lane badut + g.add pulih komentar telan
+  const anemone = new THREE.Group(); anemone.position.set(1.85, -3.08, 1.75); anemone.scale.setScalar(.92); // loop43 anemon lane badut + g.add pulih komentar telan
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
