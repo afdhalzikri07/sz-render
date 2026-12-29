@@ -1620,7 +1620,8 @@ export async function build(ctx) {
           time: { bboxPx: bboxOf(hudInfo.sprite.position, .26, .0975), opacity: hudInfo.sprite.material.opacity, visible: hudInfo.sprite.visible } },
         spleenPx: { warga: pxOf(xrWarga.spleenPos).map(Math.round), ayah: pxOf(xrAyah.spleenPos).map(Math.round) },
         facePx: { warga: warga.p.J ? pxOf(warga.p.J.Hc).map(Math.round) : null, ayah: ayah.p.J ? pxOf(ayah.p.J.Hc).map(Math.round) : null },
-        glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay } }; }
+        glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay },
+        subj: { ayah: ayah.p.J ? { px: pxOf(ayah.p.J.Hc).map(v => Math.round(v * 10) / 10), dist: Math.round(ayah.p.J.Hc.distanceTo(cam.position) * 1000) / 1000 } : null, anak: anak.p.J ? { px: pxOf(anak.p.J.Hc).map(v => Math.round(v * 10) / 10), dist: Math.round(anak.p.J.Hc.distanceTo(cam.position) * 1000) / 1000 } : null, gog: { px: pxOf(focusPts.gog).map(v => Math.round(v * 10) / 10), dist: Math.round(focusPts.gog.distanceTo(cam.position) * 1000) / 1000 } } }; } // loop43 dump perpindahan subjek layar jarak warn
     if (typeof window !== 'undefined') window.__bajoHudAlpha = { t, o2: o2K, o2Pos: chipO2sp.position.toArray(), o2Scale: chipO2sp.scale.x, o2Visible: chipO2sp.visible,
       darat: Math.max(chipK, chipK13), daratPos: chipDarat.position.toArray(), bajo: chipK, bajoPos: chipBajo.position.toArray(),
       depth: hudDepth.sprite.material.opacity, depthPos: hudDepth.sprite.position.toArray(), depthScale: hudDepth.sprite.scale.x,
