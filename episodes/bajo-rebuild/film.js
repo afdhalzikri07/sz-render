@@ -1008,7 +1008,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    if (t >= 15.54 && t < 19.42) { const w6a = ss(seg(t, 16.62, 17.25)), w6b = ss(seg(t, 17.25, 18.75)), w6o = 1 - ss(seg(t, 19.05, 19.42)); fPos.add(V((w6a * .18 + w6b * .20) * w6o, (w6a * .05 + w6b * .07) * w6o, (w6a * .06 + w6b * .08) * w6o)); } // loop43 ayah menyusul anak kanan atas perpindahan subjek warn kamera beku
+    if (t >= 16.62 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 16.62, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .08, w6 * .10 + w6a * .02, w6 * .12 + w6a * .03)); } // loop43 ayah menyusul anak kanan atas perpindahan subjek warn kamera beku
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
