@@ -260,7 +260,7 @@ export function buildReef(ctx) {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(.026, .055, .36, 8), sm); // loop27 lengan bintang terbaca
       arm.rotation.order = 'YXZ'; arm.rotation.y = -a; arm.rotation.z = Math.PI / 2;
       arm.position.set(Math.cos(a) * .19, 0, Math.sin(a) * .19); star.add(arm); } }
-  for (const [x, y, z, r, col] of [[-2.65, -2.86, 2.55, .88, '#4a5a50'], [2.75, -2.92, 2.75, .80, '#52645a'], [0.15, -3.12, 4.35, 1.08, '#c8b184']]) { // loop40iter3 crest bertekstur flat Kal3 pulih bottom sedang
+  for (const [x, y, z, r, col] of [[-2.65, -2.86, 2.55, .88, '#4a5a50'], [2.75, -2.92, 2.75, .80, '#52645a'], [0.15, -3.15, 4.35, 1.05, '#cbb98d']]) { // loop40iter3 crest bertekstur flat Kal3 pulih bottom sedang
     const geo = new THREE.SphereGeometry(r, 26, 18), pp = geo.attributes.position;
     for (let i = 0; i < pp.count; i++) { const px = pp.getX(i), py = pp.getY(i), pz = pp.getZ(i);
       const n = 1 + Math.sin(px * 9.7 + z * 4) * .17 + Math.sin(py * 13.1 + px * 7.3) * .12 + Math.sin(pz * 11.3 + x * 3) * .14 + Math.sin((px + pz) * 17.9) * .06;
