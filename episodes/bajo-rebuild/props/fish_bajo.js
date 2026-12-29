@@ -117,6 +117,7 @@ export function buildFish(ctx) {
 
   const _p = new THREE.Vector3(), _q = new THREE.Vector3();
   function update(t) {
+    const calm7 = 1 - .85 * Math.min(1, Math.max(0, (t - 20.30) / .25)) * Math.min(1, Math.max(0, (21.05 - t) / .25));
     for (const s of swimmers) {
       const a = s.path(t), b = s.path(t + .06);
       s.obj.position.set(a[0], a[1], a[2]);
@@ -124,10 +125,10 @@ export function buildFish(ctx) {
       if (Math.abs(dx) + Math.abs(dz) > 1e-5) s.obj.rotation.y = -Math.atan2(dz, dx);
       s.obj.rotation.z = clamp(dy * 6, -.35, .35);
       const wig = Math.sin(t * s.wig + s.ph);
-      s.obj.userData.tailP.rotation.y = wig * .42;
-      s.obj.rotation.y += Math.sin(t * s.wig + s.ph - .7) * .07;
+      s.obj.userData.tailP.rotation.y = wig * .42 * calm7;
+      s.obj.rotation.y += Math.sin(t * s.wig + s.ph - .7) * .07 * calm7;
       for (let i = 0; i < 2; i++) s.obj.userData.pecs[i].rotation.x =
-        (i ? 1 : -1) * (.9 + Math.sin(t * s.wig * .8 + s.ph) * .45);
+        (i ? 1 : -1) * (.9 + Math.sin(t * s.wig * .8 + s.ph) * .45 * calm7);
     }
     const pp = parrot.position;
     sediment.position.set(pp.x + .3, pp.y - .16, pp.z);

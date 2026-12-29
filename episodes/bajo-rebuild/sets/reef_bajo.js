@@ -385,12 +385,13 @@ export function buildReef(ctx) {
     bd.position.set(0, .7, -7.5); g.add(bd); }
   const brainTop = V(-1.32, brainHero.position.y + .50 * brainHero.scale.y + .01, 2.72); // loop24 brainTop terhitung puncak hero +-0,03
   function update(t) {
-    enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;
+    const calm7 = 1 - .88 * Math.min(1, Math.max(0, (t - 20.30) / .25)) * Math.min(1, Math.max(0, (21.05 - t) / .25));
+    enhalus.rotation.z = Math.sin(t * .9) * .018 * calm7; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014 * calm7;
     anemone.scale.setScalar(.82); // loop45 anemon terbaca diam hold kal7
     const clamClose = .55 - .3 * (ss(seg(t, 15.9, 16.5)) - ss(seg(t, 17.2, 17.9)));
     clamShells[0].rotation.x = -clamClose; clamShells[1].rotation.x = clamClose;
-    for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
-    snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
+    for (const s of shafts) s.m.opacity = .05 + .03 * calm7 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
+    snow.position.set(Math.sin(t * .11) * .22 * calm7, Math.sin(t * .07) * .1 * calm7, 0);
   }
   return { group: g, update, brainTop, anemonePos: V(1.52, -2.72, 1.98) }; // loop44 anemonePos lane badut
 }
