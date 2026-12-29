@@ -30,6 +30,11 @@ on:
         type: boolean
         required: false
         default: false
+      debug:
+        description: also render debug wide uji stills
+        type: boolean
+        required: false
+        default: true
       segments:
         description: 'strip/animatic segments JSON [{"name":"kal2-ikat","t0":6.5,"t1":8.5}] (empty = no strip)'
         required: false
@@ -68,6 +73,7 @@ jobs:
           TIMES: ${{ inputs.times }}
           MODE: ${{ inputs.mode }}
           CAMCHECK: ${{ inputs.camcheck }}
+          DEBUG: ${{ inputs.debug }}
         run: |
           set -o pipefail
           case "$EPISODE" in *[!a-z0-9-]*|"") echo "bad episode slug"; exit 2;; esac
@@ -77,7 +83,7 @@ jobs:
           mkdir -p "$OUTDIR" "episodes/$EPISODE/out"
           if [ "$MODE" = "stills" ]; then
             time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=1" --stills "$TIMES" --dir "$OUTDIR" 2>&1 | tee render.log
-            if [ "$CAMCHECK" != "true" ]; then
+            if [ "$CAMCHECK" != "true" ] && [ "$DEBUG" = "true" ]; then
               mkdir -p "$OUTDIR/debug"
               time node tools/render.mjs "episodes/$EPISODE/index.html" --q "s=.5&m=uji" --stills "3.5,4.5,5.5,6.5,7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5" --dir "$OUTDIR/debug" 2>&1 | tee -a render.log || echo "DEBUGWIDE_EXIT=$?" | tee -a render.log
             fi
