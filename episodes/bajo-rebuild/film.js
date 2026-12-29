@@ -556,12 +556,12 @@ export async function build(ctx) {
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .50, -.72, 50], // loop41 look naik busa lepas caption t47,20 gate72
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -1.50, 1.38, 5.62, .08, .53, 1.74, 53], // loop40iter2 look turun muka ayah keluar band caption t48,60
-                [48.75, -1.10, 1.30, 5.66, .24, .63, 1.76, 52], // loop40iter14 ramp ty halus spike native kal17
-                [49.22, -.72, 1.27, 5.90, .42, .80, 1.80, 53.4], // loop40iter14 ramp ty halus spike native kal17
-                [49.88, -.34, 1.27, 5.88, .64, .94, 1.82, 53.4], // loop37 langit sore flat ev iter4 LEPA dijaga
-                [50.40, -.92, 1.24, 5.68, .14, .85, 1.80, 52], // loop37 langit sore flat ev iter4 LEPA utuh
-                [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop37 turn51 sambung look
+    [48.1, segCam([[48.10, -2.05, 1.52, 6.55, -.06, .34, 1.74, 51],
+                [48.75, -1.85, 1.48, 6.60, .02, .40, 1.76, 51],
+                [49.22, -1.60, 1.45, 6.65, .14, .48, 1.80, 51.5],
+                [49.88, -1.35, 1.42, 6.55, .26, .58, 1.82, 51.5],
+                [50.40, -1.45, 1.40, 6.15, .10, .68, 1.80, 51],
+                [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop45iter1 kal17 profil badan utuh kamera mundur look turun
     [51.06, segCam([[51.06, -.78, 1.37, 5.30, .20, .86, 1.78, 52], // loop37 turn51 sambung look flat langit Kal18
                 [52.14, -.90, 1.28, 5.26, .12, .88, 1.82, 50], // loop42 warn kamera beku basis loop41 perpindahan subjek
                 [53.34, -.50, 1.44, 5.20, .20, .84, 1.80, 52]])], // loop19fix3 payoff kepala anak margin spike nol
@@ -857,13 +857,13 @@ export async function build(ctx) {
         if (t < 23.5) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 }); }
       feetContacts(anak, Sc, 'anak', 22.38, 24.64);
     } else if (t < 51.06) { // ── BEAT 17 sore: ayah naik, handoff ikan sungguhan ──
-      const climbRaw = seg(t, 50.30, 50.55);
+      const climbRaw = seg(t, 50.25, 50.75); // loop45iter1 pelvis sesudah kaki1 plant
       const climb = ss(climbRaw);
-      const footL41 = ss(seg(t, 49.90, 50.30)), footR41 = ss(seg(t, 50.55, 50.95));
+      const footL41 = ss(seg(t, 49.75, 50.15)), footR41 = ss(seg(t, 50.72, 51.02)); // loop45iter1 kaki1 plant diam lalu pelvis kaki2 menyusul
       const settle17 = Math.sin(Math.max(0, t - 50.55) * 10) * Math.exp(-Math.max(0, t - 50.55) * 3.2) * .035; // loop41 settle badan sesudah pelvis transfer kaki2 plant
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.32, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .12, hipOff: [0.03 * env(t, 49.90, 50.30, 50.78, 51.06), 0], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
+      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(.38, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .12, hipOff: [0.03 * env(t, 49.90, 50.30, 50.78, 51.06), 0], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
         hipY: lerp(.60, .40, Math.min(1, climb)), lean: lerp(.55, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), footL41).add(V(0, Math.sin(footL41 * Math.PI) * .13, 0)), pitch: .3 },
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), footR41).add(V(0, Math.sin(footR41 * Math.PI) * .13, 0)), pitch: .3 } }, // loop41 kaki berurutan clearance13cm plant sebelum pelvis
