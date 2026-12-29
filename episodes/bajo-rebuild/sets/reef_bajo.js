@@ -151,7 +151,7 @@ export function buildReef(ctx) {
     cap.scale.set(1, .42, .9); }
 
   // ── anemon Heteractis hero + tentakel instanced (berdenyut di update) ──
-  const anemone = new THREE.Group(); anemone.position.set(1.68, -3.08, 1.85); anemone.scale.setScalar(.92); g.add(anemone); // loop43 anemon lane badut + g.add pulih komentar telan
+  const anemone = new THREE.Group(); anemone.position.set(1.85, -3.08, 1.75); anemone.scale.setScalar(.92); g.add(anemone); // loop43 anemon lane badut + g.add pulih komentar telan
   { const rockGeo = new THREE.SphereGeometry(.38, 18, 12), rp = rockGeo.attributes.position;
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
@@ -392,5 +392,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
     snow.position.set(Math.sin(t * .11) * .22, Math.sin(t * .07) * .1, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(1.68, -2.76, 1.85) }; // loop43 anemonePos lane // loop42 anemonePos ikut lane badut bebas table
+  return { group: g, update, brainTop, anemonePos: V(1.85, -2.76, 1.75) }; // loop43 anemonePos lane // loop42 anemonePos ikut lane badut bebas table
 }

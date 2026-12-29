@@ -903,7 +903,7 @@ export async function build(ctx) {
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.06, 51.40, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
       Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
-      pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)); const wOff = V(...camRightAt(t)).multiplyScalar(warnR * .16); Sf.pos.add(wOff); Sf.pos.y += warnR * .03; Sf.bob = (Sf.bob || 0) + warnK * .10; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .18, (Sf.hipOff?.[1] || 0) + warnK * .08]; Sf.lean = (Sf.lean || 0) + warnK * .12; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
+      pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)); Sf.pos.y += warnR * .03; Sf.bob = (Sf.bob || 0) + warnK * .14; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .30, (Sf.hipOff?.[1] || 0) + warnK * .10]; Sf.lean = (Sf.lean || 0) + warnK * .20; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); pelvis41(Sc, t, 51.78, .6); // loop41 pelvis anak sesudah seat
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 kontak mata ayah-anak
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
@@ -935,7 +935,7 @@ export async function build(ctx) {
       Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .04 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
       Sc = seat(anak, [.55 - .06 * ss(seg(t, 53.34, 55.50)), .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .03 * shakeC, // loop43 hold kal19 shake kecil
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
-      const dec19 = 1 - ss(seg(t, 53.34, 53.90)); Sf.pos.add(V(...camRightAt(t)).multiplyScalar(dec19 * .16)); Sf.pos.y += dec19 * .03; Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
+      const dec19 = 1 - ss(seg(t, 53.34, 53.90)); Sf.pos.y += dec19 * .03; Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const chestPt = Jc.N.clone().addScaledVector(Jc.Fc, .16).addScaledVector(Jc.Tup, -.14); // loop35 titik serah dada rendah lepas dagu/kepala
@@ -1008,7 +1008,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    if (t >= 15.54 && t < 19.42) { const w6a = ss(seg(t, 15.75, 17.25)), w6b = ss(seg(t, 17.25, 18.75)), w6o = 1 - ss(seg(t, 19.05, 19.42)); fPos.add(V((w6a * .18 + w6b * .20) * w6o, (w6a * .05 + w6b * .07) * w6o, (w6a * .06 + w6b * .08) * w6o)); } // loop43 ayah menyusul anak kanan atas perpindahan subjek warn kamera beku
+    if (t >= 15.54 && t < 19.42) { const w6a = ss(seg(t, 16.62, 17.25)), w6b = ss(seg(t, 17.25, 18.75)), w6o = 1 - ss(seg(t, 19.05, 19.42)); fPos.add(V((w6a * .18 + w6b * .20) * w6o, (w6a * .05 + w6b * .07) * w6o, (w6a * .06 + w6b * .08) * w6o)); } // loop43 ayah menyusul anak kanan atas perpindahan subjek warn kamera beku
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
@@ -1091,7 +1091,7 @@ export async function build(ctx) {
     if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 8.94) + phase5(t, 9.34) + phase5(t, 9.74) + phase5(t, 10.14) + phase5(t, 10.54) + phase5(t, 10.94) + phase5(t, 11.34); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
       Sc.bob = (Sc.bob || 0) - p3 * .078; Sc.lean += p3 * .17; Sc.twist = (Sc.twist || 0) + p3 * .13; // loop34iter3 spike kal3 lunak
       Sf.bob = (Sf.bob || 0) + p3 * .05; Sf.lean += p3 * .10; Sf.twist = (Sf.twist || 0) - p3 * .09; }
-    if (t >= 16.86 && t < 19.42) { const p6 = .35 * (phase5(t, 17.12) + phase5(t, 17.64) + phase5(t, 18.16) + phase5(t, 18.68)) + 1.8 * (phase5(t, 17.38) + phase5(t, 17.90) + phase5(t, 18.42) + phase5(t, 18.94)); // loop43 kontras pulse ev kal6 puncak pisah // loop35 kal6 verb badan ev pulih+plateau burst
+    if (t >= 16.86 && t < 19.42) { const p6 = .55 * (phase5(t, 17.12) + phase5(t, 17.64) + phase5(t, 18.16) + phase5(t, 18.68)) + 1.5 * (phase5(t, 17.38) + phase5(t, 17.90) + phase5(t, 18.42) + phase5(t, 18.94)); // loop43 kontras pulse ev kal6 puncak pisah // loop35 kal6 verb badan ev pulih+plateau burst
       Sc.bob = (Sc.bob || 0) + p6 * .10; Sc.lean += p6 * .22; Sc.twist = (Sc.twist || 0) + p6 * .17;
       Sf.bob = (Sf.bob || 0) - p6 * .05; Sf.lean += p6 * .09; }
     if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51) + phase5(t, 14.03); // loop34 ev kal4 pulse5
