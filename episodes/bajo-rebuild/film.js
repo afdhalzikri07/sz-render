@@ -1036,7 +1036,7 @@ export async function build(ctx) {
     else if (t >= 19.42 && t < 22.28) {
       if (t < 20.62) { const u = ss(seg(t, 19.42, 20.62));
         kerapuPos = V(lerp(-2.2, 1.15, u), lerp(-1.70, -1.55, u), lerp(2.30, 3.05, u)); kerapuDir = V(1, .05, .22).normalize(); }
-      else if (t < 21.54) { kerapuPos = V(1.15 + Math.sin(t * 22) * .008, -1.55 + Math.sin(t * 17) * .006, 3.05);
+      else if (t < 21.54) { kerapuPos = V(1.15 + Math.sin(t * 22) * .003, -1.55 + Math.sin(t * 17) * .002, 3.05); // loop44 kerapu diam windup kal7 hold resid
         kerapuDir = V(-1, 0, -.05).normalize(); }
       else { const u = ss(seg(t, 21.38, 21.95)); const flinch = phase5(t, 21.38);
         kerapuPos = V(lerp(1.15, 1.80, u) + flinch * .06, lerp(-1.55, -1.18, u) + flinch * .05, lerp(3.05, 3.26, u)); kerapuDir = V(1, .55, .3).normalize(); } }
