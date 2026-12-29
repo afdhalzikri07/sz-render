@@ -1036,7 +1036,7 @@ export async function build(ctx) {
     else if (t >= 19.42 && t < 22.28) {
       if (t < 20.62) { const u = ss(seg(t, 19.42, 20.62));
         kerapuPos = V(lerp(-2.2, 1.15, u), lerp(-1.70, -1.55, u), lerp(2.30, 3.05, u)); kerapuDir = V(1, .05, .22).normalize(); }
-      else if (t < 21.54) { kerapuPos = V(1.15 + Math.sin(t * 22) * .003, -1.55 + Math.sin(t * 17) * .002, 3.05); // loop44 kerapu diam windup kal7 hold resid
+      else if (t < 21.54) { kerapuPos = V(1.15 + Math.sin(t * 22) * .001, -1.55 + Math.sin(t * 17) * .001, 3.05); // loop44 kerapu diam windup kal7 hold resid
         kerapuDir = V(-1, 0, -.05).normalize(); }
       else { const u = ss(seg(t, 21.38, 21.95)); const flinch = phase5(t, 21.38);
         kerapuPos = V(lerp(1.15, 1.80, u) + flinch * .06, lerp(-1.55, -1.18, u) + flinch * .05, lerp(3.05, 3.26, u)); kerapuDir = V(1, .55, .3).normalize(); } }
@@ -1057,7 +1057,7 @@ export async function build(ctx) {
     spearGrip.x -= recoil * .27; spearGrip.y += recoil * .12; guidePt.x -= recoil * .27; guidePt.y += recoil * .12; // loop20 recoil besar ditahan // loop17 recoil tombak+torso ditahan 2-3 sel
     const recoilBody = recoil * ss(seg(t, 21.42, 21.72)); // loop22fix recoil badan sesudah rebound strike, bahu tidak meninggalkan grip
     const Sf = swim(fPos.clone().add(V(-recoilBody * .17, recoilBody * .12, 0)), fYaw, fLean - recoilBody * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
-      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, (t >= 14.38 && t < 16.86 ? .035 : .13) - env(t, 20.45, 20.62, 20.80, 20.95) * .07, 0, .18); // loop44 dip kick ayah windup kal7 hold resid
+      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, (t >= 14.38 && t < 16.86 ? .035 : .13) - env(t, 20.45, 20.62, 20.80, 20.95) * .105, 0, .18); // loop44 dip kick ayah windup kal7 hold resid
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
       A.hold({ side: 'L', at: [.18, .28, -.05] }).hands.L, env(t, 11.75, 11.90, 13.05, 13.40)), // loop22 A.hold cek dada Kal4 ditahan >=3 sel
