@@ -8,6 +8,7 @@ import * as THREE from 'three';
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ss = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 const seg = (t, a, b) => clamp((t - a) / (b - a));
+const env = (t, a, b, c, d) => ss(seg(t, a, b)) * (1 - ss(seg(t, c, d))); // loop44 envelope reda windup
 let _sd = 77123;
 const rnd = () => (_sd = (_sd * 1103515245 + 12345) % 2147483648) / 2147483648;
 
@@ -89,15 +90,15 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c47a4a' : '#d08a52', tailCol: '#c47a3e', bands: [.3, -.02, -.34], fan: true }); // loop42 badut >=70px bebas
-    add(f, t => [1.85 + Math.sin(t * 1.1 + i * 3.1) * .16, -2.34 + Math.sin(t * 2.3 + i) * .06,
-      1.92 + Math.cos(t * .9 + i * 3.1) * .10], 9); // loop43 badut lane masuk frame // loop42 badut lebih depan bebas tentakel table kardinal
+    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#b87a52' : '#c98a5e', tailCol: '#b87a4e', bands: [.3, -.02, -.34], fan: true }); // loop42 badut >=70px bebas
+    add(f, t => { const calm = 1 - .6 * env(t, 20.45, 20.62, 20.80, 20.95); return [1.68 + Math.sin(t * 1.1 + i * 3.1) * .12 * calm, -2.32 + Math.sin(t * 2.3 + i) * .06 * calm,
+      2.02 + Math.cos(t * .9 + i * 3.1) * .10 * calm]; }, 9); // loop44 badut lane anemon orbit reda windup
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
     const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: i % 2 ? '#ddd6c2' : '#d2c8ae', tailCol: '#b8b2a2', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop38 kardinal clamp .21-.27 varian
-    const off13 = [[-.10, .10, .05], [.14, .16, -.06], [.38, .08, .10], [.02, -.06, .16], [.28, -.08, -.02]][i]; const bx = .10 + off13[0], by = -1.98 + off13[1], bz = 1.92 + off13[2]; // loop43 kardinal gugus tidak segaris Kal6 // loop41 kardinal spec rapat vertikal >=4 bersih
-    add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .09, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5);
+    const off13 = [[-.18, .10, .05], [.06, .16, -.06], [.34, .08, .10], [-.04, -.06, .16], [.22, -.08, -.02]][i]; const bx = .16 + off13[0], by = -1.94 + off13[1], bz = 1.92 + off13[2]; // loop44 kardinal gugus spec >=4 bersih
+    add(f, t => { const calm = 1 - .6 * env(t, 20.45, 20.62, 20.80, 20.95); return [bx + Math.sin(t * .5 + i * 1.9) * .09 * calm, by + Math.sin(t * .8 + i * 2.4) * .045 * calm, bz]; }, 6.5); // loop44 kardinal reda windup hold
   }
   // kakatua besar menggerus karang background kiri + sedimen
   const parrot = fish({ len: .62, hgt: .21, col: '#4a8e7c', colB: '#8ab8a4', tailCol: '#3e7a68', stripe: '#c49a5e' });
