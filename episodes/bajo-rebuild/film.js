@@ -933,7 +933,7 @@ export async function build(ctx) {
       const shakeK = env(t, 54.08, 54.16, 54.44, 54.62);
       const shakeC = env(t, 54.28, 54.36, 54.58, 54.76); // rantai +6f sesudah ayah
       Sf = seat(ayah, [-.15, .12, 0], 1.15, .10 + Math.sin(t * 1.9) * .065 + env(t, 55.7, 56.0, 56.9, 57.17) * .08 + p19 * .11, { yaw: Math.sin(t * 14) * .15 * shakeK, pitch: .05 + Math.sin(t * 1.9) * .045, tilt: Math.sin(t * 1.3) * .06 }); // loop13 hold hidup payoff: condong+napas terbaca
-      Sc = seat(anak, [.55, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
+      Sc = seat(anak, [.47, .12, .06], 2.30, .07 + Math.sin(t * 2.3 + 1) * .075 + Math.max(0, Math.sin((t - 56.2) * 6.5)) * env(t, 56.2, 56.5, 57.0, 57.17) * .06 + p19b * .10, { yaw: Math.sin((t - .2) * 13) * .09 * shakeC, // loop13 anak memantul kecil payoff
         pitch: .05 + Math.max(0, Math.sin((t - 56.44) * 9)) * env(t, 56.44, 56.55, 56.85, 57.1) * .12 }, 'anak');
       Sf.roll = (Sf.roll || 0) - .07; Sc.roll = (Sc.roll || 0) + .04; Sf.twist = (Sf.twist || 0) - .06; Sc.twist = (Sc.twist || 0) + .04; // loop38iter5 anak dalam frame // loop38iter4 roll kecil kontak/frame aman // loop38iter3 kepala pisah roll/twist berlawanan seat tetap reach
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 payoff mata ke anak/kacamata
