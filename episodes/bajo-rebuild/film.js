@@ -902,7 +902,7 @@ export async function build(ctx) {
       feetContacts(anak, Sc, 'anak', 48.2, 51.0);
     } else if (t < 53.34) { // ── BEAT 18 angkat kacamata dari wajah ──
       const liftEnv = env(t, 51.06, 51.40, 52.30, 52.80); // loop18 angkat mulai sebelum 51.06, grin lepas cup
-      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 }); // loop17 grin wajah naik t51.06 + hold hidup
+      Sf = seat(ayah, [-.15, .12, 0], 1.18, .10 + liftEnv * .36 + Math.sin(t * 2.1) * .04, { pitch: -.32 + liftEnv * .26 - ss(seg(t, 51.50, 53.00)) * .30, yaw: ss(seg(t, 51.50, 53.00)) * .25 }); // loop17 grin wajah naik t51.06 + hold hidup
       pelvis41(Sf, t, 51.68); const warnK = ss(seg(t, 51.50, 52.90)) * (1 - ss(seg(t, 53.00, 53.34))); const warnR = ss(seg(t, 51.50, 53.00)); Sf.pos.y += warnR * .03; Sf.bob = (Sf.bob || 0) + warnK * .10; Sf.hipOff = [(Sf.hipOff?.[0] || 0) + warnK * .18, (Sf.hipOff?.[1] || 0) + warnK * .08]; Sf.lean = (Sf.lean || 0) + warnK * .12; Sf.bob = (Sf.bob || 0) + liftEnv * .13  + phase5(t, 51.06) * .035 + Math.sin(Math.max(0, t - 51.74) * 10) * Math.exp(-Math.max(0, t - 51.74) * 3) * .03; // loop22 lift 5 fase
       Sc = seat(anak, [.55, .12, .06], 2.30, .08 + Math.sin(t * 2.2) * .035, { tilt: Math.sin(t * 1.7) * .05 }, 'anak'); pelvis41(Sc, t, 51.78, .6); // loop41 pelvis anak sesudah seat
       lookF = V(.55, 1.0, 1.9); lookC = V(-.15, 1.05, 1.85); // loop18 kontak mata ayah-anak
@@ -1012,7 +1012,8 @@ export async function build(ctx) {
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
-      [18.60, V(.62, -.58, 2.66)], [18.85, V(.66, -.60, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t); // loop19 Kal6 anak condong di frame, kepala tidak keluar, anti-tabung
+      [18.60, V(.62, -.58, 2.66)], [18.85, V(.66, -.60, 2.72)], [19.42, V(.60, -1.00, 2.85)], [22.28, V(.60, -1.10, 2.90)]], t);
+    if (t >= 16.62 && t < 19.42) { const w6c = ss(seg(t, 16.62, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); cPos.add(V(w6c * .15, w6c * .06, w6c * .04)); } // loop19 Kal6 anak condong di frame, kepala tidak keluar, anti-tabung
     const fYaw = yawPath([[8.72, .35], [11.7, .50], [14.38, .55], [16.86, .50], [19.42, .35], [22.28, .35]], t);
     const cYaw = yawPath([[8.72, 1.95], [10.44, 2.20], [11.7, 2.45], [16.86, 2.40], [18.60, 1.60], [19.42, .72], [22.28, .62]], t); // loop17 yaw miring tembus permukaan anti-tabung
     const fLean = lerp(1.10, 1.05, ss(seg(t, 14.08, 14.68))); // tanpa pop
