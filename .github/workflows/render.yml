@@ -97,10 +97,17 @@ jobs:
             const tab = await browser.newPage(); await tab.setViewport({ width: 540, height: 960 });
             await tab.goto(`http://127.0.0.1:${server.address().port}/episodes/${process.env.EPISODE}/index.html?s=.5`);
             await tab.waitForFunction('window.READY === true', { timeout: 900000 });
-            const times = [16.75, 17.00, 17.25, 17.50, 17.75, 18.00, 18.25, 18.50, 18.60, 18.75, 19.00, 19.25, 44.10, 44.40, 45.68, 46.70, 48.60, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.50, 52.75, 53.00, 53.25];
+            const times = [15.50, 15.75, 16.00, 16.25, 16.50, 16.75, 17.00, 17.25, 17.50, 17.75, 18.00, 18.25, 18.50, 18.60, 18.75, 19.00, 19.25, 44.10, 44.40, 45.68, 46.70, 48.60, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.50, 52.75, 53.00, 53.25];
             const out = [];
             for (const t of times) { const d = await tab.evaluate(t => { window.render(t); return window.__bajoHudDump || null; }, t); if (!d) { console.log('HUD_DUMP_ABSEN t=' + t); out.push({ t, absen: true }); } else out.push({ req: t, ...d }); }
             await writeFile(process.env.OUTDIR + '/hud_dump.json', JSON.stringify({ episode: process.env.EPISODE, times, dumps: out }, null, 1));
+            const focus = await tab.evaluate(() => { const api = window.SZ.api; const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], len=a=>Math.hypot(...a), nrm=a=>{const l=len(a)||1;return a.map(x=>x/l);}, crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+              const proj=(c,p)=>{const pos=c.slice(0,3),f=nrm(sub(c.slice(3,6),pos)),r=nrm(crs(f,[0,1,0])),u=crs(r,f),d=sub(p,pos),z=dot(d,f); if(z<.05)return null; const th=Math.tan(c[6]*Math.PI/360); return [.5+dot(d,r)/(z*th*9/16)/2,.5-dot(d,u)/(z*th)/2,z];};
+              const rows=[]; for(let t=15.50;t<=17.501;t+=.25) rows.push(+t.toFixed(2)); for(let t=51.25;t<=53.251;t+=.25) rows.push(+t.toFixed(2));
+              const pts=rows.map(t=>{const subs=api.subjects(t)||[]; const k=subs.find(s=>s.key)||subs[0]; const cam=api.camAt(t); const head=k?k.head:null; const pr=head?proj(cam,head):null; return {req:t,name:k?k.name:null,head,px:pr?[Math.round(pr[0]*1080*10)/10,Math.round(pr[1]*1920*10)/10]:null,dist:head?Math.round(len(sub(head,cam.slice(0,3)))*1000)/1000:null};});
+              const wins=[15.75,51.50].map(t0=>{const A=pts.find(p=>Math.abs(p.req-t0)<1e-6); const B=pts.find(p=>Math.abs(p.req-(t0+1.5))<1e-6); const moveS=A&&B&&A.px&&B.px?Math.hypot((A.px[0]-B.px[0])/1080*9/16,(A.px[1]-B.px[1])/1920):null; const dd=A&&B?Math.abs(B.dist-A.dist)/A.dist:null; return {t0,t1:t0+1.5,moveS_pct:moveS==null?null:Math.round(moveS*10000)/100,dd_pct:dd==null?null:Math.round(dd*10000)/100,warn:moveS<.03&&dd<.05};});
+              return {pts,wins}; });
+            await writeFile(process.env.OUTDIR + '/focus_dump.json', JSON.stringify(focus, null, 1)); console.log('FOCUS_DUMP', JSON.stringify(focus.wins));
             console.log('HUD_DUMP_OK', out.length); await browser.close(); server.close();
           EOF
             time node hud_dump_run.mjs 2>&1 | tee -a render.log
