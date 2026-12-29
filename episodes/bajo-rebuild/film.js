@@ -1057,7 +1057,7 @@ export async function build(ctx) {
     spearGrip.x -= recoil * .27; spearGrip.y += recoil * .12; guidePt.x -= recoil * .27; guidePt.y += recoil * .12; // loop20 recoil besar ditahan // loop17 recoil tombak+torso ditahan 2-3 sel
     const recoilBody = recoil * ss(seg(t, 21.42, 21.72)); // loop22fix recoil badan sesudah rebound strike, bahu tidak meninggalkan grip
     const Sf = swim(fPos.clone().add(V(-recoilBody * .17, recoilBody * .12, 0)), fYaw, fLean - recoilBody * .56 + env(t, 20.15, 20.62, 20.95, 21.15) * .30, .62, // loop17 torso recoil staging terbaca strip
-      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, (t >= 14.38 && t < 16.86 ? .035 : .13) - env(t, 20.45, 20.62, 20.80, 20.95) * .045, 0, .18); // loop44 dip kick ayah windup kal7 hold resid
+      t >= 14.38 && t < 16.86 ? 2.2 : 2.8, (t >= 14.38 && t < 16.86 ? .035 : .13) - env(t, 20.45, 20.62, 20.80, 20.95) * .07, 0, .18); // loop44 dip kick ayah windup kal7 hold resid
     let handFL = barH(guidePt, spearDir);
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
       A.hold({ side: 'L', at: [.18, .28, -.05] }).hands.L, env(t, 11.75, 11.90, 13.05, 13.40)), // loop22 A.hold cek dada Kal4 ditahan >=3 sel
@@ -1080,7 +1080,7 @@ export async function build(ctx) {
       Sf.head = { pitch: Sf.head.pitch * (1 - kIn) + st.S.head.pitch * kIn }; }
     const anakRail = t < 8.85 || (t >= 18.58 && t < 18.66); // loop16 kontak rail sebelum lepas // loop16 kontak rail sebelum tangan lepas stroke
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
-      (t >= 16.86 ? .58 : .42) - env(t, 20.45, 20.62, 20.80, 20.95) * .18, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop44 dip kick anak windup kal7 hold resid
+      (t >= 16.86 ? .58 : .42) - env(t, 20.45, 20.62, 20.80, 20.95) * .26, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop44 dip kick anak windup kal7 hold resid
     let handCR = gripH(stroke(cPos, 2.2, .16 - env(t, 20.45, 20.62, 20.80, 20.95) * .15), 'open'); // loop44 stroke anak reda windup kal7 hold
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .26), 'open'), ss(seg(t, 9.15, 9.55))); // loop10 stroke duck-dive besar
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
