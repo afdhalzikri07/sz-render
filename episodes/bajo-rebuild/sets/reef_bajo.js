@@ -386,7 +386,7 @@ export function buildReef(ctx) {
   const brainTop = V(-1.32, brainHero.position.y + .50 * brainHero.scale.y + .01, 2.72); // loop24 brainTop terhitung puncak hero +-0,03
   function update(t) {
     enhalus.rotation.z = Math.sin(t * .9) * .018; thalassia.rotation.z = Math.sin(t * 1.15 + 1) * .014;
-    anemone.scale.setScalar(.80 * (1 + Math.sin(t * 1.6) * .012)); // loop44 denyut anemon reda hold kal7
+    anemone.scale.setScalar(.80); // loop44 anemon diam hold kal7
     const clamClose = .55 - .3 * (ss(seg(t, 15.9, 16.5)) - ss(seg(t, 17.2, 17.9)));
     clamShells[0].rotation.x = -clamClose; clamShells[1].rotation.x = clamClose;
     for (const s of shafts) s.m.opacity = .05 + .03 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
