@@ -1081,12 +1081,12 @@ export async function build(ctx) {
     const anakRail = t < 8.85 || (t >= 18.58 && t < 18.66); // loop16 kontak rail sebelum lepas // loop16 kontak rail sebelum tangan lepas stroke
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
       (t >= 16.86 ? .58 : .42) - env(t, 20.45, 20.62, 20.80, 20.95) * .18, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop44 dip kick anak windup kal7 hold resid
-    let handCR = gripH(stroke(cPos, 2.2, .16 - env(t, 20.45, 20.62, 20.80, 20.95) * .10), 'open'); // loop44 stroke anak reda windup kal7 hold
+    let handCR = gripH(stroke(cPos, 2.2, .16 - env(t, 20.45, 20.62, 20.80, 20.95) * .15), 'open'); // loop44 stroke anak reda windup kal7 hold
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .26), 'open'), ss(seg(t, 9.15, 9.55))); // loop10 stroke duck-dive besar
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
       A.hold({ side: 'R', at: [.24, .24, -.05] }).hands.R, env(t, 12.00, 12.15, 13.10, 13.45)); // loop22 A.hold cek anak ditahan
     if (t >= 16.86 && t < 19.42) handCR = mixH(gripH(stroke(cPos, 2.2, .30), 'open'), { head: [.3, .9, .3], kind: 'open' }, ss(seg(t, 18.55, 18.85)));
-    Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18 - env(t, 20.45, 20.62, 20.80, 20.95) * .12), 'open'), ss(seg(t, 18.66, 18.90))), R: handCR }; // loop14fix2
+    Sc.hands = { L: mixH(mixH(mixH(gripH(railC), gripH(stroke(cPos, 0, .18), 'open'), ss(seg(t, 8.85, 9.25))) , gripH(railC), ss(seg(t, 18.05, 18.40))), gripH(stroke(cPos, 0, .18 - env(t, 20.45, 20.62, 20.80, 20.95) * .17), 'open'), ss(seg(t, 18.66, 18.90))), R: handCR }; // loop14fix2
     // loop22 peristiwa kal4 tiap 0,52 dtk (ev 1,481 -> target >=1,58):
     // cek dada/tap 5 fase ayah+anak berlawanan fase, kontak grip tetap.
     if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 8.94) + phase5(t, 9.34) + phase5(t, 9.74) + phase5(t, 10.14) + phase5(t, 10.54) + phase5(t, 10.94) + phase5(t, 11.34); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
