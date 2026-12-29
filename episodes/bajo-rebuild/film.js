@@ -1008,7 +1008,7 @@ export async function build(ctx) {
     const fPos = path([[8.72, V(-.75, -1.60, 2.75)], [11.7, V(-1.02, -2.28, 2.72)],
       [14.38, V(-1.00, -2.40, 2.74)], [15.54, V(-1.15, -2.45, 2.65)], [16.86, V(-1.10, -2.42, 2.68)],
       [18.60, V(-.95, -1.90, 2.72)], [19.42, V(-.85, -2.30, 2.80)], [22.28, V(-.85, -2.30, 2.80)]], t);
-    if (t >= 16.62 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 16.62, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .20, w6 * .10 + w6a * .05, w6 * .12 + w6a * .06)); } // loop44 ayah menyusul sesudah lepas brain endpoint warn15,75 kamera beku
+    if (t >= 16.62 && t < 19.42) { const w6 = ss(seg(t, 17.00, 18.75)) * (1 - ss(seg(t, 19.05, 19.42))); const w6a = ss(seg(t, 16.30, 17.25)) * (1 - ss(seg(t, 19.05, 19.42))); fPos.add(V(w6 * .31 + w6a * .16, w6 * .10 + w6a * .04, w6 * .12 + w6a * .05)); } // loop44 ayah menyusul sesudah lepas brain endpoint warn15,75 kamera beku
     const cPos = path([[8.72, V(.34, -.16, 2.72)], [9.30, V(.34, -.52, 2.82)], [9.90, V(.36, -1.02, 2.92)], // loop17 duck badan utuh diagonal di permukaan, bukan kepala saja
       [10.44, V(.40, -1.45, 2.92)], [11.22, V(.42, -1.80, 2.98)], [11.7, V(.48, -1.90, 3.00)], // loop13 duck-dive: badan utuh di permukaan lalu diagonal tembus
       [14.38, V(.78, -1.92, 3.10)], [16.86, V(.50, -1.95, 3.02)], [17.90, V(.45, -1.28, 2.95)],
@@ -1062,7 +1062,7 @@ export async function build(ctx) {
     if (t >= 11.7 && t < 14.38) handFL = mixH(mixH(barH(guidePt, spearDir),
       A.hold({ side: 'L', at: [.18, .28, -.05] }).hands.L, env(t, 11.75, 11.90, 13.05, 13.40)), // loop22 A.hold cek dada Kal4 ditahan >=3 sel
       barH(guidePt, spearDir), ss(seg(t, 13.30, 13.64)));
-    if (t >= 14.38 && t < 16.86) handFL = gripH(reef.brainTop, 'open');
+    if (t >= 14.38 && t < 16.86) handFL = mixH(gripH(reef.brainTop, 'open'), barH(guidePt, spearDir), ss(seg(t, 16.30, 16.62))); // loop44 lepas brain sebelum menyusul anak ev kal6
     if (t >= 17.60 && t < 19.42) handFL = mixH(barH(guidePt, spearDir), { aim: [.55, -.1, 2.80], kind: 'point' }, env(t, 17.70, 18.00, 19.10, 19.42)); // loop13 ayah menunjuk anak naik, hidup bukan beku membidik
     if (t >= 19.42 && kerapuPos) handFL = mixH(barH(guidePt, spearDir),
       { aim: kerapuPos.toArray(), kind: 'point' }, env(t, 20.40, 20.62, 21.30, 21.70));
@@ -1150,7 +1150,7 @@ export async function build(ctx) {
     if (gripWin) boatContactList.push({ name: 'tangan ayah R ↔ grip tombak', a: ayah.p.palm('R'), b: spearGrip, max: .01 });
     if ((t >= 9.7 && t < 11.5) || (t >= 13.74 && t < 14.28))
       boatContactList.push({ name: 'tangan ayah L ↔ titik tahan tombak', a: ayah.p.palm('L'), b: guidePt, max: .01 });
-    if (t >= 15.28 && t < 16.62)
+    if (t >= 15.28 && t < 16.30)
       boatContactList.push({ name: 'tangan ayah L ↔ karang brain', a: ayah.p.palm('L'), b: reef.brainTop.clone(), max: .01 });
     if (anakRail) boatContactList.push({ name: 'tangan anak L ↔ bibiran perahu', a: anak.p.palm('L'), b: railC, max: .01 });
     if (ayah.p.J && anak.p.J) swFeet.push(
