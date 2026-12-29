@@ -458,10 +458,10 @@ export function buildPerahu(ctx, { sea } = {}) {
       p.position.set(-2.7 + i * .75 + (rnd() - .5) * .3, .02, 3.55 + (rnd() - .5) * .4); p.renderOrder = 2; fgAir.add(p); } }
   { // loop5: strip foreground terdekat (z 4,0-4,9) isi tepi bawah frame
     let sd5 = 991; const r5 = () => (sd5 = (sd5 * 1103515245 + 12345) % 2147483648) / 2147483648;
-    const laceM = new THREE.MeshBasicMaterial({ map: laceTex, color: '#f2faf2', transparent: true, opacity: .62, depthWrite: false });
+    const laceM = new THREE.MeshBasicMaterial({ map: laceTex, color: '#f2faf2', transparent: true, opacity: .74, depthWrite: false }); // loop44 busa foreground coverage kal18
     const darkM5 = new THREE.MeshBasicMaterial({ color: '#0c2e38', transparent: true, opacity: .78, depthWrite: false });
     const weedM5 = new THREE.MeshBasicMaterial({ color: '#14503e', transparent: true, opacity: .72, depthWrite: false });
-    fgMats.push({ m: laceM, o: .62, pagi: [.95, .98, .95], sore: [1, .92, .78] }, { m: darkM5, o: .78, soreO: .94 });
+    fgMats.push({ m: laceM, o: .74, pagi: [.95, .98, .95], sore: [1, .92, .78] }, { m: darkM5, o: .78, soreO: .94 });
     for (let i = 0; i < 26; i++) { const arc = mesh(new THREE.PlaneGeometry(1.2 + r5() * 1.1, .6 + r5() * .5), i % 3 ? laceM : darkM5, false);
       arc.rotation.set(-Math.PI / 2, 0, r5() * 6.28);
       arc.position.set(-3.4 + i * .28 + (r5() - .5) * .3, .034, 2.95 + (i % 3) * .38 + (r5() - .5) * .25);
