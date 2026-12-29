@@ -1024,8 +1024,9 @@ export async function build(ctx) {
       const kick = Math.sin(t * kickHz * 2.6 + phase);
       const ank = (sg, ph) => pos.clone().addScaledVector(F, -.55).addScaledVector(Lv, sg * .14)
         .add(V(0, hipY + Math.sin(t * kickHz * 2.6 + ph) * kickAmp, 0));
-      return { pos, yaw, hipY, lean, roll: Math.sin(t * kickHz * 2.6 + phase) * .07,
-        twist: Math.cos(t * kickHz * 2.6 + phase) * .06, head: { pitch: headPitch },
+      const calm7 = 1 - .85 * env(t, 20.30, 20.55, 20.80, 21.05);
+      return { pos, yaw, hipY, lean, roll: Math.sin(t * kickHz * 2.6 + phase) * .07 * calm7,
+        twist: Math.cos(t * kickHz * 2.6 + phase) * .06 * calm7, head: { pitch: headPitch },
         feet: { L: { ank: ank(1, phase), pitch: .85, pole: F.clone().add(V(0, .55, 0)) },
                 R: { ank: ank(-1, phase + Math.PI), pitch: .85, pole: F.clone().add(V(0, .55, 0)) } } };
     };
@@ -1080,7 +1081,7 @@ export async function build(ctx) {
       Sf.head = { pitch: Sf.head.pitch * (1 - kIn) + st.S.head.pitch * kIn }; }
     const anakRail = t < 8.85 || (t >= 18.58 && t < 18.66); // loop16 kontak rail sebelum lepas // loop16 kontak rail sebelum tangan lepas stroke
     const Sc = swim(cPos, cYaw, cLean, t >= 19.42 ? .34 : .50, t >= 16.86 && t < 19.42 ? 4.6 : t >= 19.42 ? 3.8 : 3.8,
-      (t >= 16.86 ? .58 : .42) - env(t, 20.45, 20.62, 20.80, 20.95) * .30, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop44 dip kick anak windup kal7 hold resid
+      (t >= 16.86 ? .58 : .42) - env(t, 20.45, 20.62, 20.80, 20.95) * .50, 1.1, t >= 16.86 && t < 19.42 ? -.62 : t >= 19.42 ? -.35 : .15); // loop44 dip kick anak windup kal7 hold resid
     let handCR = gripH(stroke(cPos, 2.2, .16 - env(t, 20.45, 20.62, 20.80, 20.95) * .16), 'open'); // loop44 stroke anak reda windup kal7 hold
     if (t < 11.7) handCR = mixH({ chest: [.26, .05, -.18], kind: 'open' }, gripH(stroke(cPos, 2.2, .26), 'open'), ss(seg(t, 9.15, 9.55))); // loop10 stroke duck-dive besar
     if (t >= 11.7 && t < 14.38) handCR = mixH(gripH(stroke(cPos, 2.2, .16), 'open'),
