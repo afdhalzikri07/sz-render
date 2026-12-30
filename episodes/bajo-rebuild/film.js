@@ -415,14 +415,15 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.30,.04,.08), vec3(.82,.16,.22), g); // loop43 organ berat bawah gelap
-          col = mix(col, vec3(.88,.24,.26), smoothstep(.12,.3,vLocal.y) * .50);
+          vec3 col = mix(vec3(.26,.03,.07), vec3(.72,.13,.19), g); // loop46 organ marun berat bukan balon pink
+          col = mix(col, vec3(.80,.20,.22), smoothstep(.12,.3,vLocal.y) * .38); // loop46 puncak organ tidak pink pucat
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
-          col *= 1. + .16 * pulp; // loop43 pulp organ
+          float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
+          col *= 1. + .30 * pulp + .22 * mott; // loop46 pulp+mottling organ jaringan hidup
           col *= .55 + .45 * max(dot(n, sun), 0.);
-          col += pow(max(dot(reflect(-sun, n), v), 0.), 60.) * .04 * vec3(1.,.75,.6); // loop43 kilau balon turun
-          col = mix(col, vec3(.16,.03,.06), pow(1. - abs(dot(n, v)), 2.5) * .55);
+          col += pow(max(dot(reflect(-sun, n), v), 0.), 90.) * .015 * vec3(1.,.75,.6); // loop46 kilau balon mati
+          col = mix(col, vec3(.12,.02,.05), pow(1. - abs(dot(n, v)), 2.0) * .68); // loop46 kapsul tepi organ gelap tegas
           col *= 1. + .18 * uSqueeze;
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
@@ -863,7 +864,7 @@ export async function build(ctx) {
       const settle17 = Math.sin(Math.max(0, t - 50.55) * 10) * Math.exp(-Math.max(0, t - 50.55) * 3.2) * .058; // loop46 settle pelvis sheet terbaca // loop41 settle badan sesudah pelvis transfer kaki2 plant
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.20, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .17, hipOff: [0.09 * env(t, 49.90, 50.30, 50.78, 51.06), 0.04 * env(t, 49.90, 50.30, 50.78, 51.06)], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
+      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.20, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .15, hipOff: [0.05 * env(t, 49.90, 50.30, 50.78, 51.06), 0.025 * env(t, 49.90, 50.30, 50.78, 51.06)], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
         hipY: lerp(.54, .40, Math.min(1, climb)), lean: lerp(.48, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), footL41).add(V(0, Math.sin(footL41 * Math.PI) * .13, 0)), pitch: .3 },
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), footR41).add(V(0, Math.sin(footR41 * Math.PI) * .13, 0)), pitch: .3 } }, // loop41 kaki berurutan clearance13cm plant sebelum pelvis
@@ -1614,7 +1615,7 @@ export async function build(ctx) {
           chipO2sp.position.addScaledVector(cR, dx * mpp).addScaledVector(cU, -dy * mpp); clampDx = dx; clampDy = dy; } }
       const gk = env(t, 43.2, 43.74, 44.70, 45.06); // loop42 glove fg plateau makro saja
       gloveFg.forEach((sp, i) => { const J = warga.p.J, pa = J && (i ? J.paR : J.paL); sp.visible = gk > .01 && !!pa; sp.material.opacity = gk; // loop42 glove fg ikut telapak warga squeeze
-        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.37 - .075 * sqK)).addScaledVector(cU, -.26 + .055 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .30 * (1 - .07 * sqK); sp.scale.set(sq, sq, 1); sp.material.rotation = (i ? -1 : 1) * (.35 + .18 * sqK); } });
+        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.35 - .11 * sqK)).addScaledVector(cU, -.20 + .07 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .43 * (1 - .09 * sqK); sp.scale.set(sq, sq, 1); sp.material.rotation = (i ? -1 : 1) * (.35 + .18 * sqK); } });
       if (typeof window !== 'undefined') window.__bajoHudDump = { t, cam: { W: 1080, H: 1920, proj: cam.projectionMatrix.elements.slice(), view: cam.matrixWorldInverse.elements.slice() }, // loop42 dump HUD ROI alpha aktual harness
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },
