@@ -1744,7 +1744,7 @@ export async function build(ctx) {
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t) && !(t >= 3.9 && t < 5.66) && !(t >= 48.1 && t < 51.06); // loop48 slab patch fgAir gate0 Kal17 mati air asli plant rail wajah
-      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; // loop48 waterBot pulih slab ternyata patch fgAir cov bottom pairs waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 2.0 * env(t, 48.1, 48.8, 50.6, 51.06)  + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop37 dasar air Kal18cov Kal9bottom busa
+      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 2.0 * env(t, 48.1, 48.8, 50.6, 51.06) + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop48 waterBot pulih komentar akhir baris uMul hidup cov bottom pairs
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = 0; // loop46 slab fgDeck Kal17 hilang total
       fgBoat.visible = t >= 49.20 && t < 51.06; // loop33iter5 jala fg bottom Kal17 naik sesudah spike
