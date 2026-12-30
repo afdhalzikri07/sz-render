@@ -89,9 +89,9 @@ export function branchingCoral(seed = 3101, { stems = 6, depth = 3, cap = 360, s
 // BELUM ADA di reef_bajo (audit: belum ada kipas terbaca).
 export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { // loop42 fan lattice bidang 19 rusuk 7 level bbox iter11 sama
   const rnd = rng(seed), segs = [], tips = [], R = 1.005 * scale, FR = [.16, .30, .44, .58, .72, .86, 1.00], nodes = [];
-  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .050, rib = [];
-    for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .10);
-      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .06)); } // loop46 fan warp z organik bidang tidak datar
+  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .085, rib = [];
+    for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .15);
+      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .12)); } // loop47 fan warp z organik bukan jaring raket
     nodes.push(rib); }
   for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0); const ribK = .85 + rnd() * .30; // loop46 fan faktor nilai per rusuk
     for (let lv = 0; lv < 7; lv++) { const fr = FR[lv];
@@ -100,7 +100,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { 
     tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); } // loop42 tip rim fan halus
   let bridges = 0;
   for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) {
-    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .009 : .0045 + .0006 * lv, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop46 busur fan pertumbuhan bridges126 rim siluet
+    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .008 : .0035 + .0005 * lv, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop46 busur fan pertumbuhan bridges126 rim siluet
   for (const bx of [-.05, 0, .05]) segs.push({ a: V(bx, -.02, 0), b: V(0, .16, 0), r0: .030, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .1) }); // loop42 tiga akar pendek satu pangkal bukan batang pohon
   const g = new THREE.Group(), s = segMesh(segs, 5), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);
