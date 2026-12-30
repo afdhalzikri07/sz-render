@@ -1280,7 +1280,7 @@ export async function build(ctx) {
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
         S = { ...S, lean: (S.lean || 0) + p11w * .012, bob: (S.bob || 0) + p11w * .009, // loop23 warga reaksi tap naik, belly tetap dekat gelTip
           head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .28 } }; } // loop35 warga kepala reaksi tap burst
-      if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 35.66) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030 - p12 * .018, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .075 + p12 * .10, twist: (S.twist || 0) + p12 * .08 }; // loop35 kal12 verb kaki warga dijaga S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop34 ev kal12 pulse diskret
+      if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 35.66) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030 - p12 * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .075 + p12 * .16, twist: (S.twist || 0) + p12 * .13 }; S = A.react(S, 'gasp', t, 35.88); // loop48 ev kal12 gasp warga hidup lagi pelvis sebelum tangan Astra lapis3
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .85 })); S.Ekeep = true; } // loop28iter3 laugh twist p90 kal12
@@ -1720,6 +1720,8 @@ export async function build(ctx) {
       P.sharp -= 1.55 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .85 * env(t, 48.6, 49.0, 50.4, 51.06); // loop36 caption t48.60 speck turun flat Kal17 cukup
       P.sharp -= 2.10 * env(t, 9.0, 9.2, 9.5, 9.85); P.bloom += .55 * env(t, 9.0, 9.2, 9.5, 9.85); P.expo -= .07 * env(t, 9.0, 9.2, 9.5, 9.85); // loop35 spike kal3 nol margin
       P.sharp -= 2.65 * env(t, 8.45, 8.65, 8.95, 9.25); P.expo -= .26 * env(t, 8.45, 8.65, 8.95, 9.25); P.bloom += .60 * env(t, 8.45, 8.65, 8.95, 9.25); // loop37 transisi t8.73 margin spike
+      P.sharp -= 1.35 * env(t, 8.55, 8.70, 8.85, 9.05); P.expo -= .10 * env(t, 8.55, 8.70, 8.85, 9.05); P.bloom += .32 * env(t, 8.55, 8.70, 8.85, 9.05); // loop48 gt35 t8,733 transisi lunak lokal
+      P.expo -= .20 * env(t, 49.95, 50.12, 50.28, 50.45); P.contrast -= .06 * env(t, 49.95, 50.12, 50.28, 50.45); // loop48 white t50,20 wajah caption turun lokal
       P.sharp += .85 * env(t, 42.32, 42.7, 44.7, 45.06); P.contrast += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop35 Kal15 side margin
       P.sharp -= 2.60 * env(t, 27.6, 28.0, 30.2, 30.66); P.bloom += 1.30 * env(t, 27.6, 28.0, 30.2, 30.66); // loop35 flat Kal10 iter11 side dijaga
       P.sharp -= .85 * env(t, 14.9, 15.3, 16.5, 16.86); P.bloom += .45 * env(t, 14.9, 15.3, 16.5, 16.86); // loop35 flat Kal5 pulih
