@@ -492,9 +492,9 @@ export async function build(ctx) {
                 [1.74, -.82, 1.20, 4.98, .08, 1.06, 1.86, 53],
                 [2.66, -.58, 1.10, 5.20, .18, 1.26, 1.84, 52], // loop37 flat langit Kal1
                 [3.90, -.26, 1.14, 5.20, .26, 1.20, 1.80, 52]])], // loop37 flat langit Kal1 LEPA masuk
-    [3.90, segCam([[3.90, -4.6, 3.9, 12.8, .2, .75, 1.55, 54],
-                [5.06, -3.9, 3.4, 12.2, .2, .70, 1.60, 54],
-                [5.66, -3.4, 2.9, 11.4, .15, .55, 1.75, 54]])],
+    [3.90, segCam([[3.90, -4.2, 3.3, 11.2, .2, .95, 1.55, 52], // loop47 gate0 fasad9 countable langit air turun
+                [5.06, -3.6, 2.95, 10.8, .2, .90, 1.60, 52],
+                [5.66, -3.2, 2.65, 10.4, .15, .72, 1.75, 52]])],
     [5.66, segCam([[5.66, -1.58, 1.58, 5.22, .26, .80, 1.80, 50], // loop19 Kal2 samping penuh: kepala ayah lepas anak celah langit
                 [6.52, -1.64, 1.52, 5.14, .30, .84, 1.80, 50],
                 [7.40, -1.20, 1.56, 5.45, .28, .86, 1.79, 50], // loop31iter2 EPA utuh Kal2 pandang kiri
@@ -557,12 +557,12 @@ export async function build(ctx) {
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .50, -.72, 50], // loop41 look naik busa lepas caption t47,20 gate72
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -2.02, 1.62, 6.25, -.06, .62, 1.74, 51],
-                [48.75, -1.82, 1.58, 6.30, .02, .68, 1.76, 51],
-                [49.22, -1.57, 1.55, 6.35, .14, .74, 1.80, 51.5],
-                [49.88, -1.32, 1.52, 6.25, .26, .82, 1.82, 51.5],
-                [50.40, -1.42, 1.48, 5.95, .10, .88, 1.80, 51],
-                [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop45iter1 kal17 profil badan utuh kamera mundur look turun
+    [48.1, segCam([[48.10, -2.07, 1.78, 6.25, -.11, .76, 1.74, 51], // loop47 kal17 slab tan turun kamera look naik WARUNG utuh
+                [48.75, -1.87, 1.74, 6.30, -.03, .82, 1.76, 51],
+                [49.22, -1.62, 1.71, 6.35, .09, .88, 1.80, 51.5],
+                [49.88, -1.37, 1.68, 6.25, .21, .96, 1.82, 51.5],
+                [50.40, -1.45, 1.58, 5.95, .08, .94, 1.80, 51],
+                [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])],
     [51.06, segCam([[51.06, -.78, 1.37, 5.30, .20, .86, 1.78, 52], // loop37 turn51 sambung look flat langit Kal18
                 [52.14, -.90, 1.28, 5.26, .12, .88, 1.82, 50], // loop42 warn kamera beku basis loop41 perpindahan subjek
                 [53.34, -.50, 1.44, 5.20, .20, .84, 1.80, 52]])], // loop19fix3 payoff kepala anak margin spike nol
@@ -1746,7 +1746,7 @@ export async function build(ctx) {
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = 0; // loop46 slab fgDeck Kal17 hilang total
       fgBoat.visible = t >= 49.20 && t < 51.06; // loop33iter5 jala fg bottom Kal17 naik sesudah spike
-      if (fgBoat.visible) { fgBoat.position.set(-.1, -.95 + .38 * ss(seg(t, 49.20, 49.55)), 3.35); fgBoat.rotation.x = -.10; } // loop46 jala fg Kal17 rendah slab hilang
+      if (fgBoat.visible) { fgBoat.position.set(-.1, -1.28 + .30 * ss(seg(t, 49.20, 49.55)), 3.35); fgBoat.rotation.x = -.10; } // loop47 jala fg Kal17 lebih rendah slab hilang
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,
