@@ -197,10 +197,10 @@ export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eye
   hairCol: '#241a14', brow: '#241a14', bodyW: 1.14, top: .8, flare: 1.10,
   cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .32 },
   hair: hairSidesSoft('#241a14', '#54402c', -.42, .4, .16), hairTop: headBand('#c9a13b', '#a8842e', -1, 0), // loop38 segitiga ujung kiri ikat kuning ibu hilang
-  face(c) { c.beginPath(); c.arc(-.92, -.18, .10, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.lineWidth = .03; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(.92, -.18, .10, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.stroke(); c.beginPath(); c.arc(-.96, -.34, .14, 0, TAU); // loop42 anting kiri telinga besar grayscale dua gate
+  face(c) { c.beginPath(); c.arc(-.92, -.18, .10, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.lineWidth = .03; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(.92, -.18, .10, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.stroke(); c.beginPath(); c.arc(-.98, -.36, .17, 0, TAU); // loop46 anting kiri telinga besar buta terbaca
       c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .032; c.strokeStyle = OUT; c.stroke();
     c.beginPath(); c.arc(.34, -.62, .052, 0, TAU); c.fillStyle = 'rgba(70,40,25,.92)'; c.fill(); // loop28 mole ibu terbaca sheet kecil
-    c.beginPath(); c.arc(.96, -.34, .14, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .032; c.strokeStyle = OUT; c.stroke(); }, // loop42 anting kanan telinga besar grayscale dua gate
+    c.beginPath(); c.arc(.98, -.36, .17, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .04; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(.98, -.36, .06, 0, TAU); c.fillStyle = '#8a5a1a'; c.fill(); c.beginPath(); c.arc(-.98, -.36, .06, 0, TAU); c.fill(); }, // loop46 anting kanan telinga besar inti gelap buta
   costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
     ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');

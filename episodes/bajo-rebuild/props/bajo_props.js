@@ -42,8 +42,8 @@ export function kacamata(ctx, { red = true } = {}) {
   for (let i = 0; i < (red ? 5 : 0); i++) { const wrap = mesh(new THREE.TorusGeometry(.020, .008, 7, 20), M.matte('#c23b2a', .8)); // loop17 benang merah hero
     wrap.position.set(-.04 + i * .013, -.002, .048); wrap.rotation.y = Math.PI / 2.4; g.add(wrap); }
   // strap karet pipih melingkar ke belakang + simpul + ujung menjuntai kanan
-  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .20, .205 + Math.sin(a) * .014, -.045 - Math.sin(a) * .24]); } // loop38 strap lengkung keluar siluet wajah lepas dahi/mata
-  const strap = mesh(G.tube(strapPts, .011, 8), M.matte('#4a3428', .9)); g.add(strap); // loop38 strap tipis keluar siluet
+  const strapPts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; strapPts.push([Math.cos(a) * .21, .23 + Math.sin(a) * .014, -.06 - Math.sin(a) * .24]); } // loop46 strap naik keluar siluet wajah buta
+  const strap = mesh(G.tube(strapPts, .015, 8), M.matte('#3a2618', .9)); g.add(strap); // loop46 strap tegas terbaca lepas wajah
   const knot = mesh(new THREE.SphereGeometry(.024, 12, 10), rubber); knot.position.set(.205, .175, -.03); knot.scale.set(1.2, .8, .9); g.add(knot); // loop38 simpul naik lepas pipi/mata
   // ujung juntai dinamis: segmen silinder simpul -> titik tarik (setStrap dari film,
   // kontak.md 2.2: tangan menarik ujung strap sungguhan, bukan titik karangan)

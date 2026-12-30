@@ -20,7 +20,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
   let cur = '';
   // set(text, sub, x,y,z, opacity, anchor?) — sub lama diabaikan (dilarang hud.md);
   // anchor = Vector3 titik benda yang disentuh tick (tali/tombak/bahu).
-  function set(text, sub, x, y, z, opacity, anchor) {
+  function set(text, sub, x, y, z, opacity, anchor) { spr.userData.text = text; // loop46 dump teks HUD nol absen
     if (text !== cur) { cur = text; const c = cv.getContext('2d');
       c.clearRect(0, 0, CW, CH);
       c.beginPath(); c.roundRect(4, 8, CW - 8, CH - 16, 10); // loop21
@@ -35,7 +35,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(.62, Math.min(.80, 3.4 / dist)); spr.scale.set(k, k, 1); } // loop38 cap px depth w150-190 time w170-220
+      const k = Math.max(.78, Math.min(1.0, 4.2 / dist)); spr.scale.set(k, k, 1); } // loop46 HUD time depth naik lantai terbaca
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;

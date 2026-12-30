@@ -1620,8 +1620,8 @@ export async function build(ctx) {
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },
           bajo: { bboxPx: bboxOf(chipBajo.position, .34, .085), opacity: chipBajo.material.opacity, visible: chipBajo.visible },
-          depth: { bboxPx: bboxOf(hudDepth.sprite.position, hudDepth.sprite.scale.x, hudDepth.sprite.scale.y), opacity: hudDepth.sprite.material.opacity, visible: hudDepth.sprite.visible },
-          time: { bboxPx: bboxOf(hudInfo.sprite.position, hudInfo.sprite.scale.x, hudInfo.sprite.scale.y), opacity: hudInfo.sprite.material.opacity, visible: hudInfo.sprite.visible } },
+          depth: { bboxPx: bboxOf(hudDepth.sprite.position, .26 * hudDepth.sprite.scale.x, .0975 * hudDepth.sprite.scale.y), opacity: hudDepth.sprite.material.opacity, visible: hudDepth.sprite.visible, text: hudDepth.sprite.userData.text || '' }, // loop46 bbox dump depth skala asli teks
+          time: { bboxPx: bboxOf(hudInfo.sprite.position, .26 * hudInfo.sprite.scale.x, .0975 * hudInfo.sprite.scale.y), opacity: hudInfo.sprite.material.opacity, visible: hudInfo.sprite.visible, text: hudInfo.sprite.userData.text || '' } }, // loop46 bbox dump time skala asli teks
         spleenPx: { warga: pxOf(xrWarga.spleenPos).map(Math.round), ayah: pxOf(xrAyah.spleenPos).map(Math.round) },
         facePx: { warga: warga.p.J ? pxOf(warga.p.J.Hc).map(Math.round) : null, ayah: ayah.p.J ? pxOf(ayah.p.J.Hc).map(Math.round) : null },
         glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), gloveBbox: gloveFg.map(sp => bboxOf(sp.position, sp.scale.x, sp.scale.y)), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay },
