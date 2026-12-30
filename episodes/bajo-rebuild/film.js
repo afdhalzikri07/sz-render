@@ -598,8 +598,9 @@ export async function build(ctx) {
     if (t >= 11.70 && t < 14.38) logR += .062 * (phase5(t, 12.05) + phase5(t, 12.75) + phase5(t, 13.45) + phase5(t, 14.05)) + .075 * phase5(t, 12.38); // loop39iter4 ev kal4 burst trough
     if (t >= 53.34 && t < 57.17) logR += .058 * (phase5(t, 53.95) + phase5(t, 54.65) + phase5(t, 55.35) + phase5(t, 56.05) + phase5(t, 56.70)) + .075 * phase5(t, 56.38); // loop39iter4 ev kal19 burst i31
     if (t >= 16.86 && t < 19.42) logR += .055 * phase5(t, 18.68); // loop39iter3 ev kal6 verb puncak i19
-    const troughK = Math.max(env(t, 22.35, 22.7, 24.35, 24.7), env(t, 37.3, 37.65, 39.15, 39.5), env(t, 39.65, 40.0, 41.9, 42.25), env(t, 45.15, 45.5, 47.7, 48.05)); // loop39 trough secondary kal8/13/14/16 titik aman mad
-    logR += .040 * Math.sin(t * 2.9) * troughK + .027 * Math.sin(t * 4.7 + 1.2) * troughK; // loop40iter4 trough MAD margin head dijaga
+    const troughK = Math.max(env(t, 22.35, 22.7, 24.35, 24.7), env(t, 37.3, 37.65, 39.15, 39.5), env(t, 39.65, 40.0, 41.9, 42.25), env(t, 45.15, 45.5, 47.7, 48.05), env(t, 31.35, 31.7, 33.15, 33.45), env(t, 4.75, 5.05, 5.45, 5.66), env(t, 53.85, 54.15, 54.55, 54.85)); // loop49 trough lt2 kal11 gate0 kal19 hold diukur
+    logR += .052 * Math.sin(t * 2.9) * troughK + .036 * Math.sin(t * 4.7 + 1.2) * troughK; // loop49 trough lt5 lt2 amplitudo naik spike hold diukur
+    if (t >= 5.66 && t < 8.72) logR += .075 * phase5(t, 6.95) + .075 * phase5(t, 7.85); // loop49 ev kal2 burst radius pelvis sebelum reach
     if (t >= 19.42 && t < 22.28) logR += .070 * phase5(t, 20.78); // loop39iter9 ev kal7 burst i15
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.02, 8.14, 8.52, 8.72), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.28, 51.42, 51.72, 51.92))) * driftK; // loop24 spike rem kal2/kal18 drift mati impact // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
@@ -1722,6 +1723,7 @@ export async function build(ctx) {
       P.sharp -= 2.65 * env(t, 8.45, 8.65, 8.95, 9.25); P.expo -= .26 * env(t, 8.45, 8.65, 8.95, 9.25); P.bloom += .60 * env(t, 8.45, 8.65, 8.95, 9.25); // loop37 transisi t8.73 margin spike
       P.sharp -= 1.35 * env(t, 8.55, 8.70, 8.85, 9.05); P.expo -= .10 * env(t, 8.55, 8.70, 8.85, 9.05); P.bloom += .32 * env(t, 8.55, 8.70, 8.85, 9.05); // loop48 gt35 t8,733 transisi lunak lokal
       P.expo -= .55 * env(t, 49.95, 50.12, 50.28, 50.45); P.contrast -= .16 * env(t, 49.95, 50.12, 50.28, 50.45); // loop48 white t50,20 wajah caption turun lokal kuat
+      P.expo += .16 * env(t, 9.30, 9.85, 11.25, 11.70); P.sat -= .03 * env(t, 9.30, 9.85, 11.25, 11.70); // loop49 bright kal3 pulih sesudah transisi spike caption sat dijaga
       P.sharp += .85 * env(t, 42.32, 42.7, 44.7, 45.06); P.contrast += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop35 Kal15 side margin
       P.sharp -= 2.60 * env(t, 27.6, 28.0, 30.2, 30.66); P.bloom += 1.30 * env(t, 27.6, 28.0, 30.2, 30.66); // loop35 flat Kal10 iter11 side dijaga
       P.sharp -= .85 * env(t, 14.9, 15.3, 16.5, 16.86); P.bloom += .45 * env(t, 14.9, 15.3, 16.5, 16.86); // loop35 flat Kal5 pulih
