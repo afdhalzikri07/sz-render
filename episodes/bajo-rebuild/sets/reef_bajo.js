@@ -36,7 +36,7 @@ export function buildReef(ctx) {
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.18)' : rnd() > .3 ? 'rgba(122,102,58,.19)' : 'rgba(245,232,190,.17)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop33iter3 bercak pasir kontras texture
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.38)'; c.lineWidth = 3; // loop40iter8 caustic plane lembut flat // loop33iter3 caustic pasir terbaca texture
+    c.strokeStyle = 'rgba(250,246,220,.44)'; c.lineWidth = 3; // loop49 sand caustic terbaca bukan flat olive // loop40iter8 caustic plane lembut flat // loop33iter3 caustic pasir terbaca texture
     for (let i = 0; i < 18; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
@@ -273,7 +273,7 @@ export function buildReef(ctx) {
   { const br31 = branchingCoral(3101, { stems: 6, depth: 3, cap: 360, scale: 1.20 }); // loop38 branching kiri-belakang lepas fan/table
     br31.group.position.set(-3.05, -3.18, .35); br31.group.rotation.y = .4; g.add(br31.group);
     const fan31 = seaFan(3102, { depth: 6, cap: 300, scale: 1.82 }); // loop38 fan PINDAH celah tengah lepas brain(-1.32,2.72) scale/cap sama
-    fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .08; fan31.group.scale.set(1.10, 1, .55); g.add(fan31.group); // loop41 fan pipih bidang kipas celah tengah
+    fan31.group.position.set(.35, -3.18, -.55); fan31.group.rotation.y = .22; fan31.group.scale.set(1.18, 1.04, .55); g.add(fan31.group); // loop49 fan miring lattice organik bukan jaring datar table anemon beku
     const tab31 = tableCoral(3103, { r: .82, branchlets: 100 }); // loop38 table r.92 spec .85-.95 utuh lepas anemon(2.55,1.15)
     tab31.group.position.set(.84, -2.92, .92); tab31.group.rotation.y = 1.1; tab31.group.rotation.z = .10; g.add(tab31.group); // loop44 table masuk scene cakram strut foot pasir
     for (const [sd, x, z, r] of [[3204, -3.3, 2.6, .40], [3304, 3.35, 2.45, .36]]) {

@@ -96,7 +96,7 @@ export function buildFish(ctx) {
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
-    const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: i % 2 ? '#b3a888' : '#a3987a', tailCol: '#8f8878', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop47 kardinal gelap krem lepas deteksi caption putih
+    const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: ['#b3a888', '#a3987a', '#c0b498'][i % 3], tailCol: '#8f8878', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop49 kardinal variasi krem bukan cap identik caption dijaga
     const off13 = [[-.18, .10, .05], [.06, .16, -.06], [.34, .08, .10], [-.04, -.06, .16], [.22, -.08, -.02]][i]; const bx = .12 + off13[0], by = -1.70 + off13[1], bz = 1.92 + off13[2]; // loop47 kardinal naik lagi keluar pita caption t18,60
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .07, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5); // loop46 kardinal sway reda hold aman
   }
