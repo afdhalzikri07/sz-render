@@ -91,7 +91,7 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { 
   const rnd = rng(seed), segs = [], tips = [], R = 1.005 * scale, FR = [.16, .30, .44, .58, .72, .86, 1.00], nodes = [];
   for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .050, rib = [];
     for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .10);
-      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .10)); } // loop46 fan warp z organik bidang tidak datar
+      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .06)); } // loop46 fan warp z organik bidang tidak datar
     nodes.push(rib); }
   for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0); const ribK = .85 + rnd() * .30; // loop46 fan faktor nilai per rusuk
     for (let lv = 0; lv < 7; lv++) { const fr = FR[lv];
