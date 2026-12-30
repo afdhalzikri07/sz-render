@@ -35,7 +35,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
     spr.position.set(x, y, z);
     // loop6 kompensasi jarak: lantai ukuran layar di wide, tanpa zoom terbaca
     if (ctx.camera) { const dist = ctx.camera.position.distanceTo(spr.position);
-      const k = Math.max(.63, Math.min(.82, 3.5 / dist)); spr.scale.set(k, k, 1); } // loop46 HUD naik lantai spike kal6 dijaga
+      const k = Math.max(.62, Math.min(.80, 3.4 / dist)); spr.scale.set(k, k, 1); } // loop46 HUD naik lantai spike kal6 dijaga
     // bidang pelat: yaw mengikuti kamera diklem ±25° dari hadap +Z dunia,
     // jadi tetap terbaca tapi berparallax/memendek perspektif, bukan billboard
     if (ctx.camera) { const cam = ctx.camera.position;

@@ -1094,8 +1094,8 @@ export async function build(ctx) {
     if (t >= 8.72 && t < 11.7) { const p3 = phase5(t, 8.94) + phase5(t, 9.34) + phase5(t, 9.74) + phase5(t, 10.14) + phase5(t, 10.54) + phase5(t, 10.94) + phase5(t, 11.34); // loop24 kal3 duck peristiwa tiap .52 ev>=1,58
       Sc.bob = (Sc.bob || 0) - p3 * .078; Sc.lean += p3 * .17; Sc.twist = (Sc.twist || 0) + p3 * .13; // loop34iter3 spike kal3 lunak
       Sf.bob = (Sf.bob || 0) + p3 * .05; Sf.lean += p3 * .10; Sf.twist = (Sf.twist || 0) - p3 * .09; }
-    if (t >= 16.86 && t < 19.42) { const p6 = .55 * (phase5(t, 17.24) + phase5(t, 17.76) + phase5(t, 18.16) + phase5(t, 18.68)) + 1.5 * (phase5(t, 17.50) + phase5(t, 18.02) + phase5(t, 18.42) + phase5(t, 18.90) + phase5(t, 19.06)); // loop44 pulse kal6 geser pisah puncak resid ev // loop43 kontras pulse ev kal6 puncak pisah // loop35 kal6 verb badan ev pulih+plateau burst
-      Sc.bob = (Sc.bob || 0) + p6 * .05; Sc.lean += p6 * .14; Sc.twist = (Sc.twist || 0) + p6 * .10; // loop46 pulse kal6 reda spike native ev dijaga
+    if (t >= 16.86 && t < 19.42) { const p6 = .55 * (phase5(t, 17.24) + phase5(t, 17.76) + phase5(t, 18.16) + phase5(t, 18.68)) + 1.5 * (phase5(t, 17.50) + phase5(t, 18.02) + phase5(t, 18.42) + phase5(t, 19.06)); // loop44 pulse kal6 geser pisah puncak resid ev // loop43 kontras pulse ev kal6 puncak pisah // loop35 kal6 verb badan ev pulih+plateau burst
+      Sc.bob = (Sc.bob || 0) + p6 * .10; Sc.lean += p6 * .22; Sc.twist = (Sc.twist || 0) + p6 * .17; // loop46 pulse kal6 reda spike native ev dijaga
       Sf.bob = (Sf.bob || 0) - p6 * .05; Sf.lean += p6 * .09; }
     if (t >= 11.7 && t < 14.38) { const p4 = phase5(t, 11.95) + phase5(t, 12.47) + phase5(t, 12.99) + phase5(t, 13.51) + phase5(t, 14.03); // loop34 ev kal4 pulse5
       Sf.bob = (Sf.bob || 0) + p4 * .10; Sf.lean += p4 * .21; Sf.twist = (Sf.twist || 0) + p4 * .13; // loop35 kal4 plateau verb badan burst
