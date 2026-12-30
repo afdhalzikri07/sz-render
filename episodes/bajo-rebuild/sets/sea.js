@@ -223,7 +223,7 @@ export async function build(ctx, { state = 'day', segA = 640, segR = 860, seed =
         float sRough = mix(clamp(sqrt(uRough * uRough + S.lost * 1.4), .02, .55), .7, sF);
         float bl = pow(max(dot(sV, uSunDir), 0.), 3.) * .9 + .12;                               // light through the crests (most against the sun)
         vec3 sEmit = uSss * uSunCol * bl * smoothstep(-.1, .9, crest) * (1. - sF) + uFoamCol * sF * uGlow;
-        float spk; { vec2 sq = xl * 3.3; float a1 = vn2(sq + vec2(uTime * .9, 0.)), a2 = vn2(sq * 1.7 - vec2(0., uTime * 1.1) + 5.); spk = smoothstep(.80, .97, a1 * a2 * 1.25) * smoothstep(sfp * 3., sfp * 9., .3); }   // glitter
+        float spk; { vec2 sq = xl * 3.3; float a1 = vn2(sq + vec2(uTime * 1.35, 0.)), a2 = vn2(sq * 1.7 - vec2(0., uTime * 1.65) + 5.); spk = smoothstep(.80, .97, a1 * a2 * 1.25) * smoothstep(sfp * 3., sfp * 9., .3); }   // glitter
         sEmit += uSunCol * (uSpark * spk * 5. * (.25 + .75 * pow(max(dot(reflect(sV, sN), uSunDir), 0.), 2.)) + uSheen * .5 * pow(max(dot(sN, normalize(uSunDir - sV)), 0.), 10.) * (.45 + .55 * vn2(xl * .7))) * (1. - sF);`)
       .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = sAlb;')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = sRough;')
