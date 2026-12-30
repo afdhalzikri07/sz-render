@@ -16,7 +16,7 @@ const matte = (c, r = .92) => new THREE.MeshStandardMaterial({ color: c, roughne
 // palet desaturasi (sat HSL diukur harness; target tak ada >0,55, mean <0,35)
 export const PALETTE = {
   stagBase: '#6e5638', stagTip: '#b89a6e',
-  fan: '#4e3342', fanTip: '#a87e88', table: '#55663f', tableTip: '#c9cf9a', // loop35 kontras nilai fan/table lawan teal/pasir
+  fan: '#4e3342', fanTip: '#a87e88', table: '#4c5c38', tableTip: '#b9c08e', // loop46 table gelap tip desat lawan pasir
   rockA: '#6e6252', rockB: '#8d7c5e', sandCrest: '#b3a075', sandTrough: '#77694c',
   lamun: '#4d6a58', water: '#3a6b70',
 };
@@ -91,16 +91,16 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { 
   const rnd = rng(seed), segs = [], tips = [], R = 1.005 * scale, FR = [.16, .30, .44, .58, .72, .86, 1.00], nodes = [];
   for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .050, rib = [];
     for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .10);
-      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .06)); } // loop42 node lattice jitter kecil sel teratur bidang
+      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .10)); } // loop46 fan warp z organik bidang tidak datar
     nodes.push(rib); }
-  for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0);
+  for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0); const ribK = .85 + rnd() * .30; // loop46 fan faktor nilai per rusuk
     for (let lv = 0; lv < 7; lv++) { const fr = FR[lv];
-      segs.push({ a: prev, b: nodes[i][lv], r0: .020 + (.007 - .020) * fr, col: lerpCol(PALETTE.fan, PALETTE.fanTip, fr * .55) }); // loop42 rusuk fan r pangkal rim lerp palet iter11
+      segs.push({ a: prev, b: nodes[i][lv], r0: .020 + (.007 - .020) * fr, col: lerpCol(PALETTE.fan, PALETTE.fanTip, fr * .55).multiplyScalar(ribK) }); // loop46 rusuk fan nilai organik per rusuk
       prev = nodes[i][lv]; }
     tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); } // loop42 tip rim fan halus
   let bridges = 0;
   for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) {
-    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .009 : .0080, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop42 busur konsentris bridges126 rim penutup siluet
+    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .009 : .0045 + .0006 * lv, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop46 busur fan pertumbuhan bridges126 rim siluet
   for (const bx of [-.05, 0, .05]) segs.push({ a: V(bx, -.02, 0), b: V(0, .16, 0), r0: .030, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .1) }); // loop42 tiga akar pendek satu pangkal bukan batang pohon
   const g = new THREE.Group(), s = segMesh(segs, 5), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);
@@ -131,7 +131,7 @@ export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
     const lean = V((rnd() - .5) * .3, 1, (rnd() - .5) * .3).normalize();
     const a = V(x, .60, z), b = a.clone().addScaledVector(lean, h);
     segs.push({ a, b, r0: .018, col: lerpCol(PALETTE.table, PALETTE.tableTip, rnd() * .55) }); // loop41 branchlet table gemuk tip redam
-    tips.push({ p: b, r: .010, col: lerpCol(PALETTE.table, PALETTE.tableTip, .45) }); // loop42 table tip polip lerp45 bukan paku putih
+    tips.push({ p: b, r: .010, col: lerpCol(PALETTE.table, PALETTE.tableTip, .35) }); // loop46 table tip desat bukan paku putih
   }
   // strut bawah bercabang
   for (let i = 0; i < 6; i++) {
@@ -139,7 +139,7 @@ export function tableCoral(seed = 3103, { r = .88, branchlets = 110 } = {}) {
     const foot = V(Math.cos(a) * r * .22, 0, Math.sin(a) * r * .18);
     const knee = V(Math.cos(a) * r * .48, .30 + rnd() * .08, Math.sin(a) * r * .40);
     const head = V(Math.cos(a) * r * .72, .545, Math.sin(a) * r * .60);
-    const col = lerpCol(PALETTE.table, PALETTE.rockA, .25).multiplyScalar(.60); // loop42 strut table gelap tegas lawan pasir
+    const col = lerpCol(PALETTE.table, PALETTE.rockA, .25).multiplyScalar(.52); // loop46 strut table gelap tegas lawan pasir
     segs.push({ a: foot, b: knee, r0: .078, col }, { a: knee, b: head, r0: .054, col }); // loop42 strut table tegas terbaca
   }
   const s = segMesh(segs, 6), t = tipMesh(tips);

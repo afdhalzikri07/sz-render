@@ -156,9 +156,9 @@ export function buildReef(ctx) {
     for (let vi = 0; vi < rp.count; vi++) { const n = 1 + Math.sin(rp.getX(vi) * 17 + rp.getY(vi) * 13) * .10;
       rp.setXYZ(vi, rp.getX(vi) * n, rp.getY(vi) * n * .55, rp.getZ(vi) * n); }
     rockGeo.computeVertexNormals();
-    const disc = new THREE.Mesh(rockGeo, matte('#6e5a52', .95));
+    const disc = new THREE.Mesh(rockGeo, matte('#5e4c44', .95)); // loop46 alas anemon gelap pisah pasir
     disc.position.y = .08; disc.receiveShadow = true; anemone.add(disc);
-    const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#6a5f54', .95));
+    const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.30, .34, .10, 20), matte('#5a5046', .95)); // loop46 alas2 anemon gelap
     disc2.position.y = .20; anemone.add(disc2);
     const tent = new THREE.InstancedMesh(new THREE.CylinderGeometry(.021, .058, .36, 7), matte('#ffffff', .85), 95); // loop38 tentakel variasi instance // loop24 tentakel cone ujung runcing // loop18 tentakel terbaca // loop16 anemone tentakel pendek gemuk ujung terbaca, bukan silinder datar
     const o = new THREE.Object3D();
@@ -166,7 +166,7 @@ export function buildReef(ctx) {
       o.position.set(Math.cos(a) * r, .36, Math.sin(a) * r);
       o.rotation.set(Math.sin(a) * r * 1.4, 0, -Math.cos(a) * r * 1.4);
       o.scale.setScalar((.85 + rnd() * .35) * (i < 68 ? 1 : .002)); o.updateMatrix(); tent.setMatrixAt(i, o.matrix);
-      tent.setColorAt(i, new THREE.Color(['#a88a9c', '#967e94', '#b49aa4', '#8c7c90'][i % 4]).multiplyScalar(.88 + rnd() * .24)); } // loop38 tentakel 68 tampil 4 famili desat
+      tent.setColorAt(i, new THREE.Color(['#a88a9c', '#967e94', '#b49aa4', '#8c7c90'][i % 4]).multiplyScalar(.78 + rnd() * .40)); } // loop46 tentakel anemon rentang nilai organik 68 tampil
     anemone.add(tent); }
 
   // ── spons tong Xestospongia x2 background ──
@@ -393,5 +393,5 @@ export function buildReef(ctx) {
     for (const s of shafts) s.m.opacity = .05 + .03 * calm7 * (0.5 + 0.5 * Math.sin(t * .7 + s.ph)); // loop23 shaft pulih sebagian
     snow.position.set(Math.sin(t * .11) * .22 * calm7, Math.sin(t * .07) * .1 * calm7, 0);
   }
-  return { group: g, update, brainTop, anemonePos: V(1.52, -2.72, 1.98) }; // loop44 anemonePos lane badut
+  return { group: g, update, brainTop, anemonePos: V(1.52, -2.72, 1.92) }; // loop46 anemonePos segaris badut
 }
