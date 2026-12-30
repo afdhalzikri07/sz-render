@@ -415,7 +415,7 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.34,.03,.06), vec3(.68,.07,.11), g); // loop48 organ marun g b turun bukan pink mask makro dijaga
+          vec3 col = mix(vec3(.36,.03,.06), vec3(.72,.07,.11), g); // loop48 organ marun r pulih mask makro h35 g b tetap rendah
           col = mix(col, vec3(.72,.10,.13), smoothstep(.12,.3,vLocal.y) * .30); // loop48 puncak organ marun tidak pink pucat
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
@@ -1566,7 +1566,7 @@ export async function build(ctx) {
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
     const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .17 * env(t, 43.66, 43.74, 43.86, 44.02) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter3 ev kal15 snap i14 pisah plateau
-    const sqW = env(t, 43.74, 44.10, 44.40, 44.70); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .16 * env(t, 43.2, 43.74, 44.70, 45.06) + .06 * sqW + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .42 * sqW, rulerK: rulerW, tall: 1 + 1.85 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop47 makro h38-40 squeeze warga nyata bukan slab raksasa
+    const sqW = env(t, 43.74, 44.10, 44.40, 44.70); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .19 * env(t, 43.2, 43.74, 44.70, 45.06) + .06 * sqW + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .38 * sqW, rulerK: rulerW, tall: 1 + 2.05 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop47 makro h38-40 squeeze warga nyata bukan slab raksasa
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
