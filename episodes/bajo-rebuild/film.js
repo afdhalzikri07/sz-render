@@ -800,9 +800,9 @@ export async function build(ctx) {
     } else if (t < 8.72) { // ── BEAT 2 ikat kacamata: strap ditarik sungguhan ──
       const pullEnv = env(t, 6.9, 7.5, 8.05, 8.45);                  // antisipasi->tarik->settle
       Sf = seat(ayah, [.18, .12, -.06], 1.30, .34 + pullEnv * .34, { pitch: .10 + pullEnv * .24 }); // loop19fix4 ayah kiri-belakang, bahu L sejajar cup
-      pelvis41(Sf, t, 7.28, 1.3); Sf.lean += .20 * env(t, 6.72, 6.80, 6.86, 6.94); // loop49 pelvis sebelum reach strap ev kal2 bump transient lembah resid kontak diukur Sf.bob = (Sf.bob || 0) - pullEnv * .015  - reactPulse(t, 6.46, .030, .45, .5) - reactPulse(t, 7.61, .030, .45, .5) + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; Sf.lean += reactPulse(t, 7.06, .05, .5, .5); // loop31iter7 peristiwa ikat ev kontak aman
+      pelvis41(Sf, t, 7.28, 1.3); Sf.lean += .26 * env(t, 6.72, 6.80, 6.86, 6.94); Sf.twist = (Sf.twist || 0) + .18 * env(t, 6.72, 6.80, 6.86, 6.94); // loop49 pelvis sebelum reach strap ev kal2 bump transient lembah resid kontak diukur Sf.bob = (Sf.bob || 0) - pullEnv * .015  - reactPulse(t, 6.46, .030, .45, .5) - reactPulse(t, 7.61, .030, .45, .5) + (springSettle(t - 8.12, .30, 18) - ss(seg(t, 8.12, 8.45))) * env(t, 8.12, 8.2, 8.45, 8.72) * .02; Sf.lean += reactPulse(t, 7.06, .05, .5, .5); // loop31iter7 peristiwa ikat ev kontak aman
       Sc = seat(anak, [.58, .12, .16], 2.30, .08 + pullEnv * .12, { pitch: .04 + pullEnv * .08, tilt: pullEnv * .24 }, 'anak'); pelvis41(Sc, t, 7.38, 1.1); // loop41 pelvis anak sesudah seat
-      Sc.bob = (Sc.bob || 0) - .08 * env(t, 6.72, 6.80, 6.86, 6.94) - reactPulse(t, 5.95, .060, .40, .5) - reactPulse(t, 6.25, .090, .32, .5) - reactPulse(t, 7.06, .045, .45, .5) - reactPulse(t, 8.08, .045, .45, .5); Sc.lean += reactPulse(t, 6.55, .08, .40, .5) + reactPulse(t, 6.25, .12, .32, .5); // loop38iter8 ev kal2 pulih // loop32 peristiwa ikat awal ev kal2 kontak aman
+      Sc.bob = (Sc.bob || 0) - .12 * env(t, 6.72, 6.80, 6.86, 6.94); Sc.lean += .22 * env(t, 6.72, 6.80, 6.86, 6.94) - reactPulse(t, 5.95, .060, .40, .5) - reactPulse(t, 6.25, .090, .32, .5) - reactPulse(t, 7.06, .045, .45, .5) - reactPulse(t, 8.08, .045, .45, .5); Sc.lean += reactPulse(t, 6.55, .08, .40, .5) + reactPulse(t, 6.25, .12, .32, .5); // loop38iter8 ev kal2 pulih // loop32 peristiwa ikat awal ev kal2 kontak aman
       lookF = V(.74, 1.04, 4.45); lookC = t < 8.22 ? V(-.30, 1.09, 3.20) : V(-.7, 1.2, 5.2); // loop19fix5 mata ke anak/strap, bahu L reach cup utuh
       const Jc = R6.solve(anak.p.G, { ...Sc, lookAt: lookC });
       const poseC = seatPose(Jc, anak.p.G.R);
@@ -1722,7 +1722,6 @@ export async function build(ctx) {
       P.sharp -= 2.65 * env(t, 8.45, 8.65, 8.95, 9.25); P.expo -= .26 * env(t, 8.45, 8.65, 8.95, 9.25); P.bloom += .60 * env(t, 8.45, 8.65, 8.95, 9.25); // loop37 transisi t8.73 margin spike
       P.sharp -= 1.35 * env(t, 8.55, 8.70, 8.85, 9.05); P.expo -= .10 * env(t, 8.55, 8.70, 8.85, 9.05); P.bloom += .32 * env(t, 8.55, 8.70, 8.85, 9.05); // loop48 gt35 t8,733 transisi lunak lokal
       P.expo -= .55 * env(t, 49.95, 50.12, 50.28, 50.45); P.contrast -= .16 * env(t, 49.95, 50.12, 50.28, 50.45); // loop48 white t50,20 wajah caption turun lokal kuat
-      P.expo += .22 * env(t, 6.78, 6.86, 7.30, 7.55); // loop49 ev kal2 glint strap peristiwa lembah resid white caption diukur
       P.expo += .16 * env(t, 9.30, 9.85, 11.25, 11.70); P.sat -= .03 * env(t, 9.30, 9.85, 11.25, 11.70); // loop49 bright kal3 pulih sesudah transisi spike caption sat dijaga
       P.sharp += .85 * env(t, 42.32, 42.7, 44.7, 45.06); P.contrast += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop35 Kal15 side margin
       P.sharp -= 2.60 * env(t, 27.6, 28.0, 30.2, 30.66); P.bloom += 1.30 * env(t, 27.6, 28.0, 30.2, 30.66); // loop35 flat Kal10 iter11 side dijaga
