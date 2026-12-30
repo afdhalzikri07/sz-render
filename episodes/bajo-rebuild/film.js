@@ -556,11 +556,11 @@ export async function build(ctx) {
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .50, -.72, 50], // loop41 look naik busa lepas caption t47,20 gate72
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -2.15, 1.62, 6.25, -.06, .62, 1.74, 51],
-                [48.75, -1.95, 1.58, 6.30, .02, .68, 1.76, 51],
-                [49.22, -1.70, 1.55, 6.35, .14, .74, 1.80, 51.5],
-                [49.88, -1.45, 1.52, 6.25, .26, .82, 1.82, 51.5],
-                [50.40, -1.55, 1.48, 5.95, .10, .88, 1.80, 51],
+    [48.1, segCam([[48.10, -2.02, 1.62, 6.25, -.06, .62, 1.74, 51],
+                [48.75, -1.82, 1.58, 6.30, .02, .68, 1.76, 51],
+                [49.22, -1.57, 1.55, 6.35, .14, .74, 1.80, 51.5],
+                [49.88, -1.32, 1.52, 6.25, .26, .82, 1.82, 51.5],
+                [50.40, -1.42, 1.48, 5.95, .10, .88, 1.80, 51],
                 [51.06, -.80, 1.38, 5.30, .20, .84, 1.78, 52]])], // loop45iter1 kal17 profil badan utuh kamera mundur look turun
     [51.06, segCam([[51.06, -.78, 1.37, 5.30, .20, .86, 1.78, 52], // loop37 turn51 sambung look flat langit Kal18
                 [52.14, -.90, 1.28, 5.26, .12, .88, 1.82, 50], // loop42 warn kamera beku basis loop41 perpindahan subjek
@@ -860,10 +860,10 @@ export async function build(ctx) {
       const climbRaw = seg(t, 50.25, 50.75); // loop45iter1 pelvis sesudah kaki1 plant
       const climb = ss(climbRaw);
       const footL41 = ss(seg(t, 49.75, 50.15)), footR41 = ss(seg(t, 50.72, 51.02)); // loop45iter1 kaki1 plant diam lalu pelvis kaki2 menyusul
-      const settle17 = Math.sin(Math.max(0, t - 50.55) * 10) * Math.exp(-Math.max(0, t - 50.55) * 3.2) * .035; // loop41 settle badan sesudah pelvis transfer kaki2 plant
+      const settle17 = Math.sin(Math.max(0, t - 50.55) * 10) * Math.exp(-Math.max(0, t - 50.55) * 3.2) * .058; // loop46 settle pelvis sheet terbaca // loop41 settle badan sesudah pelvis transfer kaki2 plant
       const fd = V(Math.cos(1.15), 0, Math.sin(1.15));
       const soleL = dp(-.29, .1225, .24), soleR = dp(0, .1225, .24); // loop12 ayah Kal17 geser kanan: LEPA utuh
-      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.20, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .12, hipOff: [0.03 * env(t, 49.90, 50.30, 50.78, 51.06), 0], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
+      Sf = { pos: dp(-.10, -.36, .72).lerp(dp(-.10, .12, 0), Math.min(1, climb)), yaw: lerp(1.20, 1.15, Math.min(1, climb)), bob: settle17 - env(t, 49.55, 50.15, 50.55, 50.92) * .17, hipOff: [0.09 * env(t, 49.90, 50.30, 50.78, 51.06), 0.04 * env(t, 49.90, 50.30, 50.78, 51.06)], roll: Math.sin(t * .88) * -.05 + env(t, 49.45, 49.9, 50.4, 50.9) * .365 - env(t, 50.22, 50.58, 50.9, 51.06) * .27, // loop25 iter3 margin kontak bibiran // loop25 iter2 roll turun kontak bibiran 14mm->aman // loop13 dip dalam + roll perahu membayar berat // loop14
         hipY: lerp(.54, .40, Math.min(1, climb)), lean: lerp(.48, .10, Math.min(1, climb)) - rollK * .06 + env(t, 50.35, 50.7, 50.95, 51.06) * .16, head: { pitch: .20 - Math.min(1, climb) * .10, tilt: rollK * .05 }, // loop13 pitch menarik ke bibir lalu overshoot duduk
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), footL41).add(V(0, Math.sin(footL41 * Math.PI) * .13, 0)), pitch: .3 },
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), footR41).add(V(0, Math.sin(footR41 * Math.PI) * .13, 0)), pitch: .3 } }, // loop41 kaki berurutan clearance13cm plant sebelum pelvis
@@ -1743,9 +1743,9 @@ export async function build(ctx) {
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t);
       waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 3.3 * env(t, 48.1, 48.8, 50.6, 51.06)  + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop37 dasar air Kal18cov Kal9bottom busa
       fgTwist.visible = false;
-      fgDeck.visible = (t >= 27.40 && t < 37.22) || (t >= 48.10 && t < 51.06); // loop33iter2 fgDeck bottom Kal17 tepi keras fgDeck.position.y = t >= 34.34 ? .14 : 0;
+      fgDeck.visible = (t >= 27.40 && t < 37.22) || (t >= 48.10 && t < 51.06); fgDeck.position.y = t >= 48.10 ? -.62 : 0; // loop46 slab fgDeck Kal17 turun hilang dari jalur pelvis
       fgBoat.visible = t >= 49.20 && t < 51.06; // loop33iter5 jala fg bottom Kal17 naik sesudah spike
-      if (fgBoat.visible) { fgBoat.position.set(-.1, -.62 + .50 * ss(seg(t, 49.20, 49.55)), 3.35); fgBoat.rotation.x = -.10; } // loop33iter5 jala naik gradual MAD tersebar
+      if (fgBoat.visible) { fgBoat.position.set(-.1, -.95 + .38 * ss(seg(t, 49.20, 49.55)), 3.35); fgBoat.rotation.x = -.10; } // loop46 jala fg Kal17 rendah slab hilang
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,
