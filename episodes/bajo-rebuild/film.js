@@ -428,7 +428,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.045, -.04, .105); spleen.rotation.z = -.50; // loop49 organ diagonal kacang bukan slab tegak makro diukur spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen);
+    spleen.position.set(.045, -.04, .105); spleen.rotation.z = -.62; // loop49 organ diagonal kacang bukan slab tegak makro diukur spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen);
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -1722,6 +1722,7 @@ export async function build(ctx) {
       P.sharp -= 2.65 * env(t, 8.45, 8.65, 8.95, 9.25); P.expo -= .26 * env(t, 8.45, 8.65, 8.95, 9.25); P.bloom += .60 * env(t, 8.45, 8.65, 8.95, 9.25); // loop37 transisi t8.73 margin spike
       P.sharp -= 1.35 * env(t, 8.55, 8.70, 8.85, 9.05); P.expo -= .10 * env(t, 8.55, 8.70, 8.85, 9.05); P.bloom += .32 * env(t, 8.55, 8.70, 8.85, 9.05); // loop48 gt35 t8,733 transisi lunak lokal
       P.expo -= .55 * env(t, 49.95, 50.12, 50.28, 50.45); P.contrast -= .16 * env(t, 49.95, 50.12, 50.28, 50.45); // loop48 white t50,20 wajah caption turun lokal kuat
+      P.sat -= .06 * env(t, 39.54, 39.90, 42.00, 42.32); // loop49 pairs Kal14 delta sat pulih
       P.expo += .16 * env(t, 9.30, 9.85, 11.25, 11.70); P.sat -= .03 * env(t, 9.30, 9.85, 11.25, 11.70); // loop49 bright kal3 pulih sesudah transisi spike caption sat dijaga
       P.sharp += .85 * env(t, 42.32, 42.7, 44.7, 45.06); P.contrast += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop35 Kal15 side margin
       P.sharp -= 2.60 * env(t, 27.6, 28.0, 30.2, 30.66); P.bloom += 1.30 * env(t, 27.6, 28.0, 30.2, 30.66); // loop35 flat Kal10 iter11 side dijaga
@@ -1745,7 +1746,7 @@ export async function build(ctx) {
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t) && !(t >= 3.9 && t < 5.66) && !(t >= 48.1 && t < 51.06); // loop48 slab patch fgAir gate0 Kal17 mati air asli plant rail wajah
-      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.group.position.x = 0.6 * env(t, 48.10, 48.80, 50.60, 51.06); // loop49 persegi tan Kal17 tepi waterBot keluar kanan plant rail wajah bottom diukur waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 2.0 * env(t, 48.1, 48.8, 50.6, 51.06) + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop48 waterBot pulih komentar akhir baris uMul hidup cov bottom pairs
+      waterBot.group.visible = (t >= 24.74 && t < 42.32) || t >= 48.1; waterBot.group.position.x = 0; // loop49 geser waterBot pairs bottom cov gagal revert tan dicatat // loop49 persegi tan Kal17 tepi waterBot keluar kanan plant rail wajah bottom diukur waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 2.0 * env(t, 48.1, 48.8, 50.6, 51.06) + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop48 waterBot pulih komentar akhir baris uMul hidup cov bottom pairs
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = 0; // loop46 slab fgDeck Kal17 hilang total
       fgBoat.visible = t >= 49.20 && t < 51.06; // loop33iter5 jala fg bottom Kal17 naik sesudah spike
