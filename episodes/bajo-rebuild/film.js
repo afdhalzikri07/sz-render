@@ -415,7 +415,7 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.26,.03,.07), vec3(.72,.13,.19), g); // loop46 organ marun berat bukan balon pink
+          vec3 col = mix(vec3(.40,.05,.09), vec3(.76,.14,.20), g); // loop47 organ marun berat tepi mask makro h>=35
           col = mix(col, vec3(.80,.20,.22), smoothstep(.12,.3,vLocal.y) * .38); // loop46 puncak organ tidak pink pucat
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
@@ -423,7 +423,7 @@ export async function build(ctx) {
           col *= 1. + .30 * pulp + .22 * mott; // loop46 pulp+mottling organ jaringan hidup
           col *= .55 + .45 * max(dot(n, sun), 0.);
           col += pow(max(dot(reflect(-sun, n), v), 0.), 90.) * .015 * vec3(1.,.75,.6); // loop46 kilau balon mati
-          col = mix(col, vec3(.12,.02,.05), pow(1. - abs(dot(n, v)), 2.0) * .68); // loop46 kapsul tepi organ gelap tegas
+          col = mix(col, vec3(.22,.03,.07), pow(1. - abs(dot(n, v)), 2.0) * .52); // loop47 kapsul tepi marun tidak makan bbox makro
           col *= 1. + .18 * uSqueeze;
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
@@ -1566,7 +1566,7 @@ export async function build(ctx) {
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
     const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .17 * env(t, 43.66, 43.74, 43.86, 44.02) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter3 ev kal15 snap i14 pisah plateau
-    placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .20 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, rulerK: rulerW, tall: 1 + 2.05 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop41 makro tall2,0 fov47 plateau >=3 sampel 55x35
+    const sqW = env(t, 43.74, 44.10, 44.40, 44.70); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .24 * env(t, 43.2, 43.74, 44.70, 45.06) + .16 * sqW + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .30 * sqW, rulerK: rulerW, tall: 1 + 2.30 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop47 makro h>=35 squeeze warga nyata kompensasi dia
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1615,7 +1615,7 @@ export async function build(ctx) {
           chipO2sp.position.addScaledVector(cR, dx * mpp).addScaledVector(cU, -dy * mpp); clampDx = dx; clampDy = dy; } }
       const gk = env(t, 43.2, 43.74, 44.70, 45.06); // loop42 glove fg plateau makro saja
       gloveFg.forEach((sp, i) => { const J = warga.p.J, pa = J && (i ? J.paR : J.paL); sp.visible = gk > .01 && !!pa; sp.material.opacity = gk; // loop42 glove fg ikut telapak warga squeeze
-        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.35 - .11 * sqK)).addScaledVector(cU, -.20 + .07 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .38 * (1 - .09 * sqK); sp.scale.set(sq, sq, 1); sp.material.rotation = (i ? -1 : 1) * (.35 + .18 * sqK); } }); // loop46 glove ink besar makro h dijaga
+        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.39 - .10 * sqK)).addScaledVector(cU, -.16 + .06 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .47 * (1 - .07 * sqK); sp.scale.set(sq, sq, 1); sp.material.rotation = (i ? -1 : 1) * (.38 + .20 * sqK); } }); // loop47 glove ink>=140 menekan permukaan organ squeeze
       if (typeof window !== 'undefined') window.__bajoHudDump = { t, cam: { W: 1080, H: 1920, proj: cam.projectionMatrix.elements.slice(), view: cam.matrixWorldInverse.elements.slice() }, // loop42 dump HUD ROI alpha aktual harness
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },
@@ -1624,7 +1624,7 @@ export async function build(ctx) {
           time: { bboxPx: bboxOf(hudInfo.sprite.position, .26 * hudInfo.sprite.scale.x, .0975 * hudInfo.sprite.scale.y), opacity: hudInfo.sprite.material.opacity, visible: hudInfo.sprite.visible, text: hudInfo.sprite.userData.text || '' } }, // loop46 bbox dump time skala asli teks
         spleenPx: { warga: pxOf(xrWarga.spleenPos).map(Math.round), ayah: pxOf(xrAyah.spleenPos).map(Math.round) },
         facePx: { warga: warga.p.J ? pxOf(warga.p.J.Hc).map(Math.round) : null, ayah: ayah.p.J ? pxOf(ayah.p.J.Hc).map(Math.round) : null },
-        glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), gloveBbox: gloveFg.map(sp => bboxOf(sp.position, sp.scale.x, sp.scale.y)), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay },
+        glovePx: gloveFg.map(sp => pxOf(sp.position).map(Math.round)), gloveBbox: gloveFg.map(sp => bboxOf(sp.position, sp.scale.x, sp.scale.y)), gloveInkBbox: gloveFg.map(sp => bboxOf(sp.position, sp.scale.x * .67, sp.scale.y * .78)), organBbox: bboxOf(xrWarga.spleenPos, xrWarga.spleen.scale.x, xrWarga.spleen.scale.y * .62), wm: { alpha: alphaState(t).wm, display: alphaState(t).wmDisplay }, // loop47 dump organ+glove ink nol absen
         subj: { ayah: ayah.p.J ? { px: pxOf(ayah.p.J.Hc).map(v => Math.round(v * 10) / 10), dist: Math.round(ayah.p.J.Hc.distanceTo(cam.position) * 1000) / 1000 } : null, anak: anak.p.J ? { px: pxOf(anak.p.J.Hc).map(v => Math.round(v * 10) / 10), dist: Math.round(anak.p.J.Hc.distanceTo(cam.position) * 1000) / 1000 } : null, gog: { px: pxOf(focusPts.gog).map(v => Math.round(v * 10) / 10), dist: Math.round(focusPts.gog.distanceTo(cam.position) * 1000) / 1000 } } }; } // loop43 dump perpindahan subjek layar jarak warn
     if (typeof window !== 'undefined') window.__bajoHudAlpha = { t, o2: o2K, o2Pos: chipO2sp.position.toArray(), o2Scale: chipO2sp.scale.x, o2Visible: chipO2sp.visible,
       darat: Math.max(chipK, chipK13), daratPos: chipDarat.position.toArray(), bajo: chipK, bajoPos: chipBajo.position.toArray(),
