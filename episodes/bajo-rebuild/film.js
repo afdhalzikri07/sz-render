@@ -415,16 +415,16 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.40,.05,.09), vec3(.76,.14,.20), g); // loop47 organ marun berat tepi mask makro h>=35
-          col = mix(col, vec3(.80,.20,.22), smoothstep(.12,.3,vLocal.y) * .38); // loop46 puncak organ tidak pink pucat
+          vec3 col = mix(vec3(.34,.03,.06), vec3(.68,.07,.11), g); // loop48 organ marun g b turun bukan pink mask makro dijaga
+          col = mix(col, vec3(.72,.10,.13), smoothstep(.12,.3,vLocal.y) * .30); // loop48 puncak organ marun tidak pink pucat
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
-          col *= 1. + .30 * pulp + .22 * mott; // loop46 pulp+mottling organ jaringan hidup
-          col *= .55 + .45 * max(dot(n, sun), 0.);
+          col *= 1. + .16 * pulp + .12 * mott; // loop48 pulp mottling turun gelombang wallpaper mati
+          col *= .50 + .42 * max(dot(n, sun), 0.); // loop48 cahaya organ berat bukan balon
           col += pow(max(dot(reflect(-sun, n), v), 0.), 90.) * .015 * vec3(1.,.75,.6); // loop46 kilau balon mati
-          col = mix(col, vec3(.22,.03,.07), pow(1. - abs(dot(n, v)), 2.0) * .52); // loop47 kapsul tepi marun tidak makan bbox makro
-          col *= 1. + .18 * uSqueeze;
+          col = mix(col, vec3(.16,.02,.05), pow(1. - abs(dot(n, v)), 2.0) * .60); // loop48 kapsul tepi marun gelap siluet organ
+          col *= 1. + .10 * uSqueeze; // loop48 squeeze organ tidak flash pink
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
@@ -1285,7 +1285,7 @@ export async function build(ctx) {
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
         if (t > 36.58) S = A.over(S, A.laugh(t, { k: env(t, 36.58, 36.95, 37.05, 37.22) * .85 })); S.Ekeep = true; } // loop28iter3 laugh twist p90 kal12
       if (t >= 42.32 && t < 45.06) { const breathe = Math.sin(t * 3.1) * .04, press15 = Math.max(0, Math.sin((t - 43.24) * 3.2)) * ss(seg(t, 43.24, 44.26));
-        S = { ...S, bob: (S.bob || 0) + breathe - press15 * .07 - reactPulse(t, 42.65, .10, .38, .5) - reactPulse(t, 43.55, .19, .34, .5) - reactPulse(t, 44.45, .10, .38, .5) - reactPulse(t, 44.88, .14, .30, .5), lean: (S.lean || 0) + press15 * .22 + reactPulse(t, 43.10, .11, .38, .5) + reactPulse(t, 43.95, .27, .34, .5), twist: (S.twist || 0) + Math.sin((t - 43.24) * 3.2) * .11 * ss(seg(t, 43.24, 44.26)), hands: { L: { chest: [.38 + press15 * .04, .46, -.78], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] }, R: { chest: [.40 + press15 * .04, -.42, -.68], kind: 'wave', spread: .8, curl: .60 + press15 * .35, palmB: [-1, 0, 0] } } }; } // loop41 dua tangan menahan limpa socket bawah sisi curl squeeze
+        S = { ...S, bob: (S.bob || 0) + breathe - press15 * .10 - reactPulse(t, 42.65, .10, .38, .5) - reactPulse(t, 43.55, .19, .34, .5) - reactPulse(t, 44.45, .10, .38, .5) - reactPulse(t, 44.88, .14, .30, .5), lean: (S.lean || 0) + press15 * .30 + reactPulse(t, 43.10, .11, .38, .5) + reactPulse(t, 43.95, .27, .34, .5), twist: (S.twist || 0) + Math.sin((t - 43.24) * 3.2) * .11 * ss(seg(t, 43.24, 44.26)), hands: { L: { chest: [.38 + press15 * .07, .46, -.78], kind: 'wave', spread: .8, curl: .55 + press15 * .45, palmB: [-1, 0, 0] }, R: { chest: [.40 + press15 * .07, -.42, -.68], kind: 'wave', spread: .8, curl: .55 + press15 * .45, palmB: [-1, 0, 0] } } }; } // loop48 warga menekan limpa curl penuh peristiwa squeeze Astra lapis6
       warga.draw(S, t, t < 34.34 ? [.15, 2.1, -3.05] : t < 37.22 ? [-.85, 2.2, -3.3] : [.4, 2.4, 2]);
       wargaBellyHand = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .24).addScaledVector(warga.p.J.Lc, -.10).addScaledVector(warga.p.J.Tup, -.09) : V(0, -9, 0);
       bellyPt = warga.p.J ? warga.p.J.Mid.clone().addScaledVector(warga.p.J.Fc, .255).addScaledVector(warga.p.J.Lc, .045 + Math.sin((t - 32.76) * 2.6) * .10 * ss(seg(t, 32.76, 33.1))).addScaledVector(warga.p.J.Tup, -.04) : V(-.75, 2.15, -3.25);
@@ -1566,7 +1566,7 @@ export async function build(ctx) {
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
     const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .17 * env(t, 43.66, 43.74, 43.86, 44.02) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter3 ev kal15 snap i14 pisah plateau
-    const sqW = env(t, 43.74, 44.10, 44.40, 44.70); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .16 * env(t, 43.2, 43.74, 44.70, 45.06) + .10 * sqW + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .30 * sqW, rulerK: rulerW, tall: 1 + 1.85 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop47 makro h38-40 squeeze warga nyata bukan slab raksasa
+    const sqW = env(t, 43.74, 44.10, 44.40, 44.70); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .16 * env(t, 43.2, 43.74, 44.70, 45.06) + .06 * sqW + snap15), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .42 * sqW, rulerK: rulerW, tall: 1 + 1.85 * env(t, 43.2, 43.74, 44.70, 45.06) + snap15 * .6 }); // loop47 makro h38-40 squeeze warga nyata bukan slab raksasa
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1615,7 +1615,7 @@ export async function build(ctx) {
           chipO2sp.position.addScaledVector(cR, dx * mpp).addScaledVector(cU, -dy * mpp); clampDx = dx; clampDy = dy; } }
       const gk = env(t, 43.2, 43.74, 44.70, 45.06); // loop42 glove fg plateau makro saja
       gloveFg.forEach((sp, i) => { const J = warga.p.J, pa = J && (i ? J.paR : J.paL); sp.visible = gk > .01 && !!pa; sp.material.opacity = gk; // loop42 glove fg ikut telapak warga squeeze
-        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.39 - .10 * sqK)).addScaledVector(cU, -.16 + .06 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); const sq = .47 * (1 - .07 * sqK); sp.scale.set(sq, sq, 1); sp.material.rotation = (i ? -1 : 1) * (.38 + .20 * sqK); } }); // loop47 glove ink>=140 menekan permukaan organ squeeze
+        if (pa) { const sqK = env(t, 43.74, 44.10, 44.40, 44.70); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, (i ? 1 : -1) * (.39 - .16 * sqK)).addScaledVector(cU, -.18 + .09 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); sp.scale.set(.47 * (1 + .08 * sqK), .47 * (1 - .18 * sqK), 1); sp.material.rotation = (i ? -1 : 1) * (.38 + .32 * sqK); } }); // loop48 glove gepeng menekan organ squeeze terbaca ink dijaga
       if (typeof window !== 'undefined') window.__bajoHudDump = { t, cam: { W: 1080, H: 1920, proj: cam.projectionMatrix.elements.slice(), view: cam.matrixWorldInverse.elements.slice() }, // loop42 dump HUD ROI alpha aktual harness
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },
