@@ -428,7 +428,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.045, -.04, .105); spleen.rotation.z = -.62; // loop49 organ diagonal kacang bukan slab tegak makro diukur spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen);
+    spleen.position.set(.045, -.04, .105); spleen.rotation.z = -.58; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop49 organ diagonal ringan komentar akhir baris group add hidup makro hold diukur
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
