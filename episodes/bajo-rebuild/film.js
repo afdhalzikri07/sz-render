@@ -1278,7 +1278,7 @@ export async function build(ctx) {
       S = { ...S, hands: { L: { mix: [{ a: [.08, .2, -.98] }, { chest: [.3, .22, -.32], kind: 'grip' }, liftK] },
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
-        S = { ...S, lean: (S.lean || 0) + p11w * .025, bob: (S.bob || 0) + p11w * .020, // loop47 warga tap gerak MAD lt5 kontak gelTip dijaga
+        S = { ...S, lean: (S.lean || 0) + p11w * .012, bob: (S.bob || 0) + p11w * .009, // loop23 warga reaksi tap naik, belly tetap dekat gelTip
           head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .28 } }; } // loop35 warga kepala reaksi tap burst
       if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 35.66) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030 - p12 * .018, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .075 + p12 * .10, twist: (S.twist || 0) + p12 * .08 }; // loop35 kal12 verb kaki warga dijaga S = A.react(S, 'gasp', t, 35.68 + 6 / 30); // loop34 ev kal12 pulse diskret
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
