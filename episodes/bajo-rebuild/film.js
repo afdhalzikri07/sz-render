@@ -1652,7 +1652,8 @@ export async function build(ctx) {
     _lastKey: null,
     update(ts, tc) { const tsRaw = ts, tcRaw = tc; this._tcRaw = tcRaw; // loop50iter1 kamera+focus waktu asli lepas warp, scene tetap tw35
       { const W35 = [1.50, 4.45, 52.45, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 53.60, 55.85] // iter17 jendela49,90/50,95 cabut spike kal17/18; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
-        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .44, a + .92), v = seg(t, a, a + .44), off = [52.45, 19.85, 31.15, 34.95, 42.95, 53.60].includes(a) ? .43 : .38; o += off * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop36 iter7 warp dua-tier hold6 kal18/7/11/12/15/19 slope .104, lain slope .208
+        const S35 = [52.45, 19.85, 31.15, 34.95, 42.95, 53.60]; // loop50iter2 enam jendela hold lunak dulu slope 0,53-1,34
+        const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const soft = S35.includes(a), u = seg(t, a + (soft ? .60 : .44), a + .92), v = seg(t, a, a + (soft ? .60 : .44)), off = soft ? .15 : .38; o += off * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop50iter2 tanpa kompensasi madK phase5
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
