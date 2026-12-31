@@ -1697,7 +1697,7 @@ export async function build(ctx) {
         - .14 * env(t, 16.86, 17.3, 19.1, 19.42) - .04 * env(t, 19.42, 19.9, 21.9, 22.28)
         - .06 * env(t, 51.06, 51.4, 53.0, 53.34);
       P.sat += .22 * env(t, 39.54, 39.9, 42.0, 42.32); // loop50iter4 Kal14 dsat pairs sat naik
-      P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); // loop50iter6 Kal1 kontras pairs fov
+      P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .18 * env(t, 46.4, 46.6, 46.9, 47.1); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
 
