@@ -34,9 +34,9 @@ export function buildReef(ctx) {
     // loop2: bercak gelap/terang + caustic dapple supaya pasir wide tidak bidang polos
     for (let i = 0; i < 55; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 60; // loop32 bercak pasir besar gradasi rendah
       const gr = c.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.18)' : rnd() > .3 ? 'rgba(122,102,58,.19)' : 'rgba(245,232,190,.17)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop33iter3 bercak pasir kontras texture
+      gr.addColorStop(0, rnd() > .6 ? 'rgba(46,110,104,.25)' : rnd() > .3 ? 'rgba(122,102,58,.26)' : 'rgba(245,232,190,.23)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); // loop33iter3 bercak pasir kontras texture
       c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, r, r * .42, rnd() * 3, 0, 7); c.fill(); }
-    c.strokeStyle = 'rgba(250,246,220,.44)'; c.lineWidth = 3; // loop49 sand caustic terbaca bukan flat olive // loop40iter8 caustic plane lembut flat // loop33iter3 caustic pasir terbaca texture
+    c.strokeStyle = 'rgba(250,246,220,.32)'; c.lineWidth = 2; // loop49 sand caustic terbaca bukan flat olive // loop40iter8 caustic plane lembut flat // loop33iter3 caustic pasir terbaca texture
     for (let i = 0; i < 18; i++) { const x = rnd() * w, y = rnd() * h;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 5, x + 30 + rnd() * 22, y + 2); c.stroke(); }
   }, { repeat: true });
@@ -51,7 +51,7 @@ export function buildReef(ctx) {
     new THREE.MeshStandardMaterial({ map: sandTex, vertexColors: true, roughness: .96, envMapIntensity: .35 }), 0, -3.2, -1.2);
   sand.rotation.x = -Math.PI / 2;
   { const p = sand.geometry.attributes.position, cols = []; // loop38 riak pasir skala besar lambda~1m + vertex-color puncak/lembah (Astra 5 skala, tri sama 48x30)
-    const crest = new THREE.Color('#c9b98e'), trough = new THREE.Color('#8a7a58'), tmp = new THREE.Color(); // loop40iter8 riak vertex plane lembut flat
+    const crest = new THREE.Color('#c9b98e'), trough = new THREE.Color('#7d6e4f'), tmp = new THREE.Color(); // loop40iter8 riak vertex plane lembut flat
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i);
       const rip = Math.sin(x * 2.9 + y * 1.15 + Math.sin(y * .8) * 1.3);
       p.setZ(i, Math.sin(x * .55 + y * .3) * .07 + rip * .055 + Math.sin(x * 6.5 - y * 2.6) * .014 - Math.max(0, -y - 4) * .06);
@@ -244,7 +244,7 @@ export function buildReef(ctx) {
     const fgRub = new THREE.InstancedMesh(fgGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .97, flatShading: false, envMapIntensity: .4 }), 85); // loop30 fg smooth tampil 28
     const o = new THREE.Object3D();
     const fgPts = poisson2D(rng(23023), 85, 3.6, 1.7, (x, y) => .28 + Math.abs(x - 1.8) * .16, null); // loop23 variable-density rapat tengah
-    const fgCols = ['#8a7d68', '#c0aa84', '#96876f', '#ac9876'].map(hx => new THREE.Color(hx)); // loop44 rubble warna pulih bottom kal4 iter5-7 ditolak
+    const fgCols = ['#756a58', '#ab9d7e', '#7f725e', '#98876b'].map(hx => new THREE.Color(hx)); // loop44 rubble warna pulih bottom kal4 iter5-7 ditolak
     for (let i = 0; i < 85; i++) { const [px, pz] = fgPts[i % fgPts.length];
       o.position.set(-2.45 + px * 1.36, -2.96 + rnd() * .04, 4.26 + pz * 1.00); // loop44 rubble y pulih bottom kal4 geometri iter5 ditolak
       o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); // loop39iter5 fg rotasi pulih komentar telan kode
