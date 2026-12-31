@@ -601,6 +601,8 @@ export async function build(ctx) {
     const troughK = Math.max(env(t, 22.35, 22.7, 24.35, 24.7), env(t, 37.3, 37.65, 39.15, 39.5), env(t, 39.65, 40.0, 41.9, 42.25), env(t, 45.15, 45.5, 47.7, 48.05)); // loop49 trough revert ev kal11 hold framecheck pulih
     logR += .040 * Math.sin(t * 2.9) * troughK + .027 * Math.sin(t * 4.7 + 1.2) * troughK; // loop49 trough amplitudo basis pulih
     if (t >= 19.42 && t < 22.28) logR += .070 * phase5(t, 20.78); // loop39iter9 ev kal7 burst i15
+    if (t < 3.9) logR += -.085 * ss(seg(t, 1.0, 2.75)); // loop50iter3 warn0 push-in jendela1 1,25-2,75 jarak turun >6%
+    if (t >= 19.42 && t < 22.28) logR += -.085 * ss(seg(t, 19.6, 21.25)); // loop50iter3 warn0 push jendela2 19,75-21,25 reset cut22,28
     const holdK = (1 - Math.max(env(t, 21.24, 21.32, 21.48, 21.62), env(t, 8.02, 8.14, 8.52, 8.72), env(t, 35.62, 35.72, 35.94, 36.08), env(t, 51.28, 51.42, 51.72, 51.92))) * driftK; // loop24 spike rem kal2/kal18 drift mati impact // loop21+22 drift mati impact/hold + jendela rig
     C[0] += (Math.sin(t * .47) * .070 + Math.sin(t * .23 + .6) * .078) * holdK; C[1] += Math.sin(t * .53 + 1.3) * .055 * holdK; C[3] += Math.sin(t * .39 + .7) * .080 * holdK; C[4] += Math.sin(t * .53 + 2.1) * .062 * holdK; // loop19 arc+drift anti locked-off
     const push = 1 - .078 * Math.sin(t * 1.35 + 4.76) * holdK; // loop21 push ikut hold
