@@ -90,13 +90,13 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#a86a44' : '#b87a4e', tailCol: '#a06a42', bands: [.3, -.02, -.34], bandCol: '#d3c3a4', fan: true }); // loop47 badut cincin krem bukan putih caption
+    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c46a34' : '#d47a3a', tailCol: '#b85c2e', bands: [.3, -.02, -.34], bandCol: '#e8dcc2', fan: true }); // loop47 badut cincin krem bukan putih caption
     add(f, t => { return [1.68 + Math.sin(t * 1.1 + i * 3.1) * .12, -2.32 + Math.sin(t * 2.3 + i) * .06,
       2.02 + Math.cos(t * .9 + i * 3.1) * .10]; }, 9); // loop46 badut segaris anemon orbit reda
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
-    const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: ['#b3a888', '#a3987a', '#c0b498'][i % 3], tailCol: '#8f8878', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop49 kardinal variasi krem bukan cap identik caption dijaga
+    const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36))), hgt: .12 * (.86 + rnd() * .3), col: ['#a3987a', '#948a6e', '#aa9c7e'][i % 3], tailCol: '#8f8878', bands: [.22, -.16], longFin: true, bandCol: '#2c2834' }); // loop49 kardinal variasi krem bukan cap identik caption dijaga
     const off13 = [[-.18, .10, .05], [.06, .16, -.06], [.34, .08, .10], [-.04, -.06, .16], [.22, -.08, -.02]][i]; const bx = .12 + off13[0], by = -1.70 + off13[1], bz = 1.92 + off13[2]; // loop47 kardinal naik lagi keluar pita caption t18,60
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * .07, by + Math.sin(t * .8 + i * 2.4) * .045, bz], 6.5); // loop46 kardinal sway reda hold aman
   }

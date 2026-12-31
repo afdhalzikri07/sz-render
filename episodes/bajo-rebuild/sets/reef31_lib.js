@@ -99,8 +99,8 @@ export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { 
       prev = nodes[i][lv]; }
     tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); } // loop42 tip rim fan halus
   let bridges = 0;
-  for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) {
-    segs.push({ a: nodes[i][lv], b: nodes[i + 1][lv], r0: lv === 6 ? .008 : .0035 + .0005 * lv, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .35) }); bridges++; } // loop46 busur fan pertumbuhan bridges126 rim siluet
+  for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) { if (lv < 6 && (i + lv * 3) % 4 === 0) continue;
+    segs.push({ a: nodes[i][lv], b: nodes[i + 1][Math.min(6, lv + ((i + lv) % 3 === 0 ? 1 : 0))], r0: lv === 6 ? .008 : .0030 + .0005 * lv, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .30 + .08 * ((i * 7 + lv) % 3)) }); bridges++; } // loop51 fan bridges diagonal lubang organik bukan jaring
   for (const bx of [-.05, 0, .05]) segs.push({ a: V(bx, -.02, 0), b: V(0, .16, 0), r0: .030, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .1) }); // loop42 tiga akar pendek satu pangkal bukan batang pohon
   const g = new THREE.Group(), s = segMesh(segs, 5), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);

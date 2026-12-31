@@ -415,8 +415,8 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.34,.012,.028), vec3(.80,.030,.055), g); // loop51 organ marun gelap g b turun r inti makro
-          col = mix(col, vec3(.62,.022,.045), smoothstep(.12,.3,vLocal.y) * .35); // loop51 puncak organ marun bukan pink
+          vec3 col = mix(vec3(.40,.018,.040), vec3(.88,.040,.075), g); // loop51iter2 organ marun r inti makro mask
+          col = mix(col, vec3(.70,.032,.060), smoothstep(.12,.3,vLocal.y) * .35); // loop51iter2 puncak marun
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
@@ -428,7 +428,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.115, -.055, .105); spleen.rotation.z = -.46; // loop51 organ geser kanan kurang diagonal warga bebas spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop50iter4 organ geser warga terlihat group add hidup
+    spleen.position.set(.10, -.05, .105); spleen.rotation.z = -.50; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop51iter2 organ geser kanan group add hidup
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -1700,7 +1700,7 @@ export async function build(ctx) {
       P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .18 * env(t, 46.4, 46.6, 46.9, 47.1); P.expo -= .10 * env(t, 46.4, 46.6, 46.9, 47.1); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
-      P.sharp -= .9 * env(t, 19.9, 20.3, 21.9, 22.28) + .9 * env(t, 22.8, 23.1, 24.2, 24.74) + .7 * env(t, 12.8, 13.2, 14.0, 14.38); P.bloom += .35 * env(t, 19.9, 20.3, 21.9, 22.28) + .35 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .06 * env(t, 19.9, 20.3, 21.9, 22.28); P.dofMax *= (1 + .7 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .7 * env(t, 22.8, 23.1, 24.2, 24.74)); // loop51iter1 flat Kal7 Kal8 bidang besar lunak sat dijaga
+      P.sharp -= 2.2 * env(t, 19.9, 20.3, 21.9, 22.28) + 2.2 * env(t, 22.8, 23.1, 24.2, 24.74); P.bloom += .8 * env(t, 19.9, 20.3, 21.9, 22.28) + .8 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .16 * env(t, 19.9, 20.3, 21.9, 22.28); P.contrast -= .05 * env(t, 19.9, 20.3, 21.9, 22.28) + .05 * env(t, 22.8, 23.1, 24.2, 24.74); P.dofMax *= (1 + 1.6 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + 1.6 * env(t, 22.8, 23.1, 24.2, 24.74)); // loop51iter2 flat Kal7 Kal8 kuat sat dijaga
 
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) // loop42 bright kal3 pulih sat dijaga + .36 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 30.66, 31.1, 34.0, 34.34) + .16 * env(t, 24.74, 25.1, 27.0, 27.4);
@@ -1764,7 +1764,7 @@ export async function build(ctx) {
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = 0; // loop46 slab fgDeck Kal17 hilang total
       fgBoat.visible = t >= 49.20 && t < 51.06; // loop33iter5 jala fg bottom Kal17 naik sesudah spike
-      if (fgBoat.visible) { fgBoat.position.set(-.1, -1.45 + .28 * ss(seg(t, 49.20, 49.55)), 3.55); fgBoat.rotation.x = -.10; } // loop48 jala fg Kal17 tepi bawah pulih slab patch tetap mati
+      if (fgBoat.visible) { fgBoat.position.set(-.45, -1.68 + .28 * ss(seg(t, 49.20, 49.55)), 3.55); fgBoat.rotation.x = -.10; } // loop51iter2 jala fg Kal17 turun kiri tan fg kecil bottom dijaga
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
         keranjangSore: t >= 50.86,
