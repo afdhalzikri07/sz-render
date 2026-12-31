@@ -428,7 +428,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.10, -.05, .105); spleen.rotation.z = -.50; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop51iter2 organ geser kanan group add hidup
+    spleen.position.set(.085, -.05, .105); spleen.rotation.z = -.50; // loop51iter3 organ x pulih O2 clamp spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop51iter2 organ geser kanan group add hidup
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -877,7 +877,7 @@ export async function build(ctx) {
         feet: { L: { p: soleL, ank: dp(-.34, -.04, .82).lerp(R6.footAnkle(ayah.p.G, soleL, fd, .25), footL41).add(V(0, Math.sin(footL41 * Math.PI) * .13, 0)), pitch: .3 },
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), footR41).add(V(0, Math.sin(footR41 * Math.PI) * .13, 0)), pitch: .3 } }, // loop41 kaki berurutan clearance13cm plant sebelum pelvis
         _sole: { L: soleL, R: soleR } };
-      Sf.bob = (Sf.bob || 0) + env(t, 48.10, 48.42, 49.02, 49.38) * .03; // loop40iter2 bob kecil kontak grip IK pulih muka via kamera
+      Sf.bob = (Sf.bob || 0) + env(t, 48.10, 48.42, 49.02, 49.38) * .03 - env(t, 49.55, 49.85, 50.10, 50.30) * .05 + Math.sin(Math.max(0, t - 50.80) * 10) * Math.exp(-Math.max(0, t - 50.80) * 3.5) * .025; // loop51iter3 boarding anticipation crouch settle overlap
       Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); Sc.lean += reactPulse(t, 48.62, .075, .38, .5) + reactPulse(t, 50.15, .02, .38, .5) + reactPulse(t, 50.62, .065, .38, .5); Sc.bob = (Sc.bob || 0) - reactPulse(t, 49.62, .045, .38, .5); // loop34 ev kal17 pulse luar spike kontak rail aman
       lookF = t < 49.88 ? V(.55, .85, 1.9) : V(.58, .95, 1.85); // loop32 iter3 peristiwa kal17 ayah ev // loop18 mata ayah ke anak/ikan
       lookC = t < 49.22 ? V(-.45, .8, 5.0) : V(-.8, 1.0, 5.2);
@@ -1700,7 +1700,7 @@ export async function build(ctx) {
       P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .18 * env(t, 46.4, 46.6, 46.9, 47.1); P.expo -= .10 * env(t, 46.4, 46.6, 46.9, 47.1); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
-      P.sharp -= 2.2 * env(t, 19.9, 20.3, 21.9, 22.28) + 2.2 * env(t, 22.8, 23.1, 24.2, 24.74); P.bloom += .8 * env(t, 19.9, 20.3, 21.9, 22.28) + .8 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .16 * env(t, 19.9, 20.3, 21.9, 22.28); P.contrast -= .05 * env(t, 19.9, 20.3, 21.9, 22.28) + .05 * env(t, 22.8, 23.1, 24.2, 24.74); P.dofMax *= (1 + 1.6 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + 1.6 * env(t, 22.8, 23.1, 24.2, 24.74)); // loop51iter2 flat Kal7 Kal8 kuat sat dijaga
+      P.sharp -= 2.2 * env(t, 19.9, 20.3, 21.9, 22.28) + 1.3 * env(t, 22.8, 23.1, 24.2, 24.74); P.bloom += .8 * env(t, 19.9, 20.3, 21.9, 22.28) + .45 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .07 * env(t, 19.9, 20.3, 21.9, 22.28); P.contrast -= .05 * env(t, 19.9, 20.3, 21.9, 22.28) + .02 * env(t, 22.8, 23.1, 24.2, 24.74); P.dofMax *= (1 + 1.6 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .9 * env(t, 22.8, 23.1, 24.2, 24.74)); P.expo += .06 * env(t, 56.8, 57.0, 58.1, 58.3); // loop51iter3 flat kalibrasi dsat texture endcard bright
 
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) // loop42 bright kal3 pulih sat dijaga + .36 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 30.66, 31.1, 34.0, 34.34) + .16 * env(t, 24.74, 25.1, 27.0, 27.4);
