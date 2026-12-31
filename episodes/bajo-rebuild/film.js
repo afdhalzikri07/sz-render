@@ -1650,13 +1650,13 @@ export async function build(ctx) {
     ],
     noDof: [],
     _lastKey: null,
-    update(ts, tc) {
+    update(ts, tc) { const tsRaw = ts, tcRaw = tc; this._tcRaw = tcRaw; // loop50iter1 kamera+focus waktu asli lepas warp, scene tetap tw35
       { const W35 = [1.50, 4.45, 52.45, 6.20, 12.15, 15.90, 17.25, 19.85, 22.80, 23.75, 31.15, 32.35, 34.95, 38.55, 40.35, 42.95, 45.85, 47.10, 53.60, 55.85] // iter17 jendela49,90/50,95 cabut spike kal17/18; // iter14 ev kal12 jendela35,95 cabut, tambah 6,20/49,90/53,60 p90 // loop35 REK O jendela burst verb+hold (kal18 dicabut ev)
         const tw35 = t => { let o = 0; for (const a of W35) { if (t <= a || t >= a + .92) continue; const u = seg(t, a + .44, a + .92), v = seg(t, a, a + .44), off = [52.45, 19.85, 31.15, 34.95, 42.95, 53.60].includes(a) ? .43 : .38; o += off * ((v - Math.sin(2 * Math.PI * v) / (2 * Math.PI) * .35) - u); } return t + o; }; // loop36 iter7 warp dua-tier hold6 kal18/7/11/12/15/19 slope .104, lain slope .208
         ts = tw35(ts); tc = tw35(tc); }
       const key = ts + '/' + tc;
       if (this._lastKey === key) return; this._lastKey = key;
-      const t = tc, C = camAt(ts);
+      const t = tc, C = camAt(tsRaw); // loop50iter1 kamera lepas warp
       // shake kecil peristiwa kontak (library hop/shake): ikan masuk, scanner duduk, twist
       for (const t0 of [50.86, 28.75, 35.68]) if (t >= t0 && t < t0 + .16)
         C[1] += Math.sin((t - t0) * 55) * .004 * (1 - (t - t0) / .16);
@@ -1836,7 +1836,7 @@ export async function build(ctx) {
         t >= 24.60 && t < 24.88 ? Math.sin(Math.PI * seg(t, 24.60, 24.88)) * .8 : 0);
       glint.set({ at: t >= 24.6 && t < 24.88 ? V(.9, .8, 1.6) : boatGogPos, k: glintK });
       drawWatermark(t); drawEndcard(t);
-      focus(ctx, FT, tc, C);
+      focus(ctx, FT, this._tcRaw, C); // loop50iter1 focus lepas warp
       P.dofMax *= t < 3.9 ? 1.7 : (t >= 8.72 && t < 11.7) || (t >= 16.86 && t < 19.42) ? .65 : t >= 19.42 && t < 22.28 ? 1.7 : t >= 22.28 && t < 39.54 ? 1.45 : t >= 3.9 && t < 8.72 ? 1.9 : 2.6; P.dofFarK *= .50; P.dofRange *= .78; P.dofNearK *= t >= 22.28 && t < 37.22 ? 2.2 : .78; P.dofSky = .5; P.dofMax *= 1 + 2.0 * env(t, 1.9, 2.3, 8.3, 8.72) + 0.30 * env(t, 16.86, 17.3, 19.1, 19.42) + 2.10 * env(t, 19.42, 19.9, 21.9, 22.28) + 1.8 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.45 * env(t, 51.06, 51.4, 53.0, 53.34) + .45 * env(t, 53.34, 53.8, 56.8, 57.17) + 1.2 * env(t, 45.06, 45.4, 47.8, 48.1) + 2.50 * env(t, 39.54, 39.9, 42.0, 42.32) + .5 * env(t, 11.7, 12.1, 14.0, 14.38) + 2.0 * env(t, 14.38, 14.8, 16.5, 16.86) + .25 * env(t, 24.74, 25.1, 27.0, 27.4) + 2.8 * env(t, 27.4, 27.8, 30.3, 30.66) + .3 * env(t, 37.22, 37.6, 39.2, 39.54) + .4 * env(t, 42.32, 42.7, 44.7, 45.06); P.dofNearK *= 1 - .55 * env(t, 48.1, 48.6, 50.6, 51.06); P.dofMax *= (1 - .55 * env(t, 48.1, 48.6, 50.6, 51.06)) * (1 - .60 * env(t, 42.32, 42.7, 44.7, 45.06)) * (1 - .50 * env(t, 37.22, 37.6, 39.2, 39.54)) * (1 - .40 * env(t, 8.72, 9.2, 11.4, 11.7)) * (1 - .40 * env(t, 16.86, 17.3, 19.1, 19.42)); P.dofMax *= 1 + .5 * env(t, 19.42, 19.9, 21.9, 22.28) + .25 * env(t, 22.28, 22.6, 24.4, 24.74) + 1.2 * env(t, 11.7, 12.1, 14.0, 14.38) + .3 * env(t, 27.4, 27.8, 30.3, 30.66); P.dofNearK *= 1 - .25 * env(t, 48.1, 48.6, 50.6, 51.06); P.dofMax *= 1 + 1.6 * env(t, 19.9, 20.3, 21.9, 22.28) + .7 * env(t, 27.8, 28.1, 30.3, 30.66) + .8 * env(t, 49.2, 49.6, 50.6, 51.06); // loop33iter8 flat DOF Kal7 Kal10 Kal17 side spike pulih P.dofMax *= 1 - .30 * env(t, 9.8, 10.2, 11.4, 11.7) + .0 * env(t, 48.1, 48.6, 50.6, 51.06); // loop33iter2 DOF Kal17 spike aman Kal3 texture tajam // loop32 DOF latar zona polos Kal10/13/15 // loop30 DOF Kal14 texture Kal5 flat Kal9 texture bottom8,0 pantau // loop29 DOF Kal6/7 flat Kal14/18 texture satu langkah // loop28iter2 DOF Kal1/2/8/14/16/18, Kal5/10/15 dibatalkan flat/bottom // loop27iter4 DOF latar flat naik kal8/14/16/18/19 hero fokus // loop25 iter4 DOF kal7 ev pulih flat naik // loop25 iter3 DOF flat naik nyata // loop25 iter2 DOF flat naik, jendela cakupan/sisi/bawah dijaga
     },
     subjects(t) { this.update(t, t);
