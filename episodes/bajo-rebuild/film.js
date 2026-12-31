@@ -416,13 +416,13 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.30,.014,.032), vec3(.62,.030,.058), g); // loop51iter4 marun turun mask dijaga // loop51iter2 organ marun r inti makro mask
-          col = mix(col, vec3(.54,.028,.052), smoothstep(.12,.3,vLocal.y) * .35); // loop51iter2 puncak marun
+          vec3 col = mix(vec3(.33,.015,.034), vec3(.72,.033,.062), g); // loop51iter4 marun turun mask dijaga // loop51iter2 organ marun r inti makro mask
+          col = mix(col, vec3(.63,.030,.056), smoothstep(.12,.3,vLocal.y) * .35); // loop51iter2 puncak marun
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
           col *= 1. + .09 * pulp + .07 * mott; col *= 1. - .50 * uSqueeze * exp(-pow((vLocal.y + .02) / .10, 2.)); // loop51 pulp halus dent squeeze band kontak
-          col *= .52 + .38 * max(dot(n, sun), 0.); // loop52 organ marun gelap bukan merah terang mask r dijaga
+          col *= .56 + .39 * max(dot(n, sun), 0.); // loop52 organ marun gelap bukan merah terang mask r dijaga
           col += pow(max(dot(reflect(-sun, n), v), 0.), 90.) * .015 * vec3(1.,.75,.6); // loop46 kilau balon mati
           col = mix(col, vec3(.13,.008,.025), pow(1. - abs(dot(n, v)), 2.0) * .65); // loop51 kapsul tepi marun gelap
           col *= 1. + .10 * uSqueeze; // loop48 squeeze organ tidak flash pink
@@ -1611,7 +1611,7 @@ export async function build(ctx) {
       chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.74, 44.86)) * .27)); // loop39iter2 O2 bar step selaras snap
       leadO2.set(chipO2sp.position.clone().add(V(-.10, -.08, 0)), xrWarga.spleenPos.clone().add(V(.08, .18, 0)), o2K); }
     else { chipO2sp.scale.set(.34, .34, 1); // loop40 O2 ayah skala tegas masuk frame
-      chipO2sp.position.set(xrAyah.spleenPos.x + .45, xrAyah.spleenPos.y + .30, xrAyah.spleenPos.z + .34); // loop41 O2 ayah lepas wajah dalam frame
+      chipO2sp.position.set(xrAyah.spleenPos.x + .43, xrAyah.spleenPos.y + .30, xrAyah.spleenPos.z + .34); // loop41 O2 ayah lepas wajah dalam frame
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.12, -.07, 0)), xrAyah.spleenPos, o2K); } // loop30 tick O2 ayah tepi pelat ikatan
     { const cam = ctx.camera; cam.updateMatrixWorld(); const e = cam.matrixWorld.elements, cR = V(e[0], e[1], e[2]), cU = V(e[4], e[5], e[6]), cF = V(-e[8], -e[9], -e[10]); // loop42 HUD klem proyeksi layar basis kamera
@@ -1708,7 +1708,7 @@ export async function build(ctx) {
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
       P.sharp -= 2.2 * env(t, 19.9, 20.3, 21.9, 22.28) + 1.3 * env(t, 22.8, 23.1, 24.2, 24.74); P.bloom += .15 * env(t, 19.9, 20.3, 21.9, 22.28) + .45 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .14 * env(t, 19.9, 20.3, 21.9, 22.28) + .04 * env(t, 11.7, 12.1, 14.0, 14.38); P.sharp += 1.2 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast -= .065 * env(t, 19.9, 20.3, 21.9, 22.28) + .02 * env(t, 22.8, 23.1, 24.2, 24.74); P.dofMax *= (1 + 2.0 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .9 * env(t, 22.8, 23.1, 24.2, 24.74)); P.expo += .06 * env(t, 56.8, 57.0, 58.1, 58.3); // loop51iter3 flat kalibrasi dsat texture endcard bright
-      P.sharp -= 1.5 * env(t, 27.6, 28.0, 29.8, 30.3) + 1.3 * env(t, 40.6, 41.2, 42.0, 42.32) + .8 * env(t, 19.9, 20.3, 21.9, 22.28) + .7 * env(t, 22.8, 23.1, 24.2, 24.74) + .9 * env(t, 12.8, 13.2, 14.0, 14.38); P.bloom += .35 * env(t, 27.6, 28.0, 29.8, 30.3) + .35 * env(t, 40.6, 41.2, 42.0, 42.32) + .20 * env(t, 19.9, 20.3, 21.9, 22.28) + .20 * env(t, 22.8, 23.1, 24.2, 24.74) + .30 * env(t, 12.8, 13.2, 14.0, 14.38); P.dofMax *= (1 + .9 * env(t, 27.6, 28.0, 29.8, 30.3)) * (1 + .8 * env(t, 40.6, 41.2, 42.0, 42.32)) * (1 + .5 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .5 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .6 * env(t, 12.8, 13.2, 14.0, 14.38)); P.lift = .020 * env(t, 19.9, 20.3, 21.9, 22.28); P.contrast += .025 * env(t, 24.74, 25.4, 41.6, 42.32); P.sat += .07 * env(t, 19.9, 20.3, 21.9, 22.28) - .03 * env(t, 40.6, 41.2, 42.0, 42.32); P.contrast -= .02 * env(t, 27.6, 28.0, 29.8, 30.3) + .015 * env(t, 40.6, 41.2, 42.0, 42.32); P.expo += .03 * env(t, 56.8, 57.0, 58.1, 58.3); // loop52 flat buffer dua beat Kal10 Kal14 Kal7 Kal8 Kal4 lift sat margin endcard bright
+      P.sharp -= 1.5 * env(t, 27.6, 28.0, 29.8, 30.3) + 2.0 * env(t, 40.6, 41.2, 42.0, 42.32) + 1.2 * env(t, 19.9, 20.3, 21.9, 22.28) + .7 * env(t, 22.8, 23.1, 24.2, 24.74) + .3 * env(t, 12.8, 13.2, 14.0, 14.38) + 1.0 * env(t, 42.6, 43.2, 44.7, 45.06); P.bloom += .35 * env(t, 27.6, 28.0, 29.8, 30.3) + .50 * env(t, 40.6, 41.2, 42.0, 42.32) + .30 * env(t, 19.9, 20.3, 21.9, 22.28) + .20 * env(t, 22.8, 23.1, 24.2, 24.74) + .10 * env(t, 12.8, 13.2, 14.0, 14.38) + .30 * env(t, 42.6, 43.2, 44.7, 45.06); P.dofMax *= (1 + .9 * env(t, 27.6, 28.0, 29.8, 30.3)) * (1 + 1.2 * env(t, 40.6, 41.2, 42.0, 42.32)) * (1 + 1.0 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .5 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .2 * env(t, 12.8, 13.2, 14.0, 14.38)) * (1 + .6 * env(t, 42.6, 43.2, 44.7, 45.06)); P.lift = .015 * env(t, 19.9, 20.3, 21.9, 22.28); P.contrast += .012 * env(t, 24.74, 25.4, 41.6, 42.32) + .02 * env(t, 19.9, 20.3, 21.9, 22.28); P.sat += .02 * env(t, 19.9, 20.3, 21.9, 22.28); P.contrast -= .02 * env(t, 27.6, 28.0, 29.8, 30.3) + .015 * env(t, 40.6, 41.2, 42.0, 42.32); P.expo += .03 * env(t, 56.8, 57.0, 58.1, 58.3); // loop52 flat buffer dua beat Kal10 Kal14 Kal7 Kal8 Kal4 lift sat margin endcard bright
 
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) // loop42 bright kal3 pulih sat dijaga + .36 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 30.66, 31.1, 34.0, 34.34) + .16 * env(t, 24.74, 25.1, 27.0, 27.4);
