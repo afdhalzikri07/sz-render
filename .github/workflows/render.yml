@@ -257,7 +257,7 @@ jobs:
           case "$SEG_NAME" in *[!a-z0-9-]*|"") echo "bad segment name"; exit 2;; esac
           case "$SEG_T0$SEG_T1" in *[!0-9.]*) echo "bad t0/t1"; exit 2;; esac
           case "$FPS" in 30|10) ;; *) echo "bad fps"; exit 2;; esac
-          case "$Q" in "s=.5"|"s=1"|"s=2") ;; *) echo "bad q (caption ON only)"; exit 2;; esac
+          case "$Q" in "s=.5"|"s=1"|"s=2"|"s=.5&abl=B"|"s=.5&abl=C"|"s=.5&abl=D") ;; *) echo "bad q (caption ON only)"; exit 2;; esac
           test -f "episodes/$EPISODE/index.html" || { echo "missing index.html"; exit 2; }
           mkdir -p "episodes/$EPISODE/out"
           time node tools/render.mjs "episodes/$EPISODE/index.html" --q "$Q" --out "episodes/$EPISODE/out/animatic_${SEG_NAME}.mp4" --t0 "$SEG_T0" --t1 "$SEG_T1" --fps "$FPS" 2>&1 | tee "animatic_${SEG_NAME}.log"
