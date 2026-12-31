@@ -335,9 +335,9 @@ export async function build(ctx) {
     const hilum = new Float32Array(pos.count);
     const sst = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
     for (let i = 0; i < pos.count; i++) { let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-      const taper = 1 - .38 * sst(.05, .5, x) - .12 * sst(.05, .5, -x); // loop14 limpa kacang runcing, bukan gumpal
+      const taper = 1 - .52 * sst(.02, .5, x) - .06 * sst(.05, .5, -x); // loop51 organ asimetris taper satu sisi bukan slab
       y *= .60 * taper; z *= .32 * taper;
-      const bend = .045 * (1 - Math.pow(2 * x, 2)); y += bend * (.5 - y / .6);
+      const bend = .075 * (1 - Math.pow(2 * x, 2)); y += bend * (.5 - y / .6); y -= .05 * Math.exp(-Math.pow((x - .22) / .13, 2)) * sst(.02, .2, y); // loop51 bend+notch organ
       const gH = Math.exp(-Math.pow((x - .04) / .20, 2)) * sst(-.02, -.18, y) * (y < -.02 ? 1 : sst(.02, -.02, y));
       const gH2 = Math.exp(-Math.pow((x - .04) / .20, 2)) * Math.min(1, Math.max(0, (-y - .02) / .16));
       y += .13 * gH2; z *= 1 - .38 * gH2; hilum[i] = gH2; pos.setXYZ(i, x, y, z); } // loop14
@@ -415,20 +415,20 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.36,.03,.06), vec3(.72,.07,.11), g); // loop48 organ marun r pulih mask makro h35 g b tetap rendah
-          col = mix(col, vec3(.72,.10,.13), smoothstep(.12,.3,vLocal.y) * .30); // loop48 puncak organ marun tidak pink pucat
+          vec3 col = mix(vec3(.34,.012,.028), vec3(.80,.030,.055), g); // loop51 organ marun gelap g b turun r inti makro
+          col = mix(col, vec3(.62,.022,.045), smoothstep(.12,.3,vLocal.y) * .35); // loop51 puncak organ marun bukan pink
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
-          col *= 1. + .16 * pulp + .12 * mott; // loop48 pulp mottling turun gelombang wallpaper mati
-          col *= .50 + .42 * max(dot(n, sun), 0.); // loop48 cahaya organ berat bukan balon
+          col *= 1. + .09 * pulp + .07 * mott; col *= 1. - .38 * uSqueeze * exp(-pow((vLocal.y + .02) / .10, 2.)); // loop51 pulp halus dent squeeze band kontak
+          col *= .58 + .40 * max(dot(n, sun), 0.); // loop51 cahaya organ berat marun
           col += pow(max(dot(reflect(-sun, n), v), 0.), 90.) * .015 * vec3(1.,.75,.6); // loop46 kilau balon mati
-          col = mix(col, vec3(.16,.02,.05), pow(1. - abs(dot(n, v)), 2.0) * .60); // loop48 kapsul tepi marun gelap siluet organ
+          col = mix(col, vec3(.13,.008,.025), pow(1. - abs(dot(n, v)), 2.0) * .65); // loop51 kapsul tepi marun gelap
           col *= 1. + .10 * uSqueeze; // loop48 squeeze organ tidak flash pink
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.085, -.04, .105); spleen.rotation.z = -.58; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop50iter4 organ geser warga terlihat group add hidup
+    spleen.position.set(.115, -.055, .105); spleen.rotation.z = -.46; // loop51 organ geser kanan kurang diagonal warga bebas spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop50iter4 organ geser warga terlihat group add hidup
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -1700,6 +1700,7 @@ export async function build(ctx) {
       P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .18 * env(t, 46.4, 46.6, 46.9, 47.1); P.expo -= .10 * env(t, 46.4, 46.6, 46.9, 47.1); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
+      P.sharp -= .9 * env(t, 19.9, 20.3, 21.9, 22.28) + .9 * env(t, 22.8, 23.1, 24.2, 24.74) + .7 * env(t, 12.8, 13.2, 14.0, 14.38); P.bloom += .35 * env(t, 19.9, 20.3, 21.9, 22.28) + .35 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .06 * env(t, 19.9, 20.3, 21.9, 22.28); P.dofMax *= (1 + .7 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .7 * env(t, 22.8, 23.1, 24.2, 24.74)); // loop51iter1 flat Kal7 Kal8 bidang besar lunak sat dijaga
 
       // Kal11 kontras turun, Kal12 terang (pasangan salju, sebagian saja)
       P.expo -= .16 * env(t, 8.72, 9.2, 11.4, 11.7) // loop42 bright kal3 pulih sat dijaga + .36 * env(t, 16.86, 17.3, 19.1, 19.42) + .30 * env(t, 30.66, 31.1, 34.0, 34.34) + .16 * env(t, 24.74, 25.1, 27.0, 27.4);
