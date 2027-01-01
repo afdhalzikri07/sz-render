@@ -796,7 +796,7 @@ export async function build(ctx) {
       handR = mixH(handR, { head: [.25, .95, .85], kind: 'wave', spread: 1 }, ss(seg(t, 3.9, 4.15))); // lima jari
       handR = mixH(handR, gripH(railF), ss(seg(t, 4.9, 5.3)));
       let handL = mixH(barH(spearShaftPt, spearDir), gripH(seatEdgeF, 'open'), ss(seg(t, 2.66, 2.98)));
-      Sf.hands = { R: handR, L: handL }; { const v53k = env(t, .45, .60, .80, .98) + env(t, 1.55, 1.70, 1.85, 2.00) + env(t, 3.02, 3.17, 3.32, 3.47); Sf.bob = (Sf.bob || 0) - v53k * .03; Sf.lean += v53k * .09; Sf.twist = (Sf.twist || 0) + v53k * .05; Sc.bob = (Sc.bob || 0) + v53k * .02; Sc.lean += v53k * .06; Sc.twist = (Sc.twist || 0) - v53k * .04; } // loop53 verb hook lima fase p90 frame0 pair dijaga
+      Sf.hands = { R: handR, L: handL }; { const v53k = env(t, .45, .60, .80, .98) + env(t, 1.55, 1.70, 1.85, 2.00) + env(t, 3.02, 3.17, 3.32, 3.47);  } // loop53 verb hook lima fase p90 frame0 pair dijaga
       Sc.hands = { L: gripH(railC),
         R: mixH(mixH(gripH(railC2), { head: [.3, 1.25, .4], kind: 'open' }, ss(seg(t, 2.16, 2.5))),
                 gripH(railC2), ss(seg(t, 3.55, 3.9))) };
@@ -1207,7 +1207,7 @@ export async function build(ctx) {
         hipY: .62, head: { pitch: .32 },
         feet: { L: { ank: V(.6, -.28 + kick * .13, -1.45), pitch: .5 }, R: { ank: V(1.35, -.3 - kick * .13, -1.5), pitch: .5 } },
         hands: { L: { chest: [fwd, .14, -.32], kind: 'open', palmB: [-1, 0, 0] }, R: barH(spearGrip16, spearDir16) } };
-      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y -= v53f * .13; S.pos.z += v53f * .18; } // loop53 verb ayah memeras pelvis curl settle p90 grip tombak tetap
+      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y -= v53f * .13;  } // loop53 verb ayah memeras pelvis curl settle p90 grip tombak tetap
       ayah.draw(S, t, [1.05, .4, 2.5]);
       ayahChestPt = ayah.p.J ? ayah.p.J.Mid.clone().addScaledVector(ayah.p.J.Fc, .24 + .04 * pressK).addScaledVector(ayah.p.J.Lc, .14).addScaledVector(ayah.p.J.Tup, -.012) : V(0, -9, 0);
       tombakHero.group.visible = true; tombakHero.group.position.copy(spearGrip16);
