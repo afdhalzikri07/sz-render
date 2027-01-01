@@ -796,7 +796,7 @@ export async function build(ctx) {
       handR = mixH(handR, { head: [.25, .95, .85], kind: 'wave', spread: 1 }, ss(seg(t, 3.9, 4.15))); // lima jari
       handR = mixH(handR, gripH(railF), ss(seg(t, 4.9, 5.3)));
       let handL = mixH(barH(spearShaftPt, spearDir), gripH(seatEdgeF, 'open'), ss(seg(t, 2.66, 2.98)));
-      Sf.hands = { R: handR, L: handL }; { const v53k = env(t, .45, .60, .80, .98) + env(t, 1.55, 1.70, 1.85, 2.00) + env(t, 3.02, 3.17, 3.32, 3.47); Sf.bob = (Sf.bob || 0) - v53k * .10; Sf.lean += v53k * .30; Sf.pos.z += v53k * .22; Sc.pos.z += v53k * .17; Sf.twist = (Sf.twist || 0) + v53k * .15; Sc.bob = (Sc.bob || 0) + v53k * .06; Sc.lean += v53k * .18; Sc.twist = (Sc.twist || 0) - v53k * .12; } // loop53 verb hook lima fase p90 frame0 pair dijaga
+      Sf.hands = { R: handR, L: handL }; { const v53k = env(t, .45, .60, .80, .98) + env(t, 1.55, 1.70, 1.85, 2.00) + env(t, 3.02, 3.17, 3.32, 3.47); Sf.bob = (Sf.bob || 0) - v53k * .10; Sf.lean += v53k * .30;  Sf.twist = (Sf.twist || 0) + v53k * .15; Sc.bob = (Sc.bob || 0) + v53k * .06; Sc.lean += v53k * .18; Sc.twist = (Sc.twist || 0) - v53k * .12; } // loop53 verb hook lima fase p90 frame0 pair dijaga
       Sc.hands = { L: gripH(railC),
         R: mixH(mixH(gripH(railC2), { head: [.3, 1.25, .4], kind: 'open' }, ss(seg(t, 2.16, 2.5))),
                 gripH(railC2), ss(seg(t, 3.55, 3.9))) };
@@ -969,7 +969,7 @@ export async function build(ctx) {
           { grip: pt('cupR'), kind: 'wave', spread: 1, curl: ss(seg(t, 54.10, 54.55)), pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))) , // loop38 anak R kontak
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, curl: ss(seg(t, 54.80, 55.25)), pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak
       pelvis41(Sf, t, 54.65, .8); pelvis41(Sc, t, 54.75, 1.2); Sf.hipOff = [Sf.hipOff[0] - .012 * env(t, 55.18, 55.30, 55.52, 55.72), Sf.hipOff[1] - .014 * env(t, 55.18, 55.30, 55.52, 55.72)]; Sc.hipOff = [Sc.hipOff[0] + .018 * env(t, 55.34, 55.48, 55.66, 55.86), Sc.hipOff[1]]; Sf.bob = (Sf.bob || 0) + p19 * .048 - env(t, 54.00, 54.20, 54.60, 54.85) * .06  - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015 - env(t, 56.48, 56.56, 56.66, 56.82) * .075; Sc.bob = (Sc.bob || 0) + p19b * .042 - env(t, 55.34, 55.48, 55.92, 56.20) * .035 - env(t, 56.62, 56.70, 56.80, 56.96) * .060; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03 + env(t, 56.48, 56.56, 56.66, 56.82) * .16; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09 + env(t, 56.62, 56.70, 56.80, 56.96) * .13; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05 - env(t, 56.48, 56.56, 56.66, 56.82) * .11; Sc.twist = (Sc.twist || 0) + env(t, 56.62, 56.70, 56.80, 56.96) * .09; // loop39iter3 ev kal19 snap i30 pisah kontak tetap
-      { Sf.pos.x -= .08 * ss(seg(t, 54.40, 55.05)); Sf.lean += .16 * ss(seg(t, 54.40, 55.05)); Sf.pos.z += .15 * ss(seg(t, 54.40, 55.05)); Sc.pos.x += .07 * ss(seg(t, 55.95, 56.60)); Sc.lean += .14 * ss(seg(t, 55.95, 56.60)); Sc.pos.z += .13 * ss(seg(t, 55.95, 56.60)); } // loop53 verb payoff serah grip tetap pelvis settle p90
+      { Sf.pos.x -= .08 * ss(seg(t, 54.40, 55.05)); Sf.lean += .16 * ss(seg(t, 54.40, 55.05)); Sc.pos.x += .07 * ss(seg(t, 55.95, 56.60)); Sc.lean += .14 * ss(seg(t, 55.95, 56.60));  } // loop53 verb payoff serah grip tetap pelvis settle p90
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
       if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
@@ -1207,7 +1207,7 @@ export async function build(ctx) {
         hipY: .62, head: { pitch: .32 },
         feet: { L: { ank: V(.6, -.28 + kick * .13, -1.45), pitch: .5 }, R: { ank: V(1.35, -.3 - kick * .13, -1.5), pitch: .5 } },
         hands: { L: { chest: [fwd, .14, -.32], kind: 'open', palmB: [-1, 0, 0] }, R: barH(spearGrip16, spearDir16) } };
-      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y -= v53f * .13; S.pos.z += v53f * .42; } // loop53 verb ayah memeras pelvis curl settle p90 grip tombak tetap
+      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y -= v53f * .13; S.pos.z += v53f * .18; } // loop53 verb ayah memeras pelvis curl settle p90 grip tombak tetap
       ayah.draw(S, t, [1.05, .4, 2.5]);
       ayahChestPt = ayah.p.J ? ayah.p.J.Mid.clone().addScaledVector(ayah.p.J.Fc, .24 + .04 * pressK).addScaledVector(ayah.p.J.Lc, .14).addScaledVector(ayah.p.J.Tup, -.012) : V(0, -9, 0);
       tombakHero.group.visible = true; tombakHero.group.position.copy(spearGrip16);
