@@ -421,15 +421,15 @@ export async function build(ctx) {
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
-          col *= 1. + .09 * pulp + .07 * mott; col *= 1. - .50 * uSqueeze * exp(-pow((vLocal.y + .02) / .10, 2.)); // loop51 pulp halus dent squeeze band kontak
-          col *= .58 + .34 * max(dot(n, sun), 0.); // loop54 lantai cahaya organ marun mask tepi
+          col *= 1. + .09 * pulp + .07 * mott; col *= 1. - .20 * uSqueeze * exp(-pow((vLocal.y + .02) / .10, 2.)); // loop54 dent squeeze tidak memutus mask organ
+          col *= .74 + .18 * max(dot(n, sun), 0.); // loop54 cahaya rata organ marun mask semua sampel
           col += pow(max(dot(reflect(-sun, n), v), 0.), 90.) * .015 * vec3(1.,.75,.6); // loop46 kilau balon mati
           col = mix(col, vec3(.13,.008,.025), pow(1. - abs(dot(n, v)), 2.0) * .65); // loop51 kapsul tepi marun gelap
           col *= 1. + .10 * uSqueeze; // loop48 squeeze organ tidak flash pink
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.115, -.05, .105); spleen.rotation.z = -.42; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ geser warga bebas tertutup
+    spleen.position.set(.14, -.05, .105); spleen.rotation.z = -.30; // loop54 organ kurang diagonal warga bebas spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ geser warga bebas tertutup
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -463,7 +463,7 @@ export async function build(ctx) {
     const press = Math.min(1, Math.max(0, 1 - squeeze));
     xr.U.uSqueeze.value = press;
     // skala seragam = dia persis; memeras gepeng tebal, tidak meninggi
-    xr.spleen.scale.set(dia * .70 * (1 - .55 * press), dia * (1 + .20 * press) * tall, dia * (1 - .72 * press)); // loop51iter4 organ sempit warga bebas // loop50iter4 organ bukan slab sempit asimetris // loop38 tall makro asimetris hold55x35 // loop54 organ sempit bukan slab
+    xr.spleen.scale.set(dia * .76 * (1 - .55 * press), dia * (1 + .20 * press) * tall, dia * (1 - .72 * press)); // loop51iter4 organ sempit warga bebas // loop50iter4 organ bukan slab sempit asimetris // loop38 tall makro asimetris hold55x35 // loop54 organ sempit bukan slab
     xr.spleen.visible = dia > .01;
     xr.spleenPos.copy(center).addScaledVector(J.Lc, .085).addScaledVector(J.Tup, -.04).addScaledVector(J.Fc, .105); // loop50iter4 organ geser warga terlihat
     xr.vein.scale.set(1 + .25 * press, 1, 1);
@@ -796,7 +796,7 @@ export async function build(ctx) {
       handR = mixH(handR, { head: [.25, .95, .85], kind: 'wave', spread: 1 }, ss(seg(t, 3.9, 4.15))); // lima jari
       handR = mixH(handR, gripH(railF), ss(seg(t, 4.9, 5.3)));
       let handL = mixH(barH(spearShaftPt, spearDir), gripH(seatEdgeF, 'open'), ss(seg(t, 2.66, 2.98)));
-      Sf.hands = { R: handR, L: handL }; { const v54k = env(t, .45, .60, .80, .98) + env(t, 2.90, 3.05, 3.25, 3.42) + env(t, 4.25, 4.40, 4.60, 4.78); Sf.bob = (Sf.bob || 0) - v54k * .07; Sf.lean += v54k * .24; Sf.twist = (Sf.twist || 0) + v54k * .17; Sc.bob = (Sc.bob || 0) + v54k * .05; Sc.lean += v54k * .18; } // loop54 verb hook lima fase anticipation action settle p90 frame0 kontak cup dijaga
+      Sf.hands = { R: handR, L: handL }; { const v54k = env(t, .45, .60, .80, .98) + env(t, 2.90, 3.05, 3.25, 3.42) + env(t, 4.25, 4.40, 4.60, 4.78); Sf.bob = (Sf.bob || 0) - v54k * .07; Sf.lean += v54k * .24; Sf.twist = (Sf.twist || 0) + v54k * .17; Sc.bob = (Sc.bob || 0) + v54k * .02; Sc.lean += v54k * .06; } // loop54 verb hook lima fase anticipation action settle p90 frame0 kontak cup dijaga
       Sc.hands = { L: gripH(railC),
         R: mixH(mixH(gripH(railC2), { head: [.3, 1.25, .4], kind: 'open' }, ss(seg(t, 2.16, 2.5))),
                 gripH(railC2), ss(seg(t, 3.55, 3.9))) };
@@ -880,7 +880,7 @@ export async function build(ctx) {
                 R: { p: soleR, ank: dp(.04, -.08, .80).lerp(R6.footAnkle(ayah.p.G, soleR, fd, .25), footR41).add(V(0, Math.sin(footR41 * Math.PI) * .13, 0)), pitch: .3 } }, // loop41 kaki berurutan clearance13cm plant sebelum pelvis
         _sole: { L: soleL, R: soleR } };
       Sf.bob = (Sf.bob || 0) + env(t, 48.10, 48.42, 49.02, 49.38) * .03 - env(t, 49.55, 49.85, 50.10, 50.30) * .07 + Math.sin(Math.max(0, t - 50.80) * 10) * Math.exp(-Math.max(0, t - 50.80) * 3.5) * .04; Sf.hipOff = [Sf.hipOff[0] - .035 * env(t, 49.55, 49.85, 50.10, 50.30) + .02 * env(t, 50.75, 50.90, 51.0, 51.06), Sf.hipOff[1] - .02 * env(t, 49.55, 49.85, 50.10, 50.30)]; Sf.lean += .06 * env(t, 49.55, 49.85, 50.10, 50.30) - .05 * env(t, 50.75, 50.90, 51.0, 51.06); // loop52 hopOn pelvis anticipation crouch creep settle overlap grip rail tetap
-      Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); Sc.lean += reactPulse(t, 48.62, .075, .38, .5) + reactPulse(t, 50.15, .02, .38, .5) + reactPulse(t, 50.62, .065, .38, .5); Sc.bob = (Sc.bob || 0) - reactPulse(t, 49.62, .045, .38, .5); // loop34 ev kal17 pulse luar spike kontak rail aman
+      Sc = seat(anak, [.55, .12, .06], 2.30, lerp(.24, .08, ss(seg(t, 50.2, 51.06))) + env(t, 49.3, 49.9, 50.6, 51.0) * .31, { pitch: .12 }, 'anak'); Sc.lean += reactPulse(t, 48.62, .075, .38, .5) + reactPulse(t, 50.15, .02, .38, .5) + reactPulse(t, 50.62, .065, .38, .5) + reactPulse(t, 49.05, .09, .38, .5) + reactPulse(t, 49.85, .09, .38, .5); Sc.bob = (Sc.bob || 0) - reactPulse(t, 49.62, .045, .38, .5) - reactPulse(t, 48.95, .05, .38, .5); Sc.twist = (Sc.twist || 0) + reactPulse(t, 49.45, .10, .38, .5); // loop54 ev kal17 verb anak hopOn plant rail grip tetap
       lookF = t < 49.88 ? V(.55, .85, 1.9) : V(.58, .95, 1.85); // loop32 iter3 peristiwa kal17 ayah ev // loop18 mata ayah ke anak/ikan
       lookC = t < 49.22 ? V(-.45, .8, 5.0) : V(-.8, 1.0, 5.2);
       const Jf = R6.solve(ayah.p.G, { ...Sf, lookAt: lookF });
@@ -969,7 +969,7 @@ export async function build(ctx) {
           { grip: pt('cupR'), kind: 'wave', spread: 1, curl: ss(seg(t, 54.10, 54.55)), pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 53.95, 54.20))) , // loop38 anak R kontak
         L: mixH(gripH(railC, 'grip', screenPole(1, camRightAt(t), .45, 1.3)), { grip: pt('cupSideL'), kind: 'wave', spread: 1, curl: ss(seg(t, 54.80, 55.25)), pole: screenPole(1, camRightAt(t), .45, 1.3) }, ss(seg(t, 54.85, 55.05))) }; // loop38iter4 anak L ikut kontak
       pelvis41(Sf, t, 54.65, .8); pelvis41(Sc, t, 54.75, 1.2); Sf.hipOff = [Sf.hipOff[0] - .012 * env(t, 55.18, 55.30, 55.52, 55.72), Sf.hipOff[1] - .014 * env(t, 55.18, 55.30, 55.52, 55.72)]; Sc.hipOff = [Sc.hipOff[0] + .018 * env(t, 55.34, 55.48, 55.66, 55.86), Sc.hipOff[1]]; Sf.bob = (Sf.bob || 0) + p19 * .048 - env(t, 54.00, 54.20, 54.60, 54.85) * .06  - reactPulse(t, 55.02, .020, .5, .5) + phase5(t, 55.18) * .045 + env(t, 55.18, 55.30, 55.78, 56.08) * .015 - env(t, 56.48, 56.56, 56.66, 56.82) * .075; Sc.bob = (Sc.bob || 0) + p19b * .042 - env(t, 55.34, 55.48, 55.92, 56.20) * .035 - env(t, 56.62, 56.70, 56.80, 56.96) * .060; Sf.lean -= reactPulse(t, 55.02, .05, .55, .5) + phase5(t, 55.18) * .13 + env(t, 55.18, 55.30, 55.78, 56.08) * .03 + env(t, 56.48, 56.56, 56.66, 56.82) * .16; Sc.lean += env(t, 55.34, 55.48, 55.92, 56.20) * .09 + env(t, 56.62, 56.70, 56.80, 56.96) * .13; Sf.twist = (Sf.twist || 0) - phase5(t, 55.18) * .09 - env(t, 55.18, 55.30, 55.78, 56.08) * .05 - env(t, 56.48, 56.56, 56.66, 56.82) * .11; Sc.twist = (Sc.twist || 0) + env(t, 56.62, 56.70, 56.80, 56.96) * .09; // loop39iter3 ev kal19 snap i30 pisah kontak tetap
-      { Sf.pos.x -= .15 * ss(seg(t, 54.40, 55.05)); Sf.pos.z += .12 * ss(seg(t, 54.40, 55.05)); Sf.lean += .22 * ss(seg(t, 54.40, 55.05)); Sc.pos.x += .13 * ss(seg(t, 55.95, 56.60)); Sc.pos.z += .10 * ss(seg(t, 55.95, 56.60)); Sc.lean += .20 * ss(seg(t, 55.95, 56.60)); } // loop54 verb payoff translasi staging p90 grip tetap
+      { Sf.pos.x -= .15 * ss(seg(t, 54.40, 55.05)); Sf.pos.z += .12 * ss(seg(t, 54.40, 55.05)); Sf.lean += .22 * ss(seg(t, 54.40, 55.05)); Sc.pos.x += .07 * ss(seg(t, 55.95, 56.60)); Sc.lean += .14 * ss(seg(t, 55.95, 56.60)); } // loop54 verb payoff translasi staging p90 grip tetap
       ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
       if (t >= 53.44 && t < 55.18) boatContactList.push({ name: 'tangan ayah R ↔ grip kacamata', a: ayah.p.palm('R'), b: pt('grip'), max: .01 }); // loop31 overlap handoff selama pindah
       if (t >= 54.20 && t < 55.18) boatContactList.push({ name: 'tangan anak R ↔ cup kanan kacamata', a: anak.p.palm('R'), b: pt('cupR'), max: .01 }); // loop31 kontak bersamaan diam+pindah
@@ -1114,7 +1114,7 @@ export async function build(ctx) {
     if (t >= 19.42 && t < 22.28) { const p7 = phase5(t, 19.66) + phase5(t, 20.18) + phase5(t, 21.70) + phase5(t, 22.02);
       Sf.lean += p7 * .14; Sf.bob = (Sf.bob || 0) + p7 * .055; Sf.twist = (Sf.twist || 0) + p7 * .11; // loop35 kal7 tier verb badan (luar jendela turn21,3)
       Sc.lean += p7 * .12; Sc.bob = (Sc.bob || 0) - p7 * .05; Sc.twist = (Sc.twist || 0) - p7 * .10; }
-    { const v53 = env(t, 12.20, 12.34, 12.48, 12.62) + env(t, 13.85, 13.99, 14.13, 14.27) + env(t, 15.92, 16.06, 16.20, 16.34) + env(t, 17.85, 17.99, 18.13, 18.27); Sc.bob = (Sc.bob || 0) + v53 * .09; Sc.lean += v53 * .28; Sc.twist = (Sc.twist || 0) + v53 * .19; Sf.bob = (Sf.bob || 0) - v53 * .06; Sf.lean += v53 * .17; Sf.twist = (Sf.twist || 0) - v53 * .14; Sc.pos.y += .08 * ss(seg(t, 17.30, 18.10)); Sf.pos.y -= .06 * ss(seg(t, 17.45, 18.25)); Sc.pos.z += v53 * .40; Sf.pos.z += v53 * .30; Sc.pos.x -= v53 * .14; Sf.pos.x += v53 * .10; } // loop54 translasi staging renang ke kamera p90 tanpa madK phase5 verb jendela near
+    { const v53 = env(t, 12.20, 12.34, 12.48, 12.62) + env(t, 13.85, 13.99, 14.13, 14.27) + env(t, 15.92, 16.06, 16.20, 16.34) + env(t, 17.85, 17.99, 18.13, 18.27); Sc.bob = (Sc.bob || 0) + v53 * .09; Sc.lean += v53 * .28; Sc.twist = (Sc.twist || 0) + v53 * .19; Sf.bob = (Sf.bob || 0) - v53 * .06; Sf.lean += v53 * .17; Sf.twist = (Sf.twist || 0) - v53 * .14; Sc.pos.y += .08 * ss(seg(t, 17.30, 18.10)); Sf.pos.y -= .06 * ss(seg(t, 17.45, 18.25)); Sc.pos.z += v53 * .40; Sf.pos.z += v53 * .18; Sc.pos.x -= v53 * .14; Sf.pos.x += v53 * .04; } // loop54 translasi staging renang ke kamera p90 tanpa madK phase5 verb jendela near
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1241,7 +1241,7 @@ export async function build(ctx) {
       SI = { ...SI, lean: in16 ? .48 : .34, hands: in16 // loop19 ibu condong ke balita/ayah saat peras
         ? { L: { grip: balitaArmpits[0], kind: 'open' }, R: { grip: balitaArmpits[1], kind: 'open' } }
         : { L: { grip: balitaArmpits[1], kind: 'open' }, R: { grip: balitaArmpits[0], kind: 'open' } } };
-      if (in16) { const v53i = env(t, 46.70, 46.92, 47.35, 47.65); SI.lean += v53i * .20; SI.bob = (SI.bob || 0) - v53i * .06; SI.twist = (SI.twist || 0) + v53i * .14; if (SI.pos) SI.pos.z += v53i * .28; } ibu.draw(SI, t, in16 ? [1.05, .62, -.65] : [-2.4, .95, 2.2]); // loop19 ibu menatap ayah memeras, emosi ke peristiwa
+      if (in16) { const v53i = env(t, 46.70, 46.92, 47.35, 47.65); SI.lean += v53i * .20; SI.bob = (SI.bob || 0) - v53i * .06; SI.twist = (SI.twist || 0) + v53i * .14; if (SI.pos) SI.pos.z += v53i * .28; } else { const v54i = env(t, 25.15, 25.32, 25.55, 25.72) + env(t, 26.05, 26.22, 26.45, 26.62); SI.lean += v54i * .22; SI.bob = (SI.bob || 0) - v54i * .07; SI.twist = (SI.twist || 0) + v54i * .16; } // loop54 verb ibu balita lima fase p90 kontak ketiak ibu.draw(SI, t, in16 ? [1.05, .62, -.65] : [-2.4, .95, 2.2]); // loop19 ibu menatap ayah memeras, emosi ke peristiwa
       ibuHands = [ibu.p.palm('L') || V(0, -9, 0), ibu.p.palm('R') || V(0, -9, 0)]; }
     // ── ANAK: posisi per beat (fix4/crowd.md), wajah tidak membelakangi ──
     if (!boatWorld(t)) { let pos, S;
