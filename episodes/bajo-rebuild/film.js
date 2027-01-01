@@ -1449,7 +1449,7 @@ export async function build(ctx) {
           S = { ...S, bob: (S.bob || 0) + p11q * .05, lean: (S.lean || 0) + p11q * .09, head: { yaw: p11q * .35 } }; } // loop23 antrean reaksi tap berantai +3 frame/orang
         if (i === 1) S = { ...S, hands: { L: { chest: [.3, .14, -.42], kind: 'open' }, R: { chest: [.3, .14, -.42], kind: 'open' } } };
         if (i === 2) S = { ...S, hands: { R: { a: [.5, .25, -.6], kind: 'grip' }, L: { a: [.1, .2, -.95], kind: 'fist' } } }; // tongkat
-        if (verb52) S = { ...S, lean: (S.lean || 0) + verb52 * .06, twist: (S.twist || 0) + verb52 * .07, head: { yaw: verb52 * .65 } }; { const v53q = env(t, 29.85 + i * .07, 30.02 + i * .07, 30.28 + i * .07, 30.50 + i * .07) + env(t, 31.60 + i * .07, 31.77 + i * .07, 32.05 + i * .07, 32.30 + i * .07); S = { ...S, bob: (S.bob || 0) - v53q * .13, lean: (S.lean || 0) + v53q * .42, twist: (S.twist || 0) + v53q * .30 }; if (S.pos) { S.pos.z += v53q * .52; S.pos.x -= v53q * .24; } } // loop52 verb antrean pelvis lean twist p90
+        if (verb52) S = { ...S, lean: (S.lean || 0) + verb52 * .06, twist: (S.twist || 0) + verb52 * .07, head: { yaw: verb52 * .65 } }; { const v53q = env(t, 29.85 + i * .07, 30.02 + i * .07, 30.28 + i * .07, 30.50 + i * .07) + env(t, 31.60 + i * .07, 31.77 + i * .07, 32.05 + i * .07, 32.30 + i * .07); S = { ...S, bob: (S.bob || 0) - v53q * .13, lean: (S.lean || 0) + v53q * .42, twist: (S.twist || 0) + v53q * .30 }; if (S.pos) { S.pos.z += v53q * .68; S.pos.x -= v53q * .30; } } // loop52 verb antrean pelvis lean twist p90
         q.draw(S, t, [-.75, 2.15, -3.4]);
         if (i === 1) { const J = q.p.J, kidPos = J ? J.N.clone().addScaledVector(J.Lc, -.34).add(V(0, -.52, 0)) : V(bx + .3, DECK + .75, bz + .2);
           const swing = Math.sin(t * 3.4);
