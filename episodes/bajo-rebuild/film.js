@@ -429,7 +429,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.14, -.05, .105); spleen.rotation.z = -.30; // loop54 organ kurang diagonal warga bebas spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ geser warga bebas tertutup
+    spleen.position.set(.14, -.05, .105); spleen.rotation.z = -.30; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ kurang diagonal geser warga bebas
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -1241,7 +1241,7 @@ export async function build(ctx) {
       SI = { ...SI, lean: in16 ? .48 : .34, hands: in16 // loop19 ibu condong ke balita/ayah saat peras
         ? { L: { grip: balitaArmpits[0], kind: 'open' }, R: { grip: balitaArmpits[1], kind: 'open' } }
         : { L: { grip: balitaArmpits[1], kind: 'open' }, R: { grip: balitaArmpits[0], kind: 'open' } } };
-      if (in16) { const v53i = env(t, 46.70, 46.92, 47.35, 47.65); SI.lean += v53i * .20; SI.bob = (SI.bob || 0) - v53i * .06; SI.twist = (SI.twist || 0) + v53i * .14; if (SI.pos) SI.pos.z += v53i * .28; } else { const v54i = env(t, 25.15, 25.32, 25.55, 25.72) + env(t, 26.05, 26.22, 26.45, 26.62); SI.lean += v54i * .22; SI.bob = (SI.bob || 0) - v54i * .07; SI.twist = (SI.twist || 0) + v54i * .16; } // loop54 verb ibu balita lima fase p90 kontak ketiak ibu.draw(SI, t, in16 ? [1.05, .62, -.65] : [-2.4, .95, 2.2]); // loop19 ibu menatap ayah memeras, emosi ke peristiwa
+      if (in16) { const v53i = env(t, 46.70, 46.92, 47.35, 47.65); SI.lean += v53i * .20; SI.bob = (SI.bob || 0) - v53i * .06; SI.twist = (SI.twist || 0) + v53i * .14; if (SI.pos) SI.pos.z += v53i * .28; } else { const v54i = env(t, 25.15, 25.32, 25.55, 25.72) + env(t, 26.05, 26.22, 26.45, 26.62); SI.lean += v54i * .22; SI.bob = (SI.bob || 0) - v54i * .07; SI.twist = (SI.twist || 0) + v54i * .16; } ibu.draw(SI, t, in16 ? [1.05, .62, -.65] : [-2.4, .95, 2.2]); // loop54 verb ibu balita lima fase p90 kontak ketiak
       ibuHands = [ibu.p.palm('L') || V(0, -9, 0), ibu.p.palm('R') || V(0, -9, 0)]; }
     // ── ANAK: posisi per beat (fix4/crowd.md), wajah tidak membelakangi ──
     if (!boatWorld(t)) { let pos, S;
