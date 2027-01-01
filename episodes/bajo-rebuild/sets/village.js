@@ -435,10 +435,10 @@ export function buildVillage(ctx) {
     at(H3, put(bx(2.2, .07, .34, deckM[0]), 0, 0, 0), -.1, H3.floor + .42, H3.tz + .78);
     for (const dx of [-1, .8]) at(H3, put(bx(.09, .42, .3, darkWood), 0, 0, 0), dx, H3.floor + .21, H3.tz + .78);
     const strip = bx(1.05, .34, .04, M.matte('#274b52', .7)); strip.name = 'warungBajo'; put(strip, -1.04, H3.floor + 2.34, H3.d / 2 + 1.18); H3.g.add(strip); // loop20 WARUNG geser kiri+susut utuh Kal10-12 // loop18 WARUNG maju lepas canopy utuh
-    for (const dx of [-1.64, -0.64]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
+    for (const dx of [-1.54, -0.54]) { const sp2 = cyl(.035, .04, .78, darkWood, 8); put(sp2, dx, H3.floor + 1.96, H3.d / 2 + 1.14); H3.g.add(sp2); } // loop18 tiang luar huruf
     { const wt = canvasTex(768, 144, (c, w, h) => { c.fillStyle = '#274b52'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8dcc0'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#fff6e0'; c.textAlign = 'center'; c.font = '800 92px sans-serif'; c.fillText('WARUNG BAJO', w / 2, 100); });
       const wf = mesh(new THREE.PlaneGeometry(1.00, .32), new THREE.MeshStandardMaterial({ map: wt, color: '#c9c9c9', roughness: .75 }), false); // loop18
-      put(wf, -1.14, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
+      put(wf, -1.04, H3.floor + 2.34, H3.d / 2 + 1.205); H3.g.add(wf); }
     { const recessTex = canvasTex(256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h);
         gr.addColorStop(0, '#7a5a3a'); gr.addColorStop(1, '#4a3423'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
         for (let i = 0; i < 14; i++) { const x = (i * 67) % w, y = (i * 41) % h, r = 34 + (i % 4) * 16;
@@ -974,13 +974,13 @@ export function buildVillage(ctx) {
         sf.g.rotation.z = -a + Math.PI / 2; }
       for (const bu of anim.buoys) { bu.g.position.y = .03 + Math.sin(t * 1.5 + bu.ph) * .035;
         bu.g.rotation.z = Math.sin(t * 1.1 + bu.ph) * .08; }
-      for (const nt of anim.nets) nt.g.rotation.x = Math.sin(t * .9 + nt.ph) * .045;
+      for (const nt of anim.nets) nt.g.rotation.x = Math.sin(t * .9 + nt.ph) * .045 * (1 + 2.0 * ((t >= 29.8 && t < 32.7) || (t >= 46.5 && t < 47.8) ? Math.max(0, Math.sin(t * 2.2 + nt.ph)) : 0));
       for (const rf of anim.refl) rf.g.position.x = rf.x0 + Math.sin(t * .7 + rf.ph) * .05;
-      for (const l of anim.laundry) { l.g.rotation.x = Math.sin(t * 1.7 + l.ph) * .14; l.g.rotation.z = Math.sin(t * 1.3 + l.ph) * .05; }
+      for (const l of anim.laundry) { const gust = 1 + 2.2 * Math.max(0, Math.sin(t * 2.6 + l.ph)) * ((t >= 29.8 && t < 32.7) || (t >= 46.5 && t < 47.8) || (t >= .4 && t < 3.6) ? 1 : 0); l.g.rotation.x = Math.sin(t * 1.7 + l.ph) * .14 * gust; l.g.rotation.z = Math.sin(t * 1.3 + l.ph) * .05 * gust; }
       if (anim.net) anim.net.rotation.x = Math.sin(t * .9) * .03;
       if (anim.chicken) { const c = anim.chicken, u = (t * .07) % 1, x = c.x0 + Math.sin(u * Math.PI * 2) * .85;
         c.g.position.set(x, c.y, c.z + Math.cos(u * Math.PI * 2) * .18);
         c.g.rotation.y = Math.cos(u * Math.PI * 2) > 0 ? .4 : Math.PI - .4;
-        c.head.rotation.z = Math.max(0, Math.sin(t * 3.1)) ** 3 * -.85; }
+        c.head.rotation.z = Math.max(0, Math.sin(t * 3.1)) ** 3 * -.85; c.g.position.y = c.y + Math.abs(Math.sin(t * 4.2)) * .05 * ((t >= 29.8 && t < 32.7) ? 1 : 0); }
       if (anim.farBoat) { anim.farBoat.position.x = 17 - ((t * .22) % 9); anim.farBoat.position.y = Math.sin(t * .8) * .07; anim.farBoat.rotation.z = Math.sin(t * .7) * .03; } } };
 }
