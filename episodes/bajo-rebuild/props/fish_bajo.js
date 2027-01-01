@@ -90,7 +90,7 @@ export function buildFish(ctx) {
   }
   // badut di anemon
   for (let i = 0; i < 2; i++) {
-    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#c46a34' : '#d47a3a', tailCol: '#b85c2e', bands: [.3, -.02, -.34], bandCol: '#e8dcc2', fan: true }); // loop47 badut cincin krem bukan putih caption
+    const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#b96f38' : '#c47a3e', tailCol: '#b85c2e', bands: [.3, -.02, -.34], bandCol: '#d3c3a4', fan: true }); // loop47 badut cincin krem bukan putih caption
     add(f, t => { return [1.60 + Math.sin(t * 1.1 + i * 3.1) * .12, -2.35 + Math.sin(t * 2.3 + i) * .06,
       1.97 + Math.cos(t * .9 + i * 3.1) * .10]; }, 9); // loop46 badut segaris anemon orbit reda
   }
