@@ -1289,7 +1289,7 @@ export async function build(ctx) {
                            R: { a: [.08, .2, -.98], kind: 'fist' } } };
       if (t >= 30.66 && t < 34.34) { const p11w = phase5(t, 30.92) + phase5(t, 31.44) + phase5(t, 31.96) + phase5(t, 32.48) + phase5(t, 33.0) + phase5(t, 33.52) + phase5(t, 34.04);
         S = { ...S, lean: (S.lean || 0) + p11w * .012, bob: (S.bob || 0) + p11w * .009, // loop23 warga reaksi tap naik, belly tetap dekat gelTip
-          head: { yaw: Math.sin((t - 32.76) * 2.6) * .18 * ss(seg(t, 32.76, 33.1)) + p11w * .28 } }; } // loop35 warga kepala reaksi tap burst
+          head: { yaw: Math.sin((t - 32.76) * 2.6) * .30 * ss(seg(t, 32.76, 33.1)) + p11w * .50 } }; } // loop35 warga kepala reaksi tap burst
       if (t >= 34.34 && t < 37.22) { const p12 = phase5(t, 34.62) + phase5(t, 35.14) + phase5(t, 35.66) + phase5(t, 36.10); S = { ...S, bob: (S.bob || 0) + Math.sin(t * 2.6) * .030 - p12 * .030, lean: (S.lean || 0) + Math.sin(t * 2.1 + 1) * .075 + p12 * .16, twist: (S.twist || 0) + p12 * .13 }; S = A.react(S, 'gasp', t, 35.88); // loop48 ev kal12 gasp warga hidup lagi pelvis sebelum tangan Astra lapis3
         const bellyK = env(t, 36.15, 36.62, 37.0, 37.22);
         S.hands = { ...S.hands, R: { mix: [{ a: [.08, .2, -.98] }, { chest: [.24, .10, -.40], kind: 'open', palmB: [-1, 0, 0] }, bellyK] } };
@@ -1443,7 +1443,7 @@ export async function build(ctx) {
           S = R6.stand(q.p.G, V(x, DECKS, z), yaw, t, { seed: q.seed }); }
         if (i === 0 && t >= 30.66 && t < 34.34) S = { ...S, hands: { L: { head: [.35, .75, .5], kind: 'grip' }, R: { a: [.1, .2, -.95], kind: 'fist' } } };
         if (t >= 30.66 && t < 34.34) { const p11q = phase5(t, 30.92 + i * .1) + phase5(t, 31.44 + i * .1) + phase5(t, 31.96 + i * .1) + phase5(t, 32.48 + i * .1) + phase5(t, 33.0 + i * .1) + phase5(t, 33.52 + i * .1) + phase5(t, 34.04 + i * .1);
-          S = { ...S, bob: (S.bob || 0) + p11q * .035, lean: (S.lean || 0) + p11q * .06, head: { yaw: p11q * .18 } }; } // loop23 antrean reaksi tap berantai +3 frame/orang
+          S = { ...S, bob: (S.bob || 0) + p11q * .05, lean: (S.lean || 0) + p11q * .09, head: { yaw: p11q * .35 } }; } // loop23 antrean reaksi tap berantai +3 frame/orang
         if (i === 1) S = { ...S, hands: { L: { chest: [.3, .14, -.42], kind: 'open' }, R: { chest: [.3, .14, -.42], kind: 'open' } } };
         if (i === 2) S = { ...S, hands: { R: { a: [.5, .25, -.6], kind: 'grip' }, L: { a: [.1, .2, -.95], kind: 'fist' } } }; // tongkat
         if (verb52) S = { ...S, lean: (S.lean || 0) + verb52 * .06, twist: (S.twist || 0) + verb52 * .07, head: { yaw: verb52 * .65 } }; // loop52 verb antrean pelvis lean twist p90
