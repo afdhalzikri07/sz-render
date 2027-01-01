@@ -796,7 +796,7 @@ export async function build(ctx) {
       handR = mixH(handR, { head: [.25, .95, .85], kind: 'wave', spread: 1 }, ss(seg(t, 3.9, 4.15))); // lima jari
       handR = mixH(handR, gripH(railF), ss(seg(t, 4.9, 5.3)));
       let handL = mixH(barH(spearShaftPt, spearDir), gripH(seatEdgeF, 'open'), ss(seg(t, 2.66, 2.98)));
-      Sf.hands = { R: handR, L: handL }; { const v53k = env(t, .45, .60, .80, .98) + env(t, 1.55, 1.70, 1.85, 2.00) + env(t, 3.02, 3.17, 3.32, 3.47); Sf.bob = (Sf.bob || 0) - v53k * .10; Sf.lean += v53k * .30;  Sf.twist = (Sf.twist || 0) + v53k * .15; Sc.bob = (Sc.bob || 0) + v53k * .06; Sc.lean += v53k * .18; Sc.twist = (Sc.twist || 0) - v53k * .12; } // loop53 verb hook lima fase p90 frame0 pair dijaga
+      Sf.hands = { R: handR, L: handL }; { const v53k = env(t, .45, .60, .80, .98) + env(t, 1.55, 1.70, 1.85, 2.00) + env(t, 3.02, 3.17, 3.32, 3.47); Sf.bob = (Sf.bob || 0) - v53k * .03; Sf.lean += v53k * .09; Sf.twist = (Sf.twist || 0) + v53k * .05; Sc.bob = (Sc.bob || 0) + v53k * .02; Sc.lean += v53k * .06; Sc.twist = (Sc.twist || 0) - v53k * .04; } // loop53 verb hook lima fase p90 frame0 pair dijaga
       Sc.hands = { L: gripH(railC),
         R: mixH(mixH(gripH(railC2), { head: [.3, 1.25, .4], kind: 'open' }, ss(seg(t, 2.16, 2.5))),
                 gripH(railC2), ss(seg(t, 3.55, 3.9))) };
