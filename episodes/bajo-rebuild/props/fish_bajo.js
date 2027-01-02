@@ -91,12 +91,12 @@ export function buildFish(ctx) {
   // badut di anemon
   for (let i = 0; i < 2; i++) {
     const f = fish({ len: .46 * (1 + i * .12), hgt: .14 * (1 + i * .1), col: i ? '#b96f38' : '#c47a3e', tailCol: '#b85c2e', bands: [.3, -.02, -.34], bandCol: '#d3c3a4', fan: true }); // loop47 badut cincin krem bukan putih caption
-    add(f, t => { return [1.60 + Math.sin(t * 1.1 + i * 3.1) * .12, -2.35 + Math.sin(t * 2.3 + i) * .06,
-      1.97 + Math.cos(t * .9 + i * 3.1) * .10]; }, 9); // loop46 badut segaris anemon orbit reda
+    add(f, t => { return [1.60 + Math.sin(t * 1.1 + 1.4 + i * 3.1) * .12, -2.35 + Math.sin(t * 2.3 + i) * .06,
+      1.97 + Math.cos(t * .9 + 1.4 + i * 3.1) * .10]; }, 9); // loop46 badut segaris anemon orbit reda
   }
   // kardinal Banggai melayang di atas bulu babi kanan (penanda tempat)
   for (let i = 0; i < 5; i++) { // loop11 kardinal spec reef P2: 5 ekor, lane tengah, bukan foreground kepotong
-    const f = fish({ len: Math.min(.27, Math.max(.21, .24 * (.84 + rnd() * .36) * [.88, 1.0, 1.10, .94, 1.04][i])), hgt: .12 * (.86 + rnd() * .3) * [1.12, .92, 1.0, 1.18, .96][i], col: ['#b3a888', '#a3987a', '#ac9f83', '#9d9076', '#b0a58c'][i], tailCol: ['#8f8878', '#7e7768', '#877f6e', '#756e5e', '#8a8272'][i], bands: [[.25, -.13], [.20, -.18], [.22, -.16], [.18, -.20], [.24, -.14]][i], longFin: true, bandCol: '#2c2834' }); // loop49 kardinal variasi krem bukan cap identik caption dijaga
+    const f = fish({ len: Math.min(.29, Math.max(.19, .24 * (.84 + rnd() * .36) * [.80, .96, 1.18, .88, 1.08][i])), hgt: .12 * (.86 + rnd() * .3) * [1.22, .86, 1.02, 1.28, .90][i], col: ['#a89a80', '#948a6e', '#aa9c7e', '#9d9076', '#a3987a'][i], tailCol: ['#8f8878', '#7e7768', '#877f6e', '#756e5e', '#8a8272'][i], bands: [[.25, -.13], [.20, -.18], [.22, -.16], [.18, -.20], [.24, -.14]][i], longFin: true, bandCol: '#2c2834' }); // loop49 kardinal variasi krem bukan cap identik caption dijaga
     const off13 = [[-.18, .10, .05], [.06, .16, -.06], [.34, .08, .10], [-.04, -.06, .16], [.22, -.08, -.02]][i]; const bx = .12 + off13[0], by = -1.70 + off13[1], bz = 1.92 + off13[2]; // loop47 kardinal naik lagi keluar pita caption t18,60
     add(f, t => [bx + Math.sin(t * .5 + i * 1.9) * [.05, .08, .06, .085, .055][i], by + Math.sin(t * .8 + i * 2.4) * [.035, .05, .04, .055, .038][i], bz], 6.5); // loop46 kardinal sway reda hold aman
   }

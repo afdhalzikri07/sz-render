@@ -89,18 +89,18 @@ export function branchingCoral(seed = 3101, { stems = 6, depth = 3, cap = 360, s
 // BELUM ADA di reef_bajo (audit: belum ada kipas terbaca).
 export function seaFan(seed = 3102, { depth = 6, cap = 520, scale = 1 } = {}) { // loop42 fan lattice bidang 19 rusuk 7 level bbox iter11 sama
   const rnd = rng(seed), segs = [], tips = [], R = 1.005 * scale, FR = [.16, .30, .44, .58, .72, .86, 1.00], nodes = [];
-  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .085, rib = [];
+  for (let i = 0; i < 19; i++) { const ang = -.84 + i * (1.68 / 18) + (rnd() - .5) * .085 + (((i * 37) % 10) / 10 - .5) * .09, rib = [];
     for (const fr of FR) { const rr = R * fr * (1 + (rnd() - .5) * .15);
-      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .12)); } // loop47 fan warp z organik bukan jaring raket
+      rib.push(V(Math.sin(ang) * rr, Math.cos(ang) * rr * .95, (fbm(i * .37 + seed * .01, fr * 2.1, 3) - .5) * .17)); } // loop55 fan warp z organik kipas berlubang bukan jaring raket
     nodes.push(rib); }
   for (let i = 0; i < 19; i++) { let prev = V(0, 0, 0); const ribK = .85 + rnd() * .30; // loop46 fan faktor nilai per rusuk
     for (let lv = 0; lv < 7; lv++) { const fr = FR[lv];
-      segs.push({ a: prev, b: nodes[i][lv], r0: .020 + (.007 - .020) * fr, col: lerpCol(PALETTE.fan, PALETTE.fanTip, fr * .55).multiplyScalar(ribK) }); // loop46 rusuk fan nilai organik per rusuk
+      segs.push({ a: prev, b: nodes[i][lv], r0: .020 + (.007 - .020) * fr, col: lerpCol(PALETTE.fan, PALETTE.fanTip, fr * .42).multiplyScalar(ribK) }); // loop55 rusuk fan nilai turun organik per rusuk
       prev = nodes[i][lv]; }
-    tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .55) }); } // loop42 tip rim fan halus
+    tips.push({ p: nodes[i][6], r: .006, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .40) }); } // loop55 tip rim fan nilai turun
   let bridges = 0;
-  for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) { if (lv < 6 && (i + lv * 3) % 4 === 0) continue;
-    segs.push({ a: nodes[i][lv], b: nodes[i + 1][Math.min(6, lv + ((i + lv) % 3 === 0 ? 1 : 0))], r0: lv === 6 ? .008 : .0030 + .0005 * lv, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .30 + .08 * ((i * 7 + lv) % 3)) }); bridges++; } // loop51 fan bridges diagonal lubang organik bukan jaring
+  for (let lv = 0; lv < 7; lv++) for (let i = 0; i < 18; i++) { if (lv < 6 && ((i * 31 + lv * 17) % 10) < 2) continue;
+    segs.push({ a: nodes[i][lv], b: nodes[i + 1][Math.min(6, lv + (((i * 13 + lv * 7) % 10) < 3 ? 1 : 0))], r0: (lv === 6 ? .008 : .0030 + .0005 * lv) * (.80 + ((i * 23 + lv * 11) % 10) / 10 * .45), col: lerpCol(PALETTE.fan, PALETTE.fanTip, (lv < 3 ? .14 : lv < 6 ? .22 : .34) * (.85 + ((i * 31 + lv * 17) % 10) / 10 * .30)) }); bridges++; } // loop55 fan bridges hash lubang organik nilai turun bukan jaring
   for (const bx of [-.05, 0, .05]) segs.push({ a: V(bx, -.02, 0), b: V(0, .16, 0), r0: .030, col: lerpCol(PALETTE.fan, PALETTE.fanTip, .1) }); // loop42 tiga akar pendek satu pangkal bukan batang pohon
   const g = new THREE.Group(), s = segMesh(segs, 5), t = tipMesh(tips);
   g.add(s.mesh, t.mesh);

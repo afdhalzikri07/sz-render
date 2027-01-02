@@ -45,7 +45,7 @@ export function makeHudChip(ctx, kind = 'time') { // loop21 canvas per tag
     spr.visible = mat.opacity > .02;
     if (anchor && spr.visible) {
       _a.set(x, y, z); _d.subVectors(anchor, _a);
-      const halfW = .13 * spr.scale.x; const full = _d.length(), len = Math.min(.09, Math.max(.02, full - halfW)); // loop38 tick menyentuh tali/tombak nol melayang
+      const halfW = .13 * spr.scale.x; const full = _d.length(), len = Math.max(.02, full - halfW); spr.userData.anchorPos = anchor.clone(); spr.userData.tickEndPos = _a.clone().addScaledVector(_d.clone().normalize(), halfW + len); // loop55 tick menyentuh anchor tickGap nol terukur
       tick.position.copy(_a).addScaledVector(_d.clone().normalize(), halfW + len / 2); // loop21
       tick.scale.set(1, len, 1);
       tick.quaternion.setFromUnitVectors(_up, _d.normalize());

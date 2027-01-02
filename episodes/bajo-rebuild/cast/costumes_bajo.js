@@ -36,7 +36,7 @@ const hairCap = (col, colL) => Hd => { if (Hd.back > .6) return; Hd.frame(c => {
 
 // ── AYAH: kaos teal pudar + ikat kepala merah bata (basis worker_big) ──
 export const AYAH = { ...CV.worker_big, name: 'ayah_bajo', eyeX: .28, eyeY: -.13, eyeS: .94, mouthY: -.55, faceS: .97, browW: 1.25, browLen: 1.05, browMin: 1, sweatSide: -1, base: '#2e5f5a', sleeveCol: '#1f4541', hairCol: '#241a14', brow: '#241a14', hat: undefined, wp: undefined, bodyW: 1.27, top: .86, flare: 1.02,
-  hair: hairSidesSoft('#241a14', '#54402c', -.24, .4, .115), hairTop: headBand('#a04a38', '#7c3527', 1, .45), // loop38 ujung ikat ayah tidak menunjuk dahi anak
+  hair: hairSidesSoft('#241a14', '#54402c', -.24, .4, .115), hairTop: headBand('#6e3428', '#4e241c', 1, .45), // loop55 ikat ayah marun cokelat mask strap merah nol identitas tetap
   face(c) { c.fillStyle = 'rgba(60,54,70,.22)'; for (let i = 0; i < 9; i++) { const a = Math.PI * (1.2 + i / 8 * .6); c.beginPath(); c.arc(Math.cos(a) * .58, Math.sin(a) * .58 - .1, .016, 0, TAU); c.fill(); } c.beginPath(); c.moveTo(-.34, .30); c.quadraticCurveTo(0, .36, .34, .30); c.lineWidth = .028; c.strokeStyle = 'rgba(90,70,60,.32)'; c.stroke(); },
   costume(B) { B.band(0, .30, '#6b5636'); B.vline(0, 0, .28, .01, 'rgba(0,0,0,.35)');            // celana pendek khaki
     B.band(.28, 1, '#2e5f5a'); B.panel(-.62, .62, .55, .92, '#7fa8a0', 8);                    // panel dada basah lebih terang
@@ -196,11 +196,11 @@ export const IBU = { ...CV.shopper, name: 'ibu_bajo', eyeX: .30, eyeY: -.08, eye
   mouthY: -.50, faceS: 1.00, browW: .80, browLen: .82, sweatSide: -1, base: '#4a7a72', sleeveCol: '#35665e', // loop30 brow ibu pendek garis tidak melintasi wajah
   hairCol: '#241a14', brow: '#241a14', bodyW: 1.14, top: .8, flare: 1.10,
   cheek: { x: .54, y: -.32, rx: .12, ry: .07, a: .32 },
-  hair: hairSidesSoft('#241a14', '#54402c', -.42, .4, .16), hairTop: headBand('#c9a13b', '#a8842e', -1, 0), // loop38 segitiga ujung kiri ikat kuning ibu hilang
-  face(c) { c.beginPath(); c.arc(-.94, -.16, .12, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.lineWidth = .03; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(.94, -.16, .12, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.stroke(); c.beginPath(); c.arc(-1.0, -.38, .20, 0, TAU); // loop47 anting kiri telinga besar buta terbaca
+  hair: hairSidesSoft('#241a14', '#54402c', -.42, .4, .16), hairTop: headBand('#a8842e', '#7c5f1e', -1, 0), // loop55 ikat ibu emas tua anting yang terbaca bukan ikat
+  face(c) { c.beginPath(); c.arc(-.90, -.14, .14, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.lineWidth = .03; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(.90, -.14, .14, 0, TAU); c.fillStyle = '#c98a62'; c.fill(); c.stroke(); c.beginPath(); c.arc(-.92, -.42, .22, 0, TAU); // loop55 anting kiri cuping telinga emas terbaca buta
       c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .032; c.strokeStyle = OUT; c.stroke();
     c.beginPath(); c.arc(.34, -.62, .052, 0, TAU); c.fillStyle = 'rgba(70,40,25,.92)'; c.fill(); // loop28 mole ibu terbaca sheet kecil
-    c.beginPath(); c.arc(1.0, -.38, .20, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .04; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(1.0, -.38, .07, 0, TAU); c.fillStyle = '#8a5a1a'; c.fill(); c.beginPath(); c.arc(-1.0, -.38, .07, 0, TAU); c.fill(); }, // loop47 anting kanan telinga besar inti gelap buta
+    c.beginPath(); c.arc(.92, -.42, .22, 0, TAU); c.fillStyle = '#e0b84a'; c.fill(); c.lineWidth = .04; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(.92, -.42, .07, 0, TAU); c.fillStyle = '#8a5a1a'; c.fill(); c.beginPath(); c.arc(-.92, -.42, .07, 0, TAU); c.fill(); }, // loop55 anting kanan cuping telinga emas terbaca buta
   costume(B) { B.band(0, .42, '#6b4a5e'); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .2, 0, .42, i % 2 ? .024 : .016, i % 2 ? '#e8dcc0' : 'rgba(255,255,255,.28)');
     B.hline(.03, .012, '#e8dcc0'); B.band(.4, .47, '#c9a13b'); B.band(.45, 1, '#4a7a72');
     ribs(B, .5, .95, .06, 'rgba(255,240,220,.08)');

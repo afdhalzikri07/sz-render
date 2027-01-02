@@ -97,7 +97,7 @@ jobs:
             const tab = await browser.newPage(); await tab.setViewport({ width: 540, height: 960 });
             await tab.goto(`http://127.0.0.1:${server.address().port}/episodes/${process.env.EPISODE}/index.html?s=.5`);
             await tab.waitForFunction('window.READY === true', { timeout: 900000 });
-            const times = [15.50, 15.75, 16.00, 16.25, 16.50, 16.75, 17.00, 17.25, 17.50, 17.75, 18.00, 18.25, 18.50, 18.60, 18.75, 19.00, 19.25, 44.10, 44.40, 45.68, 46.70, 48.60, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.50, 52.75, 53.00, 53.25];
+            const times = [4.50, 7.19, 10.84, 13.80, 15.50, 15.54, 15.75, 16.00, 16.25, 16.50, 16.75, 17.00, 17.25, 17.50, 17.75, 18.00, 18.25, 18.50, 18.60, 18.75, 19.00, 19.25, 20.80, 21.50, 35.50, 36.00, 36.68, 38.40, 43.24, 43.44, 43.60, 43.64, 43.74, 43.84, 43.90, 44.04, 44.10, 44.24, 44.40, 44.44, 44.64, 44.70, 44.84, 45.04, 45.06, 45.26, 45.46, 45.66, 45.68, 45.86, 46.06, 46.26, 46.46, 46.66, 46.70, 46.86, 47.00, 47.06, 47.26, 47.46, 47.66, 47.86, 48.06, 48.60, 49.58, 51.06, 51.25, 51.50, 51.75, 52.00, 52.25, 52.30, 52.50, 52.75, 53.00, 53.25, 54.00];
             const out = [];
             for (const t of times) { const d = await tab.evaluate(t => { window.render(t); return window.__bajoHudDump || null; }, t); if (!d) { console.log('HUD_DUMP_ABSEN t=' + t); out.push({ t, absen: true }); } else out.push({ req: t, ...d }); }
             await writeFile(process.env.OUTDIR + '/hud_dump.json', JSON.stringify({ episode: process.env.EPISODE, times, dumps: out }, null, 1));
