@@ -1709,7 +1709,7 @@ export async function build(ctx) {
         - .14 * env(t, 16.86, 17.3, 19.1, 19.42) - .04 * env(t, 19.42, 19.9, 21.9, 22.28)
         - .06 * env(t, 51.06, 51.4, 53.0, 53.34);
       P.sat += .34 * env(t, 39.54, 39.9, 42.0, 42.32); // loop50iter4 Kal14 dsat pairs sat naik
-      P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .30 * env(t, 46.4, 46.65, 47.45, 47.75); P.expo -= .17 * env(t, 46.4, 46.65, 47.45, 47.75); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
+      P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .30 * env(t, 46.15, 46.45, 47.45, 47.75) + .18 * env(t, 49.80, 50.05, 50.30, 50.55); P.expo -= .20 * env(t, 46.15, 46.45, 47.45, 47.75); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
       P.sharp -= 2.2 * env(t, 19.9, 20.3, 21.9, 22.28) + 1.3 * env(t, 22.8, 23.1, 24.2, 24.74); P.bloom += .15 * env(t, 19.9, 20.3, 21.9, 22.28) + .45 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .14 * env(t, 19.9, 20.3, 21.9, 22.28) + .04 * env(t, 11.7, 12.1, 14.0, 14.38); P.sharp += 1.2 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast -= .065 * env(t, 19.9, 20.3, 21.9, 22.28) + .02 * env(t, 22.8, 23.1, 24.2, 24.74); P.dofMax *= (1 + 2.0 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .9 * env(t, 22.8, 23.1, 24.2, 24.74)); P.expo += .06 * env(t, 56.8, 57.0, 58.1, 58.3); // loop51iter3 flat kalibrasi dsat texture endcard bright
@@ -1784,7 +1784,7 @@ export async function build(ctx) {
         rippleK: (t >= 22.28 && t < 24.74) ? 1 : (t >= .58 && t < 1.9) ? .65 :
           (t >= 48.54 && t < 50.3) ? 1 : 0 });
       const pulse = Math.max(0, Math.sin(ts * .88)) * .8;
-      if (boat) { const foamDamp41 = (1 - .96 * env(t, 46.40, 46.70, 47.50, 47.85)) * (1 - .55 * env(t, 49.60, 49.90, 50.10, 50.45)); sea.hull({ id: 'lepaHero', pos: [.2, 0, 1.9], yaw: -.38, len: 5.2, beam: .85, speed: .7, anchor: 1, gain: foamDamp41, pulse: pulse * foamDamp41 }); // loop54 foam white caption staging latar
+      if (boat) { const foamDamp41 = (1 - .96 * env(t, 46.40, 46.70, 47.50, 47.85)) * (1 - .85 * env(t, 49.60, 49.90, 50.10, 50.45)); sea.hull({ id: 'lepaHero', pos: [.2, 0, 1.9], yaw: -.38, len: 5.2, beam: .85, speed: .7, anchor: 1, gain: foamDamp41, pulse: pulse * foamDamp41 }); // loop54 foam white caption staging latar
         sea.hull({ id: 'cadikHero', pos: [.90, 0, .26], yaw: -.38, len: 3.6, beam: .2, speed: 0, anchor: .8, gain: .9 * foamDamp41, pulse: pulse * foamDamp41 }); } // loop41 busa bawah caption t47,20 redam lokal gate72
       else { sea.hull({ id: 'lepaHero', off: true }); sea.hull({ id: 'cadikHero', off: true }); }
       if (!boat) { gog.group.visible = false; gog2.group.visible = false; kerapu.group.visible = false; }
