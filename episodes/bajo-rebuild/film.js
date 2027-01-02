@@ -429,7 +429,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.21, -.05, .105); spleen.rotation.z = -.30; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ kurang diagonal geser warga bebas
+    spleen.position.set(.19, -.05, .105); spleen.rotation.z = -.30; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ kurang diagonal geser warga bebas
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -463,7 +463,7 @@ export async function build(ctx) {
     const press = Math.min(1, Math.max(0, 1 - squeeze));
     xr.U.uSqueeze.value = press;
     // skala seragam = dia persis; memeras gepeng tebal, tidak meninggi
-    xr.spleen.scale.set(dia * 1.02 * (1 - .55 * press), dia * (1 + .20 * press) * tall, dia * (1 - .72 * press)); // loop51iter4 organ sempit warga bebas // loop50iter4 organ bukan slab sempit asimetris // loop38 tall makro asimetris hold55x35 // loop54 organ sempit bukan slab
+    xr.spleen.scale.set(dia * 1.00 * (1 - .55 * press), dia * (1 + .20 * press) * tall, dia * (1 - .72 * press)); // loop51iter4 organ sempit warga bebas // loop50iter4 organ bukan slab sempit asimetris // loop38 tall makro asimetris hold55x35 // loop54 organ sempit bukan slab
     xr.spleen.visible = dia > .01;
     xr.spleenPos.copy(center).addScaledVector(J.Lc, .085).addScaledVector(J.Tup, -.04).addScaledVector(J.Fc, .105); // loop50iter4 organ geser warga terlihat
     xr.vein.scale.set(1 + .25 * press, 1, 1);
