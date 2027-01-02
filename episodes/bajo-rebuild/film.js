@@ -429,7 +429,7 @@ export async function build(ctx) {
           col *= 1. - .10 * uSqueeze * vHilum * (.5 + .5 * sin(vLocal.x * 140.));
           gl_FragColor = vec4(col, a); }` });
     const spleen = new THREE.Mesh(spleenGeo, spleenMat);
-    spleen.position.set(.17, -.05, .105); spleen.rotation.z = -.30; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ kurang diagonal geser warga bebas
+    spleen.position.set(.19, -.05, .105); spleen.rotation.z = -.30; spleen.renderOrder = 26; spleen.frustumCulled = false; group.add(spleen); // loop54 organ kurang diagonal geser warga bebas
     // pembuluh hilum: vena (jalur aliran) + arteri sejajar
     const veinPts = [[.01, -.13, .09], [-.01, -.05, .1], [.005, .02, .1], [.03, .075, .09]];
     const vein = tubeLocal(veinPts, .0095, '#e07856', '#b8563a', .95, 27);
@@ -463,7 +463,7 @@ export async function build(ctx) {
     const press = Math.min(1, Math.max(0, 1 - squeeze));
     xr.U.uSqueeze.value = press;
     // skala seragam = dia persis; memeras gepeng tebal, tidak meninggi
-    xr.spleen.scale.set(dia * .88 * (1 - .55 * press), dia * (1 + .20 * press) * tall, dia * (1 - .72 * press)); // loop51iter4 organ sempit warga bebas // loop50iter4 organ bukan slab sempit asimetris // loop38 tall makro asimetris hold55x35 // loop54 organ sempit bukan slab
+    xr.spleen.scale.set(dia * .95 * (1 - .55 * press), dia * (1 + .20 * press) * tall, dia * (1 - .72 * press)); // loop51iter4 organ sempit warga bebas // loop50iter4 organ bukan slab sempit asimetris // loop38 tall makro asimetris hold55x35 // loop54 organ sempit bukan slab
     xr.spleen.visible = dia > .01;
     xr.spleenPos.copy(center).addScaledVector(J.Lc, .085).addScaledVector(J.Tup, -.04).addScaledVector(J.Fc, .105); // loop50iter4 organ geser warga terlihat
     xr.vein.scale.set(1 + .25 * press, 1, 1);
@@ -1750,7 +1750,7 @@ export async function build(ctx) {
       P.sharp -= 1.35 * env(t, 8.55, 8.70, 8.85, 9.05); P.expo -= .10 * env(t, 8.55, 8.70, 8.85, 9.05); P.bloom += .32 * env(t, 8.55, 8.70, 8.85, 9.05); // loop48 gt35 t8,733 transisi lunak lokal
       P.expo -= .55 * env(t, 49.95, 50.12, 50.28, 50.45); P.contrast -= .16 * env(t, 49.95, 50.12, 50.28, 50.45); // loop48 white t50,20 wajah caption turun lokal kuat
       P.sat -= .26 * env(t, 39.54, 39.90, 42.00, 42.32); // loop49 pairs Kal14 delta sat pulih
-      P.expo += .16 * env(t, 9.30, 9.85, 11.25, 11.70); P.sat -= .03 * env(t, 9.30, 9.85, 11.25, 11.70); P.expo += .05 * env(t, 9.30, 9.85, 11.25, 11.70) + .12 * env(t, 48.10, 48.60, 50.55, 51.06) + .06 * env(t, 53.34, 53.80, 56.80, 57.17) + .03 * env(t, 16.86, 17.30, 19.05, 19.42); // loop54 bright kal3 kal6 kal17 kal19 expo lokal bukan contrast
+      P.expo += .16 * env(t, 9.30, 9.85, 11.25, 11.70); P.sat -= .03 * env(t, 9.30, 9.85, 11.25, 11.70); P.lift = (P.lift || 0) + .035 * env(t, 2.45, 2.70, 3.00, 3.25); P.expo += .05 * env(t, 9.30, 9.85, 11.25, 11.70) + .12 * env(t, 48.10, 48.60, 50.55, 51.06) + .06 * env(t, 53.34, 53.80, 56.80, 57.17) + .03 * env(t, 16.86, 17.30, 19.05, 19.42); // loop54 bright kal3 kal6 kal17 kal19 expo lokal bukan contrast
       P.sharp += .85 * env(t, 42.32, 42.7, 44.7, 45.06); P.contrast += .06 * env(t, 42.32, 42.7, 44.7, 45.06); // loop35 Kal15 side margin
       P.sharp -= 2.60 * env(t, 27.6, 28.0, 30.2, 30.66); P.bloom += 1.30 * env(t, 27.6, 28.0, 30.2, 30.66); // loop35 flat Kal10 iter11 side dijaga
       P.sharp -= .85 * env(t, 14.9, 15.3, 16.5, 16.86); P.bloom += .45 * env(t, 14.9, 15.3, 16.5, 16.86); // loop35 flat Kal5 pulih
