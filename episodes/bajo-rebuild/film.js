@@ -58,7 +58,7 @@ export async function build(ctx) {
     post: { ...seaDay.post, sat: 1.11, contrast: .52, expo: 1.0, vig: .13, bloom: .16, rays: .11, // loop23 crowding perahu kontras/bloom lembut
       fogMax: .82, split: .55, shTint: [.93, .96, 1.08], hiTint: [1.06, 1.0, .92], aoRad: .5, aoStr: .13, sharp: 0 } }; // loop19 perahu pagi ruang napas
   L.STATES.bajo_boat_pm = { ...seaDay, sun: new THREE.Vector3(.90, .20, -.30).normalize(),
-    col: [1.0, .86, .64], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.013, '#ffd2a0'],
+    col: [1.0, .90, .76], I: 9.0, env: .60, lamps: 1, fog: ['#b0a8c0', 0.013, '#e8c8b0'],
     sky: ['#3d5a94', '#ffd9a0', '#2a6a9a'], clouds: .5,
     puppet: { key: [1.0, .90, .74], amb: [.78, .82, 1.0] },
     post: { ...seaDay.post, sat: 1.36, contrast: .54, expo: 1.30, vig: .16, bloom: .19, rays: .14, // loop23 crowding sore kontras/bloom lembut
@@ -1773,10 +1773,10 @@ export async function build(ctx) {
         t: ts, split: waterActive(t) && Math.abs(C[1]) < .35 ? 1 : 0 });
       // lepa hero hanya beat perahu; busa lambung+cadik ikut mati di kampung
       perahu.setVisible(boat); perahu.fgAir.visible = boat && !waterActive(t) && !(t >= 3.9 && t < 5.66) && !(t >= 48.1 && t < 51.06); // loop48 slab patch fgAir gate0 Kal17 mati air asli plant rail wajah
-      waterBot.group.visible = (t >= 24.74 && t < 42.32); // loop50iter5 tan slab Kal17 waterBot mati sore waterBot.group.position.x = 0; waterBot.group.position.y = t >= 48.1 ? -.09 : .035; waterBot.group.position.z = t >= 48.1 ? -.35 : .4; // loop50iter4 tan slab Kal17 turun mundur bottom pairs // loop49 geser waterBot pairs bottom cov gagal revert tan dicatat // loop49 persegi tan Kal17 tepi waterBot keluar kanan plant rail wajah bottom diukur waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 2.0 * env(t, 48.1, 48.8, 50.6, 51.06) + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop48 waterBot pulih komentar akhir baris uMul hidup cov bottom pairs
+      waterBot.group.visible = (t >= 24.74 && t < 42.32) || (t >= 11.70 && t < 14.38); // loop50iter5 tan slab Kal17 waterBot mati sore waterBot.group.position.x = 0; waterBot.group.position.y = t >= 48.1 ? -.09 : .035; waterBot.group.position.z = t >= 48.1 ? -.35 : .4; // loop50iter4 tan slab Kal17 turun mundur bottom pairs // loop49 geser waterBot pairs bottom cov gagal revert tan dicatat // loop49 persegi tan Kal17 tepi waterBot keluar kanan plant rail wajah bottom diukur waterBot.material.uniforms.uT.value = ts; waterBot.material.uniforms.uMul.value = 1 + 2.0 * env(t, 48.1, 48.8, 50.6, 51.06) + .7 * env(t, 51.3, 51.7, 52.9, 53.34) + 1.6 * env(t, 25.4, 25.9, 26.9, 27.4); // loop48 waterBot pulih komentar akhir baris uMul hidup cov bottom pairs
       fgTwist.visible = false;
       fgDeck.visible = t >= 27.40 && t < 37.22; fgDeck.position.y = 0; // loop46 slab fgDeck Kal17 hilang total
-      fgBoat.visible = false; // loop33iter5 jala fg bottom Kal17 naik sesudah spike
+      fgBoat.visible = t >= 48.10 && t < 51.06; // loop55 jala fg bottom Kal17 tepi bawah pairs tan pecah
       if (fgBoat.visible) { fgBoat.position.set(-1.30, -2.62 + .28 * ss(seg(t, 49.20, 49.55)), 3.55); fgBoat.rotation.x = -.10; } // loop51iter2 jala fg Kal17 turun kiri tan fg kecil bottom dijaga
       perahu.update(ts, { soreK: t >= 48.1 ? 1 : 0, layarK: t >= 48.1 ? .5 : 0,
         lenteraOn: t >= 48.1 ? ss(seg(t, 48.1, 48.8)) : 0, palkaK: t >= 48.1 ? .55 : 0,
