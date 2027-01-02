@@ -1207,7 +1207,7 @@ export async function build(ctx) {
         hipY: .62, head: { pitch: .32 },
         feet: { L: { ank: V(.6, -.28 + kick * .13, -1.45), pitch: .5 }, R: { ank: V(1.35, -.3 - kick * .13, -1.5), pitch: .5 } },
         hands: { L: { chest: [fwd, .14, -.32], kind: 'open', palmB: [-1, 0, 0] }, R: barH(spearGrip16, spearDir16) } };
-      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65) + env(t, 45.55, 45.72, 45.95, 46.12); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y -= v53f * .13; } // loop54 verb memeras translasi staging p90 grip tetap
+      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65) + env(t, 45.55, 45.72, 45.95, 46.12); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y += v53f * .10; S.pos.z += v53f * .16; } // loop54 verb memeras translasi staging p90 grip tetap
       ayah.draw(S, t, [1.05, .4, 2.5]);
       ayahChestPt = ayah.p.J ? ayah.p.J.Mid.clone().addScaledVector(ayah.p.J.Fc, .24 + .04 * pressK).addScaledVector(ayah.p.J.Lc, .14).addScaledVector(ayah.p.J.Tup, -.012) : V(0, -9, 0);
       tombakHero.group.visible = true; tombakHero.group.position.copy(spearGrip16);
@@ -1241,7 +1241,7 @@ export async function build(ctx) {
       SI = { ...SI, lean: in16 ? .48 : .34, hands: in16 // loop19 ibu condong ke balita/ayah saat peras
         ? { L: { grip: balitaArmpits[0], kind: 'open' }, R: { grip: balitaArmpits[1], kind: 'open' } }
         : { L: { grip: balitaArmpits[1], kind: 'open' }, R: { grip: balitaArmpits[0], kind: 'open' } } };
-      if (in16) { const v53i = env(t, 46.70, 46.92, 47.35, 47.65); SI.lean += v53i * .20; SI.bob = (SI.bob || 0) - v53i * .06; SI.twist = (SI.twist || 0) + v53i * .14; if (SI.pos) SI.pos.z += v53i * .28; } else { const v54i = env(t, 25.15, 25.32, 25.55, 25.72) + env(t, 26.05, 26.22, 26.45, 26.62); SI.lean += v54i * .30; SI.bob = (SI.bob || 0) - v54i * .09; SI.twist = (SI.twist || 0) + v54i * .22; } ibu.draw(SI, t, in16 ? [1.05, .62, -.65] : [-2.4, .95, 2.2]); // loop54 verb ibu balita lima fase p90 kontak ketiak
+      if (in16) { const v53i = env(t, 46.70, 46.92, 47.35, 47.65); SI.lean += v53i * .20; SI.bob = (SI.bob || 0) - v53i * .06; SI.twist = (SI.twist || 0) + v53i * .14; if (SI.pos) { SI.pos.z += v53i * .10; SI.pos.y += v53i * .08; } } else { const v54i = env(t, 25.15, 25.32, 25.55, 25.72) + env(t, 26.05, 26.22, 26.45, 26.62); SI.lean += v54i * .30; SI.bob = (SI.bob || 0) - v54i * .09; SI.twist = (SI.twist || 0) + v54i * .22; } ibu.draw(SI, t, in16 ? [1.05, .62, -.65] : [-2.4, .95, 2.2]); // loop54 verb ibu balita lima fase p90 kontak ketiak
       ibuHands = [ibu.p.palm('L') || V(0, -9, 0), ibu.p.palm('R') || V(0, -9, 0)]; }
     // ── ANAK: posisi per beat (fix4/crowd.md), wajah tidak membelakangi ──
     if (!boatWorld(t)) { let pos, S;
@@ -1709,7 +1709,7 @@ export async function build(ctx) {
         - .14 * env(t, 16.86, 17.3, 19.1, 19.42) - .04 * env(t, 19.42, 19.9, 21.9, 22.28)
         - .06 * env(t, 51.06, 51.4, 53.0, 53.34);
       P.sat += .34 * env(t, 39.54, 39.9, 42.0, 42.32); // loop50iter4 Kal14 dsat pairs sat naik
-      P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .18 * env(t, 46.4, 46.6, 46.9, 47.1); P.expo -= .10 * env(t, 46.4, 46.6, 46.9, 47.1); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
+      P.contrast -= .12 * env(t, 1.9, 2.3, 3.3, 3.9); P.bloom -= .30 * env(t, 46.4, 46.65, 47.45, 47.75); P.expo -= .17 * env(t, 46.4, 46.65, 47.45, 47.75); // loop50iter14 caption white t46,70 // loop50iter6 Kal1 kontras pairs fov
       P.dofMax *= (1 + .8 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .8 * env(t, 22.8, 23.1, 24.2, 24.74)) * (1 + .8 * env(t, 48.6, 49.0, 50.4, 51.06)); // loop50iter6 flat median DOF Kal7 Kal8 Kal17
       P.sharp -= 1.2 * env(t, 22.8, 23.1, 24.2, 24.74) + 1.5 * env(t, 48.6, 49.0, 50.4, 51.06); P.bloom += .4 * env(t, 22.8, 23.1, 24.2, 24.74) + .5 * env(t, 48.6, 49.0, 50.4, 51.06); // loop50iter7 flat median sharp turun Kal7 Kal8 Kal17
       P.sharp -= 2.2 * env(t, 19.9, 20.3, 21.9, 22.28) + 1.3 * env(t, 22.8, 23.1, 24.2, 24.74); P.bloom += .15 * env(t, 19.9, 20.3, 21.9, 22.28) + .45 * env(t, 22.8, 23.1, 24.2, 24.74); P.sat -= .14 * env(t, 19.9, 20.3, 21.9, 22.28) + .04 * env(t, 11.7, 12.1, 14.0, 14.38); P.sharp += 1.2 * env(t, 11.7, 12.1, 14.0, 14.38); P.contrast -= .065 * env(t, 19.9, 20.3, 21.9, 22.28) + .02 * env(t, 22.8, 23.1, 24.2, 24.74); P.dofMax *= (1 + 2.0 * env(t, 19.9, 20.3, 21.9, 22.28)) * (1 + .9 * env(t, 22.8, 23.1, 24.2, 24.74)); P.expo += .06 * env(t, 56.8, 57.0, 58.1, 58.3); // loop51iter3 flat kalibrasi dsat texture endcard bright
