@@ -1207,7 +1207,7 @@ export async function build(ctx) {
         hipY: .62, head: { pitch: .32 },
         feet: { L: { ank: V(.6, -.28 + kick * .13, -1.45), pitch: .5 }, R: { ank: V(1.35, -.3 - kick * .13, -1.5), pitch: .5 } },
         hands: { L: { chest: [fwd, .14, -.32], kind: 'open', palmB: [-1, 0, 0] }, R: barH(spearGrip16, spearDir16) } };
-      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65) + env(t, 45.55, 45.72, 45.95, 46.12); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y += v53f * .10; S.pos.z += v53f * .30; } // loop54 verb memeras translasi staging p90 grip tetap
+      { const v53f = env(t, 46.62, 46.85, 47.35, 47.65) + env(t, 45.55, 45.72, 45.95, 46.12); S.lean += v53f * .40; S.roll += v53f * .24; S.twist += v53f * .27; S.pos.y += v53f * .10; S.pos.z += v53f * .08; } // loop54 verb memeras translasi staging p90 grip tetap
       ayah.draw(S, t, [1.05, .4, 2.5]);
       ayahChestPt = ayah.p.J ? ayah.p.J.Mid.clone().addScaledVector(ayah.p.J.Fc, .24 + .04 * pressK).addScaledVector(ayah.p.J.Lc, .14).addScaledVector(ayah.p.J.Tup, -.012) : V(0, -9, 0);
       tombakHero.group.visible = true; tombakHero.group.position.copy(spearGrip16);
