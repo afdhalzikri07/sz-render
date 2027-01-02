@@ -416,8 +416,8 @@ export async function build(ctx) {
         void main(){ float a = revealK(); if (a < .01) discard;
           vec3 n = normalize(vN), v = normalize(vV), sun = normalize(vec3(.85,.4,.35));
           float g = smoothstep(-.3, .3, vLocal.y);
-          vec3 col = mix(vec3(.27,.016,.036), vec3(.54,.028,.056), g); // loop55 organ marun kusam bukan slab merah terang mask inti dijaga
-          col = mix(col, vec3(.40,.022,.044), smoothstep(.12,.3,vLocal.y) * .45); // loop55 puncak marun gelap bukan highlight balon
+          vec3 col = mix(vec3(.15,.014,.032), vec3(.33,.026,.052), g); // loop55 organ marun kusam bukan slab merah terang mask inti dijaga
+          col = mix(col, vec3(.24,.020,.040), smoothstep(.12,.3,vLocal.y) * .45); // loop55 puncak marun gelap bukan highlight balon
           col *= 1. - .80 * vHilum; // loop43 hilum terbaca
           float pulp = sin(vLocal.x * 90. + sin(vLocal.y * 70.) * 2.) * sin(vLocal.y * 80.);
           float mott = sin(vLocal.x * 34. + 1.7) * sin(vLocal.y * 41. - .6) * sin((vLocal.x + vLocal.y) * 57.);
@@ -493,9 +493,9 @@ export async function build(ctx) {
                 [1.74, -.82, 1.20, 4.98, .08, 1.06, 1.86, 53],
                 [2.66, -.58, 1.10, 5.20, .18, 1.26, 1.84, 52], // loop37 flat langit Kal1
                 [3.90, -.26, 1.14, 5.20, .26, 1.20, 1.80, 52]])], // loop37 flat langit Kal1 LEPA masuk
-    [3.90, segCam([[3.90, -3.6, 3.35, 8.8, .4, 1.72, -2.0, 53], // loop55 gate0 fasad sembilan rumah countable air turun tabel9
-                [5.06, -3.0, 3.0, 8.2, .3, 1.55, -1.0, 52],
-                [5.66, -2.4, 2.7, 7.8, .15, 1.30, 0, 51]])],
+    [3.90, segCam([[3.90, -3.6, 3.55, 8.8, .4, 1.38, -2.0, 53], // loop55 gate0 fasad sembilan rumah countable air turun tabel9
+                [5.06, -3.0, 3.2, 8.2, .3, 1.30, -1.0, 52],
+                [5.66, -2.4, 2.9, 7.8, .15, 1.15, 0, 51]])],
     [5.66, segCam([[5.66, -1.58, 1.58, 5.22, .26, .80, 1.80, 50], // loop19 Kal2 samping penuh: kepala ayah lepas anak celah langit
                 [6.52, -1.64, 1.52, 5.14, .30, .84, 1.80, 50],
                 [7.40, -1.20, 1.56, 5.45, .28, .86, 1.79, 50], // loop31iter2 EPA utuh Kal2 pandang kiri
@@ -1581,7 +1581,7 @@ export async function build(ctx) {
     else if (t >= 42.32 && t < 45.06) { kW = 1; diaW = .80; // loop38 makro limpa hold plateau bukan pulse
       flowW = ss(seg(t, 43.24, 44.26)); sweepW = -.85; rulerW = ss(seg(t, 43.6, 44.0)); }
     const snap15 = (t >= 42.32 && t < 45.06) ? .13 * env(t, 42.68, 42.78, 42.94, 43.12) + .17 * env(t, 43.66, 43.74, 43.86, 44.02) + .14 * env(t, 44.64, 44.74, 44.88, 45.02) : 0; // loop39iter3 ev kal15 snap i14 pisah plateau
-    const sqW = env(t, 43.74, 44.10, 44.62, 44.92); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .26 * env(t, 43.2, 43.74, 44.85, 45.06) + .08 * sqW + snap15 + .09 * env(t, 44.35, 44.50, 44.60, 44.78)), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .52 * sqW, rulerK: rulerW, tall: 1 + 1.55 * env(t, 43.2, 43.74, 44.85, 45.06) + snap15 * .6 }); // loop55 tall organ turun bukan papan selancar h tetap di atas lantai
+    const sqW = env(t, 43.74, 44.10, 44.62, 44.92); placeXray(xrWarga, warga, { k: kW, dia: diaW * (1 + .32 * env(t, 43.2, 43.74, 44.85, 45.06) + .08 * sqW + snap15 + .12 * env(t, 44.35, 44.50, 44.60, 44.78)), sweepX: sweepW, gateK: gateW, flow: flowW, t, squeeze: 1 - .44 * sqW, rulerK: rulerW, tall: 1 + 2.15 * env(t, 43.2, 43.74, 44.85, 45.06) + snap15 * .6 }); // loop55 tall organ turun bukan papan selancar h tetap di atas lantai
     // tetangga: hanya beat 12–13, Ø0,23, denyut sekali beat 13
     let kT = 0; const diaT = .34 * (t >= 37.96 && t < 38.7 ? 1 + Math.sin((t - 37.96) / .74 * Math.PI) * .20 : 1); // loop11 skala limpa Kal13 terbaca // loop14
     if (t >= 34.34 && t < 39.54) kT = ss(seg(t, 34.34, 34.7)) * (1 - ss(seg(t, 39.25, 39.54)));
@@ -1611,12 +1611,12 @@ export async function build(ctx) {
     // chip O2 beat 15-16, bar naik sinkron aliran/memeras
     const o2K = (t >= 42.32 && t < 48.1) ? ss(seg(t, 43.24, 43.6)) * (1 - ss(seg(t, 47.85, 48.1))) : 0;
     chipO2sp.material.opacity = o2K; chipO2sp.visible = o2K > .01;
-    if (t < 45.06) { const o2pop = .34 * (1 + .30 * env(t, 43.66, 43.74, 43.86, 44.02)); chipO2sp.scale.set(o2pop, o2pop, 1); // loop39iter3 ev kal15 O2 pop i14 HUD tegas
-      chipO2sp.position.set(xrWarga.spleenPos.x + .41, xrWarga.spleenPos.y + .60, xrWarga.spleenPos.z + .30); // loop42 HUD O2 warga keluar balik limpa makro
+    if (t < 45.06) { const o2pop = .34 * (1 + .12 * env(t, 43.66, 43.74, 43.86, 44.02)); chipO2sp.scale.set(o2pop, o2pop, 1); // loop39iter3 ev kal15 O2 pop i14 HUD tegas
+      chipO2sp.position.set(xrWarga.spleenPos.x + .36, xrWarga.spleenPos.y + .60, xrWarga.spleenPos.z + .30); // loop42 HUD O2 warga keluar balik limpa makro
       chipO2sp.userData.redraw(Math.min(.85, ss(seg(t, 43.24, 43.60)) * .30 + ss(seg(t, 43.90, 44.02)) * .28 + ss(seg(t, 44.74, 44.86)) * .27)); // loop39iter2 O2 bar step selaras snap
       leadO2.set(chipO2sp.position.clone().add(V(-.10, -.08, 0)), xrWarga.spleenPos.clone().add(V(.08, .18, 0)), o2K); }
     else { chipO2sp.scale.set(.34, .34, 1); // loop40 O2 ayah skala tegas masuk frame
-      chipO2sp.position.set(xrAyah.spleenPos.x + .41, xrAyah.spleenPos.y + .30, xrAyah.spleenPos.z + .34); // loop55 O2 ayah clamp0 margin pra-klem di atas enam px
+      chipO2sp.position.set(xrAyah.spleenPos.x + .38, xrAyah.spleenPos.y + .30, xrAyah.spleenPos.z + .34); // loop55 O2 ayah clamp0 margin pra-klem di atas enam px
       chipO2sp.userData.redraw(.85 - .50 * ss(seg(t, 46.42, 47.6)));
       leadO2.set(chipO2sp.position.clone().add(V(-.12, -.07, 0)), xrAyah.spleenPos, o2K); } // loop30 tick O2 ayah tepi pelat ikatan
     { const cam = ctx.camera; cam.updateMatrixWorld(); const e = cam.matrixWorld.elements, cR = V(e[0], e[1], e[2]), cU = V(e[4], e[5], e[6]), cF = V(-e[8], -e[9], -e[10]); // loop42 HUD klem proyeksi layar basis kamera
@@ -1634,7 +1634,7 @@ export async function build(ctx) {
       const organRows = () => { const bb = bboxOf(xrWarga.spleenPos, xrWarga.spleen.scale.x, xrWarga.spleen.scale.y * .62); return { bbox: bb, w: bb[2] - bb[0], h: bb[3] - bb[1] }; }; // loop52 organMaskRows proksi bbox organ dump
       const gk = env(t, 43.2, 43.74, 44.70, 45.06); // loop42 glove fg plateau makro saja
       gloveFg.forEach((sp, i) => { const J = warga.p.J, pa = J && (i ? J.paR : J.paL); sp.visible = gk > .01 && !!pa; sp.material.opacity = gk; // loop42 glove fg ikut telapak warga squeeze
-        if (pa) { const sqK = env(t, 43.74, 44.10, 44.62, 44.92); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, .07 + (i ? 1 : -1) * (.44 - .27 * sqK)).addScaledVector(cU, -.04 + .05 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); sp.scale.set(.47 * (1 + .10 * sqK), .47 * (1 - .30 * sqK), 1); sp.material.rotation = (i ? -1 : 1) * (.30 + .38 * sqK); } }); // loop55 glove dua sisi tengah organ squeeze masuk gepeng terbaca
+        if (pa) { const sqK = env(t, 43.74, 44.10, 44.62, 44.92); const gt = xrWarga.spleenPos.clone().addScaledVector(cR, .07 + (i ? 1 : -1) * (.38 - .30 * sqK)).addScaledVector(cU, .02 + .04 * sqK); sp.position.copy(pa).lerp(gt, gk).addScaledVector(cF, -.30); sp.scale.set(.47 * (1 + .10 * sqK), .47 * (1 - .30 * sqK), 1); sp.material.rotation = (i ? -1 : 1) * (.55 + .45 * sqK); } }); // loop55 glove dua sisi tengah organ squeeze masuk gepeng terbaca
       if (typeof window !== 'undefined') window.__bajoHudDump = { t, cam: { W: 1080, H: 1920, proj: cam.projectionMatrix.elements.slice(), view: cam.matrixWorldInverse.elements.slice() }, // loop42 dump HUD ROI alpha aktual harness
         tags: { o2: { bboxPx: bboxOf(chipO2sp.position, chipO2sp.scale.x, chipO2sp.scale.x / 2.4), bboxPrePx: o2Pre, marginPrePx: o2Pre ? 1010 - o2Pre[2] : null, opacity: o2K, visible: chipO2sp.visible, clampDxPx: clampDx, clampDyPx: clampDy },
           darat: { bboxPx: bboxOf(chipDarat.position, .34, .085), opacity: chipDarat.material.opacity, visible: chipDarat.visible },
@@ -1696,8 +1696,8 @@ export async function build(ctx) {
       else if (t < 48.1) setLight('bajo_village', 'bajo_village', 0, { slide: true });
       else setLight('bajo_boat_am', 'bajo_boat_pm', uSore, { slide: true });
       if (sky && sky.blend) sky.blend('day', 'dawn', uSky);
-      if (sky && sky.U) { sky.U.uHor.value.setRGB(waterActive(t) ? lerp(.82, .16, underK * .85) : lerp(.82, 1.0, uSky), waterActive(t) ? lerp(.84, .50, underK * .85) : lerp(.84, .62, uSky), waterActive(t) ? lerp(.66, .52, underK * .85) : lerp(.66, .30, uSky)); // loop14 horizon bawah air teal, bukan langit
-        sky.U.uSeaFar.value.setRGB(lerp(.08, .04, uSky), lerp(.27, .16, uSky), lerp(.36, .24, uSky)); }
+      if (sky && sky.U) { sky.U.uHor.value.setRGB(waterActive(t) ? lerp(.82, .16, underK * .85) : lerp(.82, .88, uSky), waterActive(t) ? lerp(.84, .50, underK * .85) : lerp(.84, .58, uSky), waterActive(t) ? lerp(.66, .52, underK * .85) : lerp(.66, .42, uSky)); // loop14 horizon bawah air teal, bukan langit
+        sky.U.uSeaFar.value.setRGB(lerp(.08, .05, uSky), lerp(.27, .20, uSky), lerp(.36, .32, uSky)); }
       bounce.intensity = waterActive(t) ? lerp(1.10, .80, underK) : 1.35 - .45 * uSky; hemi.intensity = .45 - .07 * uSky;
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
       // trim saturasi lokal beat12/16 aditif di atas state (kampung identik G4)
