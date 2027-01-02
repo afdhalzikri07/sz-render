@@ -558,7 +558,7 @@ export async function build(ctx) {
                 [46.42, 3.00, 1.50, 2.34, .82, .58, -.75, 50],
                 [47.20, 2.94, 1.47, 2.05, .86, .50, -.72, 50], // loop41 look naik busa lepas caption t47,20 gate72
                 [48.10, 3.02, 1.54, 2.30, .86, .68, -.80, 50]])], // loop11 makro peras Kal16 torso+limpa memenuhi frame
-    [48.1, segCam([[48.10, -1.95, 1.82, 6.25, -.02, .88, 1.74, 51], // loop55 kal17 warung bebas mast tan bawah turun plant rail wajah
+    [48.1, segCam([[48.10, -2.08, 1.82, 6.25, -.02, .88, 1.74, 51], // loop55 kal17 warung bebas mast tan bawah turun plant rail wajah
                 [48.75, -1.76, 1.78, 6.30, .05, .94, 1.76, 51],
                 [49.22, -1.52, 1.75, 6.35, .16, .99, 1.80, 51.5],
                 [49.88, -1.37, 1.68, 6.25, .21, 1.00, 1.82, 51.5],
@@ -1114,7 +1114,7 @@ export async function build(ctx) {
     if (t >= 19.42 && t < 22.28) { const p7 = phase5(t, 19.66) + phase5(t, 20.18) + phase5(t, 21.70) + phase5(t, 22.02); const v54s = phase5(t, 19.90) + phase5(t, 21.86); Sf.bob = (Sf.bob || 0) - v54s * .05; Sf.lean += v54s * .16; Sf.twist = (Sf.twist || 0) + v54s * .12; Sc.bob = (Sc.bob || 0) + v54s * .04; Sc.lean += v54s * .14; // loop55 verb bidik peristiwa terpisah ev pulih grip tombak tetap
       Sf.lean += p7 * .14; Sf.bob = (Sf.bob || 0) + p7 * .055; Sf.twist = (Sf.twist || 0) + p7 * .11; // loop35 kal7 tier verb badan (luar jendela turn21,3)
       Sc.lean += p7 * .12; Sc.bob = (Sc.bob || 0) - p7 * .05; Sc.twist = (Sc.twist || 0) - p7 * .10; }
-    { const v53 = env(t, 12.20, 12.34, 12.48, 12.62) + env(t, 13.85, 13.99, 14.13, 14.27) + env(t, 15.92, 16.06, 16.20, 16.34) + .45 * env(t, 17.85, 17.99, 18.13, 18.27); Sc.bob = (Sc.bob || 0) + v53 * .11; Sc.lean += v53 * .38; Sc.twist = (Sc.twist || 0) + v53 * .19; Sf.bob = (Sf.bob || 0) - v53 * .06; Sf.lean += v53 * .17; Sf.twist = (Sf.twist || 0) - v53 * .14; Sc.pos.y += .08 * ss(seg(t, 17.30, 18.10)); Sf.pos.y -= .06 * ss(seg(t, 17.45, 18.25)); Sc.pos.z += v53 * .72; Sf.pos.z += v53 * .36; Sc.pos.x -= v53 * .14; Sf.pos.x += v53 * .04; } // loop54 translasi staging renang ke kamera p90 tanpa madK phase5 verb jendela near
+    { const v53 = env(t, 12.20, 12.34, 12.48, 12.62) + env(t, 13.85, 13.99, 14.13, 14.27) + env(t, 15.92, 16.06, 16.20, 16.34) + .45 * env(t, 17.85, 17.99, 18.13, 18.27) + env(t, 18.50, 18.64, 18.78, 18.92); Sc.bob = (Sc.bob || 0) + v53 * .11; Sc.lean += v53 * .38; Sc.twist = (Sc.twist || 0) + v53 * .19; Sf.bob = (Sf.bob || 0) - v53 * .06; Sf.lean += v53 * .17; Sf.twist = (Sf.twist || 0) - v53 * .14; Sc.pos.y += .08 * ss(seg(t, 17.30, 18.10)); Sf.pos.y -= .06 * ss(seg(t, 17.45, 18.25)); Sc.pos.z += v53 * .72; Sf.pos.z += v53 * .36; Sc.pos.x -= v53 * .14; Sf.pos.x += v53 * .04; } // loop54 translasi staging renang ke kamera p90 tanpa madK phase5 verb jendela near
     const lookF = kerapuPos && t >= 14.38 && t < 19.42 ? kerapuPos : t >= 19.42 ? V(.65, -1.35, 5.2) : t >= 11.7 && t < 14.38 ? spearTip : V(.4, -.6, 6);
     const lookC = t >= 19.42 && kerapuPos ? kerapuPos : t >= 16.86 && t < 19.42 ? V(.42, 1.4, 4.5) : spearTip; // gaze ke ayah/tombak/ikan, bukan kamera
     ayah.draw(Sf, t, lookF); anak.draw(Sc, t, lookC);
@@ -1696,7 +1696,7 @@ export async function build(ctx) {
       else if (t < 48.1) setLight('bajo_village', 'bajo_village', 0, { slide: true });
       else setLight('bajo_boat_am', 'bajo_boat_pm', uSore, { slide: true });
       if (sky && sky.blend) sky.blend('day', 'dawn', uSky);
-      if (sky && sky.U) { sky.U.uHor.value.setRGB(waterActive(t) ? lerp(.82, .16, underK * .85) : lerp(.82, .88, uSky), waterActive(t) ? lerp(.84, .50, underK * .85) : lerp(.84, .58, uSky), waterActive(t) ? lerp(.66, .52, underK * .85) : lerp(.66, .42, uSky)); // loop14 horizon bawah air teal, bukan langit
+      if (sky && sky.U) { sky.U.uHor.value.setRGB(waterActive(t) ? lerp(.82, .16, underK * .85) : lerp(.82, .74, uSky), waterActive(t) ? lerp(.84, .50, underK * .85) : lerp(.84, .54, uSky), waterActive(t) ? lerp(.66, .52, underK * .85) : lerp(.66, .50, uSky)); // loop14 horizon bawah air teal, bukan langit
         sky.U.uSeaFar.value.setRGB(lerp(.08, .05, uSky), lerp(.27, .20, uSky), lerp(.36, .32, uSky)); }
       bounce.intensity = waterActive(t) ? lerp(1.10, .80, underK) : 1.35 - .45 * uSky; hemi.intensity = .45 - .07 * uSky;
       for (const m of village.anim.lanternGlow) m.emissiveIntensity = uSore * 2.2;
